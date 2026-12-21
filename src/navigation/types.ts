@@ -24,6 +24,7 @@ export type RootStackParamList = {
   SwitchRole: undefined;
   Main: NavigatorScreenParams<MainTabParamList>;
   LanguageSheet: undefined;
+  WorkerProfile: { workerId: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

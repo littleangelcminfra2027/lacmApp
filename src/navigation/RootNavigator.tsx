@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
+import { WorkerProfileScreen } from '@/features/workers';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 
@@ -62,6 +63,7 @@ export function RootNavigator() {
           <Stack.Screen name="Main" component={MainTabNavigator} />
           <Stack.Screen name="Language" component={LanguageScreen} />
           <Stack.Screen name="SwitchRole" component={RoleSelectScreen} />
+          <Stack.Screen name="WorkerProfile" component={WorkerProfileScreen} />
         </Stack.Group>
       )}
       <Stack.Screen
