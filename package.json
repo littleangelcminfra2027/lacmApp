@@ -10,7 +10,8 @@
     "start": "react-native start",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.{ts,tsx,json}\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,json}\"",
+    "i18n:resources": "node scripts/generate-i18n-resources.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.24",

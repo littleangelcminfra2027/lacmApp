@@ -1,113 +1,91 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# LACM Infra
 
-# Getting Started
+React Native app for **LACM Infra Construction**: a construction marketplace for India that connects customers, workers and contractors, machine owners, suppliers and companies. It supports all 23 scheduled Indian languages.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Getting started
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+Requirements: Node 22.11 or newer, plus the [React Native environment setup](https://reactnative.dev/docs/set-up-your-environment) for Android and/or iOS.
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm install
+cp .env.example .env   # optional, see "Demo mode" below
+npm start              # Metro
+npm run android        # in a second terminal
+npm run ios            # iOS uses Swift Package Manager; native libraries are picked up on the next build
 ```
 
-## Step 2: Build and run your app
+### Demo mode
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+While `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `.env` are empty, the app runs in demo mode:
 
-### Android
+- OTP sign-in accepts the code **123456** (a gold notice on the login screen says so).
+- Lists come from local sample data.
 
-```sh
-# Using npm
-npm run android
+Add the keys from your Supabase project (Project settings > API) to switch to the real backend. Restart Metro with `npm start -- --reset-cache` after changing `.env`. The SQL for the tables lives in `supabase/migrations`.
 
-# OR using Yarn
-yarn android
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run typecheck` | TypeScript in strict mode |
+| `npm run lint` | ESLint (React Native config) |
+| `npm run format` | Prettier on `src` |
+| `npm test` | Jest unit tests |
+| `npm run i18n:resources` | Rebuilds `src/i18n/resources.ts` after adding a language file |
+
+## Project structure
+
+Code is organised **by feature**: each part of the app keeps its screens, components, hooks and API calls together, so a feature can grow without touching the others.
+
+```
+src/
+  app/            App root, providers, startup (bootstrap) logic
+  navigation/     Root stack, bottom tabs, typed route params
+  features/
+    onboarding/   Welcome screen and intro slides
+    language/     Language picker, quick-switch sheet, useAppLanguage
+    auth/         Phone OTP login, role selection, auth API
+    home/         Full and simple customer home
+    profile/      Profile and settings
+    search/ jobs/ sites/   Placeholders for the next flows
+  components/     Shared UI kit (AppText, Button, Card, TextField, ...)
+  theme/          Colours, spacing, radius, typography, shadows
+  i18n/           i18next setup, language list, one JSON file per language
+  services/       Supabase client and storage
+  store/          Persisted app state (zustand): preferences and session
+  hooks/          Shared hooks
+  utils/          Pure helpers (phone numbers, formatting)
+  config/         Environment and constants
+  types/          Shared types
 ```
 
-### iOS
+A feature folder looks like this (only the parts it needs):
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```
+features/auth/
+  api/          Talks to Supabase (or demo data). The only place that imports the client.
+  hooks/        React Query mutations and queries used by the screens
+  components/   UI used only inside this feature
+  screens/      One file per screen
+  schemas/      Zod schemas for forms
+  index.ts      What the rest of the app may import
 ```
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+## Conventions
 
-```sh
-npx react-native spm update
-```
+- **Imports:** use `@/` for anything under `src` (`import { Button } from '@/components'`). Import other features only through their `index.ts`.
+- **Text:** never hard-code text a user can see. Add an English key to `src/i18n/locales/en.json` and use `t('...')`. Keys are typed, so a typo fails the type check.
+- **Styles:** use `StyleSheet.create` with values from `@/theme`. No raw colours or inline styles in screens.
+- **Data:** screens get server data through React Query hooks in the feature's `hooks/` folder, which call the feature's `api/` functions. App-wide state that must survive restarts goes in `src/store`.
+- **Forms:** React Hook Form with a Zod schema; schema error messages are i18n keys.
+- **Navigation:** routes and params are typed in `src/navigation/types.ts`. Which screens exist depends on the session (signed out, signed in without a role, signed in), so users can't reach screens they shouldn't.
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+## Translations
 
-```sh
-npx react-native spm add --deintegrate
-```
+`src/i18n/locales/en.json` is the source. Each other language has its own file with the same keys; any key missing from a language falls back to English. To add a language:
 
-#### Using CocoaPods instead
+1. Put the translated keys in `src/i18n/locales/<code>.json` (codes are listed in `src/i18n/languages.ts`).
+2. Run `npm run i18n:resources`.
+3. Run `npm test`. A test checks that every file only uses English keys and keeps the same `{{placeholders}}`.
 
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+All non-English text was written without a native speaker's review and should be checked before launch.

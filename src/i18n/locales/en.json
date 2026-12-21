@@ -6,11 +6,9 @@
     "next": "Next",
     "skip": "Skip",
     "start": "Start",
-    "continue": "Continue",
     "done": "Done",
     "cancel": "Cancel",
     "seeAll": "See all",
-    "search": "Search",
     "change": "Change",
     "retry": "Try again",
     "perDay": "/day",
@@ -84,13 +82,10 @@
     "resend": "Resend OTP",
     "autoReading": "Auto-reading SMS…",
     "privacyNote": "We'll never share your number. It is shown to others only after you accept a job or booking.",
-    "workEmailPrompt": "Company or officer?",
-    "workEmailLink": "Log in with work email",
     "verifyAndContinue": "Verify and continue",
     "errors": {
       "invalidPhone": "Enter a valid 10-digit mobile number",
       "invalidOtp": "That code is not right. Check the SMS and try again.",
-      "otpIncomplete": "Enter all {{count}} digits",
       "sendFailed": "We couldn't send the OTP. Check your internet and try again.",
       "tooManyAttempts": "Too many tries. Wait a minute and try again."
     }
@@ -139,7 +134,6 @@
     "speakHint": "Speak in your own language",
     "simpleView": "Simple view",
     "allSolutions": "All construction solutions",
-    "allDepartments": "All departments",
     "liveRequirements": "Live requirements",
     "minutesAgo": "{{count}} min ago",
     "urgentTitle": "Urgent hire today",
@@ -166,7 +160,6 @@
     }
   },
   "simpleHome": {
-    "greeting": "Namaste, {{name}}",
     "greetingNoName": "Namaste",
     "question": "What do you need today?",
     "micTitle": "Tap the mic and speak",
@@ -180,7 +173,7 @@
     "postJob": "Post a job",
     "postJobHint": "Workers near you will call you",
     "helpTitle": "Need help? Call us",
-    "helpHours": "{{hours}}, in your language",
+    "helpHours": "9 AM to 8 PM, in your language",
     "fullView": "Switch to full view"
   },
   "profile": {
@@ -192,18 +185,16 @@
     "simpleView": "Simple view",
     "simpleViewHint": "Bigger buttons and fewer choices",
     "help": "Help and support",
-    "helpHint": "Call or WhatsApp us, {{hours}}",
+    "helpHint": "Call or WhatsApp us, 9 AM to 8 PM",
     "logout": "Log out",
     "logoutConfirmTitle": "Log out?",
-    "logoutConfirmBody": "You will need an OTP to log in again.",
-    "version": "Version {{version}}"
+    "logoutConfirmBody": "You will need an OTP to log in again."
   },
   "comingSoon": {
     "title": "Coming soon",
     "body": "We're building this screen next."
   },
   "errors": {
-    "generic": "Something went wrong. Try again.",
-    "offline": "You're offline. Check your internet."
+    "generic": "Something went wrong. Try again."
   }
 }
