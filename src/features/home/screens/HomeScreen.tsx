@@ -29,6 +29,7 @@ export function HomeScreen({ navigation }: Props) {
       onSearch={openSearch}
       onPostJob={openPostJob}
       onSwitchToSimple={() => setHomeMode('simple')}
+      onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
     />
   );
 }

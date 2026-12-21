@@ -24,6 +24,7 @@ export interface FullHomeViewProps {
   onSearch: () => void;
   onPostJob: () => void;
   onSwitchToSimple: () => void;
+  onOpenWorker: (workerId: string) => void;
 }
 
 /** Customer home with every department and nearby listings (design screen 12). */
@@ -31,6 +32,7 @@ export function FullHomeView({
   onSearch,
   onPostJob,
   onSwitchToSimple,
+  onOpenWorker,
 }: FullHomeViewProps) {
   const { t } = useTranslation();
   const { data, isPending, isError, isRefetching, refetch } = useHomeFeed();
@@ -79,7 +81,11 @@ export function FullHomeView({
             contentContainerStyle={styles.carousel}
           >
             {data.workers.map(worker => (
-              <WorkerCard key={worker.id} worker={worker} />
+              <WorkerCard
+                key={worker.id}
+                worker={worker}
+                onPress={item => onOpenWorker(item.id)}
+              />
             ))}
           </ScrollView>
         </View>

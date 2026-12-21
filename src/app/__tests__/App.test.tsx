@@ -4,7 +4,8 @@ import App from '../App';
 
 /**
  * Walks the sign-up flow in demo mode: welcome -> intro slides -> phone and OTP
- * -> role -> home. Catches screens that crash or links that go nowhere.
+ * -> role -> home -> worker profile. Catches screens that crash or links that
+ * go nowhere.
  */
 describe('App sign-up flow (demo mode)', () => {
   it('signs a new user in and lands on the customer home', async () => {
