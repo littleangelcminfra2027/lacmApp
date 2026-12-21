@@ -1,0 +1,232 @@
+{
+  "common": {
+    "companyName": "लिटल एंजल CM इन्फ्रास्ट्रक्चर प्रा. लि.",
+    "back": "मागे",
+    "next": "पुढे",
+    "skip": "वगळा",
+    "start": "सुरू करा",
+    "done": "झाले",
+    "cancel": "रद्द करा",
+    "seeAll": "सर्व पहा",
+    "change": "बदला",
+    "retry": "पुन्हा प्रयत्न करा",
+    "perDay": "/दिवस",
+    "perHour": "/तास",
+    "perTrip": "/फेरी",
+    "verified": "पडताळलेले",
+    "live": "लाइव्ह",
+    "demoBanner": "डेमो मोड: नमुना माहिती, OTP आहे {{code}}"
+  },
+  "splash": {
+    "tagline": "एक ॲप – बांधकामाचे सर्व उपाय",
+    "subTagline": "प्रगतीची उभारणी, विश्वासाचा पाया",
+    "chooseLanguage": "भाषा निवडा · सर्व २३ भारतीय भाषा",
+    "moreLanguages": "आणखी {{count}}",
+    "getStarted": "सुरू करा",
+    "features": {
+      "companies": {
+        "title": "कंपन्या, प्रकल्प आणि काम",
+        "body": "संपूर्ण भारतातील कारागीर, मशीन, साहित्य आणि टेंडर"
+      },
+      "workers": {
+        "title": "जवळचे कुशल कारागीर",
+        "body": "रेटिंगसह गवंडी, प्लंबर आणि इलेक्ट्रिशियन"
+      },
+      "sites": {
+        "title": "तुमची साइट एका ॲपमध्ये",
+        "body": "हजेरी, मजुरी, साहित्य आणि दररोजचा अहवाल"
+      }
+    }
+  },
+  "language": {
+    "title": "तुमची भाषा निवडा",
+    "subtitle": "संपूर्ण ॲप, आवाजाने शोध आणि संदेश याच भाषेत असतील. प्रोफाइलमधून कधीही बदलू शकता.",
+    "searchPlaceholder": "शोधा, उदा. तमिळ, ગુજરાતી",
+    "suggested": "तुमच्यासाठी सुचवलेल्या",
+    "allLanguages": "सर्व भारतीय भाषा",
+    "shownCount": "{{count}} दिसत आहेत",
+    "noResults": "\"{{query}}\" शी जुळणारी भाषा नाही",
+    "continueIn": "{{language}} मध्ये पुढे जा",
+    "selected": "निवडलेली: {{language}}",
+    "sheetTitle": "भाषा बदला",
+    "sheetSubtitle": "संपूर्ण ॲप एकाच वेळी बदलेल",
+    "seeAll": "सर्व {{count}} भाषा पहा"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "जवळचे कुशल कारागीर शोधा",
+      "body": "काही किलोमीटरमध्ये गवंडी, प्लंबर, इलेक्ट्रिशियन आणि कंत्राटदार. रेटिंग पहा आणि एका टॅपमध्ये कॉल करा.",
+      "badge": "५ किमीमध्ये २४ गवंडी"
+    },
+    "machines": {
+      "title": "मशीन भाड्याने घ्या, साहित्य खरेदी करा",
+      "body": "तासाने JCB बुक करा. जवळच्या दुकानांकडून सिमेंट आणि सळईचे दर मागवा आणि कोटेशनची शेजारी शेजारी तुलना करा.",
+      "badge": "१ तासात ३ कोटेशन"
+    },
+    "sites": {
+      "title": "तुमची साइट एका ॲपमध्ये सांभाळा",
+      "body": "हजेरी लावा, मजुरी आणि साहित्याचा हिशोब ठेवा, आणि दररोजचा अहवाल WhatsApp वर पाठवा.",
+      "badge": "६ कारागिरांची हजेरी सेव्ह झाली"
+    }
+  },
+  "auth": {
+    "loginTitle": "लॉग इन",
+    "enterMobile": "तुमचा मोबाइल नंबर टाका",
+    "mobileLabel": "मोबाइल नंबर",
+    "mobilePlaceholder": "१० अंकी मोबाइल नंबर",
+    "sendOtp": "OTP पाठवा",
+    "otpSentTo": "{{phone}} वर SMS ने OTP पाठवला",
+    "enterOtp": "{{count}} अंकी कोड टाका",
+    "resendIn": "{{time}} नंतर OTP पुन्हा पाठवा",
+    "resend": "OTP पुन्हा पाठवा",
+    "autoReading": "SMS आपोआप वाचला जात आहे…",
+    "privacyNote": "आम्ही तुमचा नंबर कधीही शेअर करणार नाही. तुम्ही काम किंवा बुकिंग स्वीकारल्यावरच तो इतरांना दिसेल.",
+    "verifyAndContinue": "पडताळा आणि पुढे जा",
+    "errors": {
+      "invalidPhone": "योग्य १० अंकी मोबाइल नंबर टाका",
+      "invalidOtp": "हा कोड बरोबर नाही. SMS तपासा आणि पुन्हा प्रयत्न करा.",
+      "sendFailed": "OTP पाठवता आला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+      "tooManyAttempts": "खूप वेळा प्रयत्न झाले. एक मिनिट थांबून पुन्हा करा."
+    }
+  },
+  "role": {
+    "title": "तुम्ही LACM कसे वापराल?",
+    "phoneVerified": "{{phone}} पडताळला",
+    "switchHint": "प्रोफाइलमधून कधीही भूमिका बदलू शकता.",
+    "continueAs": "{{role}} म्हणून पुढे जा",
+    "chooseOne": "पुढे जाण्यासाठी एक निवडा",
+    "saveFailed": "तुमची निवड सेव्ह झाली नाही. पुन्हा प्रयत्न करा.",
+    "customer": {
+      "name": "ग्राहक",
+      "description": "कारागीर घ्या, मशीन भाड्याने घ्या, साहित्य खरेदी करा"
+    },
+    "worker": {
+      "name": "कारागीर / कंत्राटदार",
+      "description": "दररोजचे काम आणि साइटची कंत्राटे मिळवा"
+    },
+    "machine_owner": {
+      "name": "मशीन मालक",
+      "description": "JCB, क्रेन, मिक्सर, टँकर भाड्याने द्या"
+    },
+    "supplier": {
+      "name": "साहित्य विक्रेता",
+      "description": "सिमेंट, सळई, वाळू, विटा विका"
+    },
+    "company": {
+      "name": "कंपनी",
+      "description": "प्रकल्प, गरजा आणि टेंडर टाका"
+    },
+    "company_officer": {
+      "name": "कंपनी अधिकारी",
+      "description": "MD पासून साइट इंजिनिअरपर्यंत, ऑफिस ईमेलने लॉग इन करा"
+    }
+  },
+  "tabs": {
+    "home": "होम",
+    "search": "शोधा",
+    "postJob": "काम टाका",
+    "sites": "साइट",
+    "profile": "प्रोफाइल"
+  },
+  "home": {
+    "searchPlaceholder": "गवंडी, JCB, सिमेंट शोधा…",
+    "speakHint": "तुमच्या भाषेत बोला",
+    "simpleView": "सोपा व्ह्यू",
+    "allSolutions": "बांधकामाचे सर्व उपाय",
+    "liveRequirements": "नवीन मागणी",
+    "minutesAgo": "{{count}} मिनिटांपूर्वी",
+    "urgentTitle": "आजच कामावर घ्या",
+    "urgentBody": "काम टाका आणि जवळच्या कारागिरांकडून कॉल मिळवा.",
+    "workersNearYou": "जवळचे कारागीर",
+    "machinesNearYou": "जवळची मशीन",
+    "suppliersNearYou": "जवळची साहित्याची दुकाने",
+    "availableToday": "आज उपलब्ध",
+    "availableTomorrow": "उद्या",
+    "loadFailed": "लोड झाले नाही. पुन्हा प्रयत्न करण्यासाठी खाली ओढा.",
+    "categories": {
+      "companies": "कंपन्या",
+      "solarWind": "सोलर आणि विंड",
+      "industries": "उद्योग",
+      "contractors": "कंत्राटदार",
+      "manpower": "मनुष्यबळ",
+      "vehicles": "वाहने आणि मशीन",
+      "rawMaterials": "कच्चा माल",
+      "tenders": "टेंडर आणि BOQ",
+      "directory": "कंपनी डिरेक्टरी",
+      "billing": "बिल आणि पेमेंट",
+      "projects": "संपूर्ण भारतातील प्रकल्प",
+      "admin": "ॲडमिन डॅशबोर्ड"
+    }
+  },
+  "simpleHome": {
+    "greetingNoName": "नमस्कार",
+    "question": "आज तुम्हाला काय हवे आहे?",
+    "micTitle": "माइक दाबा आणि बोला",
+    "micExample": "उदा. \"मला उद्या २ गवंडी हवे आहेत\"",
+    "workers": "कारागीर",
+    "workersHint": "गवंडी, प्लंबर, इलेक्ट्रिशियन",
+    "machines": "मशीन",
+    "machinesHint": "JCB, क्रेन, मिक्सर भाड्याने",
+    "materials": "साहित्य",
+    "materialsHint": "सिमेंट, सळई, वाळू, विटा",
+    "postJob": "काम टाका",
+    "postJobHint": "जवळचे कारागीर तुम्हाला कॉल करतील",
+    "helpTitle": "मदत हवी आहे? आम्हाला कॉल करा",
+    "helpHours": "सकाळी ९ ते रात्री ८, तुमच्या भाषेत",
+    "fullView": "पूर्ण व्ह्यूवर जा"
+  },
+  "profile": {
+    "title": "प्रोफाइल",
+    "switchRole": "भूमिका बदला",
+    "settings": "सेटिंग्ज",
+    "language": "भाषा",
+    "languageHint": "{{count}} भाषा",
+    "simpleView": "सोपा व्ह्यू",
+    "simpleViewHint": "मोठी बटणे आणि कमी पर्याय",
+    "help": "मदत आणि सहाय्य",
+    "helpHint": "कॉल किंवा WhatsApp करा, सकाळी ९ ते रात्री ८",
+    "logout": "लॉग आउट",
+    "logoutConfirmTitle": "लॉग आउट करायचे?",
+    "logoutConfirmBody": "पुन्हा लॉग इन करण्यासाठी OTP लागेल."
+  },
+  "comingSoon": {
+    "title": "लवकरच येत आहे",
+    "body": "ही स्क्रीन आम्ही पुढे बनवत आहोत."
+  },
+  "errors": {
+    "generic": "काहीतरी चुकले. पुन्हा प्रयत्न करा."
+  },
+  "search": {
+    "placeholder": "गवंडी, प्लंबर, इलेक्ट्रिशियन शोधा…",
+    "filterWithin": "{{km}} किमीच्या आत",
+    "filterVerified": "पडताळलेले",
+    "filterAvailable": "आज उपलब्ध",
+    "resultCount_one": "जवळ {{count}} कारागीर",
+    "resultCount_other": "जवळ {{count}} कारागीर",
+    "sortedByDistance": "अंतरानुसार",
+    "noResults": "कोणताही कारागीर जुळला नाही",
+    "noResultsHint": "कमी फिल्टर लावा किंवा दुसरा शब्द शोधा.",
+    "clearFilters": "फिल्टर काढा"
+  },
+  "workers": {
+    "topRated": "टॉप रेटेड",
+    "away": "{{distance}} दूर",
+    "reviewCount_one": "{{count}} रिव्ह्यू",
+    "reviewCount_other": "{{count}} रिव्ह्यू",
+    "experience": "अनुभव",
+    "years_one": "{{count}} वर्ष",
+    "years_other": "{{count}} वर्षे",
+    "perDay": "प्रति दिवस",
+    "worksWithin": "कामाचे अंतर",
+    "distanceKm": "{{km}} किमी",
+    "skills": "कौशल्ये",
+    "pastWork": "आधीचे काम",
+    "availability": "कधी मोकळा",
+    "reviews": "रिव्ह्यू",
+    "noReviews": "अजून रिव्ह्यू नाहीत",
+    "free": "मोकळा",
+    "busy": "व्यस्त",
+    "off": "सुट्टी",
+    "notFound": "ही प्रोफाइल लोड झाली नाही."
+  }
+}

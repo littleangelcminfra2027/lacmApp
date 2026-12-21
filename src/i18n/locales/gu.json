@@ -1,0 +1,232 @@
+{
+  "common": {
+    "companyName": "લિટલ એન્જલ CM ઇન્ફ્રાસ્ટ્રક્ચર પ્રા. લિ.",
+    "back": "પાછળ",
+    "next": "આગળ",
+    "skip": "છોડો",
+    "start": "શરૂ કરો",
+    "done": "થઈ ગયું",
+    "cancel": "રદ કરો",
+    "seeAll": "બધું જુઓ",
+    "change": "બદલો",
+    "retry": "ફરી પ્રયાસ કરો",
+    "perDay": "/દિવસ",
+    "perHour": "/કલાક",
+    "perTrip": "/ટ્રિપ",
+    "verified": "ચકાસાયેલ",
+    "live": "લાઇવ",
+    "demoBanner": "ડેમો મોડ: નમૂના ડેટા, OTP છે {{code}}"
+  },
+  "splash": {
+    "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
+    "subTagline": "વિકાસનું નિર્માણ, વિશ્વાસનો પાયો",
+    "chooseLanguage": "ભાષા પસંદ કરો · બધી 23 ભારતીય ભાષાઓ",
+    "moreLanguages": "{{count}} વધુ",
+    "getStarted": "શરૂ કરો",
+    "features": {
+      "companies": {
+        "title": "કંપનીઓ, પ્રોજેક્ટ અને કામ",
+        "body": "આખા ભારતમાં કારીગરો, મશીનો, સામગ્રી અને ટેન્ડર"
+      },
+      "workers": {
+        "title": "નજીકના કુશળ કારીગરો",
+        "body": "રેટિંગ સાથે કડિયા, પ્લમ્બર અને ઇલેક્ટ્રિશિયન"
+      },
+      "sites": {
+        "title": "તમારી સાઇટ એક એપમાં",
+        "body": "હાજરી, મજૂરી, સામગ્રી અને રોજનો રિપોર્ટ"
+      }
+    }
+  },
+  "language": {
+    "title": "તમારી ભાષા પસંદ કરો",
+    "subtitle": "આખી એપ, અવાજથી શોધ અને સંદેશા આ ભાષામાં હશે. પ્રોફાઇલમાંથી ગમે ત્યારે બદલી શકો છો.",
+    "searchPlaceholder": "શોધો, જેમ કે તમિલ, हिन्दी",
+    "suggested": "તમારા માટે સૂચવેલી",
+    "allLanguages": "બધી ભારતીય ભાષાઓ",
+    "shownCount": "{{count}} દેખાય છે",
+    "noResults": "\"{{query}}\" સાથે કોઈ ભાષા મળી નહીં",
+    "continueIn": "{{language}} માં આગળ વધો",
+    "selected": "પસંદ કરેલી: {{language}}",
+    "sheetTitle": "ભાષા બદલો",
+    "sheetSubtitle": "આખી એપ એકસાથે બદલાઈ જશે",
+    "seeAll": "બધી {{count}} ભાષાઓ જુઓ"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "નજીકના કુશળ કારીગરો શોધો",
+      "body": "થોડા કિલોમીટરમાં કડિયા, પ્લમ્બર, ઇલેક્ટ્રિશિયન અને કોન્ટ્રાક્ટર. રેટિંગ જુઓ અને એક ટેપમાં કૉલ કરો.",
+      "badge": "5 કિમીમાં 24 કડિયા"
+    },
+    "machines": {
+      "title": "મશીન ભાડે લો, સામગ્રી ખરીદો",
+      "body": "કલાકના હિસાબે JCB બુક કરો. નજીકની દુકાનોમાંથી સિમેન્ટ અને સળિયાના ભાવ મંગાવો અને ક્વોટેશન બાજુ બાજુમાં સરખાવો.",
+      "badge": "1 કલાકમાં 3 ક્વોટેશન"
+    },
+    "sites": {
+      "title": "તમારી સાઇટ એક એપમાં સંભાળો",
+      "body": "હાજરી પૂરો, મજૂરી અને સામગ્રીનો હિસાબ રાખો, અને રોજનો રિપોર્ટ WhatsApp પર મોકલો.",
+      "badge": "6 કારીગરોની હાજરી સેવ થઈ"
+    }
+  },
+  "auth": {
+    "loginTitle": "લૉગ ઇન",
+    "enterMobile": "તમારો મોબાઇલ નંબર દાખલ કરો",
+    "mobileLabel": "મોબાઇલ નંબર",
+    "mobilePlaceholder": "10 અંકનો મોબાઇલ નંબર",
+    "sendOtp": "OTP મોકલો",
+    "otpSentTo": "{{phone}} પર SMS થી OTP મોકલ્યો",
+    "enterOtp": "{{count}} અંકનો કોડ દાખલ કરો",
+    "resendIn": "{{time}} પછી OTP ફરી મોકલો",
+    "resend": "OTP ફરી મોકલો",
+    "autoReading": "SMS આપમેળે વંચાય છે…",
+    "privacyNote": "અમે તમારો નંબર ક્યારેય શેર નહીં કરીએ. તમે કામ કે બુકિંગ સ્વીકારો પછી જ તે બીજાને દેખાશે.",
+    "verifyAndContinue": "ચકાસો અને આગળ વધો",
+    "errors": {
+      "invalidPhone": "સાચો 10 અંકનો મોબાઇલ નંબર દાખલ કરો",
+      "invalidOtp": "આ કોડ સાચો નથી. SMS જુઓ અને ફરી પ્રયાસ કરો.",
+      "sendFailed": "OTP મોકલી શક્યા નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+      "tooManyAttempts": "ઘણા પ્રયાસ થયા. એક મિનિટ રાહ જોઈ ફરી પ્રયાસ કરો."
+    }
+  },
+  "role": {
+    "title": "તમે LACM નો ઉપયોગ કેવી રીતે કરશો?",
+    "phoneVerified": "{{phone}} ચકાસાયો",
+    "switchHint": "પ્રોફાઇલમાંથી ગમે ત્યારે ભૂમિકા બદલી શકો છો.",
+    "continueAs": "{{role}} તરીકે આગળ વધો",
+    "chooseOne": "આગળ વધવા એક પસંદ કરો",
+    "saveFailed": "તમારી પસંદગી સેવ થઈ નહીં. ફરી પ્રયાસ કરો.",
+    "customer": {
+      "name": "ગ્રાહક",
+      "description": "કારીગર રાખો, મશીન ભાડે લો, સામગ્રી ખરીદો"
+    },
+    "worker": {
+      "name": "કારીગર / કોન્ટ્રાક્ટર",
+      "description": "રોજનું કામ અને સાઇટના કોન્ટ્રાક્ટ મેળવો"
+    },
+    "machine_owner": {
+      "name": "મશીન માલિક",
+      "description": "JCB, ક્રેન, મિક્સર, ટેન્કર ભાડે આપો"
+    },
+    "supplier": {
+      "name": "સામગ્રી વિક્રેતા",
+      "description": "સિમેન્ટ, સળિયા, રેતી, ઈંટ વેચો"
+    },
+    "company": {
+      "name": "કંપની",
+      "description": "પ્રોજેક્ટ, જરૂરિયાતો અને ટેન્ડર મૂકો"
+    },
+    "company_officer": {
+      "name": "કંપની અધિકારી",
+      "description": "MD થી સાઇટ એન્જિનિયર સુધી, ઓફિસ ઇમેઇલથી લૉગ ઇન કરો"
+    }
+  },
+  "tabs": {
+    "home": "હોમ",
+    "search": "શોધો",
+    "postJob": "કામ મૂકો",
+    "sites": "સાઇટ",
+    "profile": "પ્રોફાઇલ"
+  },
+  "home": {
+    "searchPlaceholder": "કડિયા, JCB, સિમેન્ટ શોધો…",
+    "speakHint": "તમારી ભાષામાં બોલો",
+    "simpleView": "સરળ વ્યૂ",
+    "allSolutions": "બાંધકામના બધા ઉકેલ",
+    "liveRequirements": "નવી માંગ",
+    "minutesAgo": "{{count}} મિનિટ પહેલાં",
+    "urgentTitle": "આજે જ કામ પર રાખો",
+    "urgentBody": "કામ મૂકો અને નજીકના કારીગરો તરફથી કૉલ મેળવો.",
+    "workersNearYou": "નજીકના કારીગરો",
+    "machinesNearYou": "નજીકના મશીનો",
+    "suppliersNearYou": "નજીકની સામગ્રીની દુકાનો",
+    "availableToday": "આજે ઉપલબ્ધ",
+    "availableTomorrow": "આવતીકાલે",
+    "loadFailed": "લોડ થયું નહીં. ફરી પ્રયાસ કરવા નીચે ખેંચો.",
+    "categories": {
+      "companies": "કંપનીઓ",
+      "solarWind": "સોલર અને વિન્ડ",
+      "industries": "ઉદ્યોગો",
+      "contractors": "કોન્ટ્રાક્ટર",
+      "manpower": "મેનપાવર",
+      "vehicles": "વાહનો અને મશીનો",
+      "rawMaterials": "કાચો માલ",
+      "tenders": "ટેન્ડર અને BOQ",
+      "directory": "કંપની ડિરેક્ટરી",
+      "billing": "બિલ અને ચુકવણી",
+      "projects": "આખા ભારતના પ્રોજેક્ટ",
+      "admin": "એડમિન ડેશબોર્ડ"
+    }
+  },
+  "simpleHome": {
+    "greetingNoName": "નમસ્તે",
+    "question": "આજે તમારે શું જોઈએ છે?",
+    "micTitle": "માઇક દબાવો અને બોલો",
+    "micExample": "જેમ કે \"મારે કાલે 2 કડિયા જોઈએ છે\"",
+    "workers": "કારીગરો",
+    "workersHint": "કડિયા, પ્લમ્બર, ઇલેક્ટ્રિશિયન",
+    "machines": "મશીનો",
+    "machinesHint": "JCB, ક્રેન, મિક્સર ભાડે",
+    "materials": "સામગ્રી",
+    "materialsHint": "સિમેન્ટ, સળિયા, રેતી, ઈંટ",
+    "postJob": "કામ મૂકો",
+    "postJobHint": "નજીકના કારીગરો તમને કૉલ કરશે",
+    "helpTitle": "મદદ જોઈએ? અમને કૉલ કરો",
+    "helpHours": "સવારે 9 થી રાત્રે 8, તમારી ભાષામાં",
+    "fullView": "પૂરા વ્યૂ પર જાઓ"
+  },
+  "profile": {
+    "title": "પ્રોફાઇલ",
+    "switchRole": "ભૂમિકા બદલો",
+    "settings": "સેટિંગ્સ",
+    "language": "ભાષા",
+    "languageHint": "{{count}} ભાષાઓ",
+    "simpleView": "સરળ વ્યૂ",
+    "simpleViewHint": "મોટા બટન અને ઓછા વિકલ્પ",
+    "help": "મદદ અને સહાય",
+    "helpHint": "કૉલ કે WhatsApp કરો, સવારે 9 થી રાત્રે 8",
+    "logout": "લૉગ આઉટ",
+    "logoutConfirmTitle": "લૉગ આઉટ કરવું છે?",
+    "logoutConfirmBody": "ફરી લૉગ ઇન કરવા OTP જોઈશે."
+  },
+  "comingSoon": {
+    "title": "જલ્દી આવી રહ્યું છે",
+    "body": "આ સ્ક્રીન અમે હવે બનાવી રહ્યા છીએ."
+  },
+  "errors": {
+    "generic": "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો."
+  },
+  "search": {
+    "placeholder": "કડિયા, પ્લમ્બર, ઇલેક્ટ્રિશિયન શોધો…",
+    "filterWithin": "{{km}} કિમીની અંદર",
+    "filterVerified": "ચકાસાયેલ",
+    "filterAvailable": "આજે ઉપલબ્ધ",
+    "resultCount_one": "નજીકમાં {{count}} કારીગર",
+    "resultCount_other": "નજીકમાં {{count}} કારીગરો",
+    "sortedByDistance": "અંતર પ્રમાણે",
+    "noResults": "કોઈ કારીગર મળ્યો નહીં",
+    "noResultsHint": "ઓછા ફિલ્ટર રાખો કે બીજો શબ્દ શોધો.",
+    "clearFilters": "ફિલ્ટર દૂર કરો"
+  },
+  "workers": {
+    "topRated": "ટોપ રેટેડ",
+    "away": "{{distance}} દૂર",
+    "reviewCount_one": "{{count}} રિવ્યૂ",
+    "reviewCount_other": "{{count}} રિવ્યૂ",
+    "experience": "અનુભવ",
+    "years_one": "{{count}} વર્ષ",
+    "years_other": "{{count}} વર્ષ",
+    "perDay": "પ્રતિ દિવસ",
+    "worksWithin": "કામનું અંતર",
+    "distanceKm": "{{km}} કિમી",
+    "skills": "કુશળતા",
+    "pastWork": "અગાઉનું કામ",
+    "availability": "ક્યારે ખાલી",
+    "reviews": "રિવ્યૂ",
+    "noReviews": "હજુ કોઈ રિવ્યૂ નથી",
+    "free": "ખાલી",
+    "busy": "વ્યસ્ત",
+    "off": "રજા",
+    "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં."
+  }
+}
