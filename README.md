@@ -46,8 +46,10 @@ src/
     language/     Language picker, quick-switch sheet, useAppLanguage
     auth/         Phone OTP login, role selection, auth API
     home/         Full and simple customer home
+    workers/      Worker data, profile screen and list items
+    search/       Worker search with quick filters
     profile/      Profile and settings
-    search/ jobs/ sites/   Placeholders for the next flows
+    jobs/ sites/  Placeholders for the next flows
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language

@@ -8,10 +8,19 @@ import { formatDistanceKm, formatRupees } from '@/utils/format';
 
 import type { WorkerSummary } from '../api/types';
 
-export function WorkerCard({ worker }: { worker: WorkerSummary }) {
+export interface WorkerCardProps {
+  worker: WorkerSummary;
+  onPress: (worker: WorkerSummary) => void;
+}
+
+export function WorkerCard({ worker, onPress }: WorkerCardProps) {
   const { t } = useTranslation();
   return (
-    <Card style={styles.card} accessibilityLabel={worker.name}>
+    <Card
+      style={styles.card}
+      accessibilityLabel={worker.name}
+      onPress={() => onPress(worker)}
+    >
       <View style={styles.top}>
         <Avatar name={worker.name} />
         {worker.verified ? <ShieldCheck size={18} color={colors.success} /> : null}

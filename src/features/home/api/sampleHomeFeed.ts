@@ -2,7 +2,9 @@ import type { HomeFeed } from './types';
 
 /**
  * Sample listings matching the design. Names are placeholders, not real people
- * or businesses. Replace with Supabase queries once the listings tables exist.
+ * or businesses. Worker ids match the features/workers sample data, so a tap
+ * opens the right profile. Replace with Supabase queries once the listings
+ * tables exist.
  */
 export const SAMPLE_HOME_FEED: HomeFeed = {
   liveRequirements: [
