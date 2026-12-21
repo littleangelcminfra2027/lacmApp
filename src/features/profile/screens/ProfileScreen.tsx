@@ -3,7 +3,6 @@ import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-na
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Card, IconTile } from '@/components';
-import { SUPPORT_HOURS } from '@/config/constants';
 import { ROLE_ICONS, useSignOut } from '@/features/auth';
 import { useAppLanguage } from '@/features/language';
 import { LANGUAGES } from '@/i18n';
@@ -95,7 +94,7 @@ export function ProfileScreen({ navigation }: Props) {
           <SettingsRow
             icon={CircleHelp}
             title={t('profile.help')}
-            subtitle={t('profile.helpHint', { hours: SUPPORT_HOURS })}
+            subtitle={t('profile.helpHint')}
           />
         </Card>
 

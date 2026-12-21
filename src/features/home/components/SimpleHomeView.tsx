@@ -13,7 +13,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Card, IconTile, Logo } from '@/components';
-import { SUPPORT_HOURS, SUPPORT_PHONE } from '@/config/constants';
+import { SUPPORT_PHONE } from '@/config/constants';
 import { LanguagePill } from '@/features/language';
 import { colors, radius, shadows, spacing } from '@/theme';
 
@@ -137,7 +137,7 @@ export function SimpleHomeView({
           <View style={styles.flexShrink}>
             <AppText variant="bodyStrong">{t('simpleHome.helpTitle')}</AppText>
             <AppText variant="caption" color="textSecondary">
-              {t('simpleHome.helpHours', { hours: SUPPORT_HOURS })}
+              {t('simpleHome.helpHours')}
             </AppText>
           </View>
           {SUPPORT_PHONE ? (
