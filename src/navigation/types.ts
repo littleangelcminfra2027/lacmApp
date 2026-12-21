@@ -18,7 +18,10 @@ export type RootStackParamList = {
   Language: { mode: 'onboarding' | 'settings' };
   Onboarding: undefined;
   Login: undefined;
-  RoleSelect: { mode: 'signup' | 'switch' };
+  /** Role pick right after the first sign-in. */
+  RoleSelect: undefined;
+  /** The same screen opened from Profile to change role. */
+  SwitchRole: undefined;
   Main: NavigatorScreenParams<MainTabParamList>;
   LanguageSheet: undefined;
 };

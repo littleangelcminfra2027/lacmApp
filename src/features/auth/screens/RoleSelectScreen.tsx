@@ -15,7 +15,7 @@ import { RoleOption } from '../components/RoleOption';
 import { useSaveRole } from '../hooks/useAuthMutations';
 import { authErrorMessageKey } from '../utils/authErrorMessage';
 
-type Props = RootStackScreenProps<'RoleSelect'>;
+type Props = RootStackScreenProps<'RoleSelect' | 'SwitchRole'>;
 
 /** "How will you use LACM?" (design screen 7). Also used to switch role later. */
 export function RoleSelectScreen({ navigation, route }: Props) {
@@ -26,7 +26,7 @@ export function RoleSelectScreen({ navigation, route }: Props) {
   const saveRole = useSaveRole();
   const [selectedRole, setSelectedRole] = useState<UserRole | null>(currentRole);
 
-  const isSwitching = route.params.mode === 'switch';
+  const isSwitching = route.name === 'SwitchRole';
   const titleHint = hindiHint('role.title');
 
   const handleContinue = () => {
