@@ -196,5 +196,38 @@
   },
   "errors": {
     "generic": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।"
+  },
+  "search": {
+    "placeholder": "मिस्त्री, प्लंबर, इलेक्ट्रीशियन खोजें…",
+    "filterWithin": "{{km}} किमी के अंदर",
+    "filterVerified": "सत्यापित",
+    "filterAvailable": "आज उपलब्ध",
+    "resultCount_one": "आपके पास {{count}} कारीगर",
+    "resultCount_other": "आपके पास {{count}} कारीगर",
+    "sortedByDistance": "दूरी के हिसाब से",
+    "noResults": "कोई कारीगर नहीं मिला",
+    "noResultsHint": "कम फ़िल्टर लगाएं या कोई और शब्द खोजें।",
+    "clearFilters": "फ़िल्टर हटाएं"
+  },
+  "workers": {
+    "topRated": "टॉप रेटेड",
+    "away": "{{distance}} दूर",
+    "reviewCount_one": "{{count}} रिव्यू",
+    "reviewCount_other": "{{count}} रिव्यू",
+    "experience": "अनुभव",
+    "years_one": "{{count}} साल",
+    "years_other": "{{count}} साल",
+    "perDay": "प्रति दिन",
+    "worksWithin": "काम की दूरी",
+    "distanceKm": "{{km}} किमी",
+    "skills": "काम",
+    "pastWork": "पिछला काम",
+    "availability": "कब खाली है",
+    "reviews": "रिव्यू",
+    "noReviews": "अभी कोई रिव्यू नहीं",
+    "free": "खाली",
+    "busy": "व्यस्त",
+    "off": "छुट्टी",
+    "notFound": "यह प्रोफ़ाइल लोड नहीं हो पाई।"
   }
 }

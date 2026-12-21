@@ -196,5 +196,38 @@
   },
   "errors": {
     "generic": "Something went wrong. Try again."
+  },
+  "search": {
+    "placeholder": "Search mason, plumber, electrician…",
+    "filterWithin": "Within {{km}} km",
+    "filterVerified": "Verified",
+    "filterAvailable": "Available today",
+    "resultCount_one": "{{count}} worker near you",
+    "resultCount_other": "{{count}} workers near you",
+    "sortedByDistance": "Sorted by distance",
+    "noResults": "No workers match",
+    "noResultsHint": "Try fewer filters or another word.",
+    "clearFilters": "Clear filters"
+  },
+  "workers": {
+    "topRated": "Top rated",
+    "away": "{{distance}} away",
+    "reviewCount_one": "{{count}} review",
+    "reviewCount_other": "{{count}} reviews",
+    "experience": "experience",
+    "years_one": "{{count}} yr",
+    "years_other": "{{count}} yrs",
+    "perDay": "per day",
+    "worksWithin": "works within",
+    "distanceKm": "{{km}} km",
+    "skills": "Skills",
+    "pastWork": "Past work",
+    "availability": "Availability",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet",
+    "free": "Free",
+    "busy": "Busy",
+    "off": "Off",
+    "notFound": "We couldn't load this profile."
   }
 }
