@@ -18,6 +18,9 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
  *   signed in, no role  -> role selection
  *   signed in with role -> main tabs
  * Returning users who already saw the intro start at Login.
+ *
+ * A screen name must not appear in two of these sets, or the user stays on it
+ * when the session changes. That is why changing role later uses SwitchRole.
  */
 export function RootNavigator() {
   const user = useSessionStore(state => state.user);
@@ -53,16 +56,12 @@ export function RootNavigator() {
           </Stack.Group>
         )
       ) : !role ? (
-        <Stack.Screen
-          name="RoleSelect"
-          component={RoleSelectScreen}
-          initialParams={{ mode: 'signup' }}
-        />
+        <Stack.Screen name="RoleSelect" component={RoleSelectScreen} />
       ) : (
         <Stack.Group>
           <Stack.Screen name="Main" component={MainTabNavigator} />
           <Stack.Screen name="Language" component={LanguageScreen} />
-          <Stack.Screen name="RoleSelect" component={RoleSelectScreen} />
+          <Stack.Screen name="SwitchRole" component={RoleSelectScreen} />
         </Stack.Group>
       )}
       <Stack.Screen

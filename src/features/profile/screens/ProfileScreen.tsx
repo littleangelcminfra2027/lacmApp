@@ -50,7 +50,7 @@ export function ProfileScreen({ navigation }: Props) {
       <ScrollView contentContainerStyle={styles.content}>
         {role ? (
           <Card
-            onPress={() => navigation.navigate('RoleSelect', { mode: 'switch' })}
+            onPress={() => navigation.navigate('SwitchRole')}
             style={styles.roleCard}
             accessibilityLabel={t('profile.switchRole')}
           >
