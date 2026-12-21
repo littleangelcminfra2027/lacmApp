@@ -1,0 +1,154 @@
+import { CircleHelp, Globe, LayoutGrid, LogOut } from 'lucide-react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { AppHeader, AppText, Card, IconTile } from '@/components';
+import { SUPPORT_HOURS } from '@/config/constants';
+import { ROLE_ICONS, useSignOut } from '@/features/auth';
+import { useAppLanguage } from '@/features/language';
+import { LANGUAGES } from '@/i18n';
+import type { MainTabScreenProps } from '@/navigation/types';
+import { usePreferencesStore } from '@/store/preferencesStore';
+import { useSessionStore } from '@/store/sessionStore';
+import { colors, radius, spacing } from '@/theme';
+import { toDisplayPhone } from '@/utils/phone';
+
+import { SettingsRow } from '../components/SettingsRow';
+
+type Props = MainTabScreenProps<'Profile'>;
+
+/** Profile and settings (design screen 87, first version). */
+export function ProfileScreen({ navigation }: Props) {
+  const { t } = useTranslation();
+  const user = useSessionStore(state => state.user);
+  const role = useSessionStore(state => state.role);
+  const homeMode = usePreferencesStore(state => state.homeMode);
+  const setHomeMode = usePreferencesStore(state => state.setHomeMode);
+  const { language } = useAppLanguage();
+  const signOut = useSignOut();
+
+  const confirmLogout = () => {
+    Alert.alert(t('profile.logoutConfirmTitle'), t('profile.logoutConfirmBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('profile.logout'),
+        style: 'destructive',
+        onPress: () => signOut.mutate(),
+      },
+    ]);
+  };
+
+  return (
+    <View style={styles.flex}>
+      <AppHeader title={t('profile.title')}>
+        {user ? (
+          <AppText variant="bodyStrong" color="textOnPrimary" style={styles.phone}>
+            {toDisplayPhone(user.phone)}
+          </AppText>
+        ) : null}
+      </AppHeader>
+
+      <ScrollView contentContainerStyle={styles.content}>
+        {role ? (
+          <Card
+            onPress={() => navigation.navigate('RoleSelect', { mode: 'switch' })}
+            style={styles.roleCard}
+            accessibilityLabel={t('profile.switchRole')}
+          >
+            <IconTile icon={ROLE_ICONS[role]} tone="solidPrimary" />
+            <View style={styles.flex}>
+              <AppText variant="caption" color="textSecondary">
+                {t('profile.switchRole')}
+              </AppText>
+              <AppText variant="subheading">{t(`role.${role}.name`)}</AppText>
+            </View>
+          </Card>
+        ) : null}
+
+        <AppText variant="label" color="textSecondary">
+          {t('profile.settings')}
+        </AppText>
+        <Card style={styles.settings}>
+          <SettingsRow
+            icon={Globe}
+            title={t('profile.language')}
+            subtitle={t('profile.languageHint', { count: LANGUAGES.length })}
+            value={<AppText variant="label">{language.nativeName}</AppText>}
+            onPress={() => navigation.navigate('Language', { mode: 'settings' })}
+          />
+          <View style={styles.divider} />
+          <SettingsRow
+            icon={LayoutGrid}
+            title={t('profile.simpleView')}
+            subtitle={t('profile.simpleViewHint')}
+            value={
+              <Switch
+                value={homeMode === 'simple'}
+                onValueChange={isOn => setHomeMode(isOn ? 'simple' : 'full')}
+                trackColor={{ true: colors.primaryLight, false: colors.borderStrong }}
+                thumbColor={colors.surface}
+                accessibilityLabel={t('profile.simpleView')}
+              />
+            }
+          />
+          <View style={styles.divider} />
+          <SettingsRow
+            icon={CircleHelp}
+            title={t('profile.help')}
+            subtitle={t('profile.helpHint', { hours: SUPPORT_HOURS })}
+          />
+        </Card>
+
+        <Pressable
+          onPress={confirmLogout}
+          disabled={signOut.isPending}
+          accessibilityRole="button"
+          style={styles.logout}
+        >
+          <LogOut size={18} color={colors.danger} />
+          <AppText variant="bodyStrong" color="danger">
+            {t('profile.logout')}
+          </AppText>
+        </Pressable>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  phone: {
+    marginTop: spacing.xs,
+  },
+  content: {
+    padding: spacing.lg,
+    gap: spacing.md,
+    paddingBottom: spacing.huge,
+  },
+  roleCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  settings: {
+    paddingVertical: spacing.xs,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: colors.border,
+  },
+  logout: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    minHeight: 52,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.dangerSoft,
+    backgroundColor: colors.surface,
+  },
+});
