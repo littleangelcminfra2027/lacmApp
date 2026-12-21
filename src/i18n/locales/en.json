@@ -1,0 +1,209 @@
+{
+  "common": {
+    "appName": "LACM Infra",
+    "companyName": "Little Angel CM Infrastructure Pvt. Ltd.",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "start": "Start",
+    "continue": "Continue",
+    "done": "Done",
+    "cancel": "Cancel",
+    "seeAll": "See all",
+    "search": "Search",
+    "change": "Change",
+    "retry": "Try again",
+    "perDay": "/day",
+    "perHour": "/hour",
+    "perTrip": "/trip",
+    "verified": "Verified",
+    "live": "Live",
+    "demoBanner": "Demo mode: sample data, OTP is {{code}}"
+  },
+  "splash": {
+    "tagline": "One App – All Construction Solutions",
+    "subTagline": "Engineering Growth, Building Trust",
+    "chooseLanguage": "Choose language · all 23 Indian languages",
+    "moreLanguages": "{{count}} more",
+    "getStarted": "Get started",
+    "features": {
+      "companies": {
+        "title": "Companies, projects and work",
+        "body": "Workers, machines, materials and tenders across India"
+      },
+      "workers": {
+        "title": "Skilled workers near you",
+        "body": "Masons, plumbers and electricians with ratings"
+      },
+      "sites": {
+        "title": "Your site in one app",
+        "body": "Attendance, wages, material and daily reports"
+      }
+    }
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "The whole app, voice search and messages will be in this language. You can change it any time in Profile.",
+    "searchPlaceholder": "Search, e.g. Tamil, ગુજરાતી",
+    "suggested": "Suggested for you",
+    "allLanguages": "All Indian languages",
+    "shownCount": "{{count}} shown",
+    "noResults": "No language matches \"{{query}}\"",
+    "continueIn": "Continue in {{language}}",
+    "selected": "Selected: {{language}}",
+    "sheetTitle": "Change language",
+    "sheetSubtitle": "The whole app switches at once",
+    "seeAll": "See all {{count}} languages"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "Find skilled workers near you",
+      "body": "Masons, plumbers, electricians and contractors within a few km. Check ratings and call in one tap.",
+      "badge": "24 masons within 5 km"
+    },
+    "machines": {
+      "title": "Rent machines and buy materials",
+      "body": "Book a JCB by the hour. Ask nearby shops for cement and steel prices, then compare quotes side by side.",
+      "badge": "3 quotes in 1 hour"
+    },
+    "sites": {
+      "title": "Manage your site in one app",
+      "body": "Mark attendance, track wages and material, and send a daily report on WhatsApp.",
+      "badge": "Attendance saved for 6 workers"
+    }
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "enterMobile": "Enter your mobile number",
+    "mobileLabel": "Mobile number",
+    "mobilePlaceholder": "10-digit mobile number",
+    "sendOtp": "Send OTP",
+    "otpSentTo": "OTP sent by SMS to {{phone}}",
+    "enterOtp": "Enter the {{count}}-digit code",
+    "resendIn": "Resend OTP in {{time}}",
+    "resend": "Resend OTP",
+    "autoReading": "Auto-reading SMS…",
+    "privacyNote": "We'll never share your number. It is shown to others only after you accept a job or booking.",
+    "workEmailPrompt": "Company or officer?",
+    "workEmailLink": "Log in with work email",
+    "verifyAndContinue": "Verify and continue",
+    "errors": {
+      "invalidPhone": "Enter a valid 10-digit mobile number",
+      "invalidOtp": "That code is not right. Check the SMS and try again.",
+      "otpIncomplete": "Enter all {{count}} digits",
+      "sendFailed": "We couldn't send the OTP. Check your internet and try again.",
+      "tooManyAttempts": "Too many tries. Wait a minute and try again."
+    }
+  },
+  "role": {
+    "title": "How will you use LACM?",
+    "phoneVerified": "{{phone}} verified",
+    "switchHint": "You can switch role any time from your profile.",
+    "continueAs": "Continue as {{role}}",
+    "chooseOne": "Choose one to continue",
+    "saveFailed": "We couldn't save your choice. Try again.",
+    "customer": {
+      "name": "Customer",
+      "description": "Hire workers, rent machines, buy material"
+    },
+    "worker": {
+      "name": "Worker / Contractor",
+      "description": "Get daily work and site contracts"
+    },
+    "machine_owner": {
+      "name": "Machine owner",
+      "description": "Rent out JCB, crane, mixer, tanker"
+    },
+    "supplier": {
+      "name": "Supplier",
+      "description": "Sell cement, steel, sand, bricks"
+    },
+    "company": {
+      "name": "Company",
+      "description": "Post projects, requirements and tenders"
+    },
+    "company_officer": {
+      "name": "Company officer",
+      "description": "MD to site engineer, log in with work email"
+    }
+  },
+  "tabs": {
+    "home": "Home",
+    "search": "Search",
+    "postJob": "Post Job",
+    "sites": "Sites",
+    "profile": "Profile"
+  },
+  "home": {
+    "searchPlaceholder": "Search mason, JCB, cement…",
+    "speakHint": "Speak in your own language",
+    "simpleView": "Simple view",
+    "allSolutions": "All construction solutions",
+    "allDepartments": "All departments",
+    "liveRequirements": "Live requirements",
+    "minutesAgo": "{{count}} min ago",
+    "urgentTitle": "Urgent hire today",
+    "urgentBody": "Post a job and get calls from workers near you.",
+    "workersNearYou": "Workers near you",
+    "machinesNearYou": "Machines near you",
+    "suppliersNearYou": "Suppliers near you",
+    "availableToday": "Available today",
+    "availableTomorrow": "Tomorrow",
+    "loadFailed": "We couldn't load this. Pull down to try again.",
+    "categories": {
+      "companies": "Companies",
+      "solarWind": "Solar & Wind",
+      "industries": "Industries",
+      "contractors": "Contractors",
+      "manpower": "Manpower",
+      "vehicles": "Vehicles & Machines",
+      "rawMaterials": "Raw Materials",
+      "tenders": "Tender & BOQ",
+      "directory": "Company Directory",
+      "billing": "Billing & Payments",
+      "projects": "All India Projects",
+      "admin": "Admin Dashboard"
+    }
+  },
+  "simpleHome": {
+    "greeting": "Namaste, {{name}}",
+    "greetingNoName": "Namaste",
+    "question": "What do you need today?",
+    "micTitle": "Tap the mic and speak",
+    "micExample": "e.g. \"I need 2 masons tomorrow\"",
+    "workers": "Workers",
+    "workersHint": "Mason, plumber, electrician",
+    "machines": "Machines",
+    "machinesHint": "Rent JCB, crane, mixer",
+    "materials": "Materials",
+    "materialsHint": "Cement, steel, sand, bricks",
+    "postJob": "Post a job",
+    "postJobHint": "Workers near you will call you",
+    "helpTitle": "Need help? Call us",
+    "helpHours": "{{hours}}, in your language",
+    "fullView": "Switch to full view"
+  },
+  "profile": {
+    "title": "Profile",
+    "switchRole": "Switch role",
+    "settings": "Settings",
+    "language": "Language",
+    "languageHint": "{{count}} languages",
+    "simpleView": "Simple view",
+    "simpleViewHint": "Bigger buttons and fewer choices",
+    "help": "Help and support",
+    "helpHint": "Call or WhatsApp us, {{hours}}",
+    "logout": "Log out",
+    "logoutConfirmTitle": "Log out?",
+    "logoutConfirmBody": "You will need an OTP to log in again.",
+    "version": "Version {{version}}"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "We're building this screen next."
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "offline": "You're offline. Check your internet."
+  }
+}
