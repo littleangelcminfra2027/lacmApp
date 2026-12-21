@@ -1,0 +1,232 @@
+{
+  "common": {
+    "companyName": "لٹل اینجل CM انفراسٹرکچر پرائیویٹ لمیٹڈ",
+    "back": "پیچھے",
+    "next": "آگے",
+    "skip": "چھوڑیں",
+    "start": "شروع کریں",
+    "done": "ہو گیا",
+    "cancel": "منسوخ کریں",
+    "seeAll": "سب دیکھیں",
+    "change": "بدلیں",
+    "retry": "دوبارہ کوشش کریں",
+    "perDay": "/دن",
+    "perHour": "/گھنٹہ",
+    "perTrip": "/ٹرپ",
+    "verified": "تصدیق شدہ",
+    "live": "لائیو",
+    "demoBanner": "ڈیمو موڈ: نمونہ ڈیٹا، OTP ہے {{code}}"
+  },
+  "splash": {
+    "tagline": "ایک ایپ – تعمیر کے تمام حل",
+    "subTagline": "ترقی کی تعمیر، بھروسے کی بنیاد",
+    "chooseLanguage": "زبان منتخب کریں · تمام 23 ہندوستانی زبانیں",
+    "moreLanguages": "{{count}} مزید",
+    "getStarted": "شروع کریں",
+    "features": {
+      "companies": {
+        "title": "کمپنیاں، پروجیکٹ اور کام",
+        "body": "پورے ہندوستان میں کاریگر، مشینیں، سامان اور ٹینڈر"
+      },
+      "workers": {
+        "title": "قریب کے ہنرمند کاریگر",
+        "body": "ریٹنگ کے ساتھ مستری، پلمبر اور الیکٹریشن"
+      },
+      "sites": {
+        "title": "آپ کی سائٹ ایک ایپ میں",
+        "body": "حاضری، مزدوری، سامان اور روزانہ رپورٹ"
+      }
+    }
+  },
+  "language": {
+    "title": "اپنی زبان منتخب کریں",
+    "subtitle": "پوری ایپ، آواز سے تلاش اور پیغامات اسی زبان میں ہوں گے۔ آپ اسے کبھی بھی پروفائل میں بدل سکتے ہیں۔",
+    "searchPlaceholder": "تلاش کریں، جیسے تمل، ગુજરાતી",
+    "suggested": "آپ کے لیے تجویز",
+    "allLanguages": "تمام ہندوستانی زبانیں",
+    "shownCount": "{{count}} دکھائی جا رہی ہیں",
+    "noResults": "\"{{query}}\" سے کوئی زبان نہیں ملی",
+    "continueIn": "{{language}} میں جاری رکھیں",
+    "selected": "منتخب: {{language}}",
+    "sheetTitle": "زبان بدلیں",
+    "sheetSubtitle": "پوری ایپ ایک ساتھ بدل جائے گی",
+    "seeAll": "تمام {{count}} زبانیں دیکھیں"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "قریب کے ہنرمند کاریگر تلاش کریں",
+      "body": "چند کلومیٹر میں مستری، پلمبر، الیکٹریشن اور ٹھیکیدار۔ ریٹنگ دیکھیں اور ایک ٹیپ میں کال کریں۔",
+      "badge": "5 کلومیٹر میں 24 مستری"
+    },
+    "machines": {
+      "title": "مشینیں کرائے پر لیں، سامان خریدیں",
+      "body": "گھنٹے کے حساب سے JCB بک کریں۔ قریبی دکانوں سے سیمنٹ اور سریے کے دام منگوائیں اور کوٹیشن ساتھ ساتھ ملائیں۔",
+      "badge": "1 گھنٹے میں 3 کوٹیشن"
+    },
+    "sites": {
+      "title": "اپنی سائٹ ایک ایپ میں سنبھالیں",
+      "body": "حاضری لگائیں، مزدوری اور سامان کا حساب رکھیں، اور روزانہ رپورٹ WhatsApp پر بھیجیں۔",
+      "badge": "6 کاریگروں کی حاضری محفوظ ہو گئی"
+    }
+  },
+  "auth": {
+    "loginTitle": "لاگ ان",
+    "enterMobile": "اپنا موبائل نمبر درج کریں",
+    "mobileLabel": "موبائل نمبر",
+    "mobilePlaceholder": "10 ہندسوں کا موبائل نمبر",
+    "sendOtp": "OTP بھیجیں",
+    "otpSentTo": "{{phone}} پر SMS سے OTP بھیجا گیا",
+    "enterOtp": "{{count}} ہندسوں کا کوڈ درج کریں",
+    "resendIn": "{{time}} میں OTP دوبارہ بھیجیں",
+    "resend": "OTP دوبارہ بھیجیں",
+    "autoReading": "SMS خود بخود پڑھا جا رہا ہے…",
+    "privacyNote": "ہم آپ کا نمبر کبھی شیئر نہیں کریں گے۔ یہ دوسروں کو تبھی دکھے گا جب آپ کوئی کام یا بکنگ قبول کریں گے۔",
+    "verifyAndContinue": "تصدیق کریں اور آگے بڑھیں",
+    "errors": {
+      "invalidPhone": "درست 10 ہندسوں کا موبائل نمبر درج کریں",
+      "invalidOtp": "یہ کوڈ درست نہیں ہے۔ SMS دیکھ کر دوبارہ کوشش کریں۔",
+      "sendFailed": "OTP نہیں بھیج سکے۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔",
+      "tooManyAttempts": "بہت بار کوشش ہوئی۔ ایک منٹ رک کر دوبارہ کریں۔"
+    }
+  },
+  "role": {
+    "title": "آپ LACM کیسے استعمال کریں گے؟",
+    "phoneVerified": "{{phone}} تصدیق شدہ",
+    "switchHint": "آپ اپنی پروفائل سے کبھی بھی کردار بدل سکتے ہیں۔",
+    "continueAs": "{{role}} کے طور پر جاری رکھیں",
+    "chooseOne": "آگے بڑھنے کے لیے ایک منتخب کریں",
+    "saveFailed": "آپ کا انتخاب محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "customer": {
+      "name": "گاہک",
+      "description": "کاریگر رکھیں، مشین کرائے پر لیں، سامان خریدیں"
+    },
+    "worker": {
+      "name": "کاریگر / ٹھیکیدار",
+      "description": "روزانہ کام اور سائٹ کے ٹھیکے پائیں"
+    },
+    "machine_owner": {
+      "name": "مشین مالک",
+      "description": "JCB، کرین، مکسر، ٹینکر کرائے پر دیں"
+    },
+    "supplier": {
+      "name": "سامان فروش",
+      "description": "سیمنٹ، سریا، ریت، اینٹیں بیچیں"
+    },
+    "company": {
+      "name": "کمپنی",
+      "description": "پروجیکٹ، ضروریات اور ٹینڈر ڈالیں"
+    },
+    "company_officer": {
+      "name": "کمپنی افسر",
+      "description": "MD سے سائٹ انجینئر تک، دفتری ای میل سے لاگ ان کریں"
+    }
+  },
+  "tabs": {
+    "home": "ہوم",
+    "search": "تلاش",
+    "postJob": "کام ڈالیں",
+    "sites": "سائٹس",
+    "profile": "پروفائل"
+  },
+  "home": {
+    "searchPlaceholder": "مستری، JCB، سیمنٹ تلاش کریں…",
+    "speakHint": "اپنی زبان میں بولیں",
+    "simpleView": "آسان ویو",
+    "allSolutions": "تعمیر کے تمام حل",
+    "liveRequirements": "نئی مانگ",
+    "minutesAgo": "{{count}} منٹ پہلے",
+    "urgentTitle": "آج ہی کام پر رکھیں",
+    "urgentBody": "کام ڈالیں اور قریبی کاریگروں سے کال پائیں۔",
+    "workersNearYou": "قریب کے کاریگر",
+    "machinesNearYou": "قریب کی مشینیں",
+    "suppliersNearYou": "قریب کی سامان کی دکانیں",
+    "availableToday": "آج دستیاب",
+    "availableTomorrow": "کل",
+    "loadFailed": "لوڈ نہیں ہو سکا۔ دوبارہ کوشش کے لیے نیچے کھینچیں۔",
+    "categories": {
+      "companies": "کمپنیاں",
+      "solarWind": "سولر اور ونڈ",
+      "industries": "صنعتیں",
+      "contractors": "ٹھیکیدار",
+      "manpower": "افرادی قوت",
+      "vehicles": "گاڑیاں اور مشینیں",
+      "rawMaterials": "خام مال",
+      "tenders": "ٹینڈر اور BOQ",
+      "directory": "کمپنی ڈائریکٹری",
+      "billing": "بل اور ادائیگی",
+      "projects": "پورے ہندوستان کے پروجیکٹ",
+      "admin": "ایڈمن ڈیش بورڈ"
+    }
+  },
+  "simpleHome": {
+    "greetingNoName": "آداب",
+    "question": "آج آپ کو کیا چاہیے؟",
+    "micTitle": "مائیک دبائیں اور بولیں",
+    "micExample": "جیسے \"مجھے کل 2 مستری چاہئیں\"",
+    "workers": "کاریگر",
+    "workersHint": "مستری، پلمبر، الیکٹریشن",
+    "machines": "مشینیں",
+    "machinesHint": "JCB، کرین، مکسر کرائے پر",
+    "materials": "سامان",
+    "materialsHint": "سیمنٹ، سریا، ریت، اینٹیں",
+    "postJob": "کام ڈالیں",
+    "postJobHint": "قریبی کاریگر آپ کو کال کریں گے",
+    "helpTitle": "مدد چاہیے؟ ہمیں کال کریں",
+    "helpHours": "صبح 9 سے رات 8 بجے تک، آپ کی زبان میں",
+    "fullView": "مکمل ویو پر جائیں"
+  },
+  "profile": {
+    "title": "پروفائل",
+    "switchRole": "کردار بدلیں",
+    "settings": "ترتیبات",
+    "language": "زبان",
+    "languageHint": "{{count}} زبانیں",
+    "simpleView": "آسان ویو",
+    "simpleViewHint": "بڑے بٹن اور کم انتخاب",
+    "help": "مدد اور تعاون",
+    "helpHint": "کال یا WhatsApp کریں، صبح 9 سے رات 8 بجے تک",
+    "logout": "لاگ آؤٹ",
+    "logoutConfirmTitle": "لاگ آؤٹ کریں؟",
+    "logoutConfirmBody": "دوبارہ لاگ ان کرنے کے لیے OTP چاہیے ہوگا۔"
+  },
+  "comingSoon": {
+    "title": "جلد آ رہا ہے",
+    "body": "یہ اسکرین ہم آگے بنا رہے ہیں۔"
+  },
+  "errors": {
+    "generic": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
+  },
+  "search": {
+    "placeholder": "مستری، پلمبر، الیکٹریشن تلاش کریں…",
+    "filterWithin": "{{km}} کلومیٹر کے اندر",
+    "filterVerified": "تصدیق شدہ",
+    "filterAvailable": "آج دستیاب",
+    "resultCount_one": "آپ کے قریب {{count}} کاریگر",
+    "resultCount_other": "آپ کے قریب {{count}} کاریگر",
+    "sortedByDistance": "فاصلے کے حساب سے",
+    "noResults": "کوئی کاریگر نہیں ملا",
+    "noResultsHint": "کم فلٹر لگائیں یا کوئی اور لفظ تلاش کریں۔",
+    "clearFilters": "فلٹر ہٹائیں"
+  },
+  "workers": {
+    "topRated": "ٹاپ ریٹڈ",
+    "away": "{{distance}} دور",
+    "reviewCount_one": "{{count}} ریویو",
+    "reviewCount_other": "{{count}} ریویوز",
+    "experience": "تجربہ",
+    "years_one": "{{count}} سال",
+    "years_other": "{{count}} سال",
+    "perDay": "فی دن",
+    "worksWithin": "کام کا فاصلہ",
+    "distanceKm": "{{km}} کلومیٹر",
+    "skills": "ہنر",
+    "pastWork": "پچھلا کام",
+    "availability": "کب خالی ہے",
+    "reviews": "ریویوز",
+    "noReviews": "ابھی کوئی ریویو نہیں",
+    "free": "خالی",
+    "busy": "مصروف",
+    "off": "چھٹی",
+    "notFound": "یہ پروفائل لوڈ نہیں ہو سکی۔"
+  }
+}
