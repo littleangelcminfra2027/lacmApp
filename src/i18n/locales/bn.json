@@ -1,0 +1,232 @@
+{
+  "common": {
+    "companyName": "লিটল এঞ্জেল CM ইনফ্রাস্ট্রাকচার প্রা. লি.",
+    "back": "পিছনে",
+    "next": "পরবর্তী",
+    "skip": "এড়িয়ে যান",
+    "start": "শুরু করুন",
+    "done": "হয়ে গেছে",
+    "cancel": "বাতিল",
+    "seeAll": "সব দেখুন",
+    "change": "বদলান",
+    "retry": "আবার চেষ্টা করুন",
+    "perDay": "/দিন",
+    "perHour": "/ঘণ্টা",
+    "perTrip": "/ট্রিপ",
+    "verified": "যাচাই করা",
+    "live": "লাইভ",
+    "demoBanner": "ডেমো মোড: নমুনা ডেটা, OTP হল {{code}}"
+  },
+  "splash": {
+    "tagline": "একটি অ্যাপ – নির্মাণের সব সমাধান",
+    "subTagline": "উন্নতি গড়ি, ভরসা গড়ি",
+    "chooseLanguage": "ভাষা বেছে নিন · ২৩টি ভারতীয় ভাষা",
+    "moreLanguages": "আরও {{count}}টি",
+    "getStarted": "শুরু করুন",
+    "features": {
+      "companies": {
+        "title": "কোম্পানি, প্রকল্প এবং কাজ",
+        "body": "সারা ভারতে কারিগর, মেশিন, সামগ্রী এবং টেন্ডার"
+      },
+      "workers": {
+        "title": "কাছাকাছি দক্ষ কারিগর",
+        "body": "রেটিং সহ রাজমিস্ত্রি, প্লাম্বার ও ইলেকট্রিশিয়ান"
+      },
+      "sites": {
+        "title": "আপনার সাইট এক অ্যাপে",
+        "body": "হাজিরা, মজুরি, সামগ্রী এবং রোজকার রিপোর্ট"
+      }
+    }
+  },
+  "language": {
+    "title": "আপনার ভাষা বেছে নিন",
+    "subtitle": "পুরো অ্যাপ, ভয়েস সার্চ এবং মেসেজ এই ভাষায় হবে। প্রোফাইল থেকে যেকোনো সময় বদলাতে পারবেন।",
+    "searchPlaceholder": "খুঁজুন, যেমন তামিল, ગુજરાતી",
+    "suggested": "আপনার জন্য প্রস্তাবিত",
+    "allLanguages": "সব ভারতীয় ভাষা",
+    "shownCount": "{{count}}টি দেখানো হচ্ছে",
+    "noResults": "\"{{query}}\" এর সাথে কোনো ভাষা মেলেনি",
+    "continueIn": "{{language}} ভাষায় এগিয়ে যান",
+    "selected": "বেছে নেওয়া: {{language}}",
+    "sheetTitle": "ভাষা বদলান",
+    "sheetSubtitle": "পুরো অ্যাপ একসাথে বদলে যাবে",
+    "seeAll": "সব {{count}}টি ভাষা দেখুন"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "কাছাকাছি দক্ষ কারিগর খুঁজুন",
+      "body": "কয়েক কিলোমিটারের মধ্যে রাজমিস্ত্রি, প্লাম্বার, ইলেকট্রিশিয়ান এবং ঠিকাদার। রেটিং দেখুন আর এক ট্যাপে কল করুন।",
+      "badge": "৫ কিমির মধ্যে ২৪ জন রাজমিস্ত্রি"
+    },
+    "machines": {
+      "title": "মেশিন ভাড়া নিন, সামগ্রী কিনুন",
+      "body": "ঘণ্টা হিসেবে JCB বুক করুন। কাছের দোকান থেকে সিমেন্ট ও রডের দাম চেয়ে নিন, তারপর পাশাপাশি তুলনা করুন।",
+      "badge": "১ ঘণ্টায় ৩টি কোটেশন"
+    },
+    "sites": {
+      "title": "এক অ্যাপে আপনার সাইট সামলান",
+      "body": "হাজিরা দিন, মজুরি ও সামগ্রীর হিসাব রাখুন, আর রোজকার রিপোর্ট WhatsApp-এ পাঠান।",
+      "badge": "৬ জন কারিগরের হাজিরা সেভ হয়েছে"
+    }
+  },
+  "auth": {
+    "loginTitle": "লগ ইন",
+    "enterMobile": "আপনার মোবাইল নম্বর দিন",
+    "mobileLabel": "মোবাইল নম্বর",
+    "mobilePlaceholder": "১০ সংখ্যার মোবাইল নম্বর",
+    "sendOtp": "OTP পাঠান",
+    "otpSentTo": "{{phone}} নম্বরে SMS-এ OTP পাঠানো হয়েছে",
+    "enterOtp": "{{count}} সংখ্যার কোড দিন",
+    "resendIn": "{{time}} পরে আবার OTP পাঠান",
+    "resend": "আবার OTP পাঠান",
+    "autoReading": "SMS নিজে থেকে পড়া হচ্ছে…",
+    "privacyNote": "আমরা আপনার নম্বর কখনো শেয়ার করব না। আপনি কোনো কাজ বা বুকিং গ্রহণ করলে তবেই অন্যরা এটি দেখতে পাবেন।",
+    "verifyAndContinue": "যাচাই করে এগিয়ে যান",
+    "errors": {
+      "invalidPhone": "সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন",
+      "invalidOtp": "কোডটি সঠিক নয়। SMS দেখে আবার চেষ্টা করুন।",
+      "sendFailed": "OTP পাঠানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+      "tooManyAttempts": "অনেকবার চেষ্টা হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
+    }
+  },
+  "role": {
+    "title": "আপনি LACM কীভাবে ব্যবহার করবেন?",
+    "phoneVerified": "{{phone}} যাচাই হয়েছে",
+    "switchHint": "প্রোফাইল থেকে যেকোনো সময় ভূমিকা বদলাতে পারবেন।",
+    "continueAs": "{{role}} হিসেবে এগিয়ে যান",
+    "chooseOne": "এগোতে একটি বেছে নিন",
+    "saveFailed": "আপনার পছন্দ সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "customer": {
+      "name": "গ্রাহক",
+      "description": "কারিগর নিন, মেশিন ভাড়া নিন, সামগ্রী কিনুন"
+    },
+    "worker": {
+      "name": "কারিগর / ঠিকাদার",
+      "description": "রোজের কাজ এবং সাইটের ঠিকা পান"
+    },
+    "machine_owner": {
+      "name": "মেশিন মালিক",
+      "description": "JCB, ক্রেন, মিক্সার, ট্যাঙ্কার ভাড়া দিন"
+    },
+    "supplier": {
+      "name": "সামগ্রী বিক্রেতা",
+      "description": "সিমেন্ট, রড, বালি, ইট বিক্রি করুন"
+    },
+    "company": {
+      "name": "কোম্পানি",
+      "description": "প্রকল্প, চাহিদা এবং টেন্ডার দিন"
+    },
+    "company_officer": {
+      "name": "কোম্পানির অফিসার",
+      "description": "MD থেকে সাইট ইঞ্জিনিয়ার, অফিসের ইমেলে লগ ইন করুন"
+    }
+  },
+  "tabs": {
+    "home": "হোম",
+    "search": "খুঁজুন",
+    "postJob": "কাজ দিন",
+    "sites": "সাইট",
+    "profile": "প্রোফাইল"
+  },
+  "home": {
+    "searchPlaceholder": "রাজমিস্ত্রি, JCB, সিমেন্ট খুঁজুন…",
+    "speakHint": "নিজের ভাষায় বলুন",
+    "simpleView": "সহজ ভিউ",
+    "allSolutions": "নির্মাণের সব সমাধান",
+    "liveRequirements": "নতুন চাহিদা",
+    "minutesAgo": "{{count}} মিনিট আগে",
+    "urgentTitle": "আজই কাজে লোক নিন",
+    "urgentBody": "কাজ দিন আর কাছের কারিগরদের কাছ থেকে কল পান।",
+    "workersNearYou": "কাছের কারিগর",
+    "machinesNearYou": "কাছের মেশিন",
+    "suppliersNearYou": "কাছের সামগ্রীর দোকান",
+    "availableToday": "আজ পাওয়া যাবে",
+    "availableTomorrow": "আগামীকাল",
+    "loadFailed": "লোড করা গেল না। আবার চেষ্টা করতে নিচে টানুন।",
+    "categories": {
+      "companies": "কোম্পানি",
+      "solarWind": "সোলার ও উইন্ড",
+      "industries": "শিল্প",
+      "contractors": "ঠিকাদার",
+      "manpower": "শ্রমিক",
+      "vehicles": "গাড়ি ও মেশিন",
+      "rawMaterials": "কাঁচামাল",
+      "tenders": "টেন্ডার ও BOQ",
+      "directory": "কোম্পানি ডিরেক্টরি",
+      "billing": "বিল ও পেমেন্ট",
+      "projects": "সারা ভারতের প্রকল্প",
+      "admin": "অ্যাডমিন ড্যাশবোর্ড"
+    }
+  },
+  "simpleHome": {
+    "greetingNoName": "নমস্কার",
+    "question": "আজ আপনার কী দরকার?",
+    "micTitle": "মাইকে ট্যাপ করে বলুন",
+    "micExample": "যেমন \"কাল আমার ২ জন রাজমিস্ত্রি চাই\"",
+    "workers": "কারিগর",
+    "workersHint": "রাজমিস্ত্রি, প্লাম্বার, ইলেকট্রিশিয়ান",
+    "machines": "মেশিন",
+    "machinesHint": "JCB, ক্রেন, মিক্সার ভাড়া",
+    "materials": "সামগ্রী",
+    "materialsHint": "সিমেন্ট, রড, বালি, ইট",
+    "postJob": "কাজ দিন",
+    "postJobHint": "কাছের কারিগররা আপনাকে কল করবেন",
+    "helpTitle": "সাহায্য দরকার? আমাদের কল করুন",
+    "helpHours": "সকাল ৯টা থেকে রাত ৮টা, আপনার ভাষায়",
+    "fullView": "পুরো ভিউতে যান"
+  },
+  "profile": {
+    "title": "প্রোফাইল",
+    "switchRole": "ভূমিকা বদলান",
+    "settings": "সেটিংস",
+    "language": "ভাষা",
+    "languageHint": "{{count}}টি ভাষা",
+    "simpleView": "সহজ ভিউ",
+    "simpleViewHint": "বড় বোতাম, কম বিকল্প",
+    "help": "সাহায্য ও সহায়তা",
+    "helpHint": "কল বা WhatsApp করুন, সকাল ৯টা থেকে রাত ৮টা",
+    "logout": "লগ আউট",
+    "logoutConfirmTitle": "লগ আউট করবেন?",
+    "logoutConfirmBody": "আবার লগ ইন করতে OTP লাগবে।"
+  },
+  "comingSoon": {
+    "title": "শীঘ্রই আসছে",
+    "body": "এই স্ক্রিনটি আমরা এরপর বানাচ্ছি।"
+  },
+  "errors": {
+    "generic": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।"
+  },
+  "search": {
+    "placeholder": "রাজমিস্ত্রি, প্লাম্বার, ইলেকট্রিশিয়ান খুঁজুন…",
+    "filterWithin": "{{km}} কিমির মধ্যে",
+    "filterVerified": "যাচাই করা",
+    "filterAvailable": "আজ পাওয়া যাবে",
+    "resultCount_one": "কাছাকাছি {{count}} জন কারিগর",
+    "resultCount_other": "কাছাকাছি {{count}} জন কারিগর",
+    "sortedByDistance": "দূরত্ব অনুযায়ী সাজানো",
+    "noResults": "কোনো কারিগর মেলেনি",
+    "noResultsHint": "কম ফিল্টার দিন বা অন্য শব্দে খুঁজুন।",
+    "clearFilters": "ফিল্টার সরান"
+  },
+  "workers": {
+    "topRated": "সেরা রেটিং",
+    "away": "{{distance}} দূরে",
+    "reviewCount_one": "{{count}}টি রিভিউ",
+    "reviewCount_other": "{{count}}টি রিভিউ",
+    "experience": "অভিজ্ঞতা",
+    "years_one": "{{count}} বছর",
+    "years_other": "{{count}} বছর",
+    "perDay": "প্রতিদিন",
+    "worksWithin": "কাজের দূরত্ব",
+    "distanceKm": "{{km}} কিমি",
+    "skills": "দক্ষতা",
+    "pastWork": "আগের কাজ",
+    "availability": "কবে ফাঁকা",
+    "reviews": "রিভিউ",
+    "noReviews": "এখনও কোনো রিভিউ নেই",
+    "free": "ফাঁকা",
+    "busy": "ব্যস্ত",
+    "off": "ছুটি",
+    "notFound": "এই প্রোফাইল লোড করা গেল না।"
+  }
+}
