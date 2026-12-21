@@ -1,0 +1,18 @@
+current directory: /Users/luckychoudhary/lab/lacmApp/vendor/bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+/opt/homebrew/opt/ruby/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/luckychoudhary/lab/lacmApp/vendor/bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make -j11 DESTDIR\= sitearchdir\=./.gem.20261221-48068-l6smv sitelibdir\=./.gem.20261221-48068-l6smv clean
+
+current directory: /Users/luckychoudhary/lab/lacmApp/vendor/bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make -j11 DESTDIR\= sitearchdir\=./.gem.20261221-48068-l6smv sitelibdir\=./.gem.20261221-48068-l6smv
+compiling nkf.c
+linking shared-object nkf.bundle
+
+current directory: /Users/luckychoudhary/lab/lacmApp/vendor/bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make -j11 DESTDIR\= sitearchdir\=./.gem.20261221-48068-l6smv sitelibdir\=./.gem.20261221-48068-l6smv install
+/usr/bin/install -c -m 0755 nkf.bundle ./.gem.20261221-48068-l6smv
+
+current directory: /Users/luckychoudhary/lab/lacmApp/vendor/bundle/ruby/4.0.0/gems/nkf-0.3.0/ext/nkf
+make DESTDIR\= sitearchdir\=./.gem.20261221-48068-l6smv sitelibdir\=./.gem.20261221-48068-l6smv clean
