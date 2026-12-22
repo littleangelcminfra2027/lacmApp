@@ -29,6 +29,12 @@ export type RootStackParamList = {
   Main: NavigatorScreenParams<MainTabParamList>;
   LanguageSheet: undefined;
   WorkerProfile: { workerId: string };
+  /** Jobs the customer posted, with who applied. */
+  MyJobs: undefined;
+  /** Confirmation after hiring an applicant. */
+  WorkerHired: { jobId: string; workerId: string };
+  AddSite: undefined;
+  SiteOverview: { siteId: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

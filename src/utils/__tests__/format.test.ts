@@ -1,4 +1,10 @@
-import { formatDistanceKm, formatHour, formatWeekday, initials } from '../format';
+import {
+  formatDistanceKm,
+  formatHour,
+  formatRupeesCompact,
+  formatWeekday,
+  initials,
+} from '../format';
 
 describe('format utils', () => {
   it('builds initials from the first two words', () => {
@@ -19,5 +25,12 @@ describe('format utils', () => {
   it('names a Date#getDay() value as a short weekday', () => {
     expect(formatWeekday(0, 'en')).toBe('Sun');
     expect(formatWeekday(1, 'en')).toBe('Mon');
+  });
+
+  it('shortens big amounts to lakh and crore', () => {
+    expect(formatRupeesCompact(45000)).toBe('₹45,000');
+    expect(formatRupeesCompact(2460000)).toBe('₹24.6 L');
+    expect(formatRupeesCompact(4200000)).toBe('₹42 L');
+    expect(formatRupeesCompact(12000000)).toBe('₹1.2 Cr');
   });
 });

@@ -1,9 +1,11 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
+import { MyJobsScreen, WorkerHiredScreen } from '@/features/jobs';
 import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
+import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
 import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -80,6 +82,14 @@ export function RootNavigator() {
           <Stack.Screen name="Language" component={LanguageScreen} />
           <Stack.Screen name="SwitchRole" component={RoleSelectScreen} />
           <Stack.Screen name="WorkerProfile" component={WorkerProfileScreen} />
+          <Stack.Screen name="MyJobs" component={MyJobsScreen} />
+          <Stack.Screen name="AddSite" component={AddSiteScreen} />
+          <Stack.Screen name="SiteOverview" component={SiteOverviewScreen} />
+          <Stack.Screen
+            name="WorkerHired"
+            component={WorkerHiredScreen}
+            options={{ gestureEnabled: false }}
+          />
         </Stack.Group>
       )}
       <Stack.Screen
