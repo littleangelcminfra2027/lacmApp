@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { LoginScreen, RoleSelectScreen } from '@/features/auth';
+import { CompanyLoginScreen, LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { ChatScreen } from '@/features/chat';
 import { CompanySignupScreen, UploadTenderScreen } from '@/features/companyAccount';
 import { BillingScreen, ContractsScreen, WorkOrderScreen } from '@/features/contracts';
@@ -66,7 +66,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 /**
  * Which screens exist depends on the session, so signed-out users can't reach
  * Home and signed-in users can't go back to Login:
- *   signed out          -> welcome, language, intro slides, login
+ *   signed out          -> welcome, language, intro slides, login (phone, or work
+ *                          email for company officers)
  *   signed in, no role  -> role selection
  *   role with a signup form not yet filled in -> that form
  *     (worker profile, machine listing or supplier shop)
@@ -98,6 +99,7 @@ export function RootNavigator() {
         hasCompletedOnboarding ? (
           <Stack.Group>
             <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="CompanyLogin" component={CompanyLoginScreen} />
             <Stack.Screen name="Language" component={LanguageScreen} />
           </Stack.Group>
         ) : (
@@ -110,6 +112,7 @@ export function RootNavigator() {
               options={{ statusBarStyle: 'dark' }}
             />
             <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="CompanyLogin" component={CompanyLoginScreen} />
           </Stack.Group>
         )
       ) : !role ? (

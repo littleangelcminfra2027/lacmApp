@@ -44,6 +44,8 @@ export interface SiteRef {
 }
 
 export type RootStackParamList = {
+  /** Work-email login for company admins and officers (design 56). */
+  CompanyLogin: undefined;
   Welcome: undefined;
   Language: { mode: 'onboarding' | 'settings' };
   Onboarding: undefined;

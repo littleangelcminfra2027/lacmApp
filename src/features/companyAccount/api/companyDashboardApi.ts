@@ -2,7 +2,7 @@ import type { OfficerLevel, VendorSupply } from '@/features/network';
 import { supabase } from '@/services/supabase/client';
 import { delay } from '@/utils/delay';
 
-import { demoCompanyRegistration } from './companyAccountApi';
+import { demoCompanyRegistration, demoOfficerRegistration } from './companyAccountApi';
 import type {
   CompanyAccount,
   CompanyDashboard,
@@ -22,6 +22,16 @@ import type {
 
 const DEMO_DELAY_MS = 250;
 export const DEMO_LINKED_COMPANY_ID = 'co-1';
+
+/** An officer of the sample company who can log in by work email in demo mode. */
+const SAMPLE_OFFICER_EMAIL = 'rohit.agarwal@suryaveer.example';
+const SAMPLE_OFFICER_ACCOUNT: CompanyAccount = {
+  name: 'Suryaveer Renewables Pvt Ltd',
+  status: 'approved',
+  companyId: DEMO_LINKED_COMPANY_ID,
+  officerName: 'Rohit Agarwal',
+  officerLevel: 'procurementHead',
+};
 
 const SAMPLE_VENDOR_APPLICATIONS: readonly VendorApplication[] = [
   {
@@ -52,6 +62,16 @@ interface RegistrationRow {
   status: RegistrationStatus;
   company_id: string | null;
   company_officers: { name: string; level: OfficerLevel; is_admin: boolean }[];
+}
+
+interface OfficerRow {
+  name: string;
+  level: OfficerLevel;
+  company_registrations: {
+    name: string;
+    status: RegistrationStatus;
+    company_id: string | null;
+  } | null;
 }
 
 interface VendorRequestRow {
@@ -98,6 +118,47 @@ async function loadAccount(userId: string): Promise<CompanyAccount | null> {
   };
 }
 
+/**
+ * The account of a company officer who logs in with their work email
+ * (design 56), or null when no company has added that email.
+ */
+export async function findOfficerAccount(email: string): Promise<CompanyAccount | null> {
+  if (!supabase) {
+    if (email === SAMPLE_OFFICER_EMAIL) {
+      return SAMPLE_OFFICER_ACCOUNT;
+    }
+    const found = demoOfficerRegistration(email);
+    return found
+      ? {
+          name: found.registration.companyName,
+          status: 'approved',
+          companyId: DEMO_LINKED_COMPANY_ID,
+          officerName: found.officer.name,
+          officerLevel: found.officer.level,
+        }
+      : null;
+  }
+  const { data, error } = await supabase
+    .from('company_officers')
+    .select('name, level, company_registrations(name, status, company_id)')
+    .eq('email', email)
+    .maybeSingle<OfficerRow>();
+  if (error) {
+    throw new Error(error.message);
+  }
+  const registration = data?.company_registrations;
+  if (!data || !registration) {
+    return null;
+  }
+  return {
+    name: registration.name,
+    status: registration.status,
+    companyId: registration.company_id,
+    officerName: data.name,
+    officerLevel: data.level,
+  };
+}
+
 async function loadVendorApplications(companyId: string): Promise<VendorApplication[]> {
   if (!supabase) {
     return SAMPLE_VENDOR_APPLICATIONS.filter(
@@ -123,14 +184,21 @@ async function loadVendorApplications(companyId: string): Promise<VendorApplicat
   }));
 }
 
-/** The dashboard, or null when this user has no company account. */
-export async function fetchCompanyDashboard(
-  userId: string,
-): Promise<CompanyDashboard | null> {
+/**
+ * The dashboard, or null when this user has no company account. The person
+ * who registered the company is found by their user id; officers by the
+ * work email they logged in with.
+ */
+export async function fetchCompanyDashboard(user: {
+  id: string;
+  email?: string;
+}): Promise<CompanyDashboard | null> {
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
   }
-  const account = await loadAccount(userId);
+  const account = user.email
+    ? await findOfficerAccount(user.email)
+    : await loadAccount(user.id);
   if (!account) {
     return null;
   }

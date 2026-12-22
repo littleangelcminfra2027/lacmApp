@@ -105,7 +105,8 @@
       "invalidOtp": "That code is not right. Check the SMS and try again.",
       "sendFailed": "We couldn't send the OTP. Check your internet and try again.",
       "tooManyAttempts": "Too many tries. Wait a minute and try again."
-    }
+    },
+    "companyLogin": "Company or officer? Log in with work email"
   },
   "role": {
     "title": "How will you use LACM?",
@@ -1672,7 +1673,8 @@
     "shortlist": "Shortlist",
     "declineVendor": "Decline {{vendor}}",
     "shortlistVendor": "Shortlist {{vendor}}",
-    "decisionFailed": "That didn't save. Check your internet and try again."
+    "decisionFailed": "That didn't save. Check your internet and try again.",
+    "noAccountHint": "Company officers log in with their work email. To register a new company, pick the Company role."
   },
   "postRequirement": {
     "title": "Post a requirement",
@@ -1872,6 +1874,22 @@
       "project": "Pick a project",
       "value": "Enter the value in crore",
       "lastDate": "Pick the last date"
+    }
+  },
+  "companyLogin": {
+    "title": "Company login",
+    "heading": "Company and officer login",
+    "intro": "For company admins and officers, from MD to site engineer.",
+    "workEmail": "Work email",
+    "emailPlaceholder": "name@company.com",
+    "sendCode": "Send code",
+    "codeSent": "Code sent to your work email",
+    "logIn": "Log in",
+    "addedOnly": "Only officers that their company has added can log in. Ask your company admin to add you.",
+    "registerCompany": "New company? Register your company",
+    "notAnOfficer": "No company has added this email. Ask your company admin to add you.",
+    "errors": {
+      "email": "Enter a valid work email"
     }
   }
 }

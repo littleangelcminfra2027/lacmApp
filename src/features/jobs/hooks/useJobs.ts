@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useSessionStore } from '@/store/sessionStore';
+import { requirePhone } from '@/types/user';
 
 import { fetchMyJobs, hireApplicant, postJob } from '../api/jobsApi';
 import type { PostJobValues } from '../schemas/postJobSchema';
@@ -39,7 +40,7 @@ export function usePostJob() {
       if (!user) {
         throw new Error('Sign in to post a job');
       }
-      return postJob(user.id, user.phone, values);
+      return postJob(user.id, requirePhone(user), values);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: jobQueryKeys.all }),
   });

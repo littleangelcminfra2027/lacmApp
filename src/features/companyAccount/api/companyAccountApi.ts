@@ -19,6 +19,17 @@ export function resetDemoCompanyRegistrations(): void {
   demoRegistrations = {};
 }
 
+/** The demo registration that lists this officer email, with the officer. */
+export function demoOfficerRegistration(email: string) {
+  for (const registration of Object.values(demoRegistrations)) {
+    const officer = registration.officers.find(item => item.email === email);
+    if (officer) {
+      return { registration, officer };
+    }
+  }
+  return undefined;
+}
+
 /** The registration sent in demo mode, if any. Used by tests. */
 export function demoCompanyRegistration(userId: string): CompanySignupValues | undefined {
   return demoRegistrations[userId];
