@@ -1,5 +1,6 @@
 {
   "common": {
+    "appName": "LACM Infra",
     "companyName": "लिटल एंजल CM इन्फ्रास्ट्रक्चर प्रा. लि.",
     "back": "मागे",
     "next": "पुढे",
@@ -17,7 +18,9 @@
     "live": "लाइव्ह",
     "demoBanner": "डेमो मोड: नमुना माहिती, OTP आहे {{code}}",
     "call": "कॉल करा",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "decrease": "कमी करा",
+    "increase": "वाढवा"
   },
   "splash": {
     "tagline": "एक ॲप – बांधकामाचे सर्व उपाय",
@@ -229,5 +232,72 @@
     "busy": "व्यस्त",
     "off": "सुट्टी",
     "notFound": "ही प्रोफाइल लोड झाली नाही."
+  },
+  "workerSignup": {
+    "title": "कारागीर प्रोफाइल तयार करा",
+    "subtitle": "मूलभूत माहिती",
+    "nameLabel": "पूर्ण नाव",
+    "namePlaceholder": "ओळखपत्रावर आहे तसे नाव",
+    "mobileLabel": "मोबाइल नंबर",
+    "otpVerified": "OTP पडताळला",
+    "skillsTitle": "तुमची कौशल्ये",
+    "skillsCount": "{{count}}/{{max}} निवडले",
+    "skillsLimit": "तुम्ही जास्तीत जास्त {{max}} कौशल्ये निवडू शकता",
+    "groups": {
+      "labour": "मजूर",
+      "machines": "मशीन",
+      "contractors": "कंत्राटदार",
+      "professionals": "तज्ज्ञ"
+    },
+    "experienceTitle": "अनुभव आणि दर",
+    "experienceLabel": "अनुभव",
+    "rateLabel": "रोजचा दर",
+    "ratePlaceholder": "उदा. 900",
+    "radiusTitle": "कामाचे अंतर",
+    "radiusLabel": "मी इतक्या अंतरापर्यंत जाऊ शकतो",
+    "locationTitle": "पत्ता",
+    "addressLabel": "पत्ता",
+    "addressPlaceholder": "घर, गल्ली, परिसर",
+    "cityLabel": "शहर",
+    "pincodeLabel": "पिनकोड",
+    "districtLabel": "जिल्हा",
+    "stateLabel": "राज्य",
+    "save": "प्रोफाइल सेव्ह करा",
+    "privacy": "तुम्ही काम स्वीकारल्यावरच तुमचा नंबर दिसेल.",
+    "saveFailed": "तुमची प्रोफाइल सेव्ह झाली नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "name": "तुमचे नाव टाका (२ ते ६० अक्षरे)",
+      "skills": "१ ते ५ कौशल्ये निवडा",
+      "rate": "₹100 ते ₹20,000 दरम्यान रोजचा दर टाका",
+      "address": "तुमचा पत्ता टाका",
+      "required": "ही माहिती आवश्यक आहे",
+      "pincode": "६ अंकी पिनकोड टाका"
+    }
+  },
+  "skills": {
+    "mason": "गवंडी",
+    "helper": "मदतनीस",
+    "carpenter": "सुतार",
+    "shutteringCarpenter": "शटरिंग सुतार",
+    "barBender": "सळई बांधणारा",
+    "plumber": "प्लंबर",
+    "electrician": "इलेक्ट्रिशियन",
+    "painter": "रंगारी",
+    "tileMason": "टाइल गवंडी",
+    "welder": "वेल्डर",
+    "jcb": "JCB",
+    "crane": "क्रेन",
+    "transitMixer": "ट्रान्झिट मिक्सर",
+    "tractorTrolley": "ट्रॅक्टर-ट्रॉली",
+    "waterTanker": "पाण्याचा टँकर",
+    "civil": "सिव्हिल",
+    "houseBuilding": "घर बांधकाम",
+    "road": "रस्ता",
+    "interior": "इंटिरिअर",
+    "waterproofing": "वॉटरप्रूफिंग",
+    "architect": "आर्किटेक्ट",
+    "siteEngineer": "साइट इंजिनिअर",
+    "supervisor": "सुपरवायझर",
+    "surveyor": "सर्व्हेअर"
   }
 }

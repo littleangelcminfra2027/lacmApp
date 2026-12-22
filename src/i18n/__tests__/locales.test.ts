@@ -35,6 +35,11 @@ describe.each(Object.entries(resources))('locale %s', (code, { translation }) =>
     expect(unknown).toEqual([]);
   });
 
+  it('translates every English key', () => {
+    const missing = [...english.keys()].filter(key => !entries.has(key));
+    expect(missing).toEqual([]);
+  });
+
   it('keeps the same {{placeholders}} as English', () => {
     entries.forEach((text, key) => {
       expect({ key, placeholders: placeholders(text) }).toEqual({

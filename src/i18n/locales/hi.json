@@ -18,7 +18,9 @@
     "live": "लाइव",
     "demoBanner": "डेमो मोड: सैंपल डेटा, OTP है {{code}}",
     "call": "कॉल करें",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "decrease": "कम करें",
+    "increase": "बढ़ाएं"
   },
   "splash": {
     "tagline": "एक ऐप – निर्माण के सभी समाधान",
@@ -230,5 +232,72 @@
     "busy": "व्यस्त",
     "off": "छुट्टी",
     "notFound": "यह प्रोफ़ाइल लोड नहीं हो पाई।"
+  },
+  "workerSignup": {
+    "title": "कारीगर प्रोफ़ाइल बनाएं",
+    "subtitle": "बुनियादी जानकारी",
+    "nameLabel": "पूरा नाम",
+    "namePlaceholder": "पहचान पत्र जैसा आपका नाम",
+    "mobileLabel": "मोबाइल नंबर",
+    "otpVerified": "OTP सत्यापित",
+    "skillsTitle": "आपका काम",
+    "skillsCount": "{{count}}/{{max}} चुने गए",
+    "skillsLimit": "आप ज़्यादा से ज़्यादा {{max}} काम चुन सकते हैं",
+    "groups": {
+      "labour": "मज़दूर",
+      "machines": "मशीन",
+      "contractors": "ठेकेदार",
+      "professionals": "विशेषज्ञ"
+    },
+    "experienceTitle": "अनुभव और रेट",
+    "experienceLabel": "अनुभव",
+    "rateLabel": "रोज़ का रेट",
+    "ratePlaceholder": "जैसे 900",
+    "radiusTitle": "काम की दूरी",
+    "radiusLabel": "मैं इतनी दूर तक जा सकता हूँ",
+    "locationTitle": "पता",
+    "addressLabel": "पता",
+    "addressPlaceholder": "मकान, गली, इलाका",
+    "cityLabel": "शहर",
+    "pincodeLabel": "पिनकोड",
+    "districtLabel": "ज़िला",
+    "stateLabel": "राज्य",
+    "save": "प्रोफ़ाइल सेव करें",
+    "privacy": "आपका नंबर तभी दिखेगा जब आप कोई काम स्वीकार करेंगे।",
+    "saveFailed": "आपकी प्रोफ़ाइल सेव नहीं हो पाई। फिर से कोशिश करें।",
+    "errors": {
+      "name": "अपना नाम डालें (2 से 60 अक्षर)",
+      "skills": "1 से 5 काम चुनें",
+      "rate": "₹100 से ₹20,000 के बीच रोज़ का रेट डालें",
+      "address": "अपना पता डालें",
+      "required": "यह जानकारी ज़रूरी है",
+      "pincode": "6 अंकों का पिनकोड डालें"
+    }
+  },
+  "skills": {
+    "mason": "मिस्त्री",
+    "helper": "हेल्पर",
+    "carpenter": "बढ़ई",
+    "shutteringCarpenter": "शटरिंग बढ़ई",
+    "barBender": "सरिया बांधने वाला",
+    "plumber": "प्लंबर",
+    "electrician": "इलेक्ट्रीशियन",
+    "painter": "पेंटर",
+    "tileMason": "टाइल मिस्त्री",
+    "welder": "वेल्डर",
+    "jcb": "JCB",
+    "crane": "क्रेन",
+    "transitMixer": "ट्रांज़िट मिक्सर",
+    "tractorTrolley": "ट्रैक्टर-ट्रॉली",
+    "waterTanker": "पानी का टैंकर",
+    "civil": "सिविल",
+    "houseBuilding": "मकान निर्माण",
+    "road": "सड़क",
+    "interior": "इंटीरियर",
+    "waterproofing": "वॉटरप्रूफ़िंग",
+    "architect": "आर्किटेक्ट",
+    "siteEngineer": "साइट इंजीनियर",
+    "supervisor": "सुपरवाइज़र",
+    "surveyor": "सर्वेयर"
   }
 }

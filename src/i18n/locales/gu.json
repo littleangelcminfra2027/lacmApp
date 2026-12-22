@@ -1,5 +1,6 @@
 {
   "common": {
+    "appName": "LACM Infra",
     "companyName": "લિટલ એન્જલ CM ઇન્ફ્રાસ્ટ્રક્ચર પ્રા. લિ.",
     "back": "પાછળ",
     "next": "આગળ",
@@ -17,7 +18,9 @@
     "live": "લાઇવ",
     "demoBanner": "ડેમો મોડ: નમૂના ડેટા, OTP છે {{code}}",
     "call": "કૉલ કરો",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "decrease": "ઘટાડો",
+    "increase": "વધારો"
   },
   "splash": {
     "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
@@ -229,5 +232,72 @@
     "busy": "વ્યસ્ત",
     "off": "રજા",
     "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં."
+  },
+  "workerSignup": {
+    "title": "કારીગર પ્રોફાઇલ બનાવો",
+    "subtitle": "મૂળભૂત વિગતો",
+    "nameLabel": "પૂરું નામ",
+    "namePlaceholder": "ઓળખપત્રમાં છે તેવું તમારું નામ",
+    "mobileLabel": "મોબાઇલ નંબર",
+    "otpVerified": "OTP ચકાસાયો",
+    "skillsTitle": "તમારી કુશળતા",
+    "skillsCount": "{{count}}/{{max}} પસંદ કર્યા",
+    "skillsLimit": "તમે વધુમાં વધુ {{max}} કુશળતા પસંદ કરી શકો છો",
+    "groups": {
+      "labour": "મજૂર",
+      "machines": "મશીન",
+      "contractors": "કોન્ટ્રાક્ટર",
+      "professionals": "નિષ્ણાત"
+    },
+    "experienceTitle": "અનુભવ અને દર",
+    "experienceLabel": "અનુભવ",
+    "rateLabel": "રોજનો દર",
+    "ratePlaceholder": "જેમ કે 900",
+    "radiusTitle": "કામનું અંતર",
+    "radiusLabel": "હું આટલે દૂર સુધી જઈ શકું છું",
+    "locationTitle": "સરનામું",
+    "addressLabel": "સરનામું",
+    "addressPlaceholder": "ઘર, શેરી, વિસ્તાર",
+    "cityLabel": "શહેર",
+    "pincodeLabel": "પિનકોડ",
+    "districtLabel": "જિલ્લો",
+    "stateLabel": "રાજ્ય",
+    "save": "પ્રોફાઇલ સેવ કરો",
+    "privacy": "તમે કામ સ્વીકારો પછી જ તમારો નંબર દેખાશે.",
+    "saveFailed": "તમારી પ્રોફાઇલ સેવ થઈ નહીં. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "name": "તમારું નામ દાખલ કરો (2 થી 60 અક્ષર)",
+      "skills": "1 થી 5 કુશળતા પસંદ કરો",
+      "rate": "₹100 થી ₹20,000 વચ્ચે રોજનો દર દાખલ કરો",
+      "address": "તમારું સરનામું દાખલ કરો",
+      "required": "આ વિગત જરૂરી છે",
+      "pincode": "6 અંકનો પિનકોડ દાખલ કરો"
+    }
+  },
+  "skills": {
+    "mason": "કડિયા",
+    "helper": "હેલ્પર",
+    "carpenter": "સુથાર",
+    "shutteringCarpenter": "શટરિંગ સુથાર",
+    "barBender": "સળિયા બાંધનાર",
+    "plumber": "પ્લમ્બર",
+    "electrician": "ઇલેક્ટ્રિશિયન",
+    "painter": "રંગારો",
+    "tileMason": "ટાઇલ્સ કડિયા",
+    "welder": "વેલ્ડર",
+    "jcb": "JCB",
+    "crane": "ક્રેન",
+    "transitMixer": "ટ્રાન્ઝિટ મિક્સર",
+    "tractorTrolley": "ટ્રેક્ટર-ટ્રોલી",
+    "waterTanker": "પાણીનું ટેન્કર",
+    "civil": "સિવિલ",
+    "houseBuilding": "મકાન બાંધકામ",
+    "road": "રસ્તો",
+    "interior": "ઇન્ટિરિયર",
+    "waterproofing": "વોટરપ્રૂફિંગ",
+    "architect": "આર્કિટેક્ટ",
+    "siteEngineer": "સાઇટ એન્જિનિયર",
+    "supervisor": "સુપરવાઇઝર",
+    "surveyor": "સર્વેયર"
   }
 }

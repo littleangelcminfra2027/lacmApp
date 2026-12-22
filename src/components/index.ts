@@ -14,6 +14,7 @@ export { GradientView } from './GradientView';
 export { IconTile } from './IconTile';
 export { LoadingView } from './LoadingView';
 export { Logo } from './Logo';
+export { NumberStepper } from './NumberStepper';
 export { PageDots } from './PageDots';
 export { RadioMark } from './RadioMark';
 export { Rating } from './Rating';

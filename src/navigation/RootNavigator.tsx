@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
-import { WorkerProfileScreen } from '@/features/workers';
+import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 
@@ -17,6 +17,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
  * Home and signed-in users can't go back to Login:
  *   signed out          -> welcome, language, intro slides, login
  *   signed in, no role  -> role selection
+ *   worker, no profile  -> worker signup form
  *   signed in with role -> main tabs
  * Returning users who already saw the intro start at Login.
  *
@@ -26,6 +27,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 export function RootNavigator() {
   const user = useSessionStore(state => state.user);
   const role = useSessionStore(state => state.role);
+  const workerProfileComplete = useSessionStore(state => state.workerProfileComplete);
+  const needsWorkerSignup = role === 'worker' && !workerProfileComplete;
   const hasCompletedOnboarding = usePreferencesStore(
     state => state.hasCompletedOnboarding,
   );
@@ -58,6 +61,8 @@ export function RootNavigator() {
         )
       ) : !role ? (
         <Stack.Screen name="RoleSelect" component={RoleSelectScreen} />
+      ) : needsWorkerSignup ? (
+        <Stack.Screen name="WorkerSignup" component={WorkerSignupScreen} />
       ) : (
         <Stack.Group>
           <Stack.Screen name="Main" component={MainTabNavigator} />

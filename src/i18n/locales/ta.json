@@ -1,5 +1,6 @@
 {
   "common": {
+    "appName": "LACM Infra",
     "companyName": "லிட்டில் ஏஞ்சல் CM இன்ஃப்ராஸ்ட்ரக்சர் பிரை. லிமிடெட்",
     "back": "பின்செல்",
     "next": "அடுத்து",
@@ -17,7 +18,9 @@
     "live": "நேரலை",
     "demoBanner": "டெமோ முறை: மாதிரித் தரவு, OTP {{code}}",
     "call": "அழை",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "decrease": "குறை",
+    "increase": "கூட்டு"
   },
   "splash": {
     "tagline": "ஒரே ஆப் – கட்டுமானத்தின் அனைத்துத் தீர்வுகளும்",
@@ -229,5 +232,72 @@
     "busy": "வேலையில்",
     "off": "விடுமுறை",
     "notFound": "இந்தச் சுயவிவரத்தை ஏற்ற முடியவில்லை."
+  },
+  "workerSignup": {
+    "title": "தொழிலாளர் சுயவிவரம் உருவாக்கவும்",
+    "subtitle": "அடிப்படை விவரங்கள்",
+    "nameLabel": "முழுப் பெயர்",
+    "namePlaceholder": "அடையாள அட்டையில் உள்ளபடி உங்கள் பெயர்",
+    "mobileLabel": "மொபைல் எண்",
+    "otpVerified": "OTP சரிபார்க்கப்பட்டது",
+    "skillsTitle": "உங்கள் திறன்கள்",
+    "skillsCount": "{{count}}/{{max}} தேர்ந்தெடுக்கப்பட்டது",
+    "skillsLimit": "அதிகபட்சம் {{max}} திறன்களைத் தேர்ந்தெடுக்கலாம்",
+    "groups": {
+      "labour": "தொழிலாளர்கள்",
+      "machines": "இயந்திரங்கள்",
+      "contractors": "ஒப்பந்ததாரர்கள்",
+      "professionals": "நிபுணர்கள்"
+    },
+    "experienceTitle": "அனுபவம் மற்றும் கட்டணம்",
+    "experienceLabel": "அனுபவம்",
+    "rateLabel": "நாள் கட்டணம்",
+    "ratePlaceholder": "எ.கா. 900",
+    "radiusTitle": "வேலை செய்யும் தூரம்",
+    "radiusLabel": "நான் இவ்வளவு தூரம் வரை செல்வேன்",
+    "locationTitle": "முகவரி",
+    "addressLabel": "முகவரி",
+    "addressPlaceholder": "வீடு, தெரு, பகுதி",
+    "cityLabel": "நகரம்",
+    "pincodeLabel": "பின்கோடு",
+    "districtLabel": "மாவட்டம்",
+    "stateLabel": "மாநிலம்",
+    "save": "சுயவிவரத்தைச் சேமி",
+    "privacy": "நீங்கள் வேலையை ஏற்ற பிறகே உங்கள் எண் தெரியும்.",
+    "saveFailed": "உங்கள் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    "errors": {
+      "name": "உங்கள் பெயரை உள்ளிடவும் (2 முதல் 60 எழுத்துகள்)",
+      "skills": "1 முதல் 5 திறன்களைத் தேர்ந்தெடுக்கவும்",
+      "rate": "₹100 முதல் ₹20,000 வரை நாள் கட்டணத்தை உள்ளிடவும்",
+      "address": "உங்கள் முகவரியை உள்ளிடவும்",
+      "required": "இந்தத் தகவல் தேவை",
+      "pincode": "6 இலக்க பின்கோடை உள்ளிடவும்"
+    }
+  },
+  "skills": {
+    "mason": "கொத்தனார்",
+    "helper": "உதவியாளர்",
+    "carpenter": "தச்சர்",
+    "shutteringCarpenter": "ஷட்டரிங் தச்சர்",
+    "barBender": "கம்பி கட்டுபவர்",
+    "plumber": "பிளம்பர்",
+    "electrician": "எலக்ட்ரீஷியன்",
+    "painter": "பெயிண்டர்",
+    "tileMason": "டைல்ஸ் கொத்தனார்",
+    "welder": "வெல்டர்",
+    "jcb": "JCB",
+    "crane": "கிரேன்",
+    "transitMixer": "டிரான்சிட் மிக்சர்",
+    "tractorTrolley": "டிராக்டர்-டிராலி",
+    "waterTanker": "தண்ணீர் டேங்கர்",
+    "civil": "சிவில்",
+    "houseBuilding": "வீடு கட்டுதல்",
+    "road": "சாலை",
+    "interior": "உள் அலங்காரம்",
+    "waterproofing": "நீர்க்கசிவுத் தடுப்பு",
+    "architect": "கட்டடக் கலைஞர்",
+    "siteEngineer": "தளப் பொறியாளர்",
+    "supervisor": "மேற்பார்வையாளர்",
+    "surveyor": "நில அளவையாளர்"
   }
 }
