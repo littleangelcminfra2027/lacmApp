@@ -22,7 +22,8 @@
     "decrease": "कम करें",
     "increase": "बढ़ाएं",
     "yes": "हाँ",
-    "no": "नहीं"
+    "no": "नहीं",
+    "previous": "पिछला"
   },
   "splash": {
     "tagline": "एक ऐप – निर्माण के सभी समाधान",
@@ -457,5 +458,78 @@
     "hiredSite": "साइट",
     "callWorker": "{{name}} को कॉल करें",
     "backToJobs": "मेरे काम पर वापस"
+  },
+  "sites": {
+    "title": "मेरी साइट",
+    "addTitle": "नई साइट जोड़ें",
+    "activeSites": "चालू साइट",
+    "workersTodayTitle": "आज के कारीगर",
+    "spentIn": "{{month}} में खर्च",
+    "running": "चालू साइट",
+    "cardSubtitle": "{{address}} · {{type}} · {{floors}}",
+    "percent": "{{value}}%",
+    "nowStage": "अभी: {{stage}}",
+    "workersToday": "आज {{count}} कारीगर",
+    "spentThisMonth": "इस महीने {{amount}}",
+    "emptyTitle": "अभी कोई साइट नहीं",
+    "emptyBody": "साइट जोड़ें और उसका काम, मज़दूरी और पैसा एक जगह देखें।",
+    "workTypes": {
+      "house": "मकान",
+      "duplex": "डुप्लेक्स",
+      "shops": "दुकानें",
+      "flats": "फ्लैट",
+      "repair": "मरम्मत",
+      "other": "अन्य"
+    },
+    "stages": {
+      "foundation": "नींव और प्लिंथ",
+      "structure": "दीवारें, कॉलम और छत",
+      "plaster": "प्लास्टर और फर्श",
+      "finishing": "दरवाज़े, खिड़कियां और फिटिंग",
+      "handover": "पेंट और हैंडओवर"
+    },
+    "stageDone": "पूरा",
+    "stageDoneOn": "{{date}} को पूरा",
+    "stageCurrent": "चल रहा है",
+    "stageUpcoming": "शुरू नहीं हुआ",
+    "siteTitle": "साइट",
+    "nameLabel": "साइट का नाम",
+    "namePlaceholder": "जैसे अग्रवाल हाउस",
+    "addressLabel": "पता",
+    "addressPlaceholder": "प्लॉट, इलाका, शहर",
+    "workTypeTitle": "काम का प्रकार",
+    "detailsTitle": "जानकारी",
+    "floorsLabel": "मंज़िलें",
+    "floorsHint": "ग्राउंड मिलाकर",
+    "startDateLabel": "शुरू होने की तारीख",
+    "startDatePlaceholder": "तारीख चुनें",
+    "budgetLabel": "बजट",
+    "save": "साइट सेव करें",
+    "saveFailed": "यह साइट सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "errors": {
+      "name": "साइट का नाम डालें",
+      "address": "साइट का पता डालें",
+      "startDate": "शुरू होने की तारीख चुनें",
+      "budget": "₹10,000 से ₹100 करोड़ के बीच बजट डालें"
+    },
+    "tabs": {
+      "overview": "सारांश",
+      "labour": "मज़दूर",
+      "materials": "सामान",
+      "machines": "मशीनें"
+    },
+    "workDone": "हुआ काम",
+    "started": "शुरू हुआ",
+    "handoverTarget": "हैंडओवर का लक्ष्य",
+    "owner": "मालिक",
+    "engineer": "साइट इंजीनियर",
+    "notSet": "तय नहीं",
+    "budgetTitle": "बजट",
+    "spentSoFar": "अब तक खर्च",
+    "ofBudget": "{{amount}} में से",
+    "onBudget": "बजट में · {{done}}% काम पर {{spent}}% खर्च",
+    "overBudget": "बजट से ज़्यादा · {{done}}% काम पर {{spent}}% खर्च",
+    "stagesTitle": "काम के चरण",
+    "notFound": "यह साइट नहीं मिली।"
   }
 }

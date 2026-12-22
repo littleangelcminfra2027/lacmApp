@@ -22,7 +22,8 @@
     "decrease": "Less",
     "increase": "More",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "previous": "Previous"
   },
   "splash": {
     "tagline": "One App – All Construction Solutions",
@@ -457,5 +458,78 @@
     "hiredSite": "Site",
     "callWorker": "Call {{name}}",
     "backToJobs": "Back to my jobs"
+  },
+  "sites": {
+    "title": "My sites",
+    "addTitle": "Add a site",
+    "activeSites": "Active sites",
+    "workersTodayTitle": "Workers today",
+    "spentIn": "Spent in {{month}}",
+    "running": "Running sites",
+    "cardSubtitle": "{{address}} · {{type}} · {{floors}}",
+    "percent": "{{value}}%",
+    "nowStage": "Now: {{stage}}",
+    "workersToday": "{{count}} workers today",
+    "spentThisMonth": "{{amount}} this month",
+    "emptyTitle": "No sites yet",
+    "emptyBody": "Add a site to track its work, labour and money in one place.",
+    "workTypes": {
+      "house": "House",
+      "duplex": "Duplex",
+      "shops": "Shops",
+      "flats": "Flats",
+      "repair": "Repair",
+      "other": "Other"
+    },
+    "stages": {
+      "foundation": "Foundation and plinth",
+      "structure": "Walls, columns and slabs",
+      "plaster": "Plaster and flooring",
+      "finishing": "Doors, windows and fittings",
+      "handover": "Paint and handover"
+    },
+    "stageDone": "Done",
+    "stageDoneOn": "Done {{date}}",
+    "stageCurrent": "In progress",
+    "stageUpcoming": "Not started",
+    "siteTitle": "Site",
+    "nameLabel": "Site name",
+    "namePlaceholder": "e.g. Agarwal House",
+    "addressLabel": "Address",
+    "addressPlaceholder": "Plot, area, city",
+    "workTypeTitle": "Type of work",
+    "detailsTitle": "Details",
+    "floorsLabel": "Floors",
+    "floorsHint": "Including ground",
+    "startDateLabel": "Start date",
+    "startDatePlaceholder": "Pick a date",
+    "budgetLabel": "Budget",
+    "save": "Save site",
+    "saveFailed": "We couldn't save this site. Try again.",
+    "errors": {
+      "name": "Enter a name for the site",
+      "address": "Enter the site address",
+      "startDate": "Pick the start date",
+      "budget": "Enter a budget between ₹10,000 and ₹100 crore"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "labour": "Labour",
+      "materials": "Materials",
+      "machines": "Machines"
+    },
+    "workDone": "Work done",
+    "started": "Started",
+    "handoverTarget": "Handover target",
+    "owner": "Owner",
+    "engineer": "Site engineer",
+    "notSet": "Not set",
+    "budgetTitle": "Budget",
+    "spentSoFar": "Spent so far",
+    "ofBudget": "of {{amount}}",
+    "onBudget": "On budget · {{spent}}% spent at {{done}}% work done",
+    "overBudget": "Over budget · {{spent}}% spent at {{done}}% work done",
+    "stagesTitle": "Stages",
+    "notFound": "We couldn't find this site."
   }
 }

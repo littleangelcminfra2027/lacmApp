@@ -22,7 +22,8 @@
     "decrease": "কমান",
     "increase": "বাড়ান",
     "yes": "হ্যাঁ",
-    "no": "না"
+    "no": "না",
+    "previous": "আগের"
   },
   "splash": {
     "tagline": "একটি অ্যাপ – নির্মাণের সব সমাধান",
@@ -457,5 +458,78 @@
     "hiredSite": "সাইট",
     "callWorker": "{{name}}-কে কল করুন",
     "backToJobs": "আমার কাজে ফিরুন"
+  },
+  "sites": {
+    "title": "আমার সাইট",
+    "addTitle": "নতুন সাইট যোগ করুন",
+    "activeSites": "চালু সাইট",
+    "workersTodayTitle": "আজকের কর্মী",
+    "spentIn": "{{month}}-এ খরচ",
+    "running": "চালু সাইট",
+    "cardSubtitle": "{{address}} · {{type}} · {{floors}}",
+    "percent": "{{value}}%",
+    "nowStage": "এখন: {{stage}}",
+    "workersToday": "আজ {{count}} জন কর্মী",
+    "spentThisMonth": "এই মাসে {{amount}}",
+    "emptyTitle": "এখনও কোনো সাইট নেই",
+    "emptyBody": "সাইট যোগ করুন, তার কাজ, মজুরি আর টাকা এক জায়গায় দেখুন।",
+    "workTypes": {
+      "house": "বাড়ি",
+      "duplex": "ডুপ্লেক্স",
+      "shops": "দোকান",
+      "flats": "ফ্ল্যাট",
+      "repair": "মেরামত",
+      "other": "অন্য"
+    },
+    "stages": {
+      "foundation": "ভিত আর প্লিন্থ",
+      "structure": "দেওয়াল, কলাম আর ছাদ",
+      "plaster": "প্লাস্টার আর মেঝে",
+      "finishing": "দরজা, জানালা আর ফিটিং",
+      "handover": "রং আর হস্তান্তর"
+    },
+    "stageDone": "শেষ",
+    "stageDoneOn": "{{date}}-এ শেষ",
+    "stageCurrent": "চলছে",
+    "stageUpcoming": "শুরু হয়নি",
+    "siteTitle": "সাইট",
+    "nameLabel": "সাইটের নাম",
+    "namePlaceholder": "যেমন আগরওয়াল হাউস",
+    "addressLabel": "ঠিকানা",
+    "addressPlaceholder": "প্লট, এলাকা, শহর",
+    "workTypeTitle": "কাজের ধরন",
+    "detailsTitle": "বিবরণ",
+    "floorsLabel": "তলা",
+    "floorsHint": "গ্রাউন্ড সহ",
+    "startDateLabel": "শুরুর তারিখ",
+    "startDatePlaceholder": "তারিখ বেছে নিন",
+    "budgetLabel": "বাজেট",
+    "save": "সাইট সেভ করুন",
+    "saveFailed": "এই সাইট সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "name": "সাইটের নাম লিখুন",
+      "address": "সাইটের ঠিকানা লিখুন",
+      "startDate": "শুরুর তারিখ বেছে নিন",
+      "budget": "₹10,000 থেকে ₹100 কোটির মধ্যে বাজেট লিখুন"
+    },
+    "tabs": {
+      "overview": "সারসংক্ষেপ",
+      "labour": "শ্রমিক",
+      "materials": "মালপত্র",
+      "machines": "মেশিন"
+    },
+    "workDone": "কাজ হয়েছে",
+    "started": "শুরু হয়েছে",
+    "handoverTarget": "হস্তান্তরের লক্ষ্য",
+    "owner": "মালিক",
+    "engineer": "সাইট ইঞ্জিনিয়ার",
+    "notSet": "ঠিক হয়নি",
+    "budgetTitle": "বাজেট",
+    "spentSoFar": "এখন পর্যন্ত খরচ",
+    "ofBudget": "{{amount}}-এর মধ্যে",
+    "onBudget": "বাজেটের মধ্যে · {{done}}% কাজে {{spent}}% খরচ",
+    "overBudget": "বাজেটের বেশি · {{done}}% কাজে {{spent}}% খরচ",
+    "stagesTitle": "কাজের ধাপ",
+    "notFound": "এই সাইট খুঁজে পাওয়া গেল না।"
   }
 }
