@@ -35,6 +35,10 @@ export type RootStackParamList = {
   WorkerHired: { jobId: string; workerId: string };
   AddSite: undefined;
   SiteOverview: { siteId: string };
+  /** Site labour screens get the site's name for their header. */
+  WageTracker: { siteId: string; siteName: string };
+  AddAdvance: { siteId: string; siteName: string; workerId?: string };
+  AddSiteWorker: { siteId: string; siteName: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

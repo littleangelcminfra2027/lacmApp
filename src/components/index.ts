@@ -19,6 +19,7 @@ export { LoadingView } from './LoadingView';
 export { Logo } from './Logo';
 export { NumberStepper } from './NumberStepper';
 export { PageDots } from './PageDots';
+export { PeriodNavigator } from './PeriodNavigator';
 export { ProgressBar } from './ProgressBar';
 export { RadioMark } from './RadioMark';
 export { Rating } from './Rating';

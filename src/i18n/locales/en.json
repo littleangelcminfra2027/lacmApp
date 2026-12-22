@@ -531,5 +531,76 @@
     "overBudget": "Over budget · {{spent}}% spent at {{done}}% work done",
     "stagesTitle": "Stages",
     "notFound": "We couldn't find this site."
+  },
+  "labour": {
+    "today": "Today, {{date}}",
+    "marks": {
+      "present": "Present",
+      "half": "Half",
+      "absent": "Absent"
+    },
+    "counts": {
+      "present": "Present",
+      "half": "Half-day",
+      "absent": "Absent"
+    },
+    "workerMeta": "{{skill}} · {{rate}}",
+    "emptyTitle": "No workers on this site yet",
+    "emptyBody": "Add the people working here to mark their attendance and track wages.",
+    "addWorker": "Add worker",
+    "addWorkerFailed": "We couldn't add this worker. Try again.",
+    "workerDetails": "Worker",
+    "workerName": "Name",
+    "dailyRate": "Daily rate",
+    "phoneOptional": "Mobile number (optional)",
+    "workerSkill": "Work",
+    "saveWorker": "Save worker",
+    "save": "Save attendance",
+    "saved": "Attendance saved",
+    "saveFailed": "We couldn't save attendance. Try again.",
+    "wageTracker": "Wage tracker",
+    "weekLabel": "{{from}} to {{to}}",
+    "wagesEarned": "Wages earned",
+    "advancePaid": "Advance paid",
+    "balanceDue": "Balance due",
+    "perWorker": "Per worker",
+    "table": {
+      "worker": "Worker",
+      "days": "Days",
+      "rate": "Rate",
+      "advance": "Advance",
+      "due": "Due",
+      "total": "Total"
+    },
+    "weeklyPayout": "Weekly payout",
+    "payday": "Payday: {{date}}",
+    "workersToPay": "{{count}} workers to pay",
+    "addAdvance": "Add advance",
+    "share": "Share",
+    "shareTitle": "{{site}} wages, {{week}}",
+    "shareLine": "{{name}}: {{days}} days, {{due}} due",
+    "shareTotal": "Total due {{due}}, paid on {{payday}}",
+    "payTo": "Pay to",
+    "advanceDetails": "Amount",
+    "amount": "Amount",
+    "date": "Date",
+    "paidBy": "Paid by",
+    "methods": {
+      "cash": "Cash",
+      "upi": "UPI",
+      "bank": "Bank"
+    },
+    "note": "Note",
+    "notePlaceholder": "Optional, e.g. for a family function",
+    "advanceHint": "This is taken off {{name}}'s wages on {{date}}.",
+    "saveAdvance": "Save advance",
+    "advanceFailed": "We couldn't save this advance. Try again.",
+    "errors": {
+      "name": "Enter the worker's name",
+      "rate": "Enter a daily rate between ₹100 and ₹20,000",
+      "worker": "Pick who you paid",
+      "advance": "Enter an amount between ₹50 and ₹1,00,000",
+      "date": "Pick a date up to today"
+    }
   }
 }

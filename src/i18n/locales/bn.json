@@ -531,5 +531,76 @@
     "overBudget": "বাজেটের বেশি · {{done}}% কাজে {{spent}}% খরচ",
     "stagesTitle": "কাজের ধাপ",
     "notFound": "এই সাইট খুঁজে পাওয়া গেল না।"
+  },
+  "labour": {
+    "today": "আজ, {{date}}",
+    "marks": {
+      "present": "উপস্থিত",
+      "half": "অর্ধেক",
+      "absent": "অনুপস্থিত"
+    },
+    "counts": {
+      "present": "উপস্থিত",
+      "half": "অর্ধেক দিন",
+      "absent": "অনুপস্থিত"
+    },
+    "workerMeta": "{{skill}} · {{rate}}",
+    "emptyTitle": "এই সাইটে এখনও কোনো কর্মী নেই",
+    "emptyBody": "এখানে যাঁরা কাজ করেন তাঁদের যোগ করুন, তারপর হাজিরা আর মজুরির হিসাব রাখুন।",
+    "addWorker": "কর্মী যোগ করুন",
+    "addWorkerFailed": "এই কর্মীকে যোগ করা গেল না। আবার চেষ্টা করুন।",
+    "workerDetails": "কর্মী",
+    "workerName": "নাম",
+    "dailyRate": "দৈনিক রেট",
+    "phoneOptional": "মোবাইল নম্বর (ঐচ্ছিক)",
+    "workerSkill": "কাজ",
+    "saveWorker": "কর্মী সেভ করুন",
+    "save": "হাজিরা সেভ করুন",
+    "saved": "হাজিরা সেভ হয়েছে",
+    "saveFailed": "হাজিরা সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "wageTracker": "মজুরির হিসাব",
+    "weekLabel": "{{from}} থেকে {{to}}",
+    "wagesEarned": "মোট মজুরি",
+    "advancePaid": "অগ্রিম দেওয়া",
+    "balanceDue": "বাকি টাকা",
+    "perWorker": "প্রতি কর্মীর হিসাব",
+    "table": {
+      "worker": "কর্মী",
+      "days": "দিন",
+      "rate": "রেট",
+      "advance": "অগ্রিম",
+      "due": "বাকি",
+      "total": "মোট"
+    },
+    "weeklyPayout": "সাপ্তাহিক পেমেন্ট",
+    "payday": "পেমেন্টের দিন: {{date}}",
+    "workersToPay": "{{count}} জন কর্মীকে টাকা দিতে হবে",
+    "addAdvance": "অগ্রিম যোগ করুন",
+    "share": "শেয়ার করুন",
+    "shareTitle": "{{site}}-এর মজুরি, {{week}}",
+    "shareLine": "{{name}}: {{days}} দিন, {{due}} বাকি",
+    "shareTotal": "মোট বাকি {{due}}, পেমেন্ট {{payday}}",
+    "payTo": "কাকে দিলেন",
+    "advanceDetails": "টাকার পরিমাণ",
+    "amount": "টাকার পরিমাণ",
+    "date": "তারিখ",
+    "paidBy": "কীভাবে দিলেন",
+    "methods": {
+      "cash": "নগদ",
+      "upi": "UPI",
+      "bank": "ব্যাংক"
+    },
+    "note": "নোট",
+    "notePlaceholder": "ঐচ্ছিক, যেমন পারিবারিক অনুষ্ঠানের জন্য",
+    "advanceHint": "{{date}}-এ {{name}}-এর মজুরি থেকে এটা কাটা হবে।",
+    "saveAdvance": "অগ্রিম সেভ করুন",
+    "advanceFailed": "এই অগ্রিম সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "name": "কর্মীর নাম লিখুন",
+      "rate": "₹100 থেকে ₹20,000-এর মধ্যে দৈনিক রেট লিখুন",
+      "worker": "কাকে টাকা দিলেন বেছে নিন",
+      "advance": "₹50 থেকে ₹1,00,000-এর মধ্যে পরিমাণ লিখুন",
+      "date": "আজ পর্যন্ত কোনো তারিখ বেছে নিন"
+    }
   }
 }

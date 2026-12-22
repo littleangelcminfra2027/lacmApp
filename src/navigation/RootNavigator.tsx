@@ -2,6 +2,11 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { MyJobsScreen, WorkerHiredScreen } from '@/features/jobs';
+import {
+  AddAdvanceScreen,
+  AddSiteWorkerScreen,
+  WageTrackerScreen,
+} from '@/features/labour';
 import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
@@ -85,6 +90,9 @@ export function RootNavigator() {
           <Stack.Screen name="MyJobs" component={MyJobsScreen} />
           <Stack.Screen name="AddSite" component={AddSiteScreen} />
           <Stack.Screen name="SiteOverview" component={SiteOverviewScreen} />
+          <Stack.Screen name="WageTracker" component={WageTrackerScreen} />
+          <Stack.Screen name="AddAdvance" component={AddAdvanceScreen} />
+          <Stack.Screen name="AddSiteWorker" component={AddSiteWorkerScreen} />
           <Stack.Screen
             name="WorkerHired"
             component={WorkerHiredScreen}

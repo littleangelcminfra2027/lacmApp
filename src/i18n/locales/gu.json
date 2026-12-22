@@ -531,5 +531,76 @@
     "overBudget": "બજેટથી વધુ · {{done}}% કામ પર {{spent}}% ખર્ચ",
     "stagesTitle": "કામના તબક્કા",
     "notFound": "આ સાઇટ મળી નહીં."
+  },
+  "labour": {
+    "today": "આજે, {{date}}",
+    "marks": {
+      "present": "હાજર",
+      "half": "અડધો",
+      "absent": "ગેરહાજર"
+    },
+    "counts": {
+      "present": "હાજર",
+      "half": "અડધો દિવસ",
+      "absent": "ગેરહાજર"
+    },
+    "workerMeta": "{{skill}} · {{rate}}",
+    "emptyTitle": "આ સાઇટ પર હજી કોઈ કારીગર નથી",
+    "emptyBody": "અહીં કામ કરનારાઓને ઉમેરો, પછી તેમની હાજરી પૂરો અને મજૂરીનો હિસાબ રાખો.",
+    "addWorker": "કારીગર ઉમેરો",
+    "addWorkerFailed": "આ કારીગરને ઉમેરી ન શકાયા. ફરી પ્રયાસ કરો.",
+    "workerDetails": "કારીગર",
+    "workerName": "નામ",
+    "dailyRate": "રોજનો દર",
+    "phoneOptional": "મોબાઇલ નંબર (વૈકલ્પિક)",
+    "workerSkill": "કામ",
+    "saveWorker": "કારીગર સેવ કરો",
+    "save": "હાજરી સેવ કરો",
+    "saved": "હાજરી સેવ થઈ",
+    "saveFailed": "હાજરી સેવ ન થઈ શકી. ફરી પ્રયાસ કરો.",
+    "wageTracker": "મજૂરી હિસાબ",
+    "weekLabel": "{{from}} થી {{to}}",
+    "wagesEarned": "કમાયેલી મજૂરી",
+    "advancePaid": "આપેલો ઉપાડ",
+    "balanceDue": "બાકી રકમ",
+    "perWorker": "દરેક કારીગરનો હિસાબ",
+    "table": {
+      "worker": "કારીગર",
+      "days": "દિવસ",
+      "rate": "દર",
+      "advance": "ઉપાડ",
+      "due": "બાકી",
+      "total": "કુલ"
+    },
+    "weeklyPayout": "સાપ્તાહિક ચુકવણી",
+    "payday": "ચુકવણીનો દિવસ: {{date}}",
+    "workersToPay": "{{count}} કારીગરોને ચુકવણી",
+    "addAdvance": "ઉપાડ ઉમેરો",
+    "share": "શેર કરો",
+    "shareTitle": "{{site}} મજૂરી, {{week}}",
+    "shareLine": "{{name}}: {{days}} દિવસ, {{due}} બાકી",
+    "shareTotal": "કુલ બાકી {{due}}, ચુકવણી {{payday}}ના રોજ",
+    "payTo": "કોને આપ્યા",
+    "advanceDetails": "રકમ",
+    "amount": "રકમ",
+    "date": "તારીખ",
+    "paidBy": "કેવી રીતે આપ્યા",
+    "methods": {
+      "cash": "રોકડ",
+      "upi": "UPI",
+      "bank": "બેંક"
+    },
+    "note": "નોંધ",
+    "notePlaceholder": "વૈકલ્પિક, દા.ત. પારિવારિક પ્રસંગ માટે",
+    "advanceHint": "આ રકમ {{date}}ના રોજ {{name}}ની મજૂરીમાંથી કપાશે.",
+    "saveAdvance": "ઉપાડ સેવ કરો",
+    "advanceFailed": "આ ઉપાડ સેવ ન થઈ શક્યો. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "name": "કારીગરનું નામ લખો",
+      "rate": "₹100 થી ₹20,000 વચ્ચે રોજનો દર લખો",
+      "worker": "કોને પૈસા આપ્યા તે પસંદ કરો",
+      "advance": "₹50 થી ₹1,00,000 વચ્ચે રકમ લખો",
+      "date": "આજ સુધીની કોઈ તારીખ પસંદ કરો"
+    }
   }
 }
