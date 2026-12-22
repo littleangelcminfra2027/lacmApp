@@ -531,7 +531,11 @@
     "overBudget": "Over budget · {{spent}}% spent at {{done}}% work done",
     "stagesTitle": "Stages",
     "notFound": "We couldn't find this site.",
-    "seeExpenses": "See all expenses"
+    "seeExpenses": "See all expenses",
+    "quickActions": "Quick actions",
+    "markAttendance": "Mark attendance",
+    "addMaterial": "Add material",
+    "dailyReport": "Daily report"
   },
   "labour": {
     "today": "Today, {{date}}",
@@ -696,6 +700,36 @@
       "amount": "Enter an amount in whole rupees",
       "paidTo": "Enter who you paid or what it was for",
       "date": "Pick a date up to today"
+    }
+  },
+  "reports": {
+    "title": "Daily site report",
+    "todayTitle": "Today at site",
+    "workDone": "Work done",
+    "workDonePlaceholder": "e.g. First floor slab shuttering finished.",
+    "issues": "Issues",
+    "issuesPlaceholder": "Optional, e.g. sand is low, only 2 brass left",
+    "materialTitle": "Material used",
+    "noMaterial": "Add what was used today to keep stock left up to date.",
+    "addMaterial": "Add material used",
+    "quantityOf": "Quantity of {{material}}",
+    "removeMaterial": "Remove {{material}}",
+    "filledInTitle": "Filled in from today",
+    "workers": "Workers",
+    "workersLine": "{{present}} present, {{half}} half-day, {{absent}} absent",
+    "attendanceNotMarked": "Attendance not marked yet",
+    "save": "Save report",
+    "saved": "Report saved",
+    "saveFailed": "We couldn't save the report. Try again.",
+    "share": "Share",
+    "shareTitle": "{{site}} daily report, {{date}}",
+    "shareWork": "Work done: {{text}}",
+    "shareIssues": "Issues: {{text}}",
+    "shareWorkers": "Workers: {{text}}",
+    "shareMaterial": "Used: {{quantity}} {{unit}} {{material}}",
+    "errors": {
+      "workDone": "Write what work was done today",
+      "quantity": "Enter how much was used"
     }
   }
 }

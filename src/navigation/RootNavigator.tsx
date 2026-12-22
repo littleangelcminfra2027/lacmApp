@@ -12,6 +12,7 @@ import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
+import { DailyReportScreen } from '@/features/reports';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
 import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
@@ -98,6 +99,7 @@ export function RootNavigator() {
           <Stack.Screen name="MaterialReceived" component={MaterialReceivedScreen} />
           <Stack.Screen name="SiteExpenses" component={SiteExpensesScreen} />
           <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
+          <Stack.Screen name="DailyReport" component={DailyReportScreen} />
           <Stack.Screen
             name="WorkerHired"
             component={WorkerHiredScreen}
