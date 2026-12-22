@@ -94,6 +94,8 @@ export type RootStackParamList = {
     tab?: 'workOrders' | 'agreements' | 'bills' | 'payments';
   };
   WorkOrder: { workOrderId: string; companyId: string };
+  /** Publish a tender on one of the company's projects (design 65). */
+  UploadTender: { companyId: string };
   /** A vendor bill to approve (49); without `billId`, the bill due soonest. */
   Billing: { companyId: string; billId?: string };
   /** Corporate infrastructure network. `sector` is one of the network's sector keys. */

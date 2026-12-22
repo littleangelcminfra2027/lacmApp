@@ -4,8 +4,10 @@ import {
   fetchLiveRequirements,
   fetchProject,
   fetchProjects,
+  fetchTenders,
   postProjectNeeds,
-  resetDemoPostedNeeds,
+  publishTender,
+  resetDemoCompanyPosts,
 } from '../api/networkApi';
 
 describe('networkApi (demo)', () => {
@@ -32,7 +34,7 @@ describe('networkApi (demo)', () => {
 });
 
 describe('postProjectNeeds (demo)', () => {
-  afterEach(() => resetDemoPostedNeeds());
+  afterEach(() => resetDemoCompanyPosts());
 
   it('lists posted needs first on the project and in live requirements', async () => {
     await postProjectNeeds('pr-2', [
@@ -51,7 +53,30 @@ describe('postProjectNeeds (demo)', () => {
     const live = await fetchLiveRequirements({ kinds: ['vehicle'], distanceKm: null });
     expect(live[0]?.need.title).toBe('Dumpers');
 
-    resetDemoPostedNeeds();
+    resetDemoCompanyPosts();
     expect((await fetchProject('pr-2'))?.needs[0]?.title).not.toBe('Dumpers');
+  });
+});
+
+describe('publishTender (demo)', () => {
+  afterEach(() => resetDemoCompanyPosts());
+
+  it('lists a published tender with its company and city', async () => {
+    await publishTender({
+      projectId: 'pr-2',
+      type: 'boq',
+      title: 'BOQ, module mounting',
+      valueCrore: 12,
+      lastDate: '2027-01-20',
+      audience: 'registered',
+    });
+
+    expect(await fetchTenders('boq')).toEqual([
+      expect.objectContaining({
+        title: 'BOQ, module mounting',
+        companyName: 'Suryaveer Renewables',
+        city: 'Bikaner',
+      }),
+    ]);
   });
 });

@@ -1473,12 +1473,14 @@
       "typesPlural": {
         "tender": "Open tenders",
         "workOrder": "Work orders",
-        "subcontract": "Subcontracts"
+        "subcontract": "Subcontracts",
+        "boq": "BOQ only"
       },
       "types": {
         "tender": "Tender",
         "workOrder": "Work order",
-        "subcontract": "Subcontract"
+        "subcontract": "Subcontract",
+        "boq": "BOQ only"
       },
       "value": "Value {{value}}",
       "lastDate": "Last date {{date}}",
@@ -1622,9 +1624,9 @@
     "quickActions": "Quick actions",
     "actions": {
       "postRequirement": "Post requirement",
-      "tenders": "Tenders",
       "contracts": "Contracts",
-      "billing": "Billing"
+      "billing": "Billing",
+      "uploadTender": "Upload tender"
     },
     "projects": "Projects",
     "projectDetail_one": "{{capacity}} · {{count}} open need",
@@ -1822,5 +1824,33 @@
     "amount": "Amount",
     "payBy": "Pay by",
     "backToContracts": "Back to contracts"
+  },
+  "uploadTender": {
+    "title": "Upload tender",
+    "subtitle": "Tender, BOQ, work order or subcontract",
+    "type": "Type",
+    "details": "Details",
+    "tenderTitle": "Title",
+    "titlePlaceholder": "e.g. Civil works, 80 MW solar block",
+    "valueInCrore": "Value in crore",
+    "value": "Value",
+    "lastDate": "Last date",
+    "whoCanSee": "Who can see it",
+    "audiences": {
+      "allVerified": "All verified vendors",
+      "registered": "Registered vendors only"
+    },
+    "filesLater": "You can add the BOQ and tender notice files once file upload is ready.",
+    "publish": "Publish tender",
+    "publishFailed": "The tender wasn't published. Check your internet and try again.",
+    "publishedTitle": "Tender published",
+    "publishedBody": "Matching contractors and vendors got a live alert. Bids close on {{date}}.",
+    "seeAll": "See all tenders",
+    "errors": {
+      "title": "Enter a title",
+      "project": "Pick a project",
+      "value": "Enter the value in crore",
+      "lastDate": "Pick the last date"
+    }
   }
 }
