@@ -1,4 +1,4 @@
-import { MapPin, Phone, ShieldCheck, Truck } from 'lucide-react-native';
+import { MapPin, MessageCircle, ShieldCheck, Truck } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -17,7 +17,6 @@ import {
 import { SaveButton } from '@/features/saved';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
-import { callPhone } from '@/utils/contact';
 import { formatDistanceKm } from '@/utils/format';
 
 import type { RentalMachine } from '../api/types';
@@ -104,10 +103,19 @@ export function MachineProfileScreen({ navigation, route }: Props) {
         machine ? (
           <View style={styles.buttons}>
             <Button
-              title={t('common.call')}
-              onPress={() => callPhone(machine.ownerPhone)}
+              title={t('rentals.chat')}
+              onPress={() =>
+                navigation.navigate('Chat', {
+                  peer: {
+                    id: machine.ownerId,
+                    name: machine.ownerName,
+                    phone: machine.ownerPhone,
+                    verified: machine.verified,
+                  },
+                })
+              }
               variant="secondary"
-              icon={Phone}
+              icon={MessageCircle}
               style={styles.flex}
             />
             <Button

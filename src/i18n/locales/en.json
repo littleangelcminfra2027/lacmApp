@@ -466,7 +466,9 @@
     "hiredRate": "Rate",
     "hiredStarts": "Starts",
     "hiredSite": "Site",
-    "callWorker": "Call {{name}}",
+    "chatWithWorker": "Chat with {{name}}",
+    "chatTopic_one": "{{work}} · {{count}} worker",
+    "chatTopic_other": "{{work}} · {{count}} workers",
     "backToJobs": "Back to my jobs"
   },
   "sites": {
@@ -782,6 +784,7 @@
     "ownerAndOperator": "Owner and operator",
     "ownerMeta": "Owner · on LACM since {{year}} · {{count}} bookings",
     "operatorMeta": "Operator · {{years}} years on this machine · included in rate",
+    "chat": "Chat",
     "bookNow": "Book now",
     "bookTitle": "Book machine",
     "fromYourSite": "{{area}} · {{distance}} away",
@@ -1085,5 +1088,22 @@
     "save": "Save {{name}}",
     "unsave": "Remove {{name}} from saved",
     "requestQuote": "Request quote"
+  },
+  "chat": {
+    "today": "Today",
+    "placeholder": "Type a message...",
+    "send": "Send message",
+    "sendFailed": "Your message didn't send. Tap send to try again.",
+    "loadFailed": "We couldn't load this chat.",
+    "emptyTitle": "Say hello to {{name}}",
+    "emptyBody": "Messages you send show up here.",
+    "jobMeta": "{{area}} · starts {{date}}",
+    "viewJob": "View job",
+    "callPeer": "Call {{name}}",
+    "sentLabel": "You, {{time}}: {{message}}",
+    "receivedLabel": "{{time}}: {{message}}",
+    "locationLabel": "Location: {{place}}",
+    "photoLabel": "Photo: {{caption}}",
+    "openMap": "Open {{place}} in maps"
   }
 }

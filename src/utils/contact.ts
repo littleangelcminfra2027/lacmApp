@@ -1,4 +1,4 @@
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 
 function open(url: string): void {
   Linking.openURL(url).catch(error => {
@@ -15,4 +15,12 @@ export function callPhone(phone: string): void {
 /** Opens a WhatsApp chat. wa.me works with or without the app installed. */
 export function openWhatsApp(phone: string): void {
   open(`https://wa.me/${phone.replace(/\D/g, '')}`);
+}
+
+/** Opens the phone's maps app searching for an address. */
+export function openMap(address: string): void {
+  const query = encodeURIComponent(address);
+  open(
+    Platform.OS === 'ios' ? `https://maps.apple.com/?q=${query}` : `geo:0,0?q=${query}`,
+  );
 }

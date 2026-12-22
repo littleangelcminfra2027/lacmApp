@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
+import { ChatScreen } from '@/features/chat';
 import { AddExpenseScreen, SiteExpensesScreen } from '@/features/expenses';
 import { MyJobsScreen, WorkerHiredScreen } from '@/features/jobs';
 import {
@@ -130,6 +131,7 @@ export function RootNavigator() {
           <Stack.Screen name="Notifications" component={NotificationsScreen} />
           <Stack.Screen name="RateReview" component={RateReviewScreen} />
           <Stack.Screen name="Saved" component={SavedScreen} />
+          <Stack.Screen name="Chat" component={ChatScreen} />
           <Stack.Screen
             name="OrderPlaced"
             component={OrderPlacedScreen}
