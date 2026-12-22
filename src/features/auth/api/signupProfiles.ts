@@ -1,3 +1,4 @@
+import { hasCompanyRegistration } from '@/features/companyAccount';
 import { hasMachineListing } from '@/features/machines';
 import { hasSupplierShop } from '@/features/suppliers';
 import { hasWorkerProfile } from '@/features/workers';
@@ -18,6 +19,8 @@ export async function hasFinishedSignup(
       return hasMachineListing(userId);
     case 'supplier':
       return hasSupplierShop(userId);
+    case 'company':
+      return hasCompanyRegistration(userId);
     default:
       return false;
   }

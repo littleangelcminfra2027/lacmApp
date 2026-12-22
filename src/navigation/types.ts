@@ -56,6 +56,7 @@ export type RootStackParamList = {
   WorkerSignup: undefined;
   MachineSignup: undefined;
   SupplierSignup: undefined;
+  CompanySignup: undefined;
   Main: NavigatorScreenParams<MainTabParamList>;
   LanguageSheet: undefined;
   WorkerProfile: { workerId: string };
