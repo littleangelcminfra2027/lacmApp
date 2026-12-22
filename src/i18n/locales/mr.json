@@ -277,8 +277,8 @@
   "workers": {
     "topRated": "टॉप रेटेड",
     "away": "{{distance}} दूर",
-    "reviewCount_one": "{{count}} रिव्ह्यू",
-    "reviewCount_other": "{{count}} रिव्ह्यू",
+    "reviewCount_one": "{{count}} परीक्षण",
+    "reviewCount_other": "{{count}} परीक्षणे",
     "experience": "अनुभव",
     "years_one": "{{count}} वर्ष",
     "years_other": "{{count}} वर्षे",
@@ -293,7 +293,12 @@
     "free": "मोकळा",
     "busy": "व्यस्त",
     "off": "सुट्टी",
-    "notFound": "ही प्रोफाइल लोड झाली नाही."
+    "notFound": "ही प्रोफाइल लोड झाली नाही.",
+    "photosAndReviews": "कामाचे फोटो आणि परीक्षणे",
+    "starShare_one": "{{count}} स्टार: {{reviews}} परीक्षणे",
+    "starShare_other": "{{count}} स्टार: {{reviews}} परीक्षणे",
+    "latestReviews_one": "सर्वात नवे परीक्षण दाखवत आहे.",
+    "latestReviews_other": "सर्वात नवी {{count}} परीक्षणे दाखवत आहे."
   },
   "workerSignup": {
     "title": "कारागीर प्रोफाइल तयार करा",

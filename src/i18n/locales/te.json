@@ -277,8 +277,8 @@
   "workers": {
     "topRated": "టాప్ రేటెడ్",
     "away": "{{distance}} దూరంలో",
-    "reviewCount_one": "{{count}} రివ్యూ",
-    "reviewCount_other": "{{count}} రివ్యూలు",
+    "reviewCount_one": "{{count}} సమీక్ష",
+    "reviewCount_other": "{{count}} సమీక్షలు",
     "experience": "అనుభవం",
     "years_one": "{{count}} సం.",
     "years_other": "{{count}} సం.",
@@ -293,7 +293,12 @@
     "free": "ఖాళీ",
     "busy": "బిజీ",
     "off": "సెలవు",
-    "notFound": "ఈ ప్రొఫైల్ లోడ్ కాలేదు."
+    "notFound": "ఈ ప్రొఫైల్ లోడ్ కాలేదు.",
+    "photosAndReviews": "పని ఫోటోలు మరియు సమీక్షలు",
+    "starShare_one": "{{count}} స్టార్: {{reviews}} సమీక్షలు",
+    "starShare_other": "{{count}} స్టార్లు: {{reviews}} సమీక్షలు",
+    "latestReviews_one": "తాజా సమీక్ష చూపిస్తున్నాం.",
+    "latestReviews_other": "తాజా {{count}} సమీక్షలు చూపిస్తున్నాం."
   },
   "workerSignup": {
     "title": "కార్మికుడి ప్రొఫైల్ సృష్టించండి",

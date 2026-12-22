@@ -54,7 +54,11 @@ import { SavedScreen } from '@/features/saved';
 import { SearchFiltersScreen } from '@/features/search';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
-import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
+import {
+  WorkerProfileScreen,
+  WorkerReviewsScreen,
+  WorkerSignupScreen,
+} from '@/features/workers';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 import { roleNeedsSignup } from '@/types/user';
@@ -134,6 +138,7 @@ export function RootNavigator() {
           <Stack.Screen name="Language" component={LanguageScreen} />
           <Stack.Screen name="SwitchRole" component={RoleSelectScreen} />
           <Stack.Screen name="WorkerProfile" component={WorkerProfileScreen} />
+          <Stack.Screen name="WorkerReviews" component={WorkerReviewsScreen} />
           <Stack.Screen name="MyJobs" component={MyJobsScreen} />
           <Stack.Screen name="AddSite" component={AddSiteScreen} />
           <Stack.Screen name="SiteOverview" component={SiteOverviewScreen} />
