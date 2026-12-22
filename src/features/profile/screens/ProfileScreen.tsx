@@ -1,17 +1,29 @@
 import {
+  Bell,
   CircleHelp,
   ClipboardList,
+  Gift,
   Globe,
   Heart,
   Inbox,
   LayoutGrid,
   LogOut,
+  Pencil,
   Wallet,
 } from 'lucide-react-native';
-import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  Share,
+  StyleSheet,
+  Switch,
+  View,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Card, IconTile } from '@/components';
+import { SUPPORT_PHONE } from '@/config/constants';
 import { ROLE_ICONS, useSignOut } from '@/features/auth';
 import { useAppLanguage } from '@/features/language';
 import { LANGUAGES } from '@/i18n';
@@ -20,9 +32,11 @@ import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 import { colors, radius, spacing } from '@/theme';
 import { isProviderRole } from '@/types/user';
+import { openWhatsApp } from '@/utils/contact';
 import { toDisplayPhone } from '@/utils/phone';
 
 import { SettingsRow } from '../components/SettingsRow';
+import { useMyProfile } from '../hooks/useMyProfile';
 
 type Props = MainTabScreenProps<'Profile'>;
 
@@ -35,6 +49,13 @@ export function ProfileScreen({ navigation }: Props) {
   const setHomeMode = usePreferencesStore(state => state.setHomeMode);
   const { language } = useAppLanguage();
   const signOut = useSignOut();
+  const { data: profile } = useMyProfile();
+
+  const inviteFriend = () => {
+    Share.share({ message: t('profile.inviteMessage') }).catch(() => {
+      // Closing the share sheet without sharing is not an error worth showing.
+    });
+  };
 
   const confirmLogout = () => {
     Alert.alert(t('profile.logoutConfirmTitle'), t('profile.logoutConfirmBody'), [
@@ -49,11 +70,32 @@ export function ProfileScreen({ navigation }: Props) {
 
   return (
     <View style={styles.flex}>
-      <AppHeader title={t('profile.title')}>
+      <AppHeader
+        title={t('profile.title')}
+        right={
+          <Pressable
+            onPress={() => navigation.navigate('EditProfile')}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={t('profile.edit.title')}
+          >
+            <Pencil size={20} color={colors.textOnPrimary} />
+          </Pressable>
+        }
+      >
         {user ? (
-          <AppText variant="bodyStrong" color="textOnPrimary" style={styles.phone}>
-            {toDisplayPhone(user.phone)}
-          </AppText>
+          <View style={styles.identity}>
+            {profile?.name ? (
+              <AppText variant="heading" color="textOnPrimary">
+                {profile.name}
+              </AppText>
+            ) : null}
+            <AppText variant="bodyStrong" color="textOnPrimary">
+              {profile?.area
+                ? `${toDisplayPhone(user.phone)} · ${profile.area}`
+                : toDisplayPhone(user.phone)}
+            </AppText>
+          </View>
         ) : null}
       </AppHeader>
 
@@ -136,9 +178,24 @@ export function ProfileScreen({ navigation }: Props) {
           />
           <View style={styles.divider} />
           <SettingsRow
+            icon={Bell}
+            title={t('notifications.title')}
+            subtitle={t('profile.notificationsHint')}
+            onPress={() => navigation.navigate('Notifications')}
+          />
+          <View style={styles.divider} />
+          <SettingsRow
             icon={CircleHelp}
             title={t('profile.help')}
             subtitle={t('profile.helpHint')}
+            onPress={() => openWhatsApp(SUPPORT_PHONE)}
+          />
+          <View style={styles.divider} />
+          <SettingsRow
+            icon={Gift}
+            title={t('profile.invite')}
+            subtitle={t('profile.inviteHint')}
+            onPress={inviteFriend}
           />
         </Card>
 
@@ -163,8 +220,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  phone: {
+  identity: {
     marginTop: spacing.xs,
+    gap: spacing.xxs,
   },
   content: {
     padding: spacing.lg,

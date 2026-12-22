@@ -11,7 +11,7 @@ import {
   Button,
   Card,
   EmptyState,
-  LoadingView,
+  SkeletonList,
 } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
@@ -91,7 +91,7 @@ export function TendersScreen({ navigation }: Props) {
         <ChipRow options={typeOptions} selected={type} onSelect={setType} />
       </View>
       {isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : isError ? (
         <EmptyState
           icon={FileText}

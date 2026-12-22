@@ -10,7 +10,7 @@ import {
   Card,
   EmptyState,
   IconTile,
-  LoadingView,
+  SkeletonList,
 } from '@/components';
 import { useTimeAgo } from '@/hooks/useTimeAgo';
 import type { RootStackScreenProps } from '@/navigation/types';
@@ -107,7 +107,7 @@ export function LiveRequirementsScreen({ navigation }: Props) {
       </View>
 
       {isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : isError ? (
         <EmptyState
           icon={BellRing}

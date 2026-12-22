@@ -8,7 +8,7 @@ import {
   AppHeader,
   AppText,
   EmptyState,
-  LoadingView,
+  SkeletonList,
   TextField,
 } from '@/components';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -65,7 +65,7 @@ export function CompaniesScreen({ navigation, route }: Props) {
       </View>
 
       {isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : isError ? (
         <EmptyState
           icon={Building2}
