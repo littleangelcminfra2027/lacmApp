@@ -192,7 +192,9 @@
     "helpHint": "Call or WhatsApp us, 9 AM to 8 PM",
     "logout": "Log out",
     "logoutConfirmTitle": "Log out?",
-    "logoutConfirmBody": "You will need an OTP to log in again."
+    "logoutConfirmBody": "You will need an OTP to log in again.",
+    "myJobs": "My jobs",
+    "myJobsHint": "Jobs you posted and who applied"
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -378,5 +380,82 @@
     "plumbing": "Plumbing",
     "electrical": "Electrical",
     "hardware": "Hardware"
+  },
+  "jobs": {
+    "postTitle": "Post a job",
+    "myJobsTitle": "My jobs",
+    "tradeTitle": "What work do you need?",
+    "trades": {
+      "mason": "Mason",
+      "plumber": "Plumber",
+      "electrician": "Electrician",
+      "painter": "Painter",
+      "machine": "JCB / Machine",
+      "contractor": "Contractor"
+    },
+    "describeTitle": "Describe the work",
+    "describeLabel": "Work details",
+    "describePlaceholder": "e.g. Boundary wall, 120 ft long and 6 ft high, with brick and plaster. Material is on site.",
+    "scheduleTitle": "Site and schedule",
+    "siteLabel": "Site location",
+    "sitePlaceholder": "Plot, area, city",
+    "startDateLabel": "Start date",
+    "today": "Today",
+    "workersLabel": "Workers needed",
+    "budgetTitle": "Budget",
+    "payTypes": {
+      "perDay": "Per day",
+      "wholeJob": "Whole job"
+    },
+    "budgetLabel": "Amount",
+    "typicalRate": "People nearby usually charge {{min}} to {{max}} a day for this work.",
+    "urgentTitle": "Urgent job",
+    "urgentHint": "Shown first to workers, free today",
+    "post": "Post job",
+    "postFailed": "We couldn't post your job. Try again.",
+    "errors": {
+      "description": "Describe the work in 10 to 500 letters",
+      "site": "Enter the site location",
+      "date": "Pick a start date in the next 3 weeks",
+      "budget": "Enter the amount in rupees",
+      "budgetPerDay": "Enter a daily rate between ₹100 and ₹20,000",
+      "budgetWholeJob": "Enter an amount between ₹500 and ₹1,00,00,000"
+    },
+    "tabs": {
+      "open": "Open · {{count}}",
+      "inProgress": "In progress · {{count}}",
+      "completed": "Completed · {{count}}"
+    },
+    "urgent": "Urgent",
+    "postedToday": "Posted today",
+    "postedYesterday": "Posted yesterday",
+    "postedOn": "Posted {{date}}",
+    "summary": "{{trade}} · {{count}} needed",
+    "meta": "{{site}} · starts {{date}} · {{budget}}",
+    "budgetPerDay": "{{amount}} a day",
+    "budgetWholeJob": "{{amount}} for the whole job",
+    "applicants": "Applied: {{count}}",
+    "noApplicants": "No one has applied yet. Workers nearby can see your job.",
+    "applicantMeta": "{{skill}} · {{years}} · {{distance}}",
+    "seeAll": "See all {{count}}",
+    "showLess": "Show less",
+    "hire": "Hire",
+    "hireHint": "Hires {{name}} for this job",
+    "hired": "Hired",
+    "hireFailed": "We couldn't hire this worker. Try again.",
+    "empty": {
+      "open": "No open jobs",
+      "inProgress": "Nothing in progress",
+      "completed": "No finished jobs yet"
+    },
+    "emptyBody": "Post a job and workers nearby can apply.",
+    "hiredTitle": "{{name}} is hired",
+    "hiredBody": "{{name}} has your number now and will reach the site on time.",
+    "hiredWork": "Work",
+    "hiredRate": "Rate",
+    "hiredStarts": "Starts",
+    "hiredSite": "Site",
+    "callWorker": "Call {{name}}",
+    "backToJobs": "Back to my jobs"
   }
 }

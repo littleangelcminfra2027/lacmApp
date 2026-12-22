@@ -192,7 +192,9 @@
     "helpHint": "કૉલ કે WhatsApp કરો, સવારે 9 થી રાત્રે 8",
     "logout": "લૉગ આઉટ",
     "logoutConfirmTitle": "લૉગ આઉટ કરવું છે?",
-    "logoutConfirmBody": "ફરી લૉગ ઇન કરવા OTP જોઈશે."
+    "logoutConfirmBody": "ફરી લૉગ ઇન કરવા OTP જોઈશે.",
+    "myJobs": "મારાં કામ",
+    "myJobsHint": "તમે પોસ્ટ કરેલાં કામ અને કોણે અરજી કરી"
   },
   "comingSoon": {
     "title": "જલ્દી આવી રહ્યું છે",
@@ -378,5 +380,82 @@
     "plumbing": "પ્લમ્બિંગ",
     "electrical": "ઇલેક્ટ્રિકલ",
     "hardware": "હાર્ડવેર"
+  },
+  "jobs": {
+    "postTitle": "કામ પોસ્ટ કરો",
+    "myJobsTitle": "મારાં કામ",
+    "tradeTitle": "તમારે કયું કામ જોઈએ છે?",
+    "trades": {
+      "mason": "કડિયા",
+      "plumber": "પ્લમ્બર",
+      "electrician": "ઇલેક્ટ્રિશિયન",
+      "painter": "રંગારા",
+      "machine": "JCB / મશીન",
+      "contractor": "કોન્ટ્રાક્ટર"
+    },
+    "describeTitle": "કામનું વર્ણન કરો",
+    "describeLabel": "કામની વિગત",
+    "describePlaceholder": "દા.ત. કમ્પાઉન્ડ દીવાલ, 120 ફૂટ લાંબી અને 6 ફૂટ ઊંચી, ઈંટ અને પ્લાસ્ટર સાથે. સામાન સાઇટ પર છે.",
+    "scheduleTitle": "સાઇટ અને તારીખ",
+    "siteLabel": "સાઇટની જગ્યા",
+    "sitePlaceholder": "પ્લોટ, વિસ્તાર, શહેર",
+    "startDateLabel": "શરૂઆતની તારીખ",
+    "today": "આજે",
+    "workersLabel": "કેટલા કારીગર જોઈએ",
+    "budgetTitle": "બજેટ",
+    "payTypes": {
+      "perDay": "પ્રતિ દિવસ",
+      "wholeJob": "આખું કામ"
+    },
+    "budgetLabel": "રકમ",
+    "typicalRate": "નજીકમાં આ કામ માટે સામાન્ય રીતે દિવસના {{min}} થી {{max}} લેવાય છે.",
+    "urgentTitle": "તાત્કાલિક કામ",
+    "urgentHint": "કારીગરોને સૌથી પહેલાં દેખાશે, આજે મફત",
+    "post": "કામ પોસ્ટ કરો",
+    "postFailed": "તમારું કામ પોસ્ટ ન થઈ શક્યું. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "description": "કામનું વર્ણન 10 થી 500 અક્ષરમાં લખો",
+      "site": "સાઇટની જગ્યા લખો",
+      "date": "આવતા 3 અઠવાડિયામાંથી શરૂઆતની તારીખ પસંદ કરો",
+      "budget": "રકમ રૂપિયામાં લખો",
+      "budgetPerDay": "₹100 થી ₹20,000 વચ્ચે રોજનો દર લખો",
+      "budgetWholeJob": "₹500 થી ₹1,00,00,000 વચ્ચે રકમ લખો"
+    },
+    "tabs": {
+      "open": "ખુલ્લાં · {{count}}",
+      "inProgress": "ચાલુ · {{count}}",
+      "completed": "પૂરાં · {{count}}"
+    },
+    "urgent": "તાત્કાલિક",
+    "postedToday": "આજે પોસ્ટ કર્યું",
+    "postedYesterday": "ગઈકાલે પોસ્ટ કર્યું",
+    "postedOn": "{{date}}ના રોજ પોસ્ટ કર્યું",
+    "summary": "{{trade}} · {{count}} જોઈએ",
+    "meta": "{{site}} · {{date}}થી શરૂ · {{budget}}",
+    "budgetPerDay": "દિવસના {{amount}}",
+    "budgetWholeJob": "આખા કામના {{amount}}",
+    "applicants": "અરજીઓ: {{count}}",
+    "noApplicants": "હજી કોઈએ અરજી કરી નથી. નજીકના કારીગરો તમારું કામ જોઈ શકે છે.",
+    "applicantMeta": "{{skill}} · {{years}} · {{distance}}",
+    "seeAll": "બધા {{count}} જુઓ",
+    "showLess": "ઓછું બતાવો",
+    "hire": "કામે રાખો",
+    "hireHint": "{{name}}ને આ કામ માટે રાખે છે",
+    "hired": "કામે રાખ્યા",
+    "hireFailed": "આ કારીગરને કામે રાખી ન શકાયા. ફરી પ્રયાસ કરો.",
+    "empty": {
+      "open": "કોઈ ખુલ્લું કામ નથી",
+      "inProgress": "હાલ કંઈ ચાલુ નથી",
+      "completed": "હજી કોઈ કામ પૂરું થયું નથી"
+    },
+    "emptyBody": "કામ પોસ્ટ કરો અને નજીકના કારીગરો અરજી કરી શકશે.",
+    "hiredTitle": "{{name}}ને કામે રાખ્યા",
+    "hiredBody": "{{name}} પાસે હવે તમારો નંબર છે અને તેઓ સમયસર સાઇટ પર પહોંચશે.",
+    "hiredWork": "કામ",
+    "hiredRate": "દર",
+    "hiredStarts": "શરૂઆત",
+    "hiredSite": "સાઇટ",
+    "callWorker": "{{name}}ને કૉલ કરો",
+    "backToJobs": "મારાં કામ પર પાછા"
   }
 }
