@@ -6,7 +6,9 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { usePressScale } from '@/hooks/usePressScale';
 import { colors, radius, shadows, spacing } from '@/theme';
 
 export interface CardProps {
@@ -17,6 +19,8 @@ export interface CardProps {
   accessibilityLabel?: string;
 }
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 /** White rounded surface. Becomes pressable when `onPress` is given. */
 export function Card({
   children,
@@ -25,6 +29,7 @@ export function Card({
   style,
   accessibilityLabel,
 }: CardProps) {
+  const press = usePressScale();
   const cardStyle = [styles.card, selected && styles.selected, style];
 
   if (!onPress) {
@@ -32,15 +37,17 @@ export function Card({
   }
 
   return (
-    <Pressable
+    <AnimatedPressable
       onPress={onPress}
+      onPressIn={press.onPressIn}
+      onPressOut={press.onPressOut}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }}
-      style={({ pressed }) => [cardStyle, pressed && styles.pressed]}
+      style={[cardStyle, press.animatedStyle]}
     >
       {children}
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -57,8 +64,5 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     borderWidth: 2,
     backgroundColor: colors.primarySoft,
-  },
-  pressed: {
-    opacity: 0.9,
   },
 });

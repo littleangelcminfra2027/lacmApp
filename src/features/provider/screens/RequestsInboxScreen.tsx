@@ -3,7 +3,14 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppHeader, AppText, EmptyState, LoadingView, Screen } from '@/components';
+import {
+  AnimatedListItem,
+  AppHeader,
+  AppText,
+  EmptyState,
+  LoadingView,
+  Screen,
+} from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
 import { callPhone } from '@/utils/contact';
@@ -125,18 +132,19 @@ export function RequestsInboxScreen({ navigation }: Props) {
           body={t('provider.noRequestsHint')}
         />
       ) : (
-        shown.map(request => (
-          <RequestCard
-            key={request.id}
-            request={request}
-            busy={answeringId === request.id}
-            onAccept={() => answer(request.id, 'accepted')}
-            onDecline={() => answer(request.id, 'declined')}
-            onSendQuote={() =>
-              navigation.navigate('SendQuote', { requestId: request.id })
-            }
-            onCall={() => callPhone(request.customerPhone)}
-          />
+        shown.map((request, index) => (
+          <AnimatedListItem key={request.id} index={index} animateRemoval>
+            <RequestCard
+              request={request}
+              busy={answeringId === request.id}
+              onAccept={() => answer(request.id, 'accepted')}
+              onDecline={() => answer(request.id, 'declined')}
+              onSendQuote={() =>
+                navigation.navigate('SendQuote', { requestId: request.id })
+              }
+              onCall={() => callPhone(request.customerPhone)}
+            />
+          </AnimatedListItem>
         ))
       )}
     </Screen>

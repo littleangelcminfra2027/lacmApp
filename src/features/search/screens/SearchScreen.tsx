@@ -3,7 +3,13 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppHeader, AppText, EmptyState, TextField } from '@/components';
+import {
+  AnimatedListItem,
+  AppHeader,
+  AppText,
+  EmptyState,
+  TextField,
+} from '@/components';
 import { useWorkerSearch, WorkerResultCard, type Worker } from '@/features/workers';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import type { MainTabScreenProps } from '@/navigation/types';
@@ -74,8 +80,10 @@ export function SearchScreen({ navigation }: Props) {
         <FlatList
           data={workers}
           keyExtractor={worker => worker.id}
-          renderItem={({ item }) => (
-            <WorkerResultCard worker={item} onPress={openWorker} />
+          renderItem={({ item, index }) => (
+            <AnimatedListItem index={index}>
+              <WorkerResultCard worker={item} onPress={openWorker} />
+            </AnimatedListItem>
           )}
           contentContainerStyle={styles.list}
           keyboardShouldPersistTaps="handled"

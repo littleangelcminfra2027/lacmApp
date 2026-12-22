@@ -6,10 +6,11 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, SectionHeader } from '@/components';
-import { colors, radius, spacing } from '@/theme';
+import { colors, motion, radius, spacing } from '@/theme';
 
 import { HOME_CATEGORIES } from '../constants/categories';
 import { useHomeFeed } from '../hooks/useHomeFeed';
@@ -65,7 +66,7 @@ export function FullHomeView({
       );
     }
     return (
-      <>
+      <Animated.View entering={motion.fadeIn} style={styles.listings}>
         <View style={styles.section}>
           <SectionHeader title={t('home.liveRequirements')} onSeeAll={onSearch} />
           <ScrollView
@@ -121,7 +122,7 @@ export function FullHomeView({
             ))}
           </View>
         </View>
-      </>
+      </Animated.View>
     );
   };
 
@@ -170,6 +171,9 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.xxl,
     paddingBottom: spacing.huge,
+  },
+  listings: {
+    gap: spacing.xxl,
   },
   section: {
     gap: spacing.xxs,

@@ -97,7 +97,13 @@ export function DatePickerField({
         style={[styles.field, error ? styles.fieldError : null]}
       >
         <CalendarDays size={18} color={colors.textMuted} />
-        <AppText color={value ? 'textPrimary' : 'textMuted'} style={styles.value}>
+        <AppText
+          color={value ? 'textPrimary' : 'textMuted'}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+          style={styles.value}
+        >
           {displayValue}
         </AppText>
       </Pressable>
