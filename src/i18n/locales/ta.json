@@ -144,7 +144,9 @@
     "search": "தேடல்",
     "postJob": "வேலை பதிவு",
     "sites": "தளங்கள்",
-    "profile": "சுயவிவரம்"
+    "profile": "சுயவிவரம்",
+    "dashboard": "டாஷ்போர்டு",
+    "postNeed": "தேவை பதிவு"
   },
   "home": {
     "searchPlaceholder": "கொத்தனார், JCB, சிமெண்ட் தேடுக…",
@@ -1603,6 +1605,136 @@
       "officerName": "பெயரை உள்ளிடுங்கள்",
       "email": "சரியான அலுவலக மின்னஞ்சலை உள்ளிடுங்கள்",
       "duplicateEmail": "ஒவ்வொரு அலுவலருக்கும் தனி மின்னஞ்சல் வேண்டும்"
+    }
+  },
+  "companyDashboard": {
+    "title": "நிறுவன டாஷ்போர்டு",
+    "loggedInAs": "{{name}} ஆக உள்நுழைவு · {{level}}",
+    "noAccount": "உங்கள் நிறுவனக் கணக்கு கிடைக்கவில்லை",
+    "reviewTitle": "உங்கள் நிறுவனம் சரிபார்க்கப்படுகிறது",
+    "reviewBody": "LACM வழக்கமாக 2 வேலை நாட்களில் நிறுவனத்தைச் சரிபார்க்கும். ஒப்புதல் கிடைத்ததும் உங்கள் டாஷ்போர்டு இங்கே திறக்கும்.",
+    "rejectedTitle": "உங்கள் நிறுவனத்துக்கு ஒப்புதல் கிடைக்கவில்லை",
+    "rejectedBody": "நீங்கள் அனுப்பிய விவரங்களை LACM சரிபார்க்க முடியவில்லை. சரிசெய்ய சுயவிவரத்தில் உள்ள உதவியைத் தொடர்புகொள்ளுங்கள்.",
+    "activeProjects": "நடப்புத் திட்டங்கள்",
+    "openRequirements": "திறந்த தேவைகள்",
+    "registeredVendors": "பதிவுசெய்த விற்பனையாளர்கள்",
+    "billsToApprove": "ஒப்புதலுக்கான பில்கள்",
+    "quickActions": "விரைவுச் செயல்கள்",
+    "actions": {
+      "postRequirement": "தேவையைப் பதிவிடு",
+      "tenders": "டெண்டர்கள்",
+      "directory": "அடைவு",
+      "companyPage": "நிறுவனப் பக்கம்"
+    },
+    "projects": "திட்டங்கள்",
+    "projectDetail_one": "{{capacity}} · {{count}} திறந்த தேவை",
+    "projectDetail_other": "{{capacity}} · {{count}} திறந்த தேவைகள்",
+    "noProjects": "இன்னும் திட்டங்கள் இல்லை. நிறுவனம் அமைக்கப்பட்டதும் LACM அவற்றைச் சேர்க்கும்.",
+    "vendorApplications": "விற்பனையாளர் விண்ணப்பங்கள்",
+    "newCount_one": "{{count}} புதியது",
+    "newCount_other": "{{count}} புதியவை",
+    "noApplications": "எந்த விற்பனையாளர் விண்ணப்பமும் காத்திருக்கவில்லை.",
+    "vendorOffer": "{{offer}} · {{place}}-இல் உள்ளனர்",
+    "fleet": {
+      "dumpers_one": "{{count}} டம்பர்",
+      "dumpers_other": "{{count}} டம்பர்கள்",
+      "hydra_one": "{{count}} ஹைட்ரா கிரேன்",
+      "hydra_other": "{{count}} ஹைட்ரா கிரேன்கள்",
+      "campers_one": "{{count}} கேம்பர்",
+      "campers_other": "{{count}} கேம்பர்கள்",
+      "excavators_one": "{{count}} எக்ஸ்கவேட்டர்",
+      "excavators_other": "{{count}} எக்ஸ்கவேட்டர்கள்"
+    },
+    "decline": "நிராகரி",
+    "shortlist": "பட்டியலிடு",
+    "declineVendor": "{{vendor}}-ஐ நிராகரி",
+    "shortlistVendor": "{{vendor}}-ஐப் பட்டியலிடு",
+    "decisionFailed": "இது சேமிக்கப்படவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்."
+  },
+  "postRequirement": {
+    "title": "தேவையைப் பதிவிடு",
+    "subtitle": "உங்களுக்கு சரியாக என்ன வேண்டும் என விற்பனையாளர்களிடம் சொல்லுங்கள்",
+    "noProjects": "உங்கள் நிறுவனத்துக்கு இன்னும் பதிவிட திட்டங்கள் இல்லை",
+    "whereTitle": "எங்கே",
+    "project": "திட்டம்",
+    "siteLocation": "தள இருப்பிடம்",
+    "siteLocationPlaceholder": "சாலை, நகரம் அல்லது கிராமம்",
+    "howMany": "உங்களுக்கு எத்தனை வேண்டும்?",
+    "howManyOf": "எத்தனை {{line}}",
+    "lines": {
+      "labour": {
+        "title": "தொழிலாளர்கள் மற்றும் உதவியாளர்கள்"
+      },
+      "operators": {
+        "title": "இயந்திர ஆபரேட்டர்கள்"
+      },
+      "dumpers": {
+        "title": "டம்பர்கள்"
+      },
+      "hydra": {
+        "title": "ஹைட்ரா கிரேன்கள்"
+      },
+      "campers": {
+        "title": "கேம்பர்கள்"
+      },
+      "contractors": {
+        "title": "ஒப்பந்ததாரர்கள்"
+      }
+    },
+    "units": {
+      "workers": "பணியாளர்கள்",
+      "vehicles": "வாகனங்கள்",
+      "machines": "இயந்திரங்கள்",
+      "subcontract": "சிவில் துணை ஒப்பந்தம்"
+    },
+    "durationAndBudget": "காலம் மற்றும் பட்ஜெட்",
+    "startDate": "தொடக்கத் தேதி",
+    "duration": "காலம்",
+    "months_one": "{{count}} மாதம்",
+    "months_other": "{{count}} மாதங்கள்",
+    "rateFrom": "நாள் கூலி, குறைந்தது",
+    "rateTo": "அதிகபட்சம்",
+    "paymentTerms": "கட்டண விதிமுறைகள்",
+    "days_one": "{{count}} நாள்",
+    "days_other": "{{count}} நாட்கள்",
+    "alertHint": "தளத்திலிருந்து {{km}} கி.மீ.க்குள் பொருந்தும் விற்பனையாளர்கள், பணியாளர்களுக்கு நேரலை எச்சரிக்கை செல்லும்.",
+    "post": "பதிவிட்டு எச்சரிக்கை அனுப்பு",
+    "postFailed": "உங்கள் தேவை பதிவிடப்படவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+    "postedTitle": "தேவை பதிவிடப்பட்டது",
+    "postedBody": "தளத்திலிருந்து {{km}} கி.மீ.க்குள் பொருந்தும் விற்பனையாளர்கள், பணியாளர்களுக்கு நேரலை எச்சரிக்கை சென்றது.",
+    "people": "ஆட்கள்",
+    "vehicles": "வாகனங்கள்",
+    "starts": "தொடக்கம்",
+    "goToDashboard": "டாஷ்போர்டுக்குச் செல்",
+    "postAnother": "இன்னொன்று பதிவிடு",
+    "counts": {
+      "labour_one": "{{count}} தொழிலாளர்",
+      "labour_other": "{{count}} தொழிலாளர்கள்",
+      "operators_one": "{{count}} ஆபரேட்டர்",
+      "operators_other": "{{count}} ஆபரேட்டர்கள்",
+      "contractors_one": "{{count}} ஒப்பந்ததாரர்",
+      "contractors_other": "{{count}} ஒப்பந்ததாரர்கள்",
+      "dumpers_one": "{{count}} டம்பர்",
+      "dumpers_other": "{{count}} டம்பர்கள்",
+      "hydra_one": "{{count}} ஹைட்ரா",
+      "hydra_other": "{{count}} ஹைட்ரா",
+      "campers_one": "{{count}} கேம்பர்",
+      "campers_other": "{{count}} கேம்பர்கள்"
+    },
+    "detail": {
+      "dayRate": "நாளுக்கு {{min}} முதல் {{max}} வரை",
+      "period_one": "{{date}} முதல் {{count}} மாதம்",
+      "period_other": "{{date}} முதல் {{count}} மாதங்கள்",
+      "payment_one": "{{count}} நாளில் பில் செலுத்தப்படும்",
+      "payment_other": "{{count}} நாட்களில் பில் செலுத்தப்படும்"
+    },
+    "errors": {
+      "project": "ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள்",
+      "siteLocation": "தளம் எங்கே என்று உள்ளிடுங்கள்",
+      "quantities": "குறைந்தது ஒரு பணியாளர், வாகனம் அல்லது ஒப்பந்ததாரரைச் சேருங்கள்",
+      "startsOn": "தொடக்கத் தேதியைத் தேர்ந்தெடுங்கள்",
+      "rate": "நாள் கூலியை ரூபாயில் உள்ளிடுங்கள்",
+      "rateOrder": "அதிகபட்ச கூலி குறைந்தபட்சத்தை விடக் குறைவாக இருக்கக்கூடாது"
     }
   }
 }
