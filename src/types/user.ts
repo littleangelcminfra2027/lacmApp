@@ -16,6 +16,17 @@ export const ROLES_WITH_SIGNUP: readonly UserRole[] = [
   'supplier',
 ];
 
+/** Roles that offer work, machines or material and get requests from customers. */
+export const PROVIDER_ROLES: readonly UserRole[] = [
+  'worker',
+  'machine_owner',
+  'supplier',
+];
+
+export function isProviderRole(role: UserRole | null): boolean {
+  return role !== null && PROVIDER_ROLES.includes(role);
+}
+
 export function roleNeedsSignup(role: UserRole): boolean {
   return ROLES_WITH_SIGNUP.includes(role);
 }

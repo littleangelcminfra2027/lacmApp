@@ -15,12 +15,12 @@ import {
 } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
-import { formatShortDate, parseIsoDate, toIsoDate } from '@/utils/date';
+import { formatShortDate, parseIsoDate, shiftMonth, toIsoDate } from '@/utils/date';
 import { formatRupees } from '@/utils/format';
 
 import { SpendingBreakdown } from '../components/SpendingBreakdown';
 import { useSiteSpending } from '../hooks/useExpenses';
-import { monthSpending, shiftMonth } from '../utils/spending';
+import { monthSpending } from '../utils/spending';
 
 type Props = RootStackScreenProps<'SiteExpenses'>;
 

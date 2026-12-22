@@ -1,5 +1,8 @@
+import { RequestsBanner } from '@/features/provider';
 import type { MainTabScreenProps } from '@/navigation/types';
 import { usePreferencesStore } from '@/store/preferencesStore';
+import { useSessionStore } from '@/store/sessionStore';
+import { isProviderRole } from '@/types/user';
 
 import { FullHomeView } from '../components/FullHomeView';
 import { SimpleHomeView } from '../components/SimpleHomeView';
@@ -10,9 +13,13 @@ type Props = MainTabScreenProps<'Home'>;
 export function HomeScreen({ navigation }: Props) {
   const homeMode = usePreferencesStore(state => state.homeMode);
   const setHomeMode = usePreferencesStore(state => state.setHomeMode);
+  const role = useSessionStore(state => state.role);
 
   const openSearch = () => navigation.navigate('Search');
   const openPostJob = () => navigation.navigate('PostJob');
+  const banner = isProviderRole(role) ? (
+    <RequestsBanner onPress={() => navigation.navigate('Requests')} />
+  ) : null;
 
   if (homeMode === 'simple') {
     return (
@@ -20,6 +27,7 @@ export function HomeScreen({ navigation }: Props) {
         onSearch={openSearch}
         onPostJob={openPostJob}
         onSwitchToFull={() => setHomeMode('full')}
+        banner={banner}
       />
     );
   }
@@ -29,6 +37,7 @@ export function HomeScreen({ navigation }: Props) {
       onSearch={openSearch}
       onPostJob={openPostJob}
       onSwitchToSimple={() => setHomeMode('simple')}
+      banner={banner}
       onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
       onOpenMachine={machineId => navigation.navigate('MachineProfile', { machineId })}
     />

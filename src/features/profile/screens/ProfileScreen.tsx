@@ -2,8 +2,10 @@ import {
   CircleHelp,
   ClipboardList,
   Globe,
+  Inbox,
   LayoutGrid,
   LogOut,
+  Wallet,
 } from 'lucide-react-native';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +18,7 @@ import type { MainTabScreenProps } from '@/navigation/types';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 import { colors, radius, spacing } from '@/theme';
+import { isProviderRole } from '@/types/user';
 import { toDisplayPhone } from '@/utils/phone';
 
 import { SettingsRow } from '../components/SettingsRow';
@@ -77,6 +80,24 @@ export function ProfileScreen({ navigation }: Props) {
             subtitle={t('profile.myJobsHint')}
             onPress={() => navigation.navigate('MyJobs')}
           />
+          {isProviderRole(role) ? (
+            <>
+              <View style={styles.divider} />
+              <SettingsRow
+                icon={Inbox}
+                title={t('provider.inboxTitle')}
+                subtitle={t('provider.bannerHint')}
+                onPress={() => navigation.navigate('Requests')}
+              />
+              <View style={styles.divider} />
+              <SettingsRow
+                icon={Wallet}
+                title={t('provider.earnings')}
+                subtitle={t('provider.earningsHint')}
+                onPress={() => navigation.navigate('Earnings')}
+              />
+            </>
+          ) : null}
         </Card>
 
         <AppText variant="label" color="textSecondary">
