@@ -22,6 +22,8 @@ export type RootStackParamList = {
   RoleSelect: undefined;
   /** The same screen opened from Profile to change role. */
   SwitchRole: undefined;
+  /** Worker profile form, shown once after a user picks the worker role. */
+  WorkerSignup: undefined;
   Main: NavigatorScreenParams<MainTabParamList>;
   LanguageSheet: undefined;
   WorkerProfile: { workerId: string };

@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 
+import { hasWorkerProfile } from '@/features/workers';
 import { useSessionStore } from '@/store/sessionStore';
 import type { AuthUser, UserRole } from '@/types/user';
 
@@ -18,17 +19,22 @@ export function useSendOtp() {
 export function useVerifyOtp() {
   const setUser = useSessionStore(state => state.setUser);
   const setRole = useSessionStore(state => state.setRole);
+  const setWorkerProfileComplete = useSessionStore(
+    state => state.setWorkerProfileComplete,
+  );
 
   return useMutation({
     mutationFn: async ({ phone, code }: { phone: string; code: string }) => {
       const user = await verifyOtp(phone, code);
       const role = await fetchSavedRole(user.id);
-      return { user, role };
+      const workerProfileSaved = role === 'worker' && (await hasWorkerProfile(user.id));
+      return { user, role, workerProfileSaved };
     },
-    onSuccess: ({ user, role }) => {
+    onSuccess: ({ user, role, workerProfileSaved }) => {
       if (role) {
         setRole(role);
       }
+      setWorkerProfileComplete(workerProfileSaved);
       setUser(user);
     },
   });

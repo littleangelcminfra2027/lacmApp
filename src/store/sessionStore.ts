@@ -7,8 +7,11 @@ import type { AuthUser, UserRole } from '@/types/user';
 interface SessionState {
   user: AuthUser | null;
   role: UserRole | null;
+  /** True once a worker has saved their profile (design screen 8). */
+  workerProfileComplete: boolean;
   setUser: (user: AuthUser) => void;
   setRole: (role: UserRole) => void;
+  setWorkerProfileComplete: (complete: boolean) => void;
   clearSession: () => void;
 }
 
@@ -21,9 +24,11 @@ export const useSessionStore = create<SessionState>()(
     set => ({
       user: null,
       role: null,
+      workerProfileComplete: false,
       setUser: user => set({ user }),
       setRole: role => set({ role }),
-      clearSession: () => set({ user: null, role: null }),
+      setWorkerProfileComplete: workerProfileComplete => set({ workerProfileComplete }),
+      clearSession: () => set({ user: null, role: null, workerProfileComplete: false }),
     }),
     {
       name: 'lacm.session',

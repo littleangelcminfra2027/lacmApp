@@ -18,7 +18,9 @@
     "live": "Live",
     "demoBanner": "Demo mode: sample data, OTP is {{code}}",
     "call": "Call",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "decrease": "Less",
+    "increase": "More"
   },
   "splash": {
     "tagline": "One App – All Construction Solutions",
@@ -230,5 +232,72 @@
     "busy": "Busy",
     "off": "Off",
     "notFound": "We couldn't load this profile."
+  },
+  "workerSignup": {
+    "title": "Create worker profile",
+    "subtitle": "Basic details",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Your name as on your ID",
+    "mobileLabel": "Mobile number",
+    "otpVerified": "OTP verified",
+    "skillsTitle": "Your skills",
+    "skillsCount": "{{count}}/{{max}} selected",
+    "skillsLimit": "You can pick up to {{max}} skills",
+    "groups": {
+      "labour": "Labour",
+      "machines": "Machines",
+      "contractors": "Contractors",
+      "professionals": "Professionals"
+    },
+    "experienceTitle": "Experience and rate",
+    "experienceLabel": "Experience",
+    "rateLabel": "Daily rate",
+    "ratePlaceholder": "e.g. 900",
+    "radiusTitle": "Working radius",
+    "radiusLabel": "I can travel up to",
+    "locationTitle": "Location",
+    "addressLabel": "Address",
+    "addressPlaceholder": "House, street, area",
+    "cityLabel": "City",
+    "pincodeLabel": "Pincode",
+    "districtLabel": "District",
+    "stateLabel": "State",
+    "save": "Save profile",
+    "privacy": "Your number is shown only after you accept a job.",
+    "saveFailed": "We couldn't save your profile. Try again.",
+    "errors": {
+      "name": "Enter your name (2 to 60 letters)",
+      "skills": "Pick 1 to 5 skills",
+      "rate": "Enter a daily rate between ₹100 and ₹20,000",
+      "address": "Enter your address",
+      "required": "This field is needed",
+      "pincode": "Enter a 6-digit pincode"
+    }
+  },
+  "skills": {
+    "mason": "Mason",
+    "helper": "Helper",
+    "carpenter": "Carpenter",
+    "shutteringCarpenter": "Shuttering Carpenter",
+    "barBender": "Bar Bender",
+    "plumber": "Plumber",
+    "electrician": "Electrician",
+    "painter": "Painter",
+    "tileMason": "Tile Mason",
+    "welder": "Welder",
+    "jcb": "JCB",
+    "crane": "Crane",
+    "transitMixer": "Transit Mixer",
+    "tractorTrolley": "Tractor-Trolley",
+    "waterTanker": "Water Tanker",
+    "civil": "Civil",
+    "houseBuilding": "House Building",
+    "road": "Road",
+    "interior": "Interior",
+    "waterproofing": "Waterproofing",
+    "architect": "Architect",
+    "siteEngineer": "Site Engineer",
+    "supervisor": "Supervisor",
+    "surveyor": "Surveyor"
   }
 }
