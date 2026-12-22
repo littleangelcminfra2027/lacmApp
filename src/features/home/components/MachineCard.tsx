@@ -15,14 +15,24 @@ const RATE_UNIT_KEYS: Record<RateUnit, ParseKeys> = {
   trip: 'common.perTrip',
 };
 
-export function MachineCard({ machine }: { machine: MachineSummary }) {
+export function MachineCard({
+  machine,
+  onPress,
+}: {
+  machine: MachineSummary;
+  onPress?: (machine: MachineSummary) => void;
+}) {
   const { t } = useTranslation();
   const availability = machine.availableToday
     ? t('home.availableToday')
     : t('home.availableTomorrow');
 
   return (
-    <Card style={styles.card} accessibilityLabel={machine.title}>
+    <Card
+      style={styles.card}
+      accessibilityLabel={machine.title}
+      onPress={onPress ? () => onPress(machine) : undefined}
+    >
       <View style={styles.thumb}>
         <Truck size={24} color={colors.accentDark} />
       </View>

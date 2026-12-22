@@ -10,6 +10,7 @@ import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
 import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
+import { resetDemoBookings } from '@/features/rentals/api/rentalsApi';
 import { resetDemoReports } from '@/features/reports/api/reportsApi';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -66,6 +67,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoMaterials();
     resetDemoExpenses();
     resetDemoReports();
+    resetDemoBookings();
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -277,5 +279,28 @@ describe('App sign-up flow (demo mode)', () => {
     await fireEvent.press(await screen.findByText('Materials'));
     // 46 bags of cement less the 14 used today.
     expect(await screen.findByText('32', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 20000);
+
+  it('books a machine for a site', async () => {
+    await signInAs('98290 41243', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Machines'));
+    expect(await screen.findByText('Confirmed', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Requested')).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Book a machine'));
+    await fireEvent.press(
+      await screen.findByText('JCB 3DX Super backhoe loader', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(await screen.findByText('Book now', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Total estimate', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Request booking'));
+
+    expect(
+      await screen.findByText('Booking request sent', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
   }, 20000);
 });

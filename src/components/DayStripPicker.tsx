@@ -2,22 +2,32 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppText } from '@/components';
 import { colors, radius, spacing } from '@/theme';
 import { formatShortDate, parseIsoDate, upcomingIsoDates } from '@/utils/date';
 
-import { START_DATE_WINDOW_DAYS } from '../constants/trades';
+import { AppText } from './AppText';
 
-export interface StartDatePickerProps {
+export interface DayStripPickerProps {
   /** ISO date, e.g. "2026-12-22". */
   value: string;
   onChange: (isoDate: string) => void;
+  /** How many days from today to offer. */
+  dayCount: number;
+  /** Shown on today's tile in place of its weekday, e.g. "Today". */
+  todayLabel: string;
+  accessibilityLabel: string;
 }
 
-/** Scrolling row of the next three weeks; tap a day to pick it. */
-export function StartDatePicker({ value, onChange }: StartDatePickerProps) {
-  const { t, i18n } = useTranslation();
-  const days = useMemo(() => upcomingIsoDates(START_DATE_WINDOW_DAYS), []);
+/** Scrolling row of the coming days; tap a day to pick it. */
+export function DayStripPicker({
+  value,
+  onChange,
+  dayCount,
+  todayLabel,
+  accessibilityLabel,
+}: DayStripPickerProps) {
+  const { i18n } = useTranslation();
+  const days = useMemo(() => upcomingIsoDates(dayCount), [dayCount]);
 
   return (
     <ScrollView
@@ -25,14 +35,14 @@ export function StartDatePicker({ value, onChange }: StartDatePickerProps) {
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.row}
       accessibilityRole="radiogroup"
-      accessibilityLabel={t('jobs.startDateLabel')}
+      accessibilityLabel={accessibilityLabel}
     >
       {days.map((day, index) => {
         const selected = day === value;
         const date = parseIsoDate(day);
         const topLine =
           index === 0
-            ? t('jobs.today')
+            ? todayLabel
             : date.toLocaleDateString(i18n.language, { weekday: 'short' });
         return (
           <Pressable
