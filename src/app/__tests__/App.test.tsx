@@ -17,6 +17,7 @@ import {
   demoCompanyRequests,
   resetDemoCompanyRequests,
 } from '@/features/network/api/requestsApi';
+import { useAlertSettingsStore } from '@/features/network/store/alertSettingsStore';
 import { resetDemoNotifications } from '@/features/notifications/api/notificationsApi';
 import { resetDemoProvider } from '@/features/provider/api/providerApi';
 import { useAvailabilityStore } from '@/features/provider/store/availabilityStore';
@@ -101,6 +102,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoReviews();
     resetDemoChats();
     resetDemoCompanyRequests();
+    useAlertSettingsStore.setState({ byUser: {} });
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -597,6 +599,63 @@ describe('App sign-up flow (demo mode)', () => {
       }),
     ]);
   }, 30000);
+
+  it('lists live requirements and narrows them with alert settings', async () => {
+    await signInAs('98290 41252', 'Customer');
+    await expectHome();
+
+    // The second "See all" on Home is the one next to Live requirements.
+    const seeAll = await screen.findAllByText('See all', {}, SCREEN_TIMEOUT);
+    const liveSeeAll = seeAll[1];
+    if (!liveSeeAll) {
+      throw new Error('Expected See all next to Live requirements');
+    }
+    await fireEvent.press(liveSeeAll);
+    expect(
+      await screen.findByText('Dumpers, 10 wheel · 10 needed', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Alert settings'));
+    await fireEvent(await screen.findByLabelText('Vehicles'), 'valueChange', false);
+    await fireEvent.press(screen.getByText('Save settings'));
+
+    expect(
+      await screen.findByText('Hydra crane, 14 tonne · 6 needed', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.queryByText('Dumpers, 10 wheel · 10 needed')).toBeNull();
+  }, 25000);
+
+  it('filters tenders and finds an officer in the directory', async () => {
+    await signInAs('98290 41253', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('Tender & BOQ', {}, SCREEN_TIMEOUT));
+    expect(
+      await screen.findByText('Civil works, 80 MW solar block', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByText('Work orders'));
+    expect(
+      await screen.findByText('Wind tower foundations, 25 nos', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.queryByText('Civil works, 80 MW solar block')).toBeNull();
+
+    await fireEvent.press(screen.getByLabelText('Back'));
+    await fireEvent.press(
+      await screen.findByText('Company Directory', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(
+      await screen.findByLabelText('Project Manager', {}, SCREEN_TIMEOUT),
+    );
+    expect(await screen.findByText('Project Manager · 3')).toBeTruthy();
+
+    const [meetVikram] = screen.getAllByText('Request meeting');
+    if (!meetVikram) {
+      throw new Error('Expected a Request meeting button');
+    }
+    await fireEvent.press(meetVikram);
+    expect(await screen.findByText('How to meet', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Vikram Singh Shekhawat')).toBeTruthy();
+  }, 25000);
 
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');

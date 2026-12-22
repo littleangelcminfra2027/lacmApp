@@ -48,7 +48,12 @@ export function RequestMeetingScreen({ navigation, route }: Props) {
   const company = useCompany(companyId);
   const project = useProject(projectId);
 
-  const contacts = projectId ? project.data?.contacts : company.data?.company.contacts;
+  const contacts = projectId
+    ? project.data?.contacts
+    : company.data && [
+        ...company.data.company.contacts,
+        ...company.data.company.officers,
+      ];
   const contact = contacts?.find(item => item.id === contactId);
   const loading = company.isPending || (projectId !== undefined && project.isPending);
 
@@ -107,9 +112,9 @@ function MeetingForm({
     return (
       <DoneView
         title={t('network.meeting.sentTitle')}
-        body={t('network.meeting.sentBody', { name: contact.title })}
+        body={t('network.meeting.sentBody', { name: contact.name ?? contact.title })}
         details={[
-          { label: t('network.meeting.sentWith'), value: contact.title },
+          { label: t('network.meeting.sentWith'), value: contact.name ?? contact.title },
           {
             label: t('network.meeting.sentAbout'),
             value: t(`network.meeting.topics.${sent.topic}`),
@@ -156,11 +161,13 @@ function MeetingForm({
       contentStyle={styles.content}
     >
       <Card style={styles.contact}>
-        <Avatar name={contact.title} />
+        <Avatar name={contact.name ?? contact.title} />
         <View style={styles.flex}>
-          <AppText variant="bodyStrong">{contact.title}</AppText>
+          <AppText variant="bodyStrong">{contact.name ?? contact.title}</AppText>
           <AppText variant="caption" color="textSecondary">
-            {`${contact.purpose} · ${companyName}`}
+            {contact.name
+              ? `${contact.title} · ${companyName}`
+              : `${contact.purpose} · ${companyName}`}
           </AppText>
           <View style={styles.badge}>
             <Badge

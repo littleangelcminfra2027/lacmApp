@@ -1,18 +1,23 @@
 import { supabase } from '@/services/supabase/client';
 import { delay } from '@/utils/delay';
 
+import type { TenderType } from '../constants/network';
 import { summarizeCompanies } from '../utils/summaries';
 
-import { SAMPLE_COMPANIES, SAMPLE_PROJECTS } from './sampleNetwork';
+import { SAMPLE_COMPANIES, SAMPLE_PROJECTS, SAMPLE_TENDERS } from './sampleNetwork';
 import type {
+  AlertSettings,
   Company,
   CompanyFilters,
   CompanySummary,
+  LiveRequirement,
   OfficeContact,
+  Officer,
   Project,
   ProjectDocument,
   ProjectFilters,
   ProjectNeed,
+  Tender,
 } from './types';
 
 /**
@@ -33,6 +38,7 @@ interface CompanyRow {
   verified: boolean;
   vendor_count: number;
   contacts: OfficeContact[];
+  officers: Officer[];
 }
 
 interface NeedRow {
@@ -42,6 +48,7 @@ interface NeedRow {
   detail: string;
   quantity: number;
   rate_unit: ProjectNeed['rateUnit'];
+  created_at: string;
 }
 
 interface ProjectRow {
@@ -64,9 +71,9 @@ interface ProjectRow {
 }
 
 const COMPANY_COLUMNS =
-  'id, name, sector, head_office, state, states_count, verified, vendor_count, contacts';
+  'id, name, sector, head_office, state, states_count, verified, vendor_count, contacts, officers';
 const PROJECT_COLUMNS =
-  'id, company_id, name, sector, capacity, city, state, value_crore, stage, starts_on, ends_on, progress, documents, contacts, companies(name), project_needs(id, kind, title, detail, quantity, rate_unit)';
+  'id, company_id, name, sector, capacity, city, state, value_crore, stage, starts_on, ends_on, progress, documents, contacts, companies(name), project_needs(id, kind, title, detail, quantity, rate_unit, created_at)';
 
 function companyFromRow(row: CompanyRow): Company {
   return {
@@ -79,6 +86,7 @@ function companyFromRow(row: CompanyRow): Company {
     verified: row.verified,
     vendorCount: row.vendor_count,
     contacts: row.contacts,
+    officers: row.officers,
   };
 }
 
@@ -97,6 +105,8 @@ function projectFromRow(row: ProjectRow): Project {
     startsOn: row.starts_on,
     endsOn: row.ends_on,
     progress: row.progress,
+    // Distances need the user's location, which the app doesn't use yet.
+    distanceKm: null,
     needs: row.project_needs.map(need => ({
       id: need.id,
       kind: need.kind,
@@ -104,6 +114,7 @@ function projectFromRow(row: ProjectRow): Project {
       detail: need.detail,
       quantity: need.quantity,
       rateUnit: need.rate_unit,
+      postedAt: need.created_at,
     })),
     documents: row.documents,
     contacts: row.contacts,
@@ -224,4 +235,95 @@ export async function fetchProject(projectId: string): Promise<Project | null> {
     throw new Error(error.message);
   }
   return data ? projectFromRow(data) : null;
+}
+
+/**
+ * Open needs that match the user's alert settings, newest first (design 43).
+ * A project with no known distance is kept, so nothing is hidden by mistake.
+ */
+export async function fetchLiveRequirements(
+  settings: Pick<AlertSettings, 'kinds' | 'distanceKm'>,
+): Promise<LiveRequirement[]> {
+  const projects = await fetchProjects({ state: null, sector: null });
+  return projects
+    .filter(
+      project =>
+        settings.distanceKm === null ||
+        project.distanceKm === null ||
+        project.distanceKm <= settings.distanceKm,
+    )
+    .flatMap(project =>
+      project.needs
+        .filter(need => settings.kinds.includes(need.kind))
+        .map(need => ({ need, project })),
+    )
+    .sort((a, b) => b.need.postedAt.localeCompare(a.need.postedAt));
+}
+
+interface TenderRow {
+  id: string;
+  project_id: string;
+  type: TenderType;
+  title: string;
+  value_crore: number;
+  last_date: string;
+  boq_url: string | null;
+  projects: { city: string; companies: { name: string } | null } | null;
+}
+
+/** Open tenders, work orders and subcontracts, closing soonest first (design 41). */
+export async function fetchTenders(type: TenderType | null): Promise<Tender[]> {
+  if (!supabase) {
+    await delay(DEMO_DELAY_MS);
+    return SAMPLE_TENDERS.filter(tender => !type || tender.type === type).sort((a, b) =>
+      a.lastDate.localeCompare(b.lastDate),
+    );
+  }
+  let query = supabase
+    .from('tenders')
+    .select(
+      'id, project_id, type, title, value_crore, last_date, boq_url, projects(city, companies(name))',
+    )
+    .gte('last_date', new Date().toISOString().slice(0, 10))
+    .order('last_date');
+  if (type) {
+    query = query.eq('type', type);
+  }
+  const { data, error } = await query.returns<TenderRow[]>();
+  if (error) {
+    throw new Error(error.message);
+  }
+  return data.map(row => ({
+    id: row.id,
+    projectId: row.project_id,
+    companyName: row.projects?.companies?.name ?? '',
+    type: row.type,
+    title: row.title,
+    city: row.projects?.city ?? '',
+    valueCrore: row.value_crore,
+    lastDate: row.last_date,
+    boqUrl: row.boq_url ?? undefined,
+  }));
+}
+
+/** An officer listed in the directory, with the company they work for. */
+export interface DirectoryEntry {
+  officer: Officer;
+  companyId: string;
+  companyName: string;
+}
+
+/** Every company officer who chose to be listed (design 42). */
+export async function fetchDirectory(): Promise<DirectoryEntry[]> {
+  if (!supabase) {
+    await delay(DEMO_DELAY_MS);
+  }
+  const companies = await loadCompanies({ sector: null });
+  return companies.flatMap(company =>
+    company.officers.map(officer => ({
+      officer,
+      companyId: company.id,
+      companyName: company.name,
+    })),
+  );
 }
