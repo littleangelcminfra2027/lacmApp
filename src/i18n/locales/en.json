@@ -530,7 +530,8 @@
     "onBudget": "On budget · {{spent}}% spent at {{done}}% work done",
     "overBudget": "Over budget · {{spent}}% spent at {{done}}% work done",
     "stagesTitle": "Stages",
-    "notFound": "We couldn't find this site."
+    "notFound": "We couldn't find this site.",
+    "seeExpenses": "See all expenses"
   },
   "labour": {
     "today": "Today, {{date}}",
@@ -600,6 +601,100 @@
       "rate": "Enter a daily rate between ₹100 and ₹20,000",
       "worker": "Pick who you paid",
       "advance": "Enter an amount between ₹50 and ₹1,00,000",
+      "date": "Pick a date up to today"
+    }
+  },
+  "materials": {
+    "types": {
+      "cement": "Cement",
+      "steel": "Steel / TMT",
+      "sand": "Sand",
+      "aggregate": "Aggregate",
+      "bricks": "Bricks",
+      "tiles": "Tiles"
+    },
+    "units": {
+      "bags": "bags",
+      "tonne": "tonne",
+      "brass": "brass",
+      "pieces": "pieces",
+      "boxes": "boxes",
+      "kg": "kg"
+    },
+    "stockLeft": "Stock left",
+    "leftOnSite": "left on site",
+    "lowStock": "Low stock, reorder",
+    "received": "Received",
+    "receiptTitle": "{{material}} · {{quantity}} {{unit}}",
+    "emptyTitle": "No material logged yet",
+    "emptyBody": "Log each delivery to see what you've spent and what's left on site.",
+    "addReceived": "Add material received",
+    "addReceivedTitle": "Material received",
+    "materialTitle": "Material",
+    "deliveryTitle": "Delivery",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "supplier": "Supplier",
+    "ratePer": "Rate per {{unit}}",
+    "total": "Total {{amount}}",
+    "receivedBy": "Received by",
+    "receivedByPlaceholder": "Optional, e.g. Mukesh, site supervisor",
+    "date": "Date",
+    "save": "Save entry",
+    "saveFailed": "We couldn't save this entry. Try again.",
+    "errors": {
+      "quantity": "Enter the quantity, e.g. 120 or 1.5",
+      "supplier": "Enter the supplier's name",
+      "rate": "Enter the rate in whole rupees",
+      "date": "Pick a date up to today"
+    },
+    "unitOne": {
+      "bags": "bag",
+      "tonne": "tonne",
+      "brass": "brass",
+      "pieces": "piece",
+      "boxes": "box",
+      "kg": "kg"
+    }
+  },
+  "expenses": {
+    "title": "Site expenses",
+    "groups": {
+      "material": "Materials",
+      "labour": "Labour",
+      "machine": "Machines",
+      "other": "Other"
+    },
+    "types": {
+      "labour": "Labour",
+      "material": "Material",
+      "machine": "Machine",
+      "transport": "Transport",
+      "food": "Food",
+      "other": "Other"
+    },
+    "recent": "Expenses this month",
+    "emptyMonth": "Nothing spent this month yet.",
+    "itemMeta": "{{date}} · {{type}}",
+    "materialLine": "{{material}} from {{supplier}}",
+    "add": "Add expense",
+    "share": "Share",
+    "shareTitle": "{{site}} spending, {{month}}",
+    "shareLine": "{{group}}: {{amount}}",
+    "shareTotal": "Total: {{amount}}",
+    "typeTitle": "Type",
+    "materialHint": "Material deliveries from the material log are counted already.",
+    "detailsTitle": "Details",
+    "amount": "Amount",
+    "paidTo": "Paid to",
+    "paidToPlaceholder": "e.g. Shyam tractor, sand trip",
+    "date": "Date",
+    "paidBy": "Paid by",
+    "save": "Save expense",
+    "saveFailed": "We couldn't save this expense. Try again.",
+    "errors": {
+      "amount": "Enter an amount in whole rupees",
+      "paidTo": "Enter who you paid or what it was for",
       "date": "Pick a date up to today"
     }
   }

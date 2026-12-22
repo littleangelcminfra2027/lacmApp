@@ -530,7 +530,8 @@
     "onBudget": "બજેટમાં · {{done}}% કામ પર {{spent}}% ખર્ચ",
     "overBudget": "બજેટથી વધુ · {{done}}% કામ પર {{spent}}% ખર્ચ",
     "stagesTitle": "કામના તબક્કા",
-    "notFound": "આ સાઇટ મળી નહીં."
+    "notFound": "આ સાઇટ મળી નહીં.",
+    "seeExpenses": "બધા ખર્ચ જુઓ"
   },
   "labour": {
     "today": "આજે, {{date}}",
@@ -600,6 +601,100 @@
       "rate": "₹100 થી ₹20,000 વચ્ચે રોજનો દર લખો",
       "worker": "કોને પૈસા આપ્યા તે પસંદ કરો",
       "advance": "₹50 થી ₹1,00,000 વચ્ચે રકમ લખો",
+      "date": "આજ સુધીની કોઈ તારીખ પસંદ કરો"
+    }
+  },
+  "materials": {
+    "types": {
+      "cement": "સિમેન્ટ",
+      "steel": "સળિયા / TMT",
+      "sand": "રેતી",
+      "aggregate": "કપચી",
+      "bricks": "ઈંટ",
+      "tiles": "ટાઇલ્સ"
+    },
+    "units": {
+      "bags": "થેલી",
+      "tonne": "ટન",
+      "brass": "બ્રાસ",
+      "pieces": "નંગ",
+      "boxes": "બોક્સ",
+      "kg": "કિલો"
+    },
+    "unitOne": {
+      "bags": "થેલી",
+      "tonne": "ટન",
+      "brass": "બ્રાસ",
+      "pieces": "નંગ",
+      "boxes": "બોક્સ",
+      "kg": "કિલો"
+    },
+    "stockLeft": "બાકી માલ",
+    "leftOnSite": "સાઇટ પર બાકી",
+    "lowStock": "માલ ઓછો છે, ફરી મંગાવો",
+    "received": "આવેલો માલ",
+    "receiptTitle": "{{material}} · {{quantity}} {{unit}}",
+    "emptyTitle": "હજી કોઈ માલ નોંધાયો નથી",
+    "emptyBody": "દરેક ડિલિવરી નોંધો, જેથી ખર્ચ અને સાઇટ પર કેટલું બાકી છે તે ખબર પડે.",
+    "addReceived": "આવેલો માલ ઉમેરો",
+    "addReceivedTitle": "આવેલો માલ",
+    "materialTitle": "સામાન",
+    "deliveryTitle": "ડિલિવરી",
+    "quantity": "જથ્થો",
+    "unit": "એકમ",
+    "supplier": "સપ્લાયર",
+    "ratePer": "એક {{unit}}નો દર",
+    "total": "કુલ {{amount}}",
+    "receivedBy": "કોણે લીધો",
+    "receivedByPlaceholder": "વૈકલ્પિક, દા.ત. મુકેશ, સાઇટ સુપરવાઇઝર",
+    "date": "તારીખ",
+    "save": "એન્ટ્રી સેવ કરો",
+    "saveFailed": "આ એન્ટ્રી સેવ ન થઈ શકી. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "quantity": "જથ્થો લખો, દા.ત. 120 અથવા 1.5",
+      "supplier": "સપ્લાયરનું નામ લખો",
+      "rate": "દર પૂરા રૂપિયામાં લખો",
+      "date": "આજ સુધીની કોઈ તારીખ પસંદ કરો"
+    }
+  },
+  "expenses": {
+    "title": "સાઇટનો ખર્ચ",
+    "groups": {
+      "material": "સામાન",
+      "labour": "મજૂરી",
+      "machine": "મશીન",
+      "other": "અન્ય"
+    },
+    "types": {
+      "labour": "મજૂરી",
+      "material": "સામાન",
+      "machine": "મશીન",
+      "transport": "વાહતુક",
+      "food": "ખાવાનું",
+      "other": "અન્ય"
+    },
+    "recent": "આ મહિનાના ખર્ચ",
+    "emptyMonth": "આ મહિને હજી કોઈ ખર્ચ નથી.",
+    "itemMeta": "{{date}} · {{type}}",
+    "materialLine": "{{supplier}} પાસેથી {{material}}",
+    "add": "ખર્ચ ઉમેરો",
+    "share": "શેર કરો",
+    "shareTitle": "{{site}} ખર્ચ, {{month}}",
+    "shareLine": "{{group}}: {{amount}}",
+    "shareTotal": "કુલ: {{amount}}",
+    "typeTitle": "પ્રકાર",
+    "materialHint": "માલ રજિસ્ટરની ડિલિવરી પહેલેથી ગણાય છે.",
+    "detailsTitle": "વિગતો",
+    "amount": "રકમ",
+    "paidTo": "કોને આપ્યા",
+    "paidToPlaceholder": "દા.ત. શ્યામ ટ્રેક્ટર, રેતીનો ફેરો",
+    "date": "તારીખ",
+    "paidBy": "કેવી રીતે આપ્યા",
+    "save": "ખર્ચ સેવ કરો",
+    "saveFailed": "આ ખર્ચ સેવ ન થઈ શક્યો. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "amount": "રકમ પૂરા રૂપિયામાં લખો",
+      "paidTo": "કોને આપ્યા અથવા શેના માટે તે લખો",
       "date": "આજ સુધીની કોઈ તારીખ પસંદ કરો"
     }
   }

@@ -1,4 +1,4 @@
-import { Construction } from 'lucide-react-native';
+import { Construction, ReceiptIndianRupee } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import {
   AppHeader,
   AppText,
+  Button,
   Card,
   EmptyState,
   LoadingView,
@@ -15,6 +16,7 @@ import {
   type TopTab,
 } from '@/components';
 import { SiteLabourTab } from '@/features/labour';
+import { SiteMaterialsTab } from '@/features/materials';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 import { parseIsoDate } from '@/utils/date';
@@ -41,7 +43,13 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-function SiteOverview({ site }: { site: Site }) {
+function SiteOverview({
+  site,
+  onOpenExpenses,
+}: {
+  site: Site;
+  onOpenExpenses: () => void;
+}) {
   const { t, i18n } = useTranslation();
   const { health, spentPercent } = budgetHealth(site);
   const formatDate = (isoDate: string | null) =>
@@ -96,6 +104,13 @@ function SiteOverview({ site }: { site: Site }) {
             done: site.progressPercent,
           })}
         </AppText>
+        <Button
+          title={t('sites.seeExpenses')}
+          onPress={onOpenExpenses}
+          variant="secondary"
+          size="md"
+          icon={ReceiptIndianRupee}
+        />
       </Card>
 
       <AppText variant="subheading" accessibilityRole="header">
@@ -144,7 +159,22 @@ export function SiteOverviewScreen({ navigation, route }: Props) {
       ) : !site ? (
         <EmptyState icon={Construction} title={t('sites.notFound')} />
       ) : tab === 'overview' ? (
-        <SiteOverview site={site} />
+        <SiteOverview
+          site={site}
+          onOpenExpenses={() =>
+            navigation.navigate('SiteExpenses', { siteId: site.id, siteName: site.name })
+          }
+        />
+      ) : tab === 'materials' ? (
+        <SiteMaterialsTab
+          siteId={site.id}
+          onAddReceipt={() =>
+            navigation.navigate('MaterialReceived', {
+              siteId: site.id,
+              siteName: site.name,
+            })
+          }
+        />
       ) : tab === 'labour' ? (
         <SiteLabourTab
           siteId={site.id}

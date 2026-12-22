@@ -54,6 +54,8 @@ src/
     profile/      Profile and settings
     sites/        My sites, Add a site, Site overview
     labour/       Site attendance, wage tracker, advances
+    materials/    Material log, stock left, material received
+    expenses/     Site expenses by month, add expense
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language
