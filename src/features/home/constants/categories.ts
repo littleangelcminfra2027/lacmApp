@@ -8,7 +8,6 @@ import {
   IndianRupee,
   Map as MapIcon,
   Package,
-  ShieldCheck,
   Sun,
   Truck,
   Users,
@@ -22,7 +21,7 @@ export interface HomeCategory {
   tone: 'primary' | 'accent';
 }
 
-/** The 12 department tiles on the customer home screen, in design order. */
+/** The department tiles on the customer home screen, in design order. */
 export const HOME_CATEGORIES: readonly HomeCategory[] = [
   {
     key: 'companies',
@@ -75,5 +74,4 @@ export const HOME_CATEGORIES: readonly HomeCategory[] = [
     icon: MapIcon,
     tone: 'accent',
   },
-  { key: 'admin', labelKey: 'home.categories.admin', icon: ShieldCheck, tone: 'primary' },
 ];
