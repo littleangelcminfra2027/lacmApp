@@ -25,6 +25,7 @@ export interface FullHomeViewProps {
   onPostJob: () => void;
   onSwitchToSimple: () => void;
   onOpenWorker: (workerId: string) => void;
+  onOpenMachine: (machineId: string) => void;
 }
 
 /** Customer home with every department and nearby listings (design screen 12). */
@@ -33,6 +34,7 @@ export function FullHomeView({
   onPostJob,
   onSwitchToSimple,
   onOpenWorker,
+  onOpenMachine,
 }: FullHomeViewProps) {
   const { t } = useTranslation();
   const { data, isPending, isError, isRefetching, refetch } = useHomeFeed();
@@ -94,7 +96,11 @@ export function FullHomeView({
           <SectionHeader title={t('home.machinesNearYou')} onSeeAll={onSearch} />
           <View style={styles.stack}>
             {data.machines.map(machine => (
-              <MachineCard key={machine.id} machine={machine} />
+              <MachineCard
+                key={machine.id}
+                machine={machine}
+                onPress={item => onOpenMachine(item.id)}
+              />
             ))}
           </View>
         </View>

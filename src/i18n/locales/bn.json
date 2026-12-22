@@ -535,7 +535,8 @@
     "quickActions": "দ্রুত কাজ",
     "markAttendance": "হাজিরা দিন",
     "addMaterial": "মাল যোগ করুন",
-    "dailyReport": "দৈনিক রিপোর্ট"
+    "dailyReport": "দৈনিক রিপোর্ট",
+    "bookMachine": "মেশিন বুক করুন"
   },
   "labour": {
     "today": "আজ, {{date}}",
@@ -731,5 +732,93 @@
       "workDone": "আজ কী কাজ হয়েছে লিখুন",
       "quantity": "কতটা ব্যবহার হয়েছে লিখুন"
     }
+  },
+  "rentals": {
+    "per": {
+      "hour": "প্রতি ঘণ্টা",
+      "day": "প্রতি দিন",
+      "trip": "প্রতি ট্রিপ"
+    },
+    "unit": {
+      "hour": "ঘণ্টা",
+      "day": "দিন",
+      "trip": "ট্রিপ"
+    },
+    "quantity": {
+      "hour": "কত ঘণ্টা লাগবে",
+      "day": "কত দিন লাগবে",
+      "trip": "কত ট্রিপ লাগবে"
+    },
+    "notOffered": "দেওয়া হয় না",
+    "ownerAndArea": "{{owner}} · {{area}}",
+    "listTitle": "আপনার কাছাকাছি মেশিন",
+    "noMachines": "এখন কাছাকাছি কোনো মেশিন নেই।",
+    "notFound": "এই মেশিনটি লোড করা যায়নি।",
+    "modelYear": "{{model}} · {{year}}",
+    "availableTomorrow": "কাল পাওয়া যাবে",
+    "location": "{{area}} · {{distance}} · {{radius}} কিমি পর্যন্ত যায়",
+    "rates": "রেট",
+    "details": "মেশিনের বিবরণ",
+    "model": "মডেল",
+    "year": "বছর",
+    "numberPlate": "নম্বর",
+    "specs": {
+      "bucket": "বাকেট",
+      "diggingDepth": "খননের গভীরতা",
+      "capacity": "ক্ষমতা",
+      "fuel": "জ্বালানি"
+    },
+    "ownerAndOperator": "মালিক ও অপারেটর",
+    "ownerMeta": "মালিক · {{year}} থেকে LACM-এ · {{count}}টি বুকিং",
+    "operatorMeta": "অপারেটর · এই মেশিনে {{years}} বছর · রেটে অন্তর্ভুক্ত",
+    "bookNow": "এখনই বুক করুন",
+    "bookTitle": "মেশিন বুক করুন",
+    "fromYourSite": "{{area}} · {{distance}} দূরে",
+    "chooseRate": "রেট বেছে নিন",
+    "operatorIncluded": "অপারেটর অন্তর্ভুক্ত",
+    "operatorLine": "{{name}} · এই মেশিনে {{years}} বছর",
+    "pickDate": "তারিখ ও সময় বেছে নিন",
+    "startTime": "শুরুর সময়",
+    "siteLocation": "সাইটের জায়গা",
+    "siteLabel": "মেশিন কোথায় আনতে হবে",
+    "estimateTitle": "আনুমানিক দাম",
+    "estimateHire": "{{quantity}} {{unit}} × {{rate}}",
+    "operator": "অপারেটর",
+    "included": "অন্তর্ভুক্ত",
+    "transport": "সাইট পর্যন্ত পরিবহন",
+    "free": "বিনামূল্যে",
+    "totalEstimate": "মোট অনুমান",
+    "payAfter": "কাজের পরে মালিককে টাকা দিন। চূড়ান্ত বিল ব্যবহৃত ঘণ্টা, দিন বা ট্রিপ অনুযায়ী হবে।",
+    "requestBooking": "বুকিংয়ের অনুরোধ পাঠান",
+    "requestFailed": "অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।",
+    "errors": {
+      "date": "পরের দুই সপ্তাহের মধ্যে একটি দিন বেছে নিন",
+      "site": "মেশিন কোথায় আসবে লিখুন"
+    },
+    "sentTitle": "বুকিংয়ের অনুরোধ পাঠানো হয়েছে",
+    "sentBody": "{{owner}} সাধারণত কয়েক ঘণ্টার মধ্যে নিশ্চিত করেন। নিশ্চিত হলে বুকিং আপনার সাইটে দেখাবে।",
+    "sentMachine": "মেশিন",
+    "withOperator": "{{machine}} অপারেটর সহ",
+    "sentWhen": "কবে",
+    "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
+    "sentSite": "সাইট",
+    "sentEstimate": "অনুমান",
+    "callOwner": "{{owner}}-কে কল করুন",
+    "backHome": "হোমে ফিরুন",
+    "bookingTitle": "{{machine}} · {{owner}}",
+    "bookingMeta": "{{date}}, {{time}} · {{amount}}",
+    "status": {
+      "requested": "অনুরোধ করা হয়েছে",
+      "confirmed": "নিশ্চিত",
+      "completed": "সম্পন্ন",
+      "cancelled": "বাতিল"
+    },
+    "spendIn": "{{month}}-এ মেশিনের খরচ",
+    "upcomingCount": "আসন্ন বুকিং",
+    "upcoming": "আসন্ন",
+    "noUpcoming": "এই সাইটের জন্য এখনও কোনো মেশিন বুক করা হয়নি।",
+    "usedThisMonth": "এই মাসে ব্যবহৃত",
+    "noneUsed": "এই মাসে এখনও মেশিনের কোনো খরচ নেই।",
+    "bookMachine": "মেশিন বুক করুন"
   }
 }

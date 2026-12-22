@@ -3,6 +3,7 @@ import {
   Construction,
   Package,
   ReceiptIndianRupee,
+  Truck,
   UserCheck,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -25,6 +26,7 @@ import {
 } from '@/components';
 import { SiteLabourTab } from '@/features/labour';
 import { SiteMaterialsTab } from '@/features/materials';
+import { SiteMachinesTab } from '@/features/rentals';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, radius, shadows, spacing } from '@/theme';
 import { parseIsoDate } from '@/utils/date';
@@ -222,6 +224,15 @@ export function SiteOverviewScreen({ navigation, route }: Props) {
                 }),
             },
             {
+              key: 'machine',
+              icon: Truck,
+              label: t('sites.bookMachine'),
+              onPress: () =>
+                navigation.navigate('MachineList', {
+                  site: { id: site.id, name: site.name, address: site.address },
+                }),
+            },
+            {
               key: 'report',
               icon: ClipboardPen,
               label: t('sites.dailyReport'),
@@ -232,6 +243,15 @@ export function SiteOverviewScreen({ navigation, route }: Props) {
                 }),
             },
           ]}
+        />
+      ) : tab === 'machines' ? (
+        <SiteMachinesTab
+          siteId={site.id}
+          onBookMachine={() =>
+            navigation.navigate('MachineList', {
+              site: { id: site.id, name: site.name, address: site.address },
+            })
+          }
         />
       ) : tab === 'materials' ? (
         <SiteMaterialsTab
