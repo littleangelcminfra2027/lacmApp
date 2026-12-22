@@ -1,6 +1,13 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
 
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
+import { resetDemoLabour } from '@/features/labour/api/labourApi';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
@@ -52,6 +59,7 @@ describe('App sign-up flow (demo mode)', () => {
   beforeEach(() => {
     resetDemoJobs();
     resetDemoSites();
+    resetDemoLabour();
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -186,5 +194,28 @@ describe('App sign-up flow (demo mode)', () => {
     // Saving opens the new site's overview.
     expect(await screen.findByText('Agarwal House', {}, SCREEN_TIMEOUT)).toBeTruthy();
     expect(screen.getAllByText('Not started')).toHaveLength(4);
+  }, 20000);
+
+  it('marks attendance on a site and opens the wage tracker', async () => {
+    await signInAs('98290 41240', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Labour'));
+
+    // Today starts unmarked, so saving is off until something changes.
+    const rameshMarks = await screen.findByLabelText(
+      'Ramesh Kumawat',
+      {},
+      SCREEN_TIMEOUT,
+    );
+    await fireEvent.press(within(rameshMarks).getByText('Present'));
+    await fireEvent.press(screen.getByText('Save attendance'));
+    expect(await screen.findByText('Attendance saved', {}, SCREEN_TIMEOUT)).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Wage tracker'));
+    expect(await screen.findByText('Balance due', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Per worker')).toBeTruthy();
   }, 20000);
 });

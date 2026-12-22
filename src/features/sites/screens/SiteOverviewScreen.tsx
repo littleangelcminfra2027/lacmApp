@@ -14,6 +14,7 @@ import {
   TopTabs,
   type TopTab,
 } from '@/components';
+import { SiteLabourTab } from '@/features/labour';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 import { parseIsoDate } from '@/utils/date';
@@ -144,6 +145,16 @@ export function SiteOverviewScreen({ navigation, route }: Props) {
         <EmptyState icon={Construction} title={t('sites.notFound')} />
       ) : tab === 'overview' ? (
         <SiteOverview site={site} />
+      ) : tab === 'labour' ? (
+        <SiteLabourTab
+          siteId={site.id}
+          onOpenWageTracker={() =>
+            navigation.navigate('WageTracker', { siteId: site.id, siteName: site.name })
+          }
+          onAddWorker={() =>
+            navigation.navigate('AddSiteWorker', { siteId: site.id, siteName: site.name })
+          }
+        />
       ) : (
         <EmptyState
           icon={Construction}
