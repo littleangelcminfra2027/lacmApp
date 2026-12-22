@@ -9,6 +9,7 @@ export type { ButtonProps, ButtonVariant } from './Button';
 export { Card } from './Card';
 export { Chip } from './Chip';
 export { DatePickerField } from './DatePickerField';
+export { DayStripPicker } from './DayStripPicker';
 export { DemoModeNotice } from './DemoModeNotice';
 export { DoneView } from './DoneView';
 export type { DoneAction, DoneDetail, DoneViewProps } from './DoneView';

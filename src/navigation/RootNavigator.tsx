@@ -12,6 +12,12 @@ import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
+import {
+  BookingSentScreen,
+  MachineBookingScreen,
+  MachineListScreen,
+  MachineProfileScreen,
+} from '@/features/rentals';
 import { DailyReportScreen } from '@/features/reports';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
@@ -100,6 +106,14 @@ export function RootNavigator() {
           <Stack.Screen name="SiteExpenses" component={SiteExpensesScreen} />
           <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
           <Stack.Screen name="DailyReport" component={DailyReportScreen} />
+          <Stack.Screen name="MachineList" component={MachineListScreen} />
+          <Stack.Screen name="MachineProfile" component={MachineProfileScreen} />
+          <Stack.Screen name="MachineBooking" component={MachineBookingScreen} />
+          <Stack.Screen
+            name="BookingSent"
+            component={BookingSentScreen}
+            options={{ gestureEnabled: false }}
+          />
           <Stack.Screen
             name="WorkerHired"
             component={WorkerHiredScreen}
