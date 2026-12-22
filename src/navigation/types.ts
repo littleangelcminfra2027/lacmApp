@@ -54,6 +54,9 @@ export type RootStackParamList = {
   MachineProfile: { machineId: string; site?: SiteRef };
   MachineBooking: { machineId: string; site?: SiteRef };
   BookingSent: { bookingId: string };
+  Requests: undefined;
+  SendQuote: { requestId: string };
+  Earnings: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

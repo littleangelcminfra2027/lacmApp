@@ -1,22 +1,7 @@
-import { toIsoDate } from '@/utils/date';
+import { monthRange } from '@/utils/date';
 
 import { EXPENSE_GROUPS, GROUP_OF, type ExpenseGroup } from '../constants/expenses';
 import type { SpendingItem } from '../api/types';
-
-/** First and last ISO day of the month that holds `isoDate`. */
-export function monthRange(isoDate: string): { from: string; to: string } {
-  const [year = 0, month = 1] = isoDate.split('-').map(Number);
-  return {
-    from: toIsoDate(new Date(year, month - 1, 1)),
-    to: toIsoDate(new Date(year, month, 0)),
-  };
-}
-
-/** The first day of the month `step` months away, as an ISO date. */
-export function shiftMonth(isoDate: string, step: number): string {
-  const [year = 0, month = 1] = isoDate.split('-').map(Number);
-  return toIsoDate(new Date(year, month - 1 + step, 1));
-}
 
 export interface GroupTotal {
   group: ExpenseGroup;

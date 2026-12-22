@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   ActivityIndicator,
   RefreshControl,
@@ -26,6 +27,8 @@ export interface FullHomeViewProps {
   onSwitchToSimple: () => void;
   onOpenWorker: (workerId: string) => void;
   onOpenMachine: (machineId: string) => void;
+  /** Shown above the departments, e.g. a provider's requests card. */
+  banner?: ReactNode;
 }
 
 /** Customer home with every department and nearby listings (design screen 12). */
@@ -35,6 +38,7 @@ export function FullHomeView({
   onSwitchToSimple,
   onOpenWorker,
   onOpenMachine,
+  banner,
 }: FullHomeViewProps) {
   const { t } = useTranslation();
   const { data, isPending, isError, isRefetching, refetch } = useHomeFeed();
@@ -135,6 +139,7 @@ export function FullHomeView({
           />
         }
       >
+        {banner}
         <View style={styles.section}>
           <SectionHeader
             title={t('home.allSolutions')}
