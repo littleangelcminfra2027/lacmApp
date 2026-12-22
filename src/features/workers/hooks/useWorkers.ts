@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-import { fetchWorker, searchWorkers } from '../api/workersApi';
+import { fetchWorker, fetchWorkerSkills, searchWorkers } from '../api/workersApi';
 import type { WorkerSearchFilters } from '../api/types';
 
 export const workerQueryKeys = {
@@ -8,6 +8,7 @@ export const workerQueryKeys = {
   search: (filters: WorkerSearchFilters) =>
     [...workerQueryKeys.all, 'search', filters] as const,
   detail: (workerId: string) => [...workerQueryKeys.all, 'detail', workerId] as const,
+  skills: () => [...workerQueryKeys.all, 'skills'] as const,
 };
 
 export function useWorkerSearch(filters: WorkerSearchFilters) {
@@ -23,5 +24,14 @@ export function useWorker(workerId: string) {
   return useQuery({
     queryKey: workerQueryKeys.detail(workerId),
     queryFn: () => fetchWorker(workerId),
+  });
+}
+
+/** Skills to offer as search filters. */
+export function useWorkerSkills() {
+  return useQuery({
+    queryKey: workerQueryKeys.skills(),
+    queryFn: fetchWorkerSkills,
+    staleTime: Infinity,
   });
 }

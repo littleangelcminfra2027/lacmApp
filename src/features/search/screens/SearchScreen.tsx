@@ -15,34 +15,22 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import type { MainTabScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 
-import {
-  NEARBY_DISTANCE_KM,
-  SearchFilterChips,
-  type SearchFilterState,
-} from '../components/SearchFilterChips';
+import { SearchFilterChips } from '../components/SearchFilterChips';
+import { useSearchFiltersStore } from '../store/searchFiltersStore';
 
 type Props = MainTabScreenProps<'Search'>;
 
-const NO_FILTERS: SearchFilterState = {
-  nearbyOnly: false,
-  verifiedOnly: false,
-  availableTodayOnly: false,
-};
-
-/** Worker search with quick filters (design screen 15). */
+/** Worker search with quick filters (design 15) and all filters (54). */
 export function SearchScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState<SearchFilterState>(NO_FILTERS);
+  const filters = useSearchFiltersStore(state => state.filters);
+  const setFilters = useSearchFiltersStore(state => state.setFilters);
+  const clearFilters = useSearchFiltersStore(state => state.clearFilters);
   const debouncedQuery = useDebouncedValue(query);
 
   const searchFilters = useMemo(
-    () => ({
-      query: debouncedQuery,
-      maxDistanceKm: filters.nearbyOnly ? NEARBY_DISTANCE_KM : null,
-      verifiedOnly: filters.verifiedOnly,
-      availableTodayOnly: filters.availableTodayOnly,
-    }),
+    () => ({ ...filters, query: debouncedQuery }),
     [debouncedQuery, filters],
   );
   const { data: workers = [], isPending } = useWorkerSearch(searchFilters);
@@ -52,7 +40,7 @@ export function SearchScreen({ navigation }: Props) {
 
   const clearAll = () => {
     setQuery('');
-    setFilters(NO_FILTERS);
+    clearFilters();
   };
 
   return (
@@ -71,7 +59,13 @@ export function SearchScreen({ navigation }: Props) {
       </AppHeader>
 
       <View>
-        <SearchFilterChips filters={filters} onChange={setFilters} />
+        <SearchFilterChips
+          filters={filters}
+          onChange={setFilters}
+          onOpenFilters={() =>
+            navigation.navigate('SearchFilters', { query: debouncedQuery })
+          }
+        />
       </View>
 
       {isPending ? (

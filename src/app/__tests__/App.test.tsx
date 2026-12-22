@@ -35,6 +35,7 @@ import { resetDemoPurchases } from '@/features/purchases/api/purchasesApi';
 import { resetDemoBookings } from '@/features/rentals/api/rentalsApi';
 import { resetDemoReports } from '@/features/reports/api/reportsApi';
 import { demoReviewsWritten, resetDemoReviews } from '@/features/reviews/api/reviewsApi';
+import { useSearchFiltersStore } from '@/features/search/store/searchFiltersStore';
 import { useSavedStore } from '@/features/saved/store/savedStore';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -143,6 +144,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoContracts();
     resetDemoCompanyPosts();
     useSavedStore.setState({ byUser: {} });
+    useSearchFiltersStore.getState().clearFilters();
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
@@ -159,6 +161,31 @@ describe('App sign-up flow (demo mode)', () => {
     await fireEvent.press(await screen.findByText('Ramesh Kumawat', {}, SCREEN_TIMEOUT));
     expect(await screen.findByText('Top rated')).toBeTruthy();
   }, 20000);
+
+  it('narrows worker search with all filters', async () => {
+    await signInAs('98290 41259', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByLabelText('Search'));
+    await fireEvent.press(await screen.findByLabelText('Filters', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Plaster', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(screen.getByText('4.5★ & up'));
+    expect(await screen.findByText('Show 2 workers', {}, SCREEN_TIMEOUT)).toBeTruthy();
+
+    await fireEvent(screen.getByLabelText('Highest daily rate'), 'accessibilityAction', {
+      nativeEvent: { actionName: 'decrement' },
+    });
+    await fireEvent(screen.getByLabelText('Highest daily rate'), 'accessibilityAction', {
+      nativeEvent: { actionName: 'decrement' },
+    });
+    expect(await screen.findByText('Show 2 workers', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Show 2 workers'));
+
+    expect(
+      await screen.findByText('2 workers near you', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('Filters · 3')).toBeTruthy();
+  }, 30000);
 
   it('asks a new worker for their profile before Home', async () => {
     await signInAs('98290 41235', 'Worker / Contractor');
