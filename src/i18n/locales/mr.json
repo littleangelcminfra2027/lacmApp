@@ -1623,8 +1623,8 @@
     "actions": {
       "postRequirement": "गरज पोस्ट करा",
       "tenders": "टेंडर",
-      "directory": "डिरेक्टरी",
-      "companyPage": "कंपनी पान"
+      "contracts": "करार",
+      "billing": "बिलिंग"
     },
     "projects": "प्रकल्प",
     "projectDetail_one": "{{capacity}} · {{count}} खुली गरज",
@@ -1736,5 +1736,91 @@
       "rate": "दिवसाची मजुरी रुपयांत लिहा",
       "rateOrder": "कमाल दर किमान दरापेक्षा कमी असू शकत नाही"
     }
+  },
+  "contracts": {
+    "title": "करार",
+    "subtitle": "वर्क ऑर्डर, करारपत्रे, बिले आणि पेमेंट",
+    "tabs": {
+      "workOrders": "वर्क ऑर्डर",
+      "agreements": "करारपत्रे",
+      "bills": "बिले",
+      "payments": "पेमेंट"
+    },
+    "active": "चालू",
+    "awaitingSign": "सही बाकी",
+    "totalValue": "एकूण मूल्य",
+    "status": {
+      "awaitingSign": "सही बाकी",
+      "accepted": "स्वीकारले",
+      "billed": "बिल झाले",
+      "paid": "पेमेंट झाले"
+    },
+    "billStatus": {
+      "pending": "मंजुरी बाकी",
+      "approved": "मंजूर",
+      "paid": "पेमेंट झाले"
+    },
+    "empty": {
+      "workOrders": "अजून वर्क ऑर्डर नाहीत",
+      "agreements": "अजून करारपत्रे नाहीत",
+      "bills": "अजून बिले नाहीत",
+      "payments": "अजून पेमेंट नाहीत"
+    },
+    "dueOn": "{{date}} पर्यंत देय",
+    "paidFor": "{{code}} · {{date}} ला पेमेंट",
+    "advancePaid": "आगाऊ · {{date}} ला पेमेंट",
+    "signedOn": "{{date}} ला सही",
+    "waitingForSignature": "सहीची वाट",
+    "download": "{{name}} डाउनलोड करा",
+    "workOrderNotFound": "हा वर्क ऑर्डर उपलब्ध नाही",
+    "workOrderOf": "वर्क ऑर्डर · {{project}}",
+    "rate": "दर",
+    "rateEach": "प्रत्येकी {{rate}} दर {{unit}}",
+    "value": "मूल्य",
+    "period": "कालावधी",
+    "periodRange": "{{from}} ते {{to}}",
+    "paymentTerms": "पेमेंटच्या अटी",
+    "paymentDays_one": "बिलापासून {{count}} दिवस",
+    "paymentDays_other": "बिलापासून {{count}} दिवस",
+    "progress": "प्रगती",
+    "steps": {
+      "issued": "वर्क ऑर्डर दिला",
+      "signed": "व्हेंडरने सही केली",
+      "started": "काम सुरू",
+      "billRaised": "बिल दिले"
+    },
+    "stepBy": "{{date}} · {{by}}",
+    "billWaiting": "{{number}} · मंजुरी बाकी",
+    "billDone": "{{number}} · {{date}}",
+    "documents": "कागदपत्रे",
+    "reviewBill": "बिल {{number}} पाहा",
+    "chatWithVendor": "व्हेंडरशी चॅट करा",
+    "billingTitle": "बिलिंग आणि पेमेंट",
+    "gstInvoiceFor": "GST इनव्हॉइस · {{code}}",
+    "noBillsWaiting": "मंजुरीसाठी कोणतेही बिल बाकी नाही",
+    "taxInvoice": "टॅक्स इनव्हॉइस · {{number}}",
+    "billedTo": "{{company}} च्या नावे",
+    "taxes": {
+      "cgst": "CGST {{percent}}%",
+      "sgst": "SGST {{percent}}%",
+      "igst": "IGST {{percent}}%"
+    },
+    "invoiceTotal": "इनव्हॉइस एकूण",
+    "howMoneyMoves": "पैसे कसे जातात",
+    "companyPays": "कंपनी व्हेंडरला देते",
+    "lacmFee": "LACM सेवा शुल्क, {{percent}}%",
+    "gstOnFee": "शुल्कावर GST, {{percent}}%",
+    "vendorReceives": "व्हेंडरला मिळते",
+    "wagesNote": "कामगारांची मजुरी कंपनी थेट प्रत्येक कामगाराला देते. LACM मजुरीतून काहीही घेत नाही.",
+    "invoicePdf": "इनव्हॉइस PDF",
+    "approveBill": "बिल मंजूर करा",
+    "approveFailed": "बिल मंजूर झाले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+    "recentPayments": "अलीकडची पेमेंट",
+    "approvedTitle": "बिल मंजूर झाले",
+    "approvedBody": "{{vendor}} ला पेमेंट {{date}} साठी ठरले आहे. त्यांना आता सूचना मिळते.",
+    "invoice": "इनव्हॉइस",
+    "amount": "रक्कम",
+    "payBy": "पेमेंटची तारीख",
+    "backToContracts": "करारांकडे परत"
   }
 }

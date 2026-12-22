@@ -1,4 +1,11 @@
-import { Building2, ClipboardCheck, FileText, IdCard, Plus } from 'lucide-react-native';
+import {
+  Building2,
+  ClipboardCheck,
+  FileSignature,
+  FileText,
+  IndianRupee,
+  Plus,
+} from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +19,7 @@ import {
   SectionHeader,
   StatTile,
 } from '@/components';
+import { pendingBillsTotal, useBills } from '@/features/contracts';
 import { useCompany } from '@/features/network';
 import type { MainTabScreenProps } from '@/navigation/types';
 import { spacing } from '@/theme';
@@ -95,6 +103,7 @@ interface ApprovedDashboardProps {
 function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboardProps) {
   const { t } = useTranslation();
   const { data: detail } = useCompany(companyId);
+  const { data: bills } = useBills(companyId);
   const decide = useDecideVendorApplication();
 
   const projects = detail?.projects ?? [];
@@ -122,11 +131,7 @@ function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboa
           />
           <StatTile
             label={t('companyDashboard.billsToApprove')}
-            value={
-              dashboard.billsToApproveRupees === null
-                ? '–'
-                : formatRupeesCompact(dashboard.billsToApproveRupees)
-            }
+            value={bills ? formatRupeesCompact(pendingBillsTotal(bills)) : '–'}
           />
         </View>
       </View>
@@ -147,14 +152,14 @@ function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboa
             onPress={() => navigation.navigate('Tenders')}
           />
           <QuickAction
-            icon={IdCard}
-            label={t('companyDashboard.actions.directory')}
-            onPress={() => navigation.navigate('Directory')}
+            icon={FileSignature}
+            label={t('companyDashboard.actions.contracts')}
+            onPress={() => navigation.navigate('Contracts', { companyId })}
           />
           <QuickAction
-            icon={Building2}
-            label={t('companyDashboard.actions.companyPage')}
-            onPress={openCompanyPage}
+            icon={IndianRupee}
+            label={t('companyDashboard.actions.billing')}
+            onPress={() => navigation.navigate('Billing', { companyId })}
           />
         </View>
       </View>

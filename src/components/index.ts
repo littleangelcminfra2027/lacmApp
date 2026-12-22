@@ -5,6 +5,7 @@ export { AppText } from './AppText';
 export type { AppTextProps } from './AppText';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';
+export type { BadgeProps } from './Badge';
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 export { Card } from './Card';
