@@ -53,6 +53,7 @@ src/
     jobs/         Post a job, My jobs, hiring an applicant
     profile/      Profile and settings
     sites/        My sites, Add a site, Site overview
+    labour/       Site attendance, wage tracker, advances
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language
