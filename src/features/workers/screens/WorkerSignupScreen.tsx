@@ -1,7 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import type { ParseKeys } from 'i18next';
-import { CircleCheck, MapPin, Phone, UserRound } from 'lucide-react-native';
-import type { ReactNode } from 'react';
+import { CircleCheck, Phone, UserRound } from 'lucide-react-native';
 import { Controller, useForm, type FieldError } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +14,7 @@ import {
   Screen,
   TextField,
 } from '@/components';
+import { AddressFields, FormSection, useFieldErrorText } from '@/forms';
 import { useSessionStore } from '@/store/sessionStore';
 import { colors, spacing } from '@/theme';
 import { toDisplayPhone } from '@/utils/phone';
@@ -32,32 +31,6 @@ import {
 
 const MAX_EXPERIENCE_YEARS = 60;
 
-function FormSection({
-  title,
-  hint,
-  children,
-}: {
-  title: string;
-  hint?: string;
-  children: ReactNode;
-}) {
-  return (
-    <View style={styles.section}>
-      <View style={styles.sectionTitle}>
-        <AppText variant="subheading" accessibilityRole="header">
-          {title}
-        </AppText>
-        {hint ? (
-          <AppText variant="label" color="success">
-            {hint}
-          </AppText>
-        ) : null}
-      </View>
-      <Card style={styles.card}>{children}</Card>
-    </View>
-  );
-}
-
 /** "Create worker profile" (design screen 8), shown after picking the worker role. */
 export function WorkerSignupScreen() {
   const { t } = useTranslation();
@@ -73,9 +46,7 @@ export function WorkerSignupScreen() {
     defaultValues: EMPTY_WORKER_PROFILE,
   });
 
-  /** Schema messages are i18n keys; turn a field error into text. */
-  const errorText = (error?: FieldError) =>
-    error?.message ? t(error.message as ParseKeys) : undefined;
+  const errorText = useFieldErrorText();
 
   const submit = handleSubmit(profile => {
     if (user) {
@@ -238,93 +209,7 @@ export function WorkerSignupScreen() {
         />
       </FormSection>
 
-      <FormSection title={t('workerSignup.locationTitle')}>
-        <Controller
-          control={control}
-          name="address"
-          render={({ field: { value, onChange, onBlur }, fieldState }) => (
-            <TextField
-              label={t('workerSignup.addressLabel')}
-              icon={MapPin}
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              placeholder={t('workerSignup.addressPlaceholder')}
-              textContentType="fullStreetAddress"
-              error={errorText(fieldState.error)}
-            />
-          )}
-        />
-        <View style={styles.row}>
-          <View style={styles.flex}>
-            <Controller
-              control={control}
-              name="city"
-              render={({ field: { value, onChange, onBlur }, fieldState }) => (
-                <TextField
-                  label={t('workerSignup.cityLabel')}
-                  value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  textContentType="addressCity"
-                  error={errorText(fieldState.error)}
-                />
-              )}
-            />
-          </View>
-          <View style={styles.flex}>
-            <Controller
-              control={control}
-              name="pincode"
-              render={({ field: { value, onChange, onBlur }, fieldState }) => (
-                <TextField
-                  label={t('workerSignup.pincodeLabel')}
-                  value={value}
-                  onChangeText={text => onChange(text.replace(/\D/g, ''))}
-                  onBlur={onBlur}
-                  keyboardType="number-pad"
-                  maxLength={6}
-                  textContentType="postalCode"
-                  error={errorText(fieldState.error)}
-                />
-              )}
-            />
-          </View>
-        </View>
-        <View style={styles.row}>
-          <View style={styles.flex}>
-            <Controller
-              control={control}
-              name="district"
-              render={({ field: { value, onChange, onBlur }, fieldState }) => (
-                <TextField
-                  label={t('workerSignup.districtLabel')}
-                  value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  error={errorText(fieldState.error)}
-                />
-              )}
-            />
-          </View>
-          <View style={styles.flex}>
-            <Controller
-              control={control}
-              name="state"
-              render={({ field: { value, onChange, onBlur }, fieldState }) => (
-                <TextField
-                  label={t('workerSignup.stateLabel')}
-                  value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  textContentType="addressState"
-                  error={errorText(fieldState.error)}
-                />
-              )}
-            />
-          </View>
-        </View>
-      </FormSection>
+      <AddressFields control={control} />
     </Screen>
   );
 }
@@ -332,14 +217,6 @@ export function WorkerSignupScreen() {
 const styles = StyleSheet.create({
   content: {
     gap: spacing.xl,
-  },
-  section: {
-    gap: spacing.sm,
-  },
-  sectionTitle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
   },
   card: {
     gap: spacing.md,

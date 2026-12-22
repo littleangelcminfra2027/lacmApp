@@ -31,7 +31,7 @@ describe('workerProfileSchema', () => {
       'workerSignup.errors.skills',
     ],
     ['dailyRate', '50', 'workerSignup.errors.rate'],
-    ['pincode', '02012', 'workerSignup.errors.pincode'],
+    ['pincode', '02012', 'forms.errors.pincode'],
     ['fullName', 'R', 'workerSignup.errors.name'],
   ])('rejects a bad %s with an i18n key', (field, value, message) => {
     const result = workerProfileSchema.safeParse({ ...validProfile, [field]: value });

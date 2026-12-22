@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { addressShape, EMPTY_ADDRESS } from '@/forms';
+
 import {
   MAX_SKILLS,
   SKILL_IDS,
@@ -28,14 +30,7 @@ export const workerProfileSchema = z.object({
       message: 'workerSignup.errors.rate',
     }),
   workRadiusKm: z.union(WORK_RADIUS_OPTIONS_KM.map(km => z.literal(km))),
-  address: z.string().trim().min(5, { message: 'workerSignup.errors.address' }),
-  city: z.string().trim().min(2, { message: 'workerSignup.errors.required' }),
-  pincode: z
-    .string()
-    .trim()
-    .regex(/^[1-9]\d{5}$/, { message: 'workerSignup.errors.pincode' }),
-  district: z.string().trim().min(2, { message: 'workerSignup.errors.required' }),
-  state: z.string().trim().min(2, { message: 'workerSignup.errors.required' }),
+  ...addressShape,
 });
 
 export type WorkerProfileInput = z.input<typeof workerProfileSchema>;
@@ -47,9 +42,5 @@ export const EMPTY_WORKER_PROFILE: WorkerProfileInput = {
   experienceYears: 0,
   dailyRate: '',
   workRadiusKm: 15,
-  address: '',
-  city: '',
-  pincode: '',
-  district: '',
-  state: '',
+  ...EMPTY_ADDRESS,
 };

@@ -254,23 +254,13 @@
     "ratePlaceholder": "જેમ કે 900",
     "radiusTitle": "કામનું અંતર",
     "radiusLabel": "હું આટલે દૂર સુધી જઈ શકું છું",
-    "locationTitle": "સરનામું",
-    "addressLabel": "સરનામું",
-    "addressPlaceholder": "ઘર, શેરી, વિસ્તાર",
-    "cityLabel": "શહેર",
-    "pincodeLabel": "પિનકોડ",
-    "districtLabel": "જિલ્લો",
-    "stateLabel": "રાજ્ય",
     "save": "પ્રોફાઇલ સેવ કરો",
     "privacy": "તમે કામ સ્વીકારો પછી જ તમારો નંબર દેખાશે.",
     "saveFailed": "તમારી પ્રોફાઇલ સેવ થઈ નહીં. ફરી પ્રયાસ કરો.",
     "errors": {
       "name": "તમારું નામ દાખલ કરો (2 થી 60 અક્ષર)",
       "skills": "1 થી 5 કુશળતા પસંદ કરો",
-      "rate": "₹100 થી ₹20,000 વચ્ચે રોજનો દર દાખલ કરો",
-      "address": "તમારું સરનામું દાખલ કરો",
-      "required": "આ વિગત જરૂરી છે",
-      "pincode": "6 અંકનો પિનકોડ દાખલ કરો"
+      "rate": "₹100 થી ₹20,000 વચ્ચે રોજનો દર દાખલ કરો"
     }
   },
   "skills": {
@@ -298,5 +288,19 @@
     "siteEngineer": "સાઇટ એન્જિનિયર",
     "supervisor": "સુપરવાઇઝર",
     "surveyor": "સર્વેયર"
+  },
+  "forms": {
+    "locationTitle": "સરનામું",
+    "addressLabel": "સરનામું",
+    "addressPlaceholder": "ઘર, શેરી, વિસ્તાર",
+    "cityLabel": "શહેર",
+    "pincodeLabel": "પિનકોડ",
+    "districtLabel": "જિલ્લો",
+    "stateLabel": "રાજ્ય",
+    "errors": {
+      "address": "તમારું સરનામું દાખલ કરો",
+      "required": "આ વિગત જરૂરી છે",
+      "pincode": "6 અંકનો પિનકોડ દાખલ કરો"
+    }
   }
 }
