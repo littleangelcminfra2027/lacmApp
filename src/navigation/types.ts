@@ -98,6 +98,7 @@ export type RootStackParamList = {
   AlertSettings: undefined;
   Tenders: undefined;
   Directory: undefined;
+  EditProfile: undefined;
   VendorRegistration: { companyId: string };
   /** With a contact from the company, or from the project when `projectId` is given. */
   RequestMeeting: { companyId: string; contactId: string; projectId?: string };
