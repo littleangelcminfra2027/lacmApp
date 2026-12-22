@@ -192,7 +192,9 @@
     "helpHint": "কল বা WhatsApp করুন, সকাল ৯টা থেকে রাত ৮টা",
     "logout": "লগ আউট",
     "logoutConfirmTitle": "লগ আউট করবেন?",
-    "logoutConfirmBody": "আবার লগ ইন করতে OTP লাগবে।"
+    "logoutConfirmBody": "আবার লগ ইন করতে OTP লাগবে।",
+    "myJobs": "আমার কাজ",
+    "myJobsHint": "আপনার পোস্ট করা কাজ আর কে আবেদন করেছে"
   },
   "comingSoon": {
     "title": "শীঘ্রই আসছে",
@@ -378,5 +380,82 @@
     "plumbing": "প্লাম্বিং",
     "electrical": "ইলেকট্রিক্যাল",
     "hardware": "হার্ডওয়্যার"
+  },
+  "jobs": {
+    "postTitle": "কাজ পোস্ট করুন",
+    "myJobsTitle": "আমার কাজ",
+    "tradeTitle": "আপনার কী কাজ দরকার?",
+    "trades": {
+      "mason": "রাজমিস্ত্রি",
+      "plumber": "প্লাম্বার",
+      "electrician": "ইলেকট্রিশিয়ান",
+      "painter": "রং মিস্ত্রি",
+      "machine": "JCB / মেশিন",
+      "contractor": "ঠিকাদার"
+    },
+    "describeTitle": "কাজের বিবরণ দিন",
+    "describeLabel": "কাজের বিবরণ",
+    "describePlaceholder": "যেমন বাউন্ডারি ওয়াল, ১২০ ফুট লম্বা আর ৬ ফুট উঁচু, ইট আর প্লাস্টার দিয়ে। মাল সাইটে আছে।",
+    "scheduleTitle": "সাইট আর তারিখ",
+    "siteLabel": "সাইটের জায়গা",
+    "sitePlaceholder": "প্লট, এলাকা, শহর",
+    "startDateLabel": "শুরুর তারিখ",
+    "today": "আজ",
+    "workersLabel": "কতজন কর্মী দরকার",
+    "budgetTitle": "বাজেট",
+    "payTypes": {
+      "perDay": "প্রতি দিন",
+      "wholeJob": "পুরো কাজ"
+    },
+    "budgetLabel": "টাকার পরিমাণ",
+    "typicalRate": "কাছাকাছি এই কাজের জন্য সাধারণত দিনে {{min}} থেকে {{max}} নেওয়া হয়।",
+    "urgentTitle": "জরুরি কাজ",
+    "urgentHint": "কর্মীদের সবার আগে দেখানো হবে, আজ বিনামূল্যে",
+    "post": "কাজ পোস্ট করুন",
+    "postFailed": "আপনার কাজ পোস্ট করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "description": "কাজের বিবরণ ১০ থেকে ৫০০ অক্ষরে লিখুন",
+      "site": "সাইটের জায়গা লিখুন",
+      "date": "আগামী ৩ সপ্তাহের মধ্যে শুরুর তারিখ বেছে নিন",
+      "budget": "টাকার পরিমাণ লিখুন",
+      "budgetPerDay": "₹100 থেকে ₹20,000-এর মধ্যে দৈনিক রেট লিখুন",
+      "budgetWholeJob": "₹500 থেকে ₹1,00,00,000-এর মধ্যে পরিমাণ লিখুন"
+    },
+    "tabs": {
+      "open": "খোলা · {{count}}",
+      "inProgress": "চলছে · {{count}}",
+      "completed": "শেষ · {{count}}"
+    },
+    "urgent": "জরুরি",
+    "postedToday": "আজ পোস্ট করা",
+    "postedYesterday": "গতকাল পোস্ট করা",
+    "postedOn": "{{date}} তারিখে পোস্ট করা",
+    "summary": "{{trade}} · {{count}} জন দরকার",
+    "meta": "{{site}} · {{date}} থেকে শুরু · {{budget}}",
+    "budgetPerDay": "দিনে {{amount}}",
+    "budgetWholeJob": "পুরো কাজের জন্য {{amount}}",
+    "applicants": "আবেদন: {{count}}",
+    "noApplicants": "এখনও কেউ আবেদন করেনি। কাছের কর্মীরা আপনার কাজ দেখতে পাচ্ছেন।",
+    "applicantMeta": "{{skill}} · {{years}} · {{distance}}",
+    "seeAll": "সব {{count}} দেখুন",
+    "showLess": "কম দেখান",
+    "hire": "নিয়োগ",
+    "hireHint": "{{name}}-কে এই কাজে নিয়োগ করে",
+    "hired": "নিয়োগ হয়েছে",
+    "hireFailed": "এই কর্মীকে নিয়োগ করা গেল না। আবার চেষ্টা করুন।",
+    "empty": {
+      "open": "কোনো খোলা কাজ নেই",
+      "inProgress": "এখন কিছু চলছে না",
+      "completed": "এখনও কোনো কাজ শেষ হয়নি"
+    },
+    "emptyBody": "কাজ পোস্ট করুন, কাছের কর্মীরা আবেদন করতে পারবেন।",
+    "hiredTitle": "{{name}}-কে নিয়োগ করা হয়েছে",
+    "hiredBody": "{{name}}-এর কাছে এখন আপনার নম্বর আছে, তিনি সময়মতো সাইটে পৌঁছাবেন।",
+    "hiredWork": "কাজ",
+    "hiredRate": "রেট",
+    "hiredStarts": "শুরু",
+    "hiredSite": "সাইট",
+    "callWorker": "{{name}}-কে কল করুন",
+    "backToJobs": "আমার কাজে ফিরুন"
   }
 }

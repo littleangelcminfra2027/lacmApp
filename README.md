@@ -50,8 +50,9 @@ src/
     search/       Worker search with quick filters
     machines/     Machine owner signup: first machine listing
     suppliers/    Supplier signup: shop details
+    jobs/         Post a job, My jobs, hiring an applicant
     profile/      Profile and settings
-    jobs/ sites/  Placeholders for the next flows
+    sites/        Placeholder for the next flow
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language
