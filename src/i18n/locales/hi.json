@@ -1473,12 +1473,14 @@
       "typesPlural": {
         "tender": "खुले टेंडर",
         "workOrder": "वर्क ऑर्डर",
-        "subcontract": "सबकॉन्ट्रैक्ट"
+        "subcontract": "सबकॉन्ट्रैक्ट",
+        "boq": "सिर्फ़ BOQ"
       },
       "types": {
         "tender": "टेंडर",
         "workOrder": "वर्क ऑर्डर",
-        "subcontract": "सबकॉन्ट्रैक्ट"
+        "subcontract": "सबकॉन्ट्रैक्ट",
+        "boq": "सिर्फ़ BOQ"
       },
       "value": "कीमत {{value}}",
       "lastDate": "अंतिम तारीख़ {{date}}",
@@ -1622,9 +1624,9 @@
     "quickActions": "जल्दी के काम",
     "actions": {
       "postRequirement": "ज़रूरत पोस्ट करें",
-      "tenders": "टेंडर",
       "contracts": "कॉन्ट्रैक्ट",
-      "billing": "बिलिंग"
+      "billing": "बिलिंग",
+      "uploadTender": "टेंडर अपलोड करें"
     },
     "projects": "प्रोजेक्ट",
     "projectDetail_one": "{{capacity}} · {{count}} खुली ज़रूरत",
@@ -1822,5 +1824,33 @@
     "amount": "रकम",
     "payBy": "भुगतान की तारीख",
     "backToContracts": "कॉन्ट्रैक्ट पर वापस"
+  },
+  "uploadTender": {
+    "title": "टेंडर अपलोड करें",
+    "subtitle": "टेंडर, BOQ, वर्क ऑर्डर या सबकॉन्ट्रैक्ट",
+    "type": "प्रकार",
+    "details": "जानकारी",
+    "tenderTitle": "शीर्षक",
+    "titlePlaceholder": "जैसे सिविल काम, 80 MW सोलर ब्लॉक",
+    "valueInCrore": "मूल्य करोड़ में",
+    "value": "मूल्य",
+    "lastDate": "आख़िरी तारीख",
+    "whoCanSee": "कौन देख सकता है",
+    "audiences": {
+      "allVerified": "सभी सत्यापित वेंडर",
+      "registered": "सिर्फ़ रजिस्टर्ड वेंडर"
+    },
+    "filesLater": "फ़ाइल अपलोड तैयार होने पर आप BOQ और टेंडर नोटिस की फ़ाइलें जोड़ सकेंगे।",
+    "publish": "टेंडर पब्लिश करें",
+    "publishFailed": "टेंडर पब्लिश नहीं हुआ। इंटरनेट जाँचें और फिर से कोशिश करें।",
+    "publishedTitle": "टेंडर पब्लिश हो गया",
+    "publishedBody": "मेल खाते ठेकेदारों और वेंडरों को लाइव अलर्ट मिल गया। बोली {{date}} को बंद होगी।",
+    "seeAll": "सभी टेंडर देखें",
+    "errors": {
+      "title": "शीर्षक लिखें",
+      "project": "एक प्रोजेक्ट चुनें",
+      "value": "मूल्य करोड़ में लिखें",
+      "lastDate": "आख़िरी तारीख चुनें"
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { supabase } from '@/services/supabase/client';
 import { delay } from '@/utils/delay';
 
-import type { TenderType } from '../constants/network';
+import type { TenderAudience, TenderType } from '../constants/network';
 import { summarizeCompanies } from '../utils/summaries';
 
 import { SAMPLE_COMPANIES, SAMPLE_PROJECTS, SAMPLE_TENDERS } from './sampleNetwork';
@@ -31,14 +31,27 @@ const DEMO_DELAY_MS = 200;
 /** A need as a company posts it; the server adds the id and the time. */
 export type NewProjectNeed = Omit<ProjectNeed, 'id' | 'postedAt'>;
 
-/** Needs posted from company accounts in demo mode, newest first, by project. */
-let demoPostedNeeds: Record<string, ProjectNeed[]> = {};
-let demoNeedCount = 0;
+/** A tender as a company publishes it (design 65). */
+export interface NewTender {
+  projectId: string;
+  type: TenderType;
+  title: string;
+  valueCrore: number;
+  /** ISO date bids close. */
+  lastDate: string;
+  audience: TenderAudience;
+}
 
-/** Forgets needs posted in demo mode. Used by tests. */
-export function resetDemoPostedNeeds(): void {
+/** What company accounts posted in demo mode: needs by project, and tenders. */
+let demoPostedNeeds: Record<string, ProjectNeed[]> = {};
+let demoTenders: Tender[] = [];
+let demoPostCount = 0;
+
+/** Forgets needs and tenders posted in demo mode. Used by tests. */
+export function resetDemoCompanyPosts(): void {
   demoPostedNeeds = {};
-  demoNeedCount = 0;
+  demoTenders = [];
+  demoPostCount = 0;
 }
 
 /** A sample project with the needs posted to it in demo mode on top. */
@@ -270,8 +283,8 @@ export async function postProjectNeeds(
     await delay(DEMO_DELAY_MS);
     const postedAt = new Date().toISOString();
     const posted = needs.map(need => {
-      demoNeedCount += 1;
-      return { ...need, id: `posted-${demoNeedCount}`, postedAt };
+      demoPostCount += 1;
+      return { ...need, id: `posted-${demoPostCount}`, postedAt };
     });
     demoPostedNeeds = {
       ...demoPostedNeeds,
@@ -332,9 +345,9 @@ interface TenderRow {
 export async function fetchTenders(type: TenderType | null): Promise<Tender[]> {
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
-    return SAMPLE_TENDERS.filter(tender => !type || tender.type === type).sort((a, b) =>
-      a.lastDate.localeCompare(b.lastDate),
-    );
+    return [...demoTenders, ...SAMPLE_TENDERS]
+      .filter(tender => !type || tender.type === type)
+      .sort((a, b) => a.lastDate.localeCompare(b.lastDate));
   }
   let query = supabase
     .from('tenders')
@@ -361,6 +374,43 @@ export async function fetchTenders(type: TenderType | null): Promise<Tender[]> {
     lastDate: row.last_date,
     boqUrl: row.boq_url ?? undefined,
   }));
+}
+
+/**
+ * Publishes a tender, work order, subcontract or BOQ on one of the company's
+ * projects (design 65). It shows on "Tender & BOQ" at once.
+ */
+export async function publishTender(tender: NewTender): Promise<void> {
+  if (!supabase) {
+    await delay(DEMO_DELAY_MS);
+    const project = SAMPLE_PROJECTS.find(item => item.id === tender.projectId);
+    demoPostCount += 1;
+    demoTenders = [
+      {
+        id: `published-${demoPostCount}`,
+        projectId: tender.projectId,
+        companyName: project?.companyName ?? '',
+        type: tender.type,
+        title: tender.title,
+        city: project?.city ?? '',
+        valueCrore: tender.valueCrore,
+        lastDate: tender.lastDate,
+      },
+      ...demoTenders,
+    ];
+    return;
+  }
+  const { error } = await supabase.from('tenders').insert({
+    project_id: tender.projectId,
+    type: tender.type,
+    title: tender.title,
+    value_crore: tender.valueCrore,
+    last_date: tender.lastDate,
+    audience: tender.audience,
+  });
+  if (error) {
+    throw new Error(error.message);
+  }
 }
 
 /** An officer listed in the directory, with the company they work for. */

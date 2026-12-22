@@ -9,6 +9,7 @@ import {
   fetchProjects,
   fetchTenders,
   postProjectNeeds,
+  publishTender,
   type NewProjectNeed,
 } from '../api/networkApi';
 import type { AlertSettings, CompanyFilters, ProjectFilters } from '../api/types';
@@ -102,6 +103,15 @@ export function usePostProjectNeeds() {
       projectId: string;
       needs: readonly NewProjectNeed[];
     }) => postProjectNeeds(projectId, needs),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['network'] }),
+  });
+}
+
+/** Publishes a tender, then reloads every list that shows tenders. */
+export function usePublishTender() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: publishTender,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['network'] }),
   });
 }

@@ -2,9 +2,9 @@ import {
   Building2,
   ClipboardCheck,
   FileSignature,
-  FileText,
   IndianRupee,
   Plus,
+  Upload,
 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -147,9 +147,9 @@ function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboa
             onPress={() => navigation.navigate('PostJob')}
           />
           <QuickAction
-            icon={FileText}
-            label={t('companyDashboard.actions.tenders')}
-            onPress={() => navigation.navigate('Tenders')}
+            icon={Upload}
+            label={t('companyDashboard.actions.uploadTender')}
+            onPress={() => navigation.navigate('UploadTender', { companyId })}
           />
           <QuickAction
             icon={FileSignature}
