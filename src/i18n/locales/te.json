@@ -1212,7 +1212,8 @@
       "needsTitle": "ఈ ప్రాజెక్టుకు ఏం కావాలి",
       "applyDirectly": "నేరుగా దరఖాస్తు చేయండి",
       "documentsTitle": "టెండర్ & BOQ",
-      "contactsTitle": "ప్రాజెక్ట్ కాంటాక్టులు"
+      "contactsTitle": "ప్రాజెక్ట్ కాంటాక్టులు",
+      "apply": "ఈ పనికి దరఖాస్తు చేయండి"
     },
     "stats": {
       "projects": "నడుస్తున్న ప్రాజెక్టులు",
@@ -1252,6 +1253,130 @@
     "needShort_other": "{{count}} × {{title}}",
     "needsNow": "ఇప్పుడు కావాలి:",
     "place": "{{city}}, {{state}}",
-    "stageProgress": "{{stage}} {{percent}}%"
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "రోజు",
+      "month": "నెల",
+      "job": "పని",
+      "bag": "బస్తా"
+    },
+    "sendFailed": "ఇది వెళ్లలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "backToCompany": "కంపెనీకి తిరిగి",
+    "registerAsVendor": "వెండర్‌గా చేరండి",
+    "requestMeeting": "మీటింగ్ అడగండి",
+    "meet": "కలవండి",
+    "meetContact": "{{name}}ని మీటింగ్ అడగండి",
+    "apply": {
+      "title": "పనికి దరఖాస్తు",
+      "direct": "మీ దరఖాస్తు నేరుగా {{company}}కి వెళ్తుంది. మధ్యవర్తి లేరు.",
+      "applyingAs": "నేను దరఖాస్తు చేస్తున్నది",
+      "roles": {
+        "machineOwner": "యంత్ర యజమాని",
+        "contractor": "కాంట్రాక్టర్",
+        "manpower": "మానవ వనరుల సరఫరాదారు",
+        "supplier": "సామగ్రి సరఫరాదారు"
+      },
+      "whatCanYouSupply": "మీరు ఏం సరఫరా చేయగలరు?",
+      "projectNeeds_one": "ప్రాజెక్టుకు {{count}} కావాలి",
+      "projectNeeds_other": "ప్రాజెక్టుకు {{count}} కావాలి",
+      "howMany": "మీరు ఎన్ని {{need}} ఇవ్వగలరు",
+      "nothingForRole": "ఈ ప్రాజెక్టుకు ఇప్పుడు {{role}} నుండి ఏమీ అవసరం లేదు.",
+      "yourRate": "మీ రేటు",
+      "rateLabel": "{{need}}: ఒక్కో {{unit}}కి రేటు",
+      "availability": "మీరు ఎప్పుడు మొదలుపెట్టగలరు",
+      "availableFrom": "ఎప్పటి నుండి అందుబాటులో",
+      "send": "దరఖాస్తు పంపండి",
+      "replyHint": "కంపెనీ జవాబు ఇచ్చినప్పుడు మీకు తెలియజేస్తాం.",
+      "sentTitle": "దరఖాస్తు పంపాం",
+      "sentBody": "{{company}}కి ఇది నేరుగా అందుతుంది. జవాబు వచ్చినప్పుడు మీకు తెలియజేస్తాం.",
+      "sentProject": "ప్రాజెక్ట్",
+      "sentLine_one": "{{count}} · ఒక్కో {{unit}}కి {{rate}}",
+      "sentLine_other": "{{count}} · ఒక్కో {{unit}}కి {{rate}}",
+      "sentFrom": "ఎప్పటి నుండి",
+      "backToProject": "ప్రాజెక్టుకు తిరిగి",
+      "errors": {
+        "date": "మొదలుపెట్టే రోజు ఎంచుకోండి",
+        "nothingOffered": "మీరు ఇవ్వగల కనీసం ఒకటి జోడించండి",
+        "rate": "మీ రేటు రాయండి"
+      }
+    },
+    "vendor": {
+      "title": "వెండర్‌గా చేరండి",
+      "subtitle": "{{company}} కోసం",
+      "intro": "నమోదైన వెండర్లకు ఈ కంపెనీ పని ముందుగా వస్తుంది. మీ LACM ప్రొఫైల్ వారితో పంచుకోబడుతుంది.",
+      "whatDoYouSupply": "మీరు ఏం సరఫరా చేస్తారు?",
+      "supplies": {
+        "machines": "యంత్రాలు & వాహనాలు",
+        "manpower": "మానవ వనరులు",
+        "material": "సామగ్రి",
+        "subcontract": "సబ్‌కాంట్రాక్ట్ పని"
+      },
+      "yourFleet": "మీ వాహనాలు & యంత్రాలు",
+      "fleetItems": {
+        "dumpers": "డంపర్లు",
+        "hydra": "హైడ్రా క్రేన్లు",
+        "campers": "క్యాంపర్లు",
+        "excavators": "ఎక్స్‌కవేటర్లు & JCB"
+      },
+      "fleetHints": {
+        "dumpers": "పనికి సిద్ధం",
+        "hydra": "ఆపరేటర్‌తో",
+        "campers": "డ్రైవర్‌తో",
+        "excavators": "ఆపరేటర్‌తో"
+      },
+      "fleetCount_one": "{{count}} {{item}}",
+      "fleetCount_other": "{{count}} {{item}}",
+      "businessDetails": "వ్యాపార వివరాలు",
+      "businessName": "వ్యాపారం పేరు",
+      "baseLocation": "ప్రధాన ప్రదేశం",
+      "workAreas": "ఎక్కడ పని చేయగలరు",
+      "workAreasPlaceholder": "ఉదా. రాజస్థాన్, గుజరాత్",
+      "send": "కంపెనీకి పంపండి",
+      "sentTitle": "వెండర్ అభ్యర్థన పంపాం",
+      "sentBody": "{{company}} సాధారణంగా 3 పని దినాల్లో జవాబు ఇస్తుంది.",
+      "sentCompany": "కంపెనీ",
+      "sentSupplies": "మీరు సరఫరా చేసేవి",
+      "sentFleet": "వాహనాలు & యంత్రాలు",
+      "errors": {
+        "supplies": "మీరు సరఫరా చేసే కనీసం ఒకటి ఎంచుకోండి",
+        "fleet": "కనీసం ఒక యంత్రం లేదా వాహనం జోడించండి",
+        "businessName": "మీ వ్యాపారం పేరు రాయండి",
+        "baseLocation": "మీరు ఎక్కడ ఉంటారో రాయండి",
+        "workAreas": "మీరు ఎక్కడ పని చేయగలరో రాయండి"
+      }
+    },
+    "meeting": {
+      "title": "మీటింగ్ అడగండి",
+      "contactNotFound": "ఈ కాంటాక్ట్ కనిపించలేదు.",
+      "whatAbout": "దేని గురించి?",
+      "topics": {
+        "machines": "యంత్రాల సరఫరా",
+        "manpower": "మానవ వనరులు",
+        "material": "సామగ్రి",
+        "subcontract": "సబ్‌కాంట్రాక్ట్",
+        "other": "ఇతర"
+      },
+      "howToMeet": "ఎలా కలవాలి",
+      "modes": {
+        "office": "కార్యాలయంలో కలవడం",
+        "video": "వీడియో కాల్",
+        "phone": "ఫోన్ కాల్"
+      },
+      "when": "ఎప్పుడు",
+      "preferredDate": "ఇష్టమైన తేదీ",
+      "message": "సందేశం (ఐచ్ఛికం)",
+      "messagePlaceholder": "ఉదా. మీ సైట్‌కి 6 డంపర్లు, 2 హైడ్రాలు సిద్ధం",
+      "privacyNote": "మీ వ్యాపార ప్రొఫైల్ ఈ కార్యాలయంతో పంచుకోబడుతుంది. వారి వ్యక్తిగత నంబర్ మీకు ఇవ్వబడదు.",
+      "send": "అభ్యర్థన పంపండి",
+      "sentTitle": "మీటింగ్ అభ్యర్థన పంపాం",
+      "sentBody": "{{name}} సమయం ఖరారు చేస్తారు. ఖరారైనప్పుడు మీకు తెలియజేస్తాం.",
+      "sentWith": "ఎవరితో",
+      "sentAbout": "విషయం",
+      "sentAskedFor": "అడిగిన సమయం",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "తేదీ ఎంచుకోండి"
+      }
+    }
   }
 }

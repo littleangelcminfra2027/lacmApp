@@ -116,6 +116,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Helpers and labour',
         detail: '₹650 to ₹750 a day · from 5 Jan',
         quantity: 120,
+        rateUnit: 'day',
       },
       {
         id: 'pr-1-n2',
@@ -123,6 +124,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Dumpers, 10 wheel',
         detail: 'With driver · 3 months',
         quantity: 10,
+        rateUnit: 'month',
       },
       {
         id: 'pr-1-n3',
@@ -130,6 +132,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Hydra crane, 14 tonne',
         detail: 'With operator · 60 days',
         quantity: 6,
+        rateUnit: 'day',
       },
       {
         id: 'pr-1-n4',
@@ -137,6 +140,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Campers for staff',
         detail: 'Monthly rent with driver',
         quantity: 4,
+        rateUnit: 'month',
       },
       {
         id: 'pr-1-n5',
@@ -144,6 +148,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Civil subcontract',
         detail: 'Module mounting structures, 80 MW block',
         quantity: 1,
+        rateUnit: 'job',
       },
     ],
     documents: [
@@ -180,6 +185,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Campers for staff',
         detail: 'Monthly rent with driver',
         quantity: 4,
+        rateUnit: 'month',
       },
     ],
     documents: [
@@ -215,6 +221,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Excavators',
         detail: 'With operator · 4 months',
         quantity: 8,
+        rateUnit: 'month',
       },
       {
         id: 'pr-3-n2',
@@ -222,6 +229,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Dumpers, 10 wheel',
         detail: 'With driver · 4 months',
         quantity: 14,
+        rateUnit: 'month',
       },
       {
         id: 'pr-3-n3',
@@ -229,6 +237,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Labour',
         detail: '₹600 to ₹700 a day',
         quantity: 60,
+        rateUnit: 'day',
       },
     ],
     documents: [],
@@ -262,6 +271,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Cranes, 100 tonne',
         detail: 'With operator · 90 days',
         quantity: 2,
+        rateUnit: 'day',
       },
       {
         id: 'pr-4-n2',
@@ -269,6 +279,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Transit mixers',
         detail: 'With driver · 3 months',
         quantity: 6,
+        rateUnit: 'month',
       },
       {
         id: 'pr-4-n3',
@@ -276,6 +287,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Labour',
         detail: '₹650 a day · from 10 Jan',
         quantity: 45,
+        rateUnit: 'day',
       },
     ],
     documents: [],
@@ -309,6 +321,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Welders',
         detail: '₹900 a day · gate pass needed',
         quantity: 25,
+        rateUnit: 'day',
       },
       {
         id: 'pr-5-n2',
@@ -316,6 +329,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Hydra crane, 14 tonne',
         detail: 'With operator · 30 days',
         quantity: 4,
+        rateUnit: 'day',
       },
       {
         id: 'pr-5-n3',
@@ -323,6 +337,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Campers for staff',
         detail: 'Monthly rent with driver',
         quantity: 3,
+        rateUnit: 'month',
       },
     ],
     documents: [],
@@ -356,6 +371,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Masons and helpers',
         detail: '₹700 to ₹900 a day',
         quantity: 40,
+        rateUnit: 'day',
       },
       {
         id: 'pr-6-n2',
@@ -363,6 +379,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Transit mixers',
         detail: 'With driver · 2 months',
         quantity: 4,
+        rateUnit: 'month',
       },
     ],
     documents: [],
@@ -396,6 +413,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Masons',
         detail: '₹900 a day',
         quantity: 30,
+        rateUnit: 'day',
       },
       {
         id: 'pr-7-n2',
@@ -403,6 +421,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         title: 'Cement, OPC 53',
         detail: '2,000 bags a month',
         quantity: 1,
+        rateUnit: 'bag',
       },
     ],
     documents: [],

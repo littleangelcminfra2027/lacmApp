@@ -42,10 +42,12 @@ export function useProjects(filters: ProjectFilters) {
   });
 }
 
-export function useProject(projectId: string) {
+/** Waits (stays pending) while `projectId` is missing. */
+export function useProject(projectId: string | undefined) {
   return useQuery({
-    queryKey: networkQueryKeys.project(projectId),
-    queryFn: () => fetchProject(projectId),
+    queryKey: networkQueryKeys.project(projectId ?? ''),
+    queryFn: () => fetchProject(projectId ?? ''),
+    enabled: projectId !== undefined,
     staleTime: STALE_MS,
   });
 }
