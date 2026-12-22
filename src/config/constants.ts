@@ -5,7 +5,7 @@ export const OTP_RESEND_SECONDS = 30;
 export const DEMO_OTP = '123456';
 
 /**
- * LACM's support phone number, shown on the simple home screen. Left empty
- * until the client confirms the number; the call button stays hidden till then.
+ * LACM's support phone number, called from the simple home screen.
+ * DUMMY: replace with the real number once the client confirms it.
  */
-export const SUPPORT_PHONE: string | null = null;
+export const SUPPORT_PHONE = '+910000000000';

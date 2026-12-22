@@ -79,7 +79,9 @@ android {
 
     namespace "com.lacmapp"
     defaultConfig {
-        applicationId "com.lacmapp"
+        // Store id. The Kotlin package (namespace) stays com.lacmapp, because `in` is a
+        // reserved word in Kotlin and the namespace never shows to users.
+        applicationId "in.lacminfra.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -6,6 +6,7 @@ import {
   UserX,
 } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -25,6 +26,7 @@ import { formatDistanceKm, formatRupees } from '@/utils/format';
 
 import type { Worker } from '../api/types';
 import { AvailabilityStrip } from '../components/AvailabilityStrip';
+import { ContactButtons } from '../components/ContactButtons';
 import { ReviewCard } from '../components/ReviewCard';
 import { useWorker } from '../hooks/useWorkers';
 
@@ -86,6 +88,7 @@ function ProfileSummary({ worker }: { worker: Worker }) {
 /** A worker's public profile (design screen 17). */
 export function WorkerProfileScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const { data: worker, isPending, isError, refetch } = useWorker(route.params.workerId);
 
   const header = <AppHeader onBack={navigation.goBack} title={worker?.name} />;
@@ -160,6 +163,9 @@ export function WorkerProfileScreen({ navigation, route }: Props) {
           )}
         </View>
       </ScrollView>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
+        <ContactButtons phone={worker.phone} size="lg" />
+      </View>
     </View>
   );
 }
@@ -213,5 +219,12 @@ const styles = StyleSheet.create({
   },
   reviews: {
     gap: spacing.md,
+  },
+  footer: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    backgroundColor: colors.surface,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
   },
 });

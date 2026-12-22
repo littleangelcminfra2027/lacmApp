@@ -7,6 +7,7 @@ import { colors, radius, spacing } from '@/theme';
 import { formatDistanceKm, formatRupees } from '@/utils/format';
 
 import type { Worker } from '../api/types';
+import { ContactButtons } from './ContactButtons';
 
 export interface WorkerResultCardProps {
   worker: Worker;
@@ -64,6 +65,7 @@ export function WorkerResultCard({ worker, onPress }: WorkerResultCardProps) {
           </AppText>
         </View>
       ) : null}
+      <ContactButtons phone={worker.phone} />
     </Card>
   );
 }
