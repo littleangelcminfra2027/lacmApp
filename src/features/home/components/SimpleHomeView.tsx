@@ -9,13 +9,14 @@ import {
   Truck,
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Card, IconTile, Logo } from '@/components';
 import { SUPPORT_PHONE } from '@/config/constants';
 import { LanguagePill } from '@/features/language';
 import { colors, radius, shadows, spacing } from '@/theme';
+import { callPhone } from '@/utils/contact';
 
 export interface SimpleHomeViewProps {
   onSearch: () => void;
@@ -140,16 +141,14 @@ export function SimpleHomeView({
               {t('simpleHome.helpHours')}
             </AppText>
           </View>
-          {SUPPORT_PHONE ? (
-            <Pressable
-              onPress={() => Linking.openURL(`tel:${SUPPORT_PHONE}`)}
-              accessibilityRole="button"
-              accessibilityLabel={t('simpleHome.helpTitle')}
-              style={styles.callButton}
-            >
-              <Phone size={20} color={colors.textOnPrimary} />
-            </Pressable>
-          ) : null}
+          <Pressable
+            onPress={() => callPhone(SUPPORT_PHONE)}
+            accessibilityRole="button"
+            accessibilityLabel={t('simpleHome.helpTitle')}
+            style={styles.callButton}
+          >
+            <Phone size={20} color={colors.textOnPrimary} />
+          </Pressable>
         </Card>
 
         <Pressable

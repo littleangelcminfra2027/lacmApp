@@ -26,6 +26,8 @@ export interface Worker {
   experienceYears: number;
   dailyRate: number;
   workRadiusKm: number;
+  /** E.164 phone number, e.g. +919829041234. */
+  phone: string;
   verified: boolean;
   topRated: boolean;
   availableToday: boolean;

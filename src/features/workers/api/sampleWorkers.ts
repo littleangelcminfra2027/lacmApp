@@ -11,7 +11,8 @@ function week(statuses: DayStatus[]): WorkerAvailabilityDay[] {
 }
 
 /**
- * Sample workers matching the design. Names are placeholders, not real people.
+ * Sample workers matching the design. Names are placeholders, not real people,
+ * and the phone numbers are dummies that reach nobody.
  * Replace with Supabase queries once the workers table exists.
  */
 export const SAMPLE_WORKERS: readonly Worker[] = [
@@ -26,6 +27,7 @@ export const SAMPLE_WORKERS: readonly Worker[] = [
     experienceYears: 12,
     dailyRate: 900,
     workRadiusKm: 15,
+    phone: '+910000000001',
     verified: true,
     topRated: true,
     availableToday: true,
@@ -61,6 +63,7 @@ export const SAMPLE_WORKERS: readonly Worker[] = [
     experienceYears: 9,
     dailyRate: 800,
     workRadiusKm: 10,
+    phone: '+910000000002',
     verified: true,
     topRated: false,
     availableToday: true,
@@ -79,6 +82,7 @@ export const SAMPLE_WORKERS: readonly Worker[] = [
     experienceYears: 7,
     dailyRate: 750,
     workRadiusKm: 12,
+    phone: '+910000000003',
     verified: true,
     topRated: false,
     availableToday: false,
@@ -97,6 +101,7 @@ export const SAMPLE_WORKERS: readonly Worker[] = [
     experienceYears: 8,
     dailyRate: 750,
     workRadiusKm: 20,
+    phone: '+910000000004',
     verified: true,
     topRated: false,
     availableToday: true,
@@ -115,6 +120,7 @@ export const SAMPLE_WORKERS: readonly Worker[] = [
     experienceYears: 10,
     dailyRate: 800,
     workRadiusKm: 25,
+    phone: '+910000000005',
     verified: false,
     topRated: false,
     availableToday: true,
