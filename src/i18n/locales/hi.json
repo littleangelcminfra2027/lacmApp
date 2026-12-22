@@ -1105,5 +1105,153 @@
     "locationLabel": "लोकेशन: {{place}}",
     "photoLabel": "फ़ोटो: {{caption}}",
     "openMap": "{{place}} नक्शे में खोलें"
+  },
+  "network": {
+    "sectors": {
+      "infra": "इन्फ्रा और निर्माण",
+      "solar": "सोलर",
+      "wind": "पवन ऊर्जा",
+      "steel": "स्टील और सीमेंट",
+      "refinery": "रिफ़ाइनरी",
+      "roads": "सड़कें"
+    },
+    "states": {
+      "RJ": "राजस्थान",
+      "GJ": "गुजरात",
+      "MP": "मध्य प्रदेश",
+      "MH": "महाराष्ट्र"
+    },
+    "stages": {
+      "tender": "टेंडर खुला",
+      "earthwork": "मिट्टी का काम",
+      "foundations": "नींव",
+      "civil": "सिविल और ढाँचा",
+      "maintenance": "रखरखाव"
+    },
+    "departments": {
+      "title": "सभी विभाग",
+      "subtitle_one": "पूरे भारत में {{count}} क्षेत्र",
+      "subtitle_other": "पूरे भारत में {{count}} क्षेत्र",
+      "intro": "बड़ी कंपनियों से लेकर अकेले कारीगर तक, इन्फ्रा और निर्माण का हर हिस्सा एक जगह।",
+      "comingSoon": "जल्द आ रहा है",
+      "sectors": {
+        "infra": {
+          "title": "इन्फ्रा और निर्माण कंपनियाँ",
+          "description": "EPC, टर्नकी और बिल्डिंग प्रोजेक्ट, वेंडर और काम"
+        },
+        "solar": {
+          "title": "सोलर और नवीकरणीय ऊर्जा",
+          "description": "सोलर सिविल, ढाँचे, मिट्टी का काम और गाड़ियाँ"
+        },
+        "wind": {
+          "title": "पवन ऊर्जा",
+          "description": "टावर की नींव, क्रेन, कैंपर और ढुलाई"
+        },
+        "steel": {
+          "title": "स्टील, लोहा और सीमेंट",
+          "description": "सप्लाई, सामग्री, मज़दूर और ढुलाई"
+        },
+        "refinery": {
+          "title": "रिफ़ाइनरी और पेट्रोकेमिकल",
+          "description": "सिविल, रखरखाव, मशीनें और मैनपावर"
+        },
+        "roads": {
+          "title": "सड़क, हाईवे, पुल और रेलवे",
+          "description": "हाईवे, रेल, मेट्रो, पुल, सिंचाई, पाइपलाइन"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "मशीन और गाड़ी किराया",
+          "description": "एक्सकेवेटर, JCB, डंपर, कैंपर, क्रेन, हाइड्रा, टैंकर"
+        },
+        "labour": {
+          "title": "मज़दूर और मैनपावर सप्लाई",
+          "description": "मज़दूर, हेल्पर, ड्राइवर, ऑपरेटर, इंजीनियर, सुरक्षा"
+        },
+        "materials": {
+          "title": "कच्चा माल और सप्लायर",
+          "description": "सीमेंट, स्टील, पाइप, गिट्टी, रेत, डीज़ल, पुर्ज़े"
+        },
+        "tenders": {
+          "title": "टेंडर, BOQ और सबकॉन्ट्रैक्ट",
+          "description": "नए टेंडर, वर्क ऑर्डर, सबकॉन्ट्रैक्ट, BOQ और रेट"
+        },
+        "officers": {
+          "title": "कंपनी अधिकारी और प्रोफ़ेशनल नेटवर्क",
+          "description": "MD से साइट इंचार्ज तक, सिर्फ़ कंपनी द्वारा मंज़ूर संपर्क"
+        },
+        "finance": {
+          "title": "वित्त, बिलिंग और भुगतान",
+          "description": "बिलिंग, मशीन किराया, GST बिल और कमीशन"
+        }
+      }
+    },
+    "companies": {
+      "title": "कंपनियाँ",
+      "subtitle": "पूरे भारत की सत्यापित कंपनियाँ",
+      "searchPlaceholder": "कंपनी, शहर या प्रोजेक्ट",
+      "empty": "कोई कंपनी नहीं मिली। दूसरा क्षेत्र या खोज आज़माएँ।"
+    },
+    "projects": {
+      "title": "पूरे भारत के प्रोजेक्ट",
+      "subtitle": "सरकारी और निजी",
+      "empty": "यहाँ अभी कोई प्रोजेक्ट नहीं। दूसरा राज्य या प्रकार आज़माएँ।"
+    },
+    "project": {
+      "title": "प्रोजेक्ट",
+      "share": "प्रोजेक्ट शेयर करें",
+      "shareMessage": "{{company}} का {{name}}, {{place}}। LACM Infra पर देखा।",
+      "site": "{{name}} साइट",
+      "value": "कीमत",
+      "capacity": "क्षमता",
+      "stage": "चरण",
+      "timeline": "समय-सीमा",
+      "timelineValue": "{{from}} से {{to}}",
+      "workDone": "काम पूरा",
+      "needsTitle": "इस प्रोजेक्ट को क्या चाहिए",
+      "applyDirectly": "सीधे आवेदन करें",
+      "documentsTitle": "टेंडर और BOQ",
+      "contactsTitle": "प्रोजेक्ट संपर्क"
+    },
+    "stats": {
+      "projects": "चालू प्रोजेक्ट",
+      "openNeeds": "खुली ज़रूरतें",
+      "vendors": "वेंडर"
+    },
+    "allSectors": "सभी क्षेत्र",
+    "allStates": "सभी राज्य",
+    "allTypes": "सभी प्रकार",
+    "loadFailed": "यह लोड नहीं हो सका। इंटरनेट जाँचें और फिर से कोशिश करें।",
+    "companyNotFound": "यह कंपनी नहीं मिली।",
+    "projectNotFound": "यह प्रोजेक्ट नहीं मिला।",
+    "companyMeta_one": "{{sector}} · {{city}} · {{count}} राज्य में काम",
+    "companyMeta_other": "{{sector}} · {{city}} · {{count}} राज्यों में काम",
+    "companyHeadline": "{{sector}} · मुख्य दफ़्तर {{city}}",
+    "worksInStates_one": "{{count}} राज्य में काम",
+    "worksInStates_other": "{{count}} राज्यों में काम",
+    "verifiedCompany": "सत्यापित कंपनी",
+    "companyCount_one": "{{count}} कंपनी",
+    "companyCount_other": "{{count}} कंपनियाँ",
+    "projectCount_one": "{{count}} प्रोजेक्ट",
+    "projectCount_other": "{{count}} प्रोजेक्ट",
+    "openNeedCount_one": "{{count}} खुली ज़रूरत",
+    "openNeedCount_other": "{{count}} खुली ज़रूरतें",
+    "activeCount_one": "{{count}} चालू",
+    "activeCount_other": "{{count}} चालू",
+    "openRequirements": "खुली ज़रूरतें",
+    "projectsTitle": "प्रोजेक्ट",
+    "authorisedContacts": "अधिकृत संपर्क",
+    "sharedByCompany": "कंपनी द्वारा साझा",
+    "companyAuthorised": "कंपनी द्वारा अधिकृत",
+    "contactsNote": "सिर्फ़ वे दफ़्तर संपर्क जिन्हें कंपनी ने मंज़ूर किया है। कोई निजी नंबर नहीं।",
+    "callContact": "{{name}} को कॉल करें",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} चाहिए",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} चाहिए",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "अभी चाहिए:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%"
   }
 }

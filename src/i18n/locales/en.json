@@ -1105,5 +1105,153 @@
     "locationLabel": "Location: {{place}}",
     "photoLabel": "Photo: {{caption}}",
     "openMap": "Open {{place}} in maps"
+  },
+  "network": {
+    "sectors": {
+      "infra": "Infra & construction",
+      "solar": "Solar",
+      "wind": "Wind",
+      "steel": "Steel & cement",
+      "refinery": "Refinery",
+      "roads": "Roads"
+    },
+    "states": {
+      "RJ": "Rajasthan",
+      "GJ": "Gujarat",
+      "MP": "Madhya Pradesh",
+      "MH": "Maharashtra"
+    },
+    "stages": {
+      "tender": "Tender open",
+      "earthwork": "Earthwork",
+      "foundations": "Foundations",
+      "civil": "Civil and structures",
+      "maintenance": "Maintenance"
+    },
+    "departments": {
+      "title": "All departments",
+      "subtitle_one": "{{count}} sector across India",
+      "subtitle_other": "{{count}} sectors across India",
+      "intro": "From big companies to single workers, every part of infrastructure and construction in one place.",
+      "comingSoon": "Coming soon",
+      "sectors": {
+        "infra": {
+          "title": "Infra & Construction Companies",
+          "description": "EPC, turnkey and building projects, vendors and work"
+        },
+        "solar": {
+          "title": "Solar & Renewable Energy",
+          "description": "Solar civil, structures, earthwork and vehicles"
+        },
+        "wind": {
+          "title": "Wind Energy",
+          "description": "Tower foundations, cranes, campers and transport"
+        },
+        "steel": {
+          "title": "Steel, Iron & Cement",
+          "description": "Supply, material, labour and transport"
+        },
+        "refinery": {
+          "title": "Refinery & Petrochemical",
+          "description": "Civil, maintenance, machinery and manpower"
+        },
+        "roads": {
+          "title": "Roads, Highways, Bridges & Railways",
+          "description": "Highways, rail, metro, bridges, irrigation, pipelines"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "Machinery & Vehicle Rental",
+          "description": "Excavator, JCB, dumper, camper, crane, hydra, tanker"
+        },
+        "labour": {
+          "title": "Labour & Manpower Supply",
+          "description": "Labour, helpers, drivers, operators, engineers, security"
+        },
+        "materials": {
+          "title": "Raw Material & Suppliers",
+          "description": "Cement, steel, pipes, aggregate, sand, diesel, spares"
+        },
+        "tenders": {
+          "title": "Tender, BOQ & Subcontract",
+          "description": "New tenders, work orders, subcontracts, BOQ and rates"
+        },
+        "officers": {
+          "title": "Company Officers & Professional Network",
+          "description": "MD to site in-charge, company-authorised contacts only"
+        },
+        "finance": {
+          "title": "Finance, Billing & Payments",
+          "description": "Billing, machine rent, GST invoices and commission"
+        }
+      }
+    },
+    "companies": {
+      "title": "Companies",
+      "subtitle": "Verified companies across India",
+      "searchPlaceholder": "Company, city or project",
+      "empty": "No companies match. Try another sector or search."
+    },
+    "projects": {
+      "title": "All India projects",
+      "subtitle": "Government and private",
+      "empty": "No projects here yet. Try another state or type."
+    },
+    "project": {
+      "title": "Project",
+      "share": "Share project",
+      "shareMessage": "{{name}} by {{company}}, {{place}}. Seen on LACM Infra.",
+      "site": "{{name}} site",
+      "value": "Value",
+      "capacity": "Capacity",
+      "stage": "Stage",
+      "timeline": "Timeline",
+      "timelineValue": "{{from}} to {{to}}",
+      "workDone": "Work done",
+      "needsTitle": "What this project needs",
+      "applyDirectly": "apply directly",
+      "documentsTitle": "Tender and BOQ",
+      "contactsTitle": "Project contacts"
+    },
+    "stats": {
+      "projects": "Active projects",
+      "openNeeds": "Open needs",
+      "vendors": "Vendors"
+    },
+    "allSectors": "All sectors",
+    "allStates": "All states",
+    "allTypes": "All types",
+    "loadFailed": "We couldn't load this. Check your internet and try again.",
+    "companyNotFound": "We couldn't find this company.",
+    "projectNotFound": "We couldn't find this project.",
+    "companyMeta_one": "{{sector}} · {{city}} · works in {{count}} state",
+    "companyMeta_other": "{{sector}} · {{city}} · works in {{count}} states",
+    "companyHeadline": "{{sector}} · Head office {{city}}",
+    "worksInStates_one": "Works in {{count}} state",
+    "worksInStates_other": "Works in {{count}} states",
+    "verifiedCompany": "Verified company",
+    "companyCount_one": "{{count}} company",
+    "companyCount_other": "{{count}} companies",
+    "projectCount_one": "{{count}} project",
+    "projectCount_other": "{{count}} projects",
+    "openNeedCount_one": "{{count}} open need",
+    "openNeedCount_other": "{{count}} open needs",
+    "activeCount_one": "{{count}} active",
+    "activeCount_other": "{{count}} active",
+    "openRequirements": "Open requirements",
+    "projectsTitle": "Projects",
+    "authorisedContacts": "Authorised contacts",
+    "sharedByCompany": "shared by the company",
+    "companyAuthorised": "company authorised",
+    "contactsNote": "Only office contacts the company has approved. No personal numbers.",
+    "callContact": "Call {{name}}",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} needed",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} needed",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "Needs now:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%"
   }
 }

@@ -1105,5 +1105,153 @@
     "locationLabel": "లొకేషన్: {{place}}",
     "photoLabel": "ఫోటో: {{caption}}",
     "openMap": "{{place}}ని మ్యాప్‌లో తెరవండి"
+  },
+  "network": {
+    "sectors": {
+      "infra": "ఇన్‌ఫ్రా & నిర్మాణం",
+      "solar": "సోలార్",
+      "wind": "పవన శక్తి",
+      "steel": "స్టీల్ & సిమెంట్",
+      "refinery": "రిఫైనరీ",
+      "roads": "రోడ్లు"
+    },
+    "states": {
+      "RJ": "రాజస్థాన్",
+      "GJ": "గుజరాత్",
+      "MP": "మధ్యప్రదేశ్",
+      "MH": "మహారాష్ట్ర"
+    },
+    "stages": {
+      "tender": "టెండర్ తెరిచి ఉంది",
+      "earthwork": "మట్టి పని",
+      "foundations": "పునాదులు",
+      "civil": "సివిల్ & నిర్మాణాలు",
+      "maintenance": "నిర్వహణ"
+    },
+    "departments": {
+      "title": "అన్ని విభాగాలు",
+      "subtitle_one": "భారతదేశమంతటా {{count}} రంగం",
+      "subtitle_other": "భారతదేశమంతటా {{count}} రంగాలు",
+      "intro": "పెద్ద కంపెనీల నుండి ఒక్క కార్మికుడి వరకు, మౌలిక సదుపాయాలు, నిర్మాణంలో ప్రతి భాగం ఒకే చోట.",
+      "comingSoon": "త్వరలో వస్తోంది",
+      "sectors": {
+        "infra": {
+          "title": "ఇన్‌ఫ్రా & నిర్మాణ కంపెనీలు",
+          "description": "EPC, టర్న్‌కీ, భవన ప్రాజెక్టులు, వెండర్లు, పని"
+        },
+        "solar": {
+          "title": "సోలార్ & పునరుత్పాదక శక్తి",
+          "description": "సోలార్ సివిల్, నిర్మాణాలు, మట్టి పని, వాహనాలు"
+        },
+        "wind": {
+          "title": "పవన శక్తి",
+          "description": "టవర్ పునాదులు, క్రేన్లు, క్యాంపర్లు, రవాణా"
+        },
+        "steel": {
+          "title": "స్టీల్, ఇనుము & సిమెంట్",
+          "description": "సరఫరా, సామగ్రి, కూలీలు, రవాణా"
+        },
+        "refinery": {
+          "title": "రిఫైనరీ & పెట్రోకెమికల్",
+          "description": "సివిల్, నిర్వహణ, యంత్రాలు, మానవ వనరులు"
+        },
+        "roads": {
+          "title": "రోడ్లు, హైవేలు, వంతెనలు & రైల్వేలు",
+          "description": "హైవేలు, రైలు, మెట్రో, వంతెనలు, నీటిపారుదల, పైప్‌లైన్లు"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "యంత్రాలు & వాహనాల అద్దె",
+          "description": "ఎక్స్‌కవేటర్, JCB, డంపర్, క్యాంపర్, క్రేన్, హైడ్రా, ట్యాంకర్"
+        },
+        "labour": {
+          "title": "కూలీలు & మానవ వనరుల సరఫరా",
+          "description": "కూలీలు, హెల్పర్లు, డ్రైవర్లు, ఆపరేటర్లు, ఇంజినీర్లు, భద్రత"
+        },
+        "materials": {
+          "title": "ముడి సామగ్రి & సరఫరాదారులు",
+          "description": "సిమెంట్, స్టీల్, పైపులు, కంకర, ఇసుక, డీజిల్, విడిభాగాలు"
+        },
+        "tenders": {
+          "title": "టెండర్, BOQ & సబ్‌కాంట్రాక్ట్",
+          "description": "కొత్త టెండర్లు, వర్క్ ఆర్డర్లు, సబ్‌కాంట్రాక్టులు, BOQ, రేట్లు"
+        },
+        "officers": {
+          "title": "కంపెనీ అధికారులు & ప్రొఫెషనల్ నెట్‌వర్క్",
+          "description": "MD నుండి సైట్ ఇన్‌ఛార్జ్ వరకు, కంపెనీ ఆమోదించిన కాంటాక్టులు మాత్రమే"
+        },
+        "finance": {
+          "title": "ఆర్థికం, బిల్లింగ్ & చెల్లింపులు",
+          "description": "బిల్లింగ్, యంత్రాల అద్దె, GST ఇన్‌వాయిస్‌లు, కమీషన్"
+        }
+      }
+    },
+    "companies": {
+      "title": "కంపెనీలు",
+      "subtitle": "భారతదేశమంతటా ధృవీకరించిన కంపెనీలు",
+      "searchPlaceholder": "కంపెనీ, నగరం లేదా ప్రాజెక్ట్",
+      "empty": "ఏ కంపెనీ సరిపోలలేదు. వేరే రంగం లేదా శోధన ప్రయత్నించండి."
+    },
+    "projects": {
+      "title": "భారతదేశమంతటా ప్రాజెక్టులు",
+      "subtitle": "ప్రభుత్వ & ప్రైవేట్",
+      "empty": "ఇక్కడ ఇంకా ప్రాజెక్టులు లేవు. వేరే రాష్ట్రం లేదా రకం ప్రయత్నించండి."
+    },
+    "project": {
+      "title": "ప్రాజెక్ట్",
+      "share": "ప్రాజెక్ట్ షేర్ చేయండి",
+      "shareMessage": "{{company}} వారి {{name}}, {{place}}. LACM Infraలో చూశాను.",
+      "site": "{{name}} సైట్",
+      "value": "విలువ",
+      "capacity": "సామర్థ్యం",
+      "stage": "దశ",
+      "timeline": "కాలవ్యవధి",
+      "timelineValue": "{{from}} నుండి {{to}}",
+      "workDone": "పూర్తయిన పని",
+      "needsTitle": "ఈ ప్రాజెక్టుకు ఏం కావాలి",
+      "applyDirectly": "నేరుగా దరఖాస్తు చేయండి",
+      "documentsTitle": "టెండర్ & BOQ",
+      "contactsTitle": "ప్రాజెక్ట్ కాంటాక్టులు"
+    },
+    "stats": {
+      "projects": "నడుస్తున్న ప్రాజెక్టులు",
+      "openNeeds": "తెరిచిన అవసరాలు",
+      "vendors": "వెండర్లు"
+    },
+    "allSectors": "అన్ని రంగాలు",
+    "allStates": "అన్ని రాష్ట్రాలు",
+    "allTypes": "అన్ని రకాలు",
+    "loadFailed": "దీన్ని లోడ్ చేయలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "companyNotFound": "ఈ కంపెనీ కనిపించలేదు.",
+    "projectNotFound": "ఈ ప్రాజెక్ట్ కనిపించలేదు.",
+    "companyMeta_one": "{{sector}} · {{city}} · {{count}} రాష్ట్రంలో పని",
+    "companyMeta_other": "{{sector}} · {{city}} · {{count}} రాష్ట్రాల్లో పని",
+    "companyHeadline": "{{sector}} · ప్రధాన కార్యాలయం {{city}}",
+    "worksInStates_one": "{{count}} రాష్ట్రంలో పని",
+    "worksInStates_other": "{{count}} రాష్ట్రాల్లో పని",
+    "verifiedCompany": "ధృవీకరించిన కంపెనీ",
+    "companyCount_one": "{{count}} కంపెనీ",
+    "companyCount_other": "{{count}} కంపెనీలు",
+    "projectCount_one": "{{count}} ప్రాజెక్ట్",
+    "projectCount_other": "{{count}} ప్రాజెక్టులు",
+    "openNeedCount_one": "{{count}} తెరిచిన అవసరం",
+    "openNeedCount_other": "{{count}} తెరిచిన అవసరాలు",
+    "activeCount_one": "{{count}} నడుస్తోంది",
+    "activeCount_other": "{{count}} నడుస్తున్నాయి",
+    "openRequirements": "తెరిచిన అవసరాలు",
+    "projectsTitle": "ప్రాజెక్టులు",
+    "authorisedContacts": "అధికారిక కాంటాక్టులు",
+    "sharedByCompany": "కంపెనీ పంచుకున్నవి",
+    "companyAuthorised": "కంపెనీ ఆమోదించినవి",
+    "contactsNote": "కంపెనీ ఆమోదించిన కార్యాలయ కాంటాక్టులు మాత్రమే. వ్యక్తిగత నంబర్లు లేవు.",
+    "callContact": "{{name}}కి కాల్ చేయండి",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} కావాలి",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} కావాలి",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "ఇప్పుడు కావాలి:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%"
   }
 }

@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, SectionHeader } from '@/components';
 import { colors, motion, radius, spacing } from '@/theme';
 
-import { HOME_CATEGORIES } from '../constants/categories';
+import { HOME_CATEGORIES, type HomeCategoryKey } from '../constants/categories';
 import { useHomeFeed } from '../hooks/useHomeFeed';
 import { CategoryGrid } from './CategoryGrid';
 import { HomeHeader } from './HomeHeader';
@@ -28,7 +28,12 @@ export interface FullHomeViewProps {
   onSwitchToSimple: () => void;
   onOpenWorker: (workerId: string) => void;
   onOpenMachine: (machineId: string) => void;
-  onOpenMaterials: () => void;
+  /** A department tile was tapped. */
+  onSelectCategory: (key: HomeCategoryKey) => void;
+  /** "See all" next to the departments. */
+  onSeeAllCategories: () => void;
+  /** "See all" next to live requirements. */
+  onSeeAllRequirements: () => void;
   onOpenNotifications: () => void;
   /** Shown above the departments, e.g. a provider's requests card. */
   banner?: ReactNode;
@@ -41,7 +46,9 @@ export function FullHomeView({
   onSwitchToSimple,
   onOpenWorker,
   onOpenMachine,
-  onOpenMaterials,
+  onSelectCategory,
+  onSeeAllCategories,
+  onSeeAllRequirements,
   onOpenNotifications,
   banner,
 }: FullHomeViewProps) {
@@ -70,7 +77,10 @@ export function FullHomeView({
     return (
       <Animated.View entering={motion.fadeIn} style={styles.listings}>
         <View style={styles.section}>
-          <SectionHeader title={t('home.liveRequirements')} onSeeAll={onSearch} />
+          <SectionHeader
+            title={t('home.liveRequirements')}
+            onSeeAll={onSeeAllRequirements}
+          />
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -153,13 +163,11 @@ export function FullHomeView({
           <SectionHeader
             title={t('home.allSolutions')}
             hint={String(HOME_CATEGORIES.length)}
-            onSeeAll={onSearch}
+            onSeeAll={onSeeAllCategories}
           />
           <CategoryGrid
             categories={HOME_CATEGORIES}
-            onSelect={category =>
-              category.key === 'rawMaterials' ? onOpenMaterials() : onSearch()
-            }
+            onSelect={category => onSelectCategory(category.key)}
           />
         </View>
         {renderListings()}
