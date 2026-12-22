@@ -1212,7 +1212,8 @@
       "needsTitle": "या प्रकल्पाला काय हवे आहे",
       "applyDirectly": "थेट अर्ज करा",
       "documentsTitle": "टेंडर व BOQ",
-      "contactsTitle": "प्रकल्प संपर्क"
+      "contactsTitle": "प्रकल्प संपर्क",
+      "apply": "या कामासाठी अर्ज करा"
     },
     "stats": {
       "projects": "चालू प्रकल्प",
@@ -1252,6 +1253,130 @@
     "needShort_other": "{{count}} × {{title}}",
     "needsNow": "आता हवे:",
     "place": "{{city}}, {{state}}",
-    "stageProgress": "{{stage}} {{percent}}%"
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "दिवस",
+      "month": "महिना",
+      "job": "काम",
+      "bag": "पोते"
+    },
+    "sendFailed": "हे पाठवले गेले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+    "backToCompany": "कंपनीकडे परत",
+    "registerAsVendor": "व्हेंडर व्हा",
+    "requestMeeting": "भेट मागा",
+    "meet": "भेटा",
+    "meetContact": "{{name}} यांच्याकडे भेट मागा",
+    "apply": {
+      "title": "कामासाठी अर्ज",
+      "direct": "तुमचा अर्ज थेट {{company}} कडे जातो. कोणताही मध्यस्थ नाही.",
+      "applyingAs": "मी अर्ज करत आहे",
+      "roles": {
+        "machineOwner": "यंत्र मालक",
+        "contractor": "कंत्राटदार",
+        "manpower": "मनुष्यबळ पुरवठादार",
+        "supplier": "साहित्य पुरवठादार"
+      },
+      "whatCanYouSupply": "तुम्ही काय पुरवू शकता?",
+      "projectNeeds_one": "प्रकल्पाला {{count}} हवे",
+      "projectNeeds_other": "प्रकल्पाला {{count}} हवे",
+      "howMany": "तुम्ही किती {{need}} पुरवू शकता",
+      "nothingForRole": "या प्रकल्पाला सध्या {{role}} कडून काहीही नको.",
+      "yourRate": "तुमचा दर",
+      "rateLabel": "{{need}}: प्रति {{unit}} दर",
+      "availability": "तुम्ही कधी सुरू करू शकता",
+      "availableFrom": "कधीपासून उपलब्ध",
+      "send": "अर्ज पाठवा",
+      "replyHint": "कंपनीने उत्तर दिल्यावर तुम्हाला सूचना मिळेल.",
+      "sentTitle": "अर्ज पाठवला",
+      "sentBody": "{{company}} ला हा थेट मिळेल. उत्तर आल्यावर तुम्हाला सूचना मिळेल.",
+      "sentProject": "प्रकल्प",
+      "sentLine_one": "{{count}} · {{rate}} प्रति {{unit}}",
+      "sentLine_other": "{{count}} · {{rate}} प्रति {{unit}}",
+      "sentFrom": "कधीपासून",
+      "backToProject": "प्रकल्पाकडे परत",
+      "errors": {
+        "date": "सुरू करण्याचा दिवस निवडा",
+        "nothingOffered": "तुम्ही पुरवू शकता अशी किमान एक गोष्ट जोडा",
+        "rate": "तुमचा दर टाका"
+      }
+    },
+    "vendor": {
+      "title": "व्हेंडर व्हा",
+      "subtitle": "{{company}} साठी",
+      "intro": "नोंदणीकृत व्हेंडरना या कंपनीचे काम आधी मिळते. तुमचे LACM प्रोफाइल त्यांच्याशी शेअर होते.",
+      "whatDoYouSupply": "तुम्ही काय पुरवता?",
+      "supplies": {
+        "machines": "यंत्रे व वाहने",
+        "manpower": "मनुष्यबळ",
+        "material": "साहित्य",
+        "subcontract": "सबकॉन्ट्रॅक्ट काम"
+      },
+      "yourFleet": "तुमची वाहने व यंत्रे",
+      "fleetItems": {
+        "dumpers": "डंपर",
+        "hydra": "हायड्रा क्रेन",
+        "campers": "कॅम्पर",
+        "excavators": "एक्सकेव्हेटर व JCB"
+      },
+      "fleetHints": {
+        "dumpers": "कामासाठी तयार",
+        "hydra": "ऑपरेटरसह",
+        "campers": "ड्रायव्हरसह",
+        "excavators": "ऑपरेटरसह"
+      },
+      "fleetCount_one": "{{count}} {{item}}",
+      "fleetCount_other": "{{count}} {{item}}",
+      "businessDetails": "व्यवसायाची माहिती",
+      "businessName": "व्यवसायाचे नाव",
+      "baseLocation": "मुख्य ठिकाण",
+      "workAreas": "कुठे काम करू शकता",
+      "workAreasPlaceholder": "उदा. राजस्थान, गुजरात",
+      "send": "कंपनीला पाठवा",
+      "sentTitle": "व्हेंडर विनंती पाठवली",
+      "sentBody": "{{company}} सहसा 3 कामकाजाच्या दिवसांत उत्तर देते.",
+      "sentCompany": "कंपनी",
+      "sentSupplies": "तुम्ही पुरवता",
+      "sentFleet": "वाहने व यंत्रे",
+      "errors": {
+        "supplies": "तुम्ही पुरवता अशी किमान एक गोष्ट निवडा",
+        "fleet": "किमान एक यंत्र किंवा वाहन जोडा",
+        "businessName": "तुमच्या व्यवसायाचे नाव टाका",
+        "baseLocation": "तुम्ही कुठून काम करता ते टाका",
+        "workAreas": "तुम्ही कुठे काम करू शकता ते टाका"
+      }
+    },
+    "meeting": {
+      "title": "भेट मागा",
+      "contactNotFound": "हा संपर्क सापडला नाही.",
+      "whatAbout": "कशाबद्दल आहे?",
+      "topics": {
+        "machines": "यंत्र पुरवठा",
+        "manpower": "मनुष्यबळ",
+        "material": "साहित्य",
+        "subcontract": "सबकॉन्ट्रॅक्ट",
+        "other": "इतर"
+      },
+      "howToMeet": "कसे भेटायचे",
+      "modes": {
+        "office": "कार्यालयात भेट",
+        "video": "व्हिडिओ कॉल",
+        "phone": "फोन कॉल"
+      },
+      "when": "कधी",
+      "preferredDate": "पसंतीची तारीख",
+      "message": "संदेश (ऐच्छिक)",
+      "messagePlaceholder": "उदा. तुमच्या साइटसाठी 6 डंपर व 2 हायड्रा तयार",
+      "privacyNote": "तुमचे व्यवसाय प्रोफाइल या कार्यालयाशी शेअर होते. त्यांचा वैयक्तिक नंबर तुम्हाला दिला जात नाही.",
+      "send": "विनंती पाठवा",
+      "sentTitle": "भेटीची विनंती पाठवली",
+      "sentBody": "{{name}} वेळ निश्चित करतील. निश्चित झाल्यावर तुम्हाला सूचना मिळेल.",
+      "sentWith": "कोणासोबत",
+      "sentAbout": "विषय",
+      "sentAskedFor": "मागितलेली वेळ",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "तारीख निवडा"
+      }
+    }
   }
 }

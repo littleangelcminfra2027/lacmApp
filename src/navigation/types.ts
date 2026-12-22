@@ -93,6 +93,10 @@ export type RootStackParamList = {
   CompanyProfile: { companyId: string };
   Projects: { sector?: NetworkSector } | undefined;
   ProjectDetail: { projectId: string };
+  ApplyForWork: { projectId: string };
+  VendorRegistration: { companyId: string };
+  /** With a contact from the company, or from the project when `projectId` is given. */
+  RequestMeeting: { companyId: string; contactId: string; projectId?: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =
