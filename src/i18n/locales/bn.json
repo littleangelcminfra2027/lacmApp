@@ -20,7 +20,9 @@
     "call": "কল করুন",
     "whatsapp": "WhatsApp",
     "decrease": "কমান",
-    "increase": "বাড়ান"
+    "increase": "বাড়ান",
+    "yes": "হ্যাঁ",
+    "no": "না"
   },
   "splash": {
     "tagline": "একটি অ্যাপ – নির্মাণের সব সমাধান",
@@ -302,5 +304,79 @@
       "required": "এই তথ্যটি দরকার",
       "pincode": "৬ সংখ্যার পিনকোড দিন"
     }
+  },
+  "machineSignup": {
+    "title": "আপনার মেশিন যোগ করুন",
+    "typeTitle": "মেশিনের ধরন",
+    "detailsTitle": "মেশিনের বিবরণ",
+    "modelLabel": "মডেল",
+    "modelPlaceholder": "যেমন JCB 3DX Super",
+    "yearLabel": "বছর",
+    "plateLabel": "নম্বর প্লেট",
+    "ratesTitle": "আপনার রেট",
+    "ratePerHour": "প্রতি ঘণ্টা",
+    "ratePerDay": "প্রতি দিন",
+    "ratePerTrip": "প্রতি ট্রিপ",
+    "optional": "ঐচ্ছিক",
+    "operatorTitle": "অপারেটর",
+    "operatorQuestion": "রেটের মধ্যে কি অপারেটর আছে?",
+    "operatorName": "অপারেটরের নাম",
+    "radiusTitle": "পরিষেবার দূরত্ব",
+    "radiusLabel": "মেশিন যত দূর যেতে পারে",
+    "parkingTitle": "পার্কিংয়ের জায়গা",
+    "save": "মেশিন সেভ করুন",
+    "saveFailed": "আপনার মেশিন সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "type": "মেশিনের ধরন বেছে নিন",
+      "year": "তৈরির বছর লিখুন, যেমন 2021",
+      "plate": "নম্বর প্লেট লিখুন, যেমন RJ 14 GB 4521",
+      "rate": "₹100 থেকে ₹5,00,000-এর মধ্যে রেট লিখুন",
+      "operator": "অপারেটরের নাম লিখুন"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "এক্সকাভেটর",
+    "crane": "ক্রেন",
+    "transitMixer": "ট্রানজিট মিক্সার",
+    "tractorTrolley": "ট্রাক্টর-ট্রলি",
+    "tipperDumper": "টিপার / ডাম্পার",
+    "waterTanker": "জলের ট্যাঙ্কার",
+    "roadRoller": "রোড রোলার",
+    "concretePump": "কংক্রিট পাম্প"
+  },
+  "supplierSignup": {
+    "title": "আপনার দোকান রেজিস্টার করুন",
+    "shopName": "দোকানের নাম",
+    "ownerName": "মালিকের নাম",
+    "gstNumber": "GST নম্বর",
+    "productsTitle": "আপনি কী বিক্রি করেন?",
+    "productsCount": "{{count}}টি বেছে নেওয়া হয়েছে",
+    "deliveryTitle": "ডেলিভারির দূরত্ব",
+    "deliveryLabel": "আমরা যত দূর ডেলিভারি করি",
+    "hoursTitle": "খোলার সময়",
+    "opensAt": "খোলে",
+    "closesAt": "বন্ধ হয়",
+    "locationTitle": "দোকানের জায়গা",
+    "save": "দোকান সেভ করুন",
+    "saveFailed": "আপনার দোকান সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "gst": "১৫ অক্ষরের সঠিক GST নম্বর লিখুন, অথবা খালি রাখুন",
+      "products": "আপনি বিক্রি করেন এমন অন্তত একটি জিনিস বেছে নিন",
+      "days": "অন্তত একটি দিন বেছে নিন",
+      "hours": "বন্ধের সময় খোলার সময়ের পরে হতে হবে"
+    }
+  },
+  "products": {
+    "cement": "সিমেন্ট",
+    "steel": "রড / TMT",
+    "sand": "বালি",
+    "aggregate": "পাথরকুচি",
+    "bricks": "ইট",
+    "tiles": "টাইলস",
+    "paint": "রং",
+    "plumbing": "প্লাম্বিং",
+    "electrical": "ইলেকট্রিক্যাল",
+    "hardware": "হার্ডওয়্যার"
   }
 }

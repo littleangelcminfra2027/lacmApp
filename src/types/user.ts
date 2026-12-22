@@ -9,6 +9,17 @@ export const USER_ROLES = [
 
 export type UserRole = (typeof USER_ROLES)[number];
 
+/** Roles that fill in a signup form after choosing the role, before Home. */
+export const ROLES_WITH_SIGNUP: readonly UserRole[] = [
+  'worker',
+  'machine_owner',
+  'supplier',
+];
+
+export function roleNeedsSignup(role: UserRole): boolean {
+  return ROLES_WITH_SIGNUP.includes(role);
+}
+
 export interface AuthUser {
   id: string;
   /** Ten-digit Indian mobile number without the country code. */

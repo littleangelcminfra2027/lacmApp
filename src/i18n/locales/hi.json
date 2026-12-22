@@ -20,7 +20,9 @@
     "call": "कॉल करें",
     "whatsapp": "WhatsApp",
     "decrease": "कम करें",
-    "increase": "बढ़ाएं"
+    "increase": "बढ़ाएं",
+    "yes": "हाँ",
+    "no": "नहीं"
   },
   "splash": {
     "tagline": "एक ऐप – निर्माण के सभी समाधान",
@@ -302,5 +304,79 @@
       "required": "यह जानकारी ज़रूरी है",
       "pincode": "6 अंकों का पिनकोड डालें"
     }
+  },
+  "machineSignup": {
+    "title": "अपनी मशीन जोड़ें",
+    "typeTitle": "मशीन का प्रकार",
+    "detailsTitle": "मशीन की जानकारी",
+    "modelLabel": "मॉडल",
+    "modelPlaceholder": "जैसे JCB 3DX Super",
+    "yearLabel": "साल",
+    "plateLabel": "नंबर प्लेट",
+    "ratesTitle": "आपके रेट",
+    "ratePerHour": "प्रति घंटा",
+    "ratePerDay": "प्रति दिन",
+    "ratePerTrip": "प्रति ट्रिप",
+    "optional": "वैकल्पिक",
+    "operatorTitle": "ऑपरेटर",
+    "operatorQuestion": "क्या रेट में ऑपरेटर शामिल है?",
+    "operatorName": "ऑपरेटर का नाम",
+    "radiusTitle": "सेवा दायरा",
+    "radiusLabel": "मशीन यहाँ तक जा सकती है",
+    "parkingTitle": "पार्किंग की जगह",
+    "save": "मशीन सेव करें",
+    "saveFailed": "आपकी मशीन सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "errors": {
+      "type": "मशीन का प्रकार चुनें",
+      "year": "बनने का साल डालें, जैसे 2021",
+      "plate": "नंबर प्लेट डालें, जैसे RJ 14 GB 4521",
+      "rate": "₹100 से ₹5,00,000 के बीच रेट डालें",
+      "operator": "ऑपरेटर का नाम डालें"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "एक्सकेवेटर",
+    "crane": "क्रेन",
+    "transitMixer": "ट्रांजिट मिक्सर",
+    "tractorTrolley": "ट्रैक्टर-ट्रॉली",
+    "tipperDumper": "टिपर / डंपर",
+    "waterTanker": "पानी का टैंकर",
+    "roadRoller": "रोड रोलर",
+    "concretePump": "कंक्रीट पंप"
+  },
+  "supplierSignup": {
+    "title": "अपनी दुकान रजिस्टर करें",
+    "shopName": "दुकान का नाम",
+    "ownerName": "मालिक का नाम",
+    "gstNumber": "GST नंबर",
+    "productsTitle": "आप क्या बेचते हैं?",
+    "productsCount": "{{count}} चुने गए",
+    "deliveryTitle": "डिलीवरी दायरा",
+    "deliveryLabel": "हम यहाँ तक डिलीवरी करते हैं",
+    "hoursTitle": "खुलने का समय",
+    "opensAt": "खुलती है",
+    "closesAt": "बंद होती है",
+    "locationTitle": "दुकान की जगह",
+    "save": "दुकान सेव करें",
+    "saveFailed": "आपकी दुकान सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "errors": {
+      "gst": "15 अक्षर का सही GST नंबर डालें, या खाली छोड़ दें",
+      "products": "कम से कम एक चीज़ चुनें जो आप बेचते हैं",
+      "days": "कम से कम एक दिन चुनें",
+      "hours": "बंद होने का समय खुलने के समय के बाद होना चाहिए"
+    }
+  },
+  "products": {
+    "cement": "सीमेंट",
+    "steel": "सरिया / TMT",
+    "sand": "रेत",
+    "aggregate": "गिट्टी",
+    "bricks": "ईंट",
+    "tiles": "टाइल्स",
+    "paint": "पेंट",
+    "plumbing": "प्लंबिंग",
+    "electrical": "इलेक्ट्रिकल",
+    "hardware": "हार्डवेयर"
   }
 }

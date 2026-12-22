@@ -20,7 +20,9 @@
     "call": "కాల్ చేయండి",
     "whatsapp": "WhatsApp",
     "decrease": "తగ్గించు",
-    "increase": "పెంచు"
+    "increase": "పెంచు",
+    "yes": "అవును",
+    "no": "కాదు"
   },
   "splash": {
     "tagline": "ఒకే యాప్ – నిర్మాణానికి అన్ని పరిష్కారాలు",
@@ -302,5 +304,79 @@
       "required": "ఈ వివరం అవసరం",
       "pincode": "6 అంకెల పిన్‌కోడ్ నమోదు చేయండి"
     }
+  },
+  "machineSignup": {
+    "title": "మీ మెషిన్ జోడించండి",
+    "typeTitle": "మెషిన్ రకం",
+    "detailsTitle": "మెషిన్ వివరాలు",
+    "modelLabel": "మోడల్",
+    "modelPlaceholder": "ఉదా. JCB 3DX Super",
+    "yearLabel": "సంవత్సరం",
+    "plateLabel": "నంబర్ ప్లేట్",
+    "ratesTitle": "మీ రేట్లు",
+    "ratePerHour": "గంటకు",
+    "ratePerDay": "రోజుకు",
+    "ratePerTrip": "ట్రిప్‌కు",
+    "optional": "ఐచ్ఛికం",
+    "operatorTitle": "ఆపరేటర్",
+    "operatorQuestion": "రేటులో ఆపరేటర్ కలిసి ఉన్నారా?",
+    "operatorName": "ఆపరేటర్ పేరు",
+    "radiusTitle": "సేవా పరిధి",
+    "radiusLabel": "మెషిన్ ఇంత దూరం వెళ్లగలదు",
+    "parkingTitle": "పార్కింగ్ స్థలం",
+    "save": "మెషిన్ సేవ్ చేయండి",
+    "saveFailed": "మీ మెషిన్ సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "type": "మెషిన్ రకాన్ని ఎంచుకోండి",
+      "year": "తయారైన సంవత్సరం నమోదు చేయండి, ఉదా. 2021",
+      "plate": "నంబర్ ప్లేట్ నమోదు చేయండి, ఉదా. RJ 14 GB 4521",
+      "rate": "₹100 నుండి ₹5,00,000 మధ్య రేటు నమోదు చేయండి",
+      "operator": "ఆపరేటర్ పేరు నమోదు చేయండి"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "ఎక్స్‌కవేటర్",
+    "crane": "క్రేన్",
+    "transitMixer": "ట్రాన్సిట్ మిక్సర్",
+    "tractorTrolley": "ట్రాక్టర్-ట్రాలీ",
+    "tipperDumper": "టిప్పర్ / డంపర్",
+    "waterTanker": "నీటి ట్యాంకర్",
+    "roadRoller": "రోడ్ రోలర్",
+    "concretePump": "కాంక్రీట్ పంప్"
+  },
+  "supplierSignup": {
+    "title": "మీ షాప్ నమోదు చేయండి",
+    "shopName": "షాప్ పేరు",
+    "ownerName": "యజమాని పేరు",
+    "gstNumber": "GST నంబర్",
+    "productsTitle": "మీరు ఏమి అమ్ముతారు?",
+    "productsCount": "{{count}} ఎంచుకున్నారు",
+    "deliveryTitle": "డెలివరీ పరిధి",
+    "deliveryLabel": "మేము ఇంత దూరం డెలివరీ చేస్తాము",
+    "hoursTitle": "తెరిచే సమయం",
+    "opensAt": "తెరుచుకుంటుంది",
+    "closesAt": "మూసివేస్తుంది",
+    "locationTitle": "షాప్ స్థలం",
+    "save": "షాప్ సేవ్ చేయండి",
+    "saveFailed": "మీ షాప్ సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "gst": "15 అక్షరాల సరైన GST నంబర్ నమోదు చేయండి, లేదా ఖాళీగా వదిలేయండి",
+      "products": "మీరు అమ్మే కనీసం ఒక వస్తువును ఎంచుకోండి",
+      "days": "కనీసం ఒక రోజు ఎంచుకోండి",
+      "hours": "మూసివేసే సమయం తెరిచే సమయం తర్వాత ఉండాలి"
+    }
+  },
+  "products": {
+    "cement": "సిమెంట్",
+    "steel": "స్టీల్ / TMT",
+    "sand": "ఇసుక",
+    "aggregate": "కంకర",
+    "bricks": "ఇటుకలు",
+    "tiles": "టైల్స్",
+    "paint": "పెయింట్",
+    "plumbing": "ప్లంబింగ్",
+    "electrical": "ఎలక్ట్రికల్",
+    "hardware": "హార్డ్‌వేర్"
   }
 }
