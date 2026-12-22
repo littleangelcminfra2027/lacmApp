@@ -535,7 +535,8 @@
     "quickActions": "త్వరిత పనులు",
     "markAttendance": "హాజరు వేయండి",
     "addMaterial": "సామగ్రి జోడించండి",
-    "dailyReport": "రోజువారీ నివేదిక"
+    "dailyReport": "రోజువారీ నివేదిక",
+    "bookMachine": "మెషీన్ బుక్ చేయండి"
   },
   "labour": {
     "today": "ఈరోజు, {{date}}",
@@ -731,5 +732,93 @@
       "workDone": "ఈరోజు ఏ పని జరిగిందో రాయండి",
       "quantity": "ఎంత వాడారో నమోదు చేయండి"
     }
+  },
+  "rentals": {
+    "per": {
+      "hour": "గంటకు",
+      "day": "రోజుకు",
+      "trip": "ట్రిప్‌కు"
+    },
+    "unit": {
+      "hour": "గంటలు",
+      "day": "రోజులు",
+      "trip": "ట్రిప్పులు"
+    },
+    "quantity": {
+      "hour": "ఎన్ని గంటలు కావాలి",
+      "day": "ఎన్ని రోజులు కావాలి",
+      "trip": "ఎన్ని ట్రిప్పులు కావాలి"
+    },
+    "notOffered": "అందుబాటులో లేదు",
+    "ownerAndArea": "{{owner}} · {{area}}",
+    "listTitle": "మీ దగ్గర ఉన్న మెషీన్లు",
+    "noMachines": "ప్రస్తుతం దగ్గరలో మెషీన్లు లేవు.",
+    "notFound": "ఈ మెషీన్‌ను లోడ్ చేయలేకపోయాం.",
+    "modelYear": "{{model}} · {{year}}",
+    "availableTomorrow": "రేపు అందుబాటులో ఉంటుంది",
+    "location": "{{area}} · {{distance}} · {{radius}} కి.మీ వరకు వస్తుంది",
+    "rates": "రేట్లు",
+    "details": "మెషీన్ వివరాలు",
+    "model": "మోడల్",
+    "year": "సంవత్సరం",
+    "numberPlate": "నంబర్",
+    "specs": {
+      "bucket": "బకెట్",
+      "diggingDepth": "తవ్వే లోతు",
+      "capacity": "సామర్థ్యం",
+      "fuel": "ఇంధనం"
+    },
+    "ownerAndOperator": "యజమాని మరియు ఆపరేటర్",
+    "ownerMeta": "యజమాని · {{year}} నుండి LACMలో · {{count}} బుకింగ్‌లు",
+    "operatorMeta": "ఆపరేటర్ · ఈ మెషీన్‌పై {{years}} సంవత్సరాలు · రేటులో కలిపి",
+    "bookNow": "ఇప్పుడే బుక్ చేయండి",
+    "bookTitle": "మెషీన్ బుక్ చేయండి",
+    "fromYourSite": "{{area}} · {{distance}} దూరం",
+    "chooseRate": "రేటు ఎంచుకోండి",
+    "operatorIncluded": "ఆపరేటర్ కలిపి",
+    "operatorLine": "{{name}} · ఈ మెషీన్‌పై {{years}} సంవత్సరాలు",
+    "pickDate": "తేదీ మరియు సమయం ఎంచుకోండి",
+    "startTime": "ప్రారంభ సమయం",
+    "siteLocation": "సైట్ స్థలం",
+    "siteLabel": "మెషీన్ ఎక్కడికి తీసుకురావాలి",
+    "estimateTitle": "అంచనా ధర",
+    "estimateHire": "{{quantity}} {{unit}} × {{rate}}",
+    "operator": "ఆపరేటర్",
+    "included": "కలిపి",
+    "transport": "సైట్ వరకు రవాణా",
+    "free": "ఉచితం",
+    "totalEstimate": "మొత్తం అంచనా",
+    "payAfter": "పని అయ్యాక యజమానికి చెల్లించండి. చివరి బిల్లు వాడిన గంటలు, రోజులు లేదా ట్రిప్పుల ప్రకారం ఉంటుంది.",
+    "requestBooking": "బుకింగ్ అభ్యర్థన పంపండి",
+    "requestFailed": "అభ్యర్థన పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "date": "రాబోయే రెండు వారాల్లో ఒక రోజు ఎంచుకోండి",
+      "site": "మెషీన్ ఎక్కడికి రావాలో రాయండి"
+    },
+    "sentTitle": "బుకింగ్ అభ్యర్థన పంపబడింది",
+    "sentBody": "{{owner}} సాధారణంగా కొన్ని గంటల్లో ధృవీకరిస్తారు. ధృవీకరించాక బుకింగ్ మీ సైట్‌లో కనిపిస్తుంది.",
+    "sentMachine": "మెషీన్",
+    "withOperator": "{{machine}} ఆపరేటర్‌తో",
+    "sentWhen": "ఎప్పుడు",
+    "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
+    "sentSite": "సైట్",
+    "sentEstimate": "అంచనా",
+    "callOwner": "{{owner}}కి కాల్ చేయండి",
+    "backHome": "హోమ్‌కు వెళ్లండి",
+    "bookingTitle": "{{machine}} · {{owner}}",
+    "bookingMeta": "{{date}}, {{time}} · {{amount}}",
+    "status": {
+      "requested": "అభ్యర్థించారు",
+      "confirmed": "ధృవీకరించబడింది",
+      "completed": "పూర్తయింది",
+      "cancelled": "రద్దయింది"
+    },
+    "spendIn": "{{month}}లో మెషీన్ ఖర్చు",
+    "upcomingCount": "రాబోయే బుకింగ్‌లు",
+    "upcoming": "రాబోయేవి",
+    "noUpcoming": "ఈ సైట్‌కు ఇంకా ఏ మెషీన్ బుక్ కాలేదు.",
+    "usedThisMonth": "ఈ నెల వాడినవి",
+    "noneUsed": "ఈ నెల ఇంకా మెషీన్ ఖర్చులు లేవు.",
+    "bookMachine": "మెషీన్ బుక్ చేయండి"
   }
 }

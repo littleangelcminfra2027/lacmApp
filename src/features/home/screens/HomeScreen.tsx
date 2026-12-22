@@ -30,6 +30,7 @@ export function HomeScreen({ navigation }: Props) {
       onPostJob={openPostJob}
       onSwitchToSimple={() => setHomeMode('simple')}
       onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
+      onOpenMachine={machineId => navigation.navigate('MachineProfile', { machineId })}
     />
   );
 }

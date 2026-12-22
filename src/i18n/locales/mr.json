@@ -535,7 +535,8 @@
     "quickActions": "झटपट कामे",
     "markAttendance": "हजेरी लावा",
     "addMaterial": "साहित्य जोडा",
-    "dailyReport": "दैनिक अहवाल"
+    "dailyReport": "दैनिक अहवाल",
+    "bookMachine": "मशीन बुक करा"
   },
   "labour": {
     "today": "आज, {{date}}",
@@ -731,5 +732,93 @@
       "workDone": "आज कोणते काम झाले ते लिहा",
       "quantity": "किती वापरले ते लिहा"
     }
+  },
+  "rentals": {
+    "per": {
+      "hour": "प्रति तास",
+      "day": "प्रति दिवस",
+      "trip": "प्रति फेरी"
+    },
+    "unit": {
+      "hour": "तास",
+      "day": "दिवस",
+      "trip": "फेऱ्या"
+    },
+    "quantity": {
+      "hour": "किती तास हवे",
+      "day": "किती दिवस हवे",
+      "trip": "किती फेऱ्या हव्या"
+    },
+    "notOffered": "उपलब्ध नाही",
+    "ownerAndArea": "{{owner}} · {{area}}",
+    "listTitle": "तुमच्या जवळच्या मशीन",
+    "noMachines": "सध्या जवळ एकही मशीन नाही.",
+    "notFound": "ही मशीन लोड करता आली नाही.",
+    "modelYear": "{{model}} · {{year}}",
+    "availableTomorrow": "उद्या उपलब्ध",
+    "location": "{{area}} · {{distance}} · {{radius}} किमीपर्यंत जाते",
+    "rates": "दर",
+    "details": "मशीनची माहिती",
+    "model": "मॉडेल",
+    "year": "वर्ष",
+    "numberPlate": "नंबर",
+    "specs": {
+      "bucket": "बकेट",
+      "diggingDepth": "खोदाईची खोली",
+      "capacity": "क्षमता",
+      "fuel": "इंधन"
+    },
+    "ownerAndOperator": "मालक आणि ऑपरेटर",
+    "ownerMeta": "मालक · {{year}} पासून LACM वर · {{count}} बुकिंग",
+    "operatorMeta": "ऑपरेटर · या मशीनवर {{years}} वर्षे · दरात समाविष्ट",
+    "bookNow": "आता बुक करा",
+    "bookTitle": "मशीन बुक करा",
+    "fromYourSite": "{{area}} · {{distance}} दूर",
+    "chooseRate": "दर निवडा",
+    "operatorIncluded": "ऑपरेटर समाविष्ट",
+    "operatorLine": "{{name}} · या मशीनवर {{years}} वर्षे",
+    "pickDate": "तारीख आणि वेळ निवडा",
+    "startTime": "सुरू होण्याची वेळ",
+    "siteLocation": "साइटचे ठिकाण",
+    "siteLabel": "मशीन कुठे आणायची",
+    "estimateTitle": "अंदाजे किंमत",
+    "estimateHire": "{{quantity}} {{unit}} × {{rate}}",
+    "operator": "ऑपरेटर",
+    "included": "समाविष्ट",
+    "transport": "साइटपर्यंत वाहतूक",
+    "free": "मोफत",
+    "totalEstimate": "एकूण अंदाज",
+    "payAfter": "काम झाल्यावर मालकाला पैसे द्या. अंतिम बिल वापरलेले तास, दिवस किंवा फेऱ्यांनुसार होईल.",
+    "requestBooking": "बुकिंगची विनंती पाठवा",
+    "requestFailed": "विनंती पाठवता आली नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "date": "पुढच्या दोन आठवड्यांतील एक दिवस निवडा",
+      "site": "मशीन कुठे यायची ते लिहा"
+    },
+    "sentTitle": "बुकिंगची विनंती पाठवली",
+    "sentBody": "{{owner}} सहसा काही तासांत खात्री करतात. खात्री झाल्यावर बुकिंग तुमच्या साइटवर दिसेल.",
+    "sentMachine": "मशीन",
+    "withOperator": "{{machine}} ऑपरेटरसह",
+    "sentWhen": "कधी",
+    "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
+    "sentSite": "साइट",
+    "sentEstimate": "अंदाज",
+    "callOwner": "{{owner}} यांना कॉल करा",
+    "backHome": "होमवर परत",
+    "bookingTitle": "{{machine}} · {{owner}}",
+    "bookingMeta": "{{date}}, {{time}} · {{amount}}",
+    "status": {
+      "requested": "विनंती केली",
+      "confirmed": "निश्चित",
+      "completed": "पूर्ण",
+      "cancelled": "रद्द"
+    },
+    "spendIn": "{{month}} मधील मशीन खर्च",
+    "upcomingCount": "येणारी बुकिंग",
+    "upcoming": "येणारी",
+    "noUpcoming": "या साइटसाठी अजून एकही मशीन बुक नाही.",
+    "usedThisMonth": "या महिन्यात वापरलेल्या",
+    "noneUsed": "या महिन्यात अजून मशीनचा खर्च नाही.",
+    "bookMachine": "मशीन बुक करा"
   }
 }

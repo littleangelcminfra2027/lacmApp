@@ -9,6 +9,7 @@ import {
   AppText,
   Button,
   Card,
+  DayStripPicker,
   IconTile,
   NumberStepper,
   Screen,
@@ -20,9 +21,13 @@ import type { MainTabScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 import { formatRupees } from '@/utils/format';
 
-import { StartDatePicker } from '../components/StartDatePicker';
 import { TradePicker } from '../components/TradePicker';
-import { MAX_WORKERS_PER_JOB, PAY_TYPES, TYPICAL_DAILY_RATES } from '../constants/trades';
+import {
+  MAX_WORKERS_PER_JOB,
+  PAY_TYPES,
+  START_DATE_WINDOW_DAYS,
+  TYPICAL_DAILY_RATES,
+} from '../constants/trades';
 import { usePostJob } from '../hooks/useJobs';
 import {
   emptyPostJob,
@@ -153,7 +158,13 @@ export function PostJobScreen({ navigation }: Props) {
           name="startDate"
           render={({ field: { value, onChange }, fieldState }) => (
             <>
-              <StartDatePicker value={value} onChange={onChange} />
+              <DayStripPicker
+                value={value}
+                onChange={onChange}
+                dayCount={START_DATE_WINDOW_DAYS}
+                todayLabel={t('jobs.today')}
+                accessibilityLabel={t('jobs.startDateLabel')}
+              />
               {fieldState.error ? (
                 <AppText variant="caption" color="danger">
                   {errorText(fieldState.error)}

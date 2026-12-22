@@ -13,6 +13,13 @@ export type MainTabParamList = {
   Profile: undefined;
 };
 
+/** A site passed along when booking from it, so the booking knows where to go. */
+export interface SiteRef {
+  id: string;
+  name: string;
+  address: string;
+}
+
 export type RootStackParamList = {
   Welcome: undefined;
   Language: { mode: 'onboarding' | 'settings' };
@@ -43,6 +50,10 @@ export type RootStackParamList = {
   SiteExpenses: { siteId: string; siteName: string };
   AddExpense: { siteId: string; siteName: string };
   DailyReport: { siteId: string; siteName: string };
+  MachineList: { site?: SiteRef } | undefined;
+  MachineProfile: { machineId: string; site?: SiteRef };
+  MachineBooking: { machineId: string; site?: SiteRef };
+  BookingSent: { bookingId: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =
