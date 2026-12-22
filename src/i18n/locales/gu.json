@@ -1,0 +1,382 @@
+{
+  "common": {
+    "appName": "LACM Infra",
+    "companyName": "લિટલ એન્જલ CM ઇન્ફ્રાસ્ટ્રક્ચર પ્રા. લિ.",
+    "back": "પાછળ",
+    "next": "આગળ",
+    "skip": "છોડો",
+    "start": "શરૂ કરો",
+    "done": "થઈ ગયું",
+    "cancel": "રદ કરો",
+    "seeAll": "બધું જુઓ",
+    "change": "બદલો",
+    "retry": "ફરી પ્રયાસ કરો",
+    "perDay": "/દિવસ",
+    "perHour": "/કલાક",
+    "perTrip": "/ટ્રિપ",
+    "verified": "ચકાસાયેલ",
+    "live": "લાઇવ",
+    "demoBanner": "ડેમો મોડ: નમૂના ડેટા, OTP છે {{code}}",
+    "call": "કૉલ કરો",
+    "whatsapp": "WhatsApp",
+    "decrease": "ઘટાડો",
+    "increase": "વધારો",
+    "yes": "હા",
+    "no": "ના"
+  },
+  "splash": {
+    "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
+    "subTagline": "વિકાસનું નિર્માણ, વિશ્વાસનો પાયો",
+    "chooseLanguage": "તમારી ભાષા પસંદ કરો",
+    "moreLanguages": "{{count}} વધુ",
+    "getStarted": "શરૂ કરો",
+    "features": {
+      "companies": {
+        "title": "કંપનીઓ, પ્રોજેક્ટ અને કામ",
+        "body": "આખા ભારતમાં કારીગરો, મશીનો, સામગ્રી અને ટેન્ડર"
+      },
+      "workers": {
+        "title": "નજીકના કુશળ કારીગરો",
+        "body": "રેટિંગ સાથે કડિયા, પ્લમ્બર અને ઇલેક્ટ્રિશિયન"
+      },
+      "sites": {
+        "title": "તમારી સાઇટ એક એપમાં",
+        "body": "હાજરી, મજૂરી, સામગ્રી અને રોજનો રિપોર્ટ"
+      }
+    }
+  },
+  "language": {
+    "title": "તમારી ભાષા પસંદ કરો",
+    "subtitle": "આખી એપ, અવાજથી શોધ અને સંદેશા આ ભાષામાં હશે. પ્રોફાઇલમાંથી ગમે ત્યારે બદલી શકો છો.",
+    "searchPlaceholder": "શોધો, જેમ કે તમિલ, हिन्दी",
+    "suggested": "તમારા માટે સૂચવેલી",
+    "allLanguages": "બધી ભારતીય ભાષાઓ",
+    "shownCount": "{{count}} દેખાય છે",
+    "noResults": "\"{{query}}\" સાથે કોઈ ભાષા મળી નહીં",
+    "continueIn": "{{language}} માં આગળ વધો",
+    "selected": "પસંદ કરેલી: {{language}}",
+    "sheetTitle": "ભાષા બદલો",
+    "sheetSubtitle": "આખી એપ એકસાથે બદલાઈ જશે"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "નજીકના કુશળ કારીગરો શોધો",
+      "body": "થોડા કિલોમીટરમાં કડિયા, પ્લમ્બર, ઇલેક્ટ્રિશિયન અને કોન્ટ્રાક્ટર. રેટિંગ જુઓ અને એક ટેપમાં કૉલ કરો.",
+      "badge": "5 કિમીમાં 24 કડિયા"
+    },
+    "machines": {
+      "title": "મશીન ભાડે લો, સામગ્રી ખરીદો",
+      "body": "કલાકના હિસાબે JCB બુક કરો. નજીકની દુકાનોમાંથી સિમેન્ટ અને સળિયાના ભાવ મંગાવો અને ક્વોટેશન બાજુ બાજુમાં સરખાવો.",
+      "badge": "1 કલાકમાં 3 ક્વોટેશન"
+    },
+    "sites": {
+      "title": "તમારી સાઇટ એક એપમાં સંભાળો",
+      "body": "હાજરી પૂરો, મજૂરી અને સામગ્રીનો હિસાબ રાખો, અને રોજનો રિપોર્ટ WhatsApp પર મોકલો.",
+      "badge": "6 કારીગરોની હાજરી સેવ થઈ"
+    }
+  },
+  "auth": {
+    "loginTitle": "લૉગ ઇન",
+    "enterMobile": "તમારો મોબાઇલ નંબર દાખલ કરો",
+    "mobileLabel": "મોબાઇલ નંબર",
+    "mobilePlaceholder": "10 અંકનો મોબાઇલ નંબર",
+    "sendOtp": "OTP મોકલો",
+    "otpSentTo": "{{phone}} પર SMS થી OTP મોકલ્યો",
+    "enterOtp": "{{count}} અંકનો કોડ દાખલ કરો",
+    "resendIn": "{{time}} પછી OTP ફરી મોકલો",
+    "resend": "OTP ફરી મોકલો",
+    "autoReading": "SMS આપમેળે વંચાય છે…",
+    "privacyNote": "અમે તમારો નંબર ક્યારેય શેર નહીં કરીએ. તમે કામ કે બુકિંગ સ્વીકારો પછી જ તે બીજાને દેખાશે.",
+    "verifyAndContinue": "ચકાસો અને આગળ વધો",
+    "errors": {
+      "invalidPhone": "સાચો 10 અંકનો મોબાઇલ નંબર દાખલ કરો",
+      "invalidOtp": "આ કોડ સાચો નથી. SMS જુઓ અને ફરી પ્રયાસ કરો.",
+      "sendFailed": "OTP મોકલી શક્યા નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+      "tooManyAttempts": "ઘણા પ્રયાસ થયા. એક મિનિટ રાહ જોઈ ફરી પ્રયાસ કરો."
+    }
+  },
+  "role": {
+    "title": "તમે LACM નો ઉપયોગ કેવી રીતે કરશો?",
+    "phoneVerified": "{{phone}} ચકાસાયો",
+    "switchHint": "પ્રોફાઇલમાંથી ગમે ત્યારે ભૂમિકા બદલી શકો છો.",
+    "continueAs": "{{role}} તરીકે આગળ વધો",
+    "chooseOne": "આગળ વધવા એક પસંદ કરો",
+    "saveFailed": "તમારી પસંદગી સેવ થઈ નહીં. ફરી પ્રયાસ કરો.",
+    "customer": {
+      "name": "ગ્રાહક",
+      "description": "કારીગર રાખો, મશીન ભાડે લો, સામગ્રી ખરીદો"
+    },
+    "worker": {
+      "name": "કારીગર / કોન્ટ્રાક્ટર",
+      "description": "રોજનું કામ અને સાઇટના કોન્ટ્રાક્ટ મેળવો"
+    },
+    "machine_owner": {
+      "name": "મશીન માલિક",
+      "description": "JCB, ક્રેન, મિક્સર, ટેન્કર ભાડે આપો"
+    },
+    "supplier": {
+      "name": "સામગ્રી વિક્રેતા",
+      "description": "સિમેન્ટ, સળિયા, રેતી, ઈંટ વેચો"
+    },
+    "company": {
+      "name": "કંપની",
+      "description": "પ્રોજેક્ટ, જરૂરિયાતો અને ટેન્ડર મૂકો"
+    },
+    "company_officer": {
+      "name": "કંપની અધિકારી",
+      "description": "MD થી સાઇટ એન્જિનિયર સુધી, ઓફિસ ઇમેઇલથી લૉગ ઇન કરો"
+    }
+  },
+  "tabs": {
+    "home": "હોમ",
+    "search": "શોધો",
+    "postJob": "કામ મૂકો",
+    "sites": "સાઇટ",
+    "profile": "પ્રોફાઇલ"
+  },
+  "home": {
+    "searchPlaceholder": "કડિયા, JCB, સિમેન્ટ શોધો…",
+    "speakHint": "તમારી ભાષામાં બોલો",
+    "simpleView": "સરળ વ્યૂ",
+    "allSolutions": "બાંધકામના બધા ઉકેલ",
+    "liveRequirements": "નવી માંગ",
+    "minutesAgo": "{{count}} મિનિટ પહેલાં",
+    "urgentTitle": "આજે જ કામ પર રાખો",
+    "urgentBody": "કામ મૂકો અને નજીકના કારીગરો તરફથી કૉલ મેળવો.",
+    "workersNearYou": "નજીકના કારીગરો",
+    "machinesNearYou": "નજીકના મશીનો",
+    "suppliersNearYou": "નજીકની સામગ્રીની દુકાનો",
+    "availableToday": "આજે ઉપલબ્ધ",
+    "availableTomorrow": "આવતીકાલે",
+    "loadFailed": "લોડ થયું નહીં. ફરી પ્રયાસ કરવા નીચે ખેંચો.",
+    "categories": {
+      "companies": "કંપનીઓ",
+      "solarWind": "સોલર અને વિન્ડ",
+      "industries": "ઉદ્યોગો",
+      "contractors": "કોન્ટ્રાક્ટર",
+      "manpower": "મેનપાવર",
+      "vehicles": "વાહનો અને મશીનો",
+      "rawMaterials": "કાચો માલ",
+      "tenders": "ટેન્ડર અને BOQ",
+      "directory": "કંપની ડિરેક્ટરી",
+      "billing": "બિલ અને ચુકવણી",
+      "projects": "આખા ભારતના પ્રોજેક્ટ"
+    }
+  },
+  "simpleHome": {
+    "greetingNoName": "નમસ્તે",
+    "question": "આજે તમારે શું જોઈએ છે?",
+    "micTitle": "માઇક દબાવો અને બોલો",
+    "micExample": "જેમ કે \"મારે કાલે 2 કડિયા જોઈએ છે\"",
+    "workers": "કારીગરો",
+    "workersHint": "કડિયા, પ્લમ્બર, ઇલેક્ટ્રિશિયન",
+    "machines": "મશીનો",
+    "machinesHint": "JCB, ક્રેન, મિક્સર ભાડે",
+    "materials": "સામગ્રી",
+    "materialsHint": "સિમેન્ટ, સળિયા, રેતી, ઈંટ",
+    "postJob": "કામ મૂકો",
+    "postJobHint": "નજીકના કારીગરો તમને કૉલ કરશે",
+    "helpTitle": "મદદ જોઈએ? અમને કૉલ કરો",
+    "helpHours": "સવારે 9 થી રાત્રે 8, તમારી ભાષામાં",
+    "fullView": "પૂરા વ્યૂ પર જાઓ"
+  },
+  "profile": {
+    "title": "પ્રોફાઇલ",
+    "switchRole": "ભૂમિકા બદલો",
+    "settings": "સેટિંગ્સ",
+    "language": "ભાષા",
+    "languageHint": "{{count}} ભાષાઓ",
+    "simpleView": "સરળ વ્યૂ",
+    "simpleViewHint": "મોટા બટન અને ઓછા વિકલ્પ",
+    "help": "મદદ અને સહાય",
+    "helpHint": "કૉલ કે WhatsApp કરો, સવારે 9 થી રાત્રે 8",
+    "logout": "લૉગ આઉટ",
+    "logoutConfirmTitle": "લૉગ આઉટ કરવું છે?",
+    "logoutConfirmBody": "ફરી લૉગ ઇન કરવા OTP જોઈશે."
+  },
+  "comingSoon": {
+    "title": "જલ્દી આવી રહ્યું છે",
+    "body": "આ સ્ક્રીન અમે હવે બનાવી રહ્યા છીએ."
+  },
+  "errors": {
+    "generic": "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો."
+  },
+  "search": {
+    "placeholder": "કડિયા, પ્લમ્બર, ઇલેક્ટ્રિશિયન શોધો…",
+    "filterWithin": "{{km}} કિમીની અંદર",
+    "filterVerified": "ચકાસાયેલ",
+    "filterAvailable": "આજે ઉપલબ્ધ",
+    "resultCount_one": "નજીકમાં {{count}} કારીગર",
+    "resultCount_other": "નજીકમાં {{count}} કારીગરો",
+    "sortedByDistance": "અંતર પ્રમાણે",
+    "noResults": "કોઈ કારીગર મળ્યો નહીં",
+    "noResultsHint": "ઓછા ફિલ્ટર રાખો કે બીજો શબ્દ શોધો.",
+    "clearFilters": "ફિલ્ટર દૂર કરો"
+  },
+  "workers": {
+    "topRated": "ટોપ રેટેડ",
+    "away": "{{distance}} દૂર",
+    "reviewCount_one": "{{count}} રિવ્યૂ",
+    "reviewCount_other": "{{count}} રિવ્યૂ",
+    "experience": "અનુભવ",
+    "years_one": "{{count}} વર્ષ",
+    "years_other": "{{count}} વર્ષ",
+    "perDay": "પ્રતિ દિવસ",
+    "worksWithin": "કામનું અંતર",
+    "distanceKm": "{{km}} કિમી",
+    "skills": "કુશળતા",
+    "pastWork": "અગાઉનું કામ",
+    "availability": "ક્યારે ખાલી",
+    "reviews": "રિવ્યૂ",
+    "noReviews": "હજુ કોઈ રિવ્યૂ નથી",
+    "free": "ખાલી",
+    "busy": "વ્યસ્ત",
+    "off": "રજા",
+    "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં."
+  },
+  "workerSignup": {
+    "title": "કારીગર પ્રોફાઇલ બનાવો",
+    "subtitle": "મૂળભૂત વિગતો",
+    "nameLabel": "પૂરું નામ",
+    "namePlaceholder": "ઓળખપત્રમાં છે તેવું તમારું નામ",
+    "mobileLabel": "મોબાઇલ નંબર",
+    "otpVerified": "OTP ચકાસાયો",
+    "skillsTitle": "તમારી કુશળતા",
+    "skillsCount": "{{count}}/{{max}} પસંદ કર્યા",
+    "skillsLimit": "તમે વધુમાં વધુ {{max}} કુશળતા પસંદ કરી શકો છો",
+    "groups": {
+      "labour": "મજૂર",
+      "machines": "મશીન",
+      "contractors": "કોન્ટ્રાક્ટર",
+      "professionals": "નિષ્ણાત"
+    },
+    "experienceTitle": "અનુભવ અને દર",
+    "experienceLabel": "અનુભવ",
+    "rateLabel": "રોજનો દર",
+    "ratePlaceholder": "જેમ કે 900",
+    "radiusTitle": "કામનું અંતર",
+    "radiusLabel": "હું આટલે દૂર સુધી જઈ શકું છું",
+    "save": "પ્રોફાઇલ સેવ કરો",
+    "privacy": "તમે કામ સ્વીકારો પછી જ તમારો નંબર દેખાશે.",
+    "saveFailed": "તમારી પ્રોફાઇલ સેવ થઈ નહીં. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "name": "તમારું નામ દાખલ કરો (2 થી 60 અક્ષર)",
+      "skills": "1 થી 5 કુશળતા પસંદ કરો",
+      "rate": "₹100 થી ₹20,000 વચ્ચે રોજનો દર દાખલ કરો"
+    }
+  },
+  "skills": {
+    "mason": "કડિયા",
+    "helper": "હેલ્પર",
+    "carpenter": "સુથાર",
+    "shutteringCarpenter": "શટરિંગ સુથાર",
+    "barBender": "સળિયા બાંધનાર",
+    "plumber": "પ્લમ્બર",
+    "electrician": "ઇલેક્ટ્રિશિયન",
+    "painter": "રંગારો",
+    "tileMason": "ટાઇલ્સ કડિયા",
+    "welder": "વેલ્ડર",
+    "jcb": "JCB",
+    "crane": "ક્રેન",
+    "transitMixer": "ટ્રાન્ઝિટ મિક્સર",
+    "tractorTrolley": "ટ્રેક્ટર-ટ્રોલી",
+    "waterTanker": "પાણીનું ટેન્કર",
+    "civil": "સિવિલ",
+    "houseBuilding": "મકાન બાંધકામ",
+    "road": "રસ્તો",
+    "interior": "ઇન્ટિરિયર",
+    "waterproofing": "વોટરપ્રૂફિંગ",
+    "architect": "આર્કિટેક્ટ",
+    "siteEngineer": "સાઇટ એન્જિનિયર",
+    "supervisor": "સુપરવાઇઝર",
+    "surveyor": "સર્વેયર"
+  },
+  "forms": {
+    "locationTitle": "સરનામું",
+    "addressLabel": "સરનામું",
+    "addressPlaceholder": "ઘર, શેરી, વિસ્તાર",
+    "cityLabel": "શહેર",
+    "pincodeLabel": "પિનકોડ",
+    "districtLabel": "જિલ્લો",
+    "stateLabel": "રાજ્ય",
+    "errors": {
+      "address": "તમારું સરનામું દાખલ કરો",
+      "required": "આ વિગત જરૂરી છે",
+      "pincode": "6 અંકનો પિનકોડ દાખલ કરો"
+    }
+  },
+  "machineSignup": {
+    "title": "તમારું મશીન ઉમેરો",
+    "typeTitle": "મશીનનો પ્રકાર",
+    "detailsTitle": "મશીનની વિગતો",
+    "modelLabel": "મોડલ",
+    "modelPlaceholder": "દા.ત. JCB 3DX Super",
+    "yearLabel": "વર્ષ",
+    "plateLabel": "નંબર પ્લેટ",
+    "ratesTitle": "તમારા દર",
+    "ratePerHour": "પ્રતિ કલાક",
+    "ratePerDay": "પ્રતિ દિવસ",
+    "ratePerTrip": "પ્રતિ ટ્રિપ",
+    "optional": "વૈકલ્પિક",
+    "operatorTitle": "ઓપરેટર",
+    "operatorQuestion": "શું દરમાં ઓપરેટર સામેલ છે?",
+    "operatorName": "ઓપરેટરનું નામ",
+    "radiusTitle": "સેવાનું અંતર",
+    "radiusLabel": "મશીન અહીં સુધી જઈ શકે છે",
+    "parkingTitle": "પાર્કિંગની જગ્યા",
+    "save": "મશીન સેવ કરો",
+    "saveFailed": "તમારું મશીન સેવ ન થઈ શક્યું. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "type": "મશીનનો પ્રકાર પસંદ કરો",
+      "year": "બન્યાનું વર્ષ લખો, દા.ત. 2021",
+      "plate": "નંબર પ્લેટ લખો, દા.ત. RJ 14 GB 4521",
+      "rate": "₹100 થી ₹5,00,000 વચ્ચે દર લખો",
+      "operator": "ઓપરેટરનું નામ લખો"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "એક્સકેવેટર",
+    "crane": "ક્રેન",
+    "transitMixer": "ટ્રાન્ઝિટ મિક્સર",
+    "tractorTrolley": "ટ્રેક્ટર-ટ્રોલી",
+    "tipperDumper": "ટિપર / ડમ્પર",
+    "waterTanker": "પાણીનું ટેન્કર",
+    "roadRoller": "રોડ રોલર",
+    "concretePump": "કોંક્રિટ પંપ"
+  },
+  "supplierSignup": {
+    "title": "તમારી દુકાન નોંધાવો",
+    "shopName": "દુકાનનું નામ",
+    "ownerName": "માલિકનું નામ",
+    "gstNumber": "GST નંબર",
+    "productsTitle": "તમે શું વેચો છો?",
+    "productsCount": "{{count}} પસંદ કર્યા",
+    "deliveryTitle": "ડિલિવરીનું અંતર",
+    "deliveryLabel": "અમે અહીં સુધી ડિલિવરી કરીએ છીએ",
+    "hoursTitle": "ખુલવાનો સમય",
+    "opensAt": "ખુલે છે",
+    "closesAt": "બંધ થાય છે",
+    "locationTitle": "દુકાનની જગ્યા",
+    "save": "દુકાન સેવ કરો",
+    "saveFailed": "તમારી દુકાન સેવ ન થઈ શકી. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "gst": "15 અક્ષરનો સાચો GST નંબર લખો, અથવા ખાલી રાખો",
+      "products": "તમે વેચો છો એવી ઓછામાં ઓછી એક વસ્તુ પસંદ કરો",
+      "days": "ઓછામાં ઓછો એક દિવસ પસંદ કરો",
+      "hours": "બંધ થવાનો સમય ખુલવાના સમય પછી હોવો જોઈએ"
+    }
+  },
+  "products": {
+    "cement": "સિમેન્ટ",
+    "steel": "સળિયા / TMT",
+    "sand": "રેતી",
+    "aggregate": "કપચી",
+    "bricks": "ઈંટ",
+    "tiles": "ટાઇલ્સ",
+    "paint": "રંગ",
+    "plumbing": "પ્લમ્બિંગ",
+    "electrical": "ઇલેક્ટ્રિકલ",
+    "hardware": "હાર્ડવેર"
+  }
+}

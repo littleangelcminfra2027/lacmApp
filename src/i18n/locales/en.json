@@ -1,0 +1,382 @@
+{
+  "common": {
+    "appName": "LACM Infra",
+    "companyName": "Little Angel CM Infrastructure Pvt. Ltd.",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "start": "Start",
+    "done": "Done",
+    "cancel": "Cancel",
+    "seeAll": "See all",
+    "change": "Change",
+    "retry": "Try again",
+    "perDay": "/day",
+    "perHour": "/hour",
+    "perTrip": "/trip",
+    "verified": "Verified",
+    "live": "Live",
+    "demoBanner": "Demo mode: sample data, OTP is {{code}}",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "decrease": "Less",
+    "increase": "More",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "splash": {
+    "tagline": "One App – All Construction Solutions",
+    "subTagline": "Engineering Growth, Building Trust",
+    "chooseLanguage": "Choose your language",
+    "moreLanguages": "{{count}} more",
+    "getStarted": "Get started",
+    "features": {
+      "companies": {
+        "title": "Companies, projects and work",
+        "body": "Workers, machines, materials and tenders across India"
+      },
+      "workers": {
+        "title": "Skilled workers near you",
+        "body": "Masons, plumbers and electricians with ratings"
+      },
+      "sites": {
+        "title": "Your site in one app",
+        "body": "Attendance, wages, material and daily reports"
+      }
+    }
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "The whole app, voice search and messages will be in this language. You can change it any time in Profile.",
+    "searchPlaceholder": "Search, e.g. Tamil, ગુજરાતી",
+    "suggested": "Suggested for you",
+    "allLanguages": "All Indian languages",
+    "shownCount": "{{count}} shown",
+    "noResults": "No language matches \"{{query}}\"",
+    "continueIn": "Continue in {{language}}",
+    "selected": "Selected: {{language}}",
+    "sheetTitle": "Change language",
+    "sheetSubtitle": "The whole app switches at once"
+  },
+  "onboarding": {
+    "workers": {
+      "title": "Find skilled workers near you",
+      "body": "Masons, plumbers, electricians and contractors within a few km. Check ratings and call in one tap.",
+      "badge": "24 masons within 5 km"
+    },
+    "machines": {
+      "title": "Rent machines and buy materials",
+      "body": "Book a JCB by the hour. Ask nearby shops for cement and steel prices, then compare quotes side by side.",
+      "badge": "3 quotes in 1 hour"
+    },
+    "sites": {
+      "title": "Manage your site in one app",
+      "body": "Mark attendance, track wages and material, and send a daily report on WhatsApp.",
+      "badge": "Attendance saved for 6 workers"
+    }
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "enterMobile": "Enter your mobile number",
+    "mobileLabel": "Mobile number",
+    "mobilePlaceholder": "10-digit mobile number",
+    "sendOtp": "Send OTP",
+    "otpSentTo": "OTP sent by SMS to {{phone}}",
+    "enterOtp": "Enter the {{count}}-digit code",
+    "resendIn": "Resend OTP in {{time}}",
+    "resend": "Resend OTP",
+    "autoReading": "Auto-reading SMS…",
+    "privacyNote": "We'll never share your number. It is shown to others only after you accept a job or booking.",
+    "verifyAndContinue": "Verify and continue",
+    "errors": {
+      "invalidPhone": "Enter a valid 10-digit mobile number",
+      "invalidOtp": "That code is not right. Check the SMS and try again.",
+      "sendFailed": "We couldn't send the OTP. Check your internet and try again.",
+      "tooManyAttempts": "Too many tries. Wait a minute and try again."
+    }
+  },
+  "role": {
+    "title": "How will you use LACM?",
+    "phoneVerified": "{{phone}} verified",
+    "switchHint": "You can switch role any time from your profile.",
+    "continueAs": "Continue as {{role}}",
+    "chooseOne": "Choose one to continue",
+    "saveFailed": "We couldn't save your choice. Try again.",
+    "customer": {
+      "name": "Customer",
+      "description": "Hire workers, rent machines, buy material"
+    },
+    "worker": {
+      "name": "Worker / Contractor",
+      "description": "Get daily work and site contracts"
+    },
+    "machine_owner": {
+      "name": "Machine owner",
+      "description": "Rent out JCB, crane, mixer, tanker"
+    },
+    "supplier": {
+      "name": "Supplier",
+      "description": "Sell cement, steel, sand, bricks"
+    },
+    "company": {
+      "name": "Company",
+      "description": "Post projects, requirements and tenders"
+    },
+    "company_officer": {
+      "name": "Company officer",
+      "description": "MD to site engineer, log in with work email"
+    }
+  },
+  "tabs": {
+    "home": "Home",
+    "search": "Search",
+    "postJob": "Post Job",
+    "sites": "Sites",
+    "profile": "Profile"
+  },
+  "home": {
+    "searchPlaceholder": "Search mason, JCB, cement…",
+    "speakHint": "Speak in your own language",
+    "simpleView": "Simple view",
+    "allSolutions": "All construction solutions",
+    "liveRequirements": "Live requirements",
+    "minutesAgo": "{{count}} min ago",
+    "urgentTitle": "Urgent hire today",
+    "urgentBody": "Post a job and get calls from workers near you.",
+    "workersNearYou": "Workers near you",
+    "machinesNearYou": "Machines near you",
+    "suppliersNearYou": "Suppliers near you",
+    "availableToday": "Available today",
+    "availableTomorrow": "Tomorrow",
+    "loadFailed": "We couldn't load this. Pull down to try again.",
+    "categories": {
+      "companies": "Companies",
+      "solarWind": "Solar & Wind",
+      "industries": "Industries",
+      "contractors": "Contractors",
+      "manpower": "Manpower",
+      "vehicles": "Vehicles & Machines",
+      "rawMaterials": "Raw Materials",
+      "tenders": "Tender & BOQ",
+      "directory": "Company Directory",
+      "billing": "Billing & Payments",
+      "projects": "All India Projects"
+    }
+  },
+  "simpleHome": {
+    "greetingNoName": "Namaste",
+    "question": "What do you need today?",
+    "micTitle": "Tap the mic and speak",
+    "micExample": "e.g. \"I need 2 masons tomorrow\"",
+    "workers": "Workers",
+    "workersHint": "Mason, plumber, electrician",
+    "machines": "Machines",
+    "machinesHint": "Rent JCB, crane, mixer",
+    "materials": "Materials",
+    "materialsHint": "Cement, steel, sand, bricks",
+    "postJob": "Post a job",
+    "postJobHint": "Workers near you will call you",
+    "helpTitle": "Need help? Call us",
+    "helpHours": "9 AM to 8 PM, in your language",
+    "fullView": "Switch to full view"
+  },
+  "profile": {
+    "title": "Profile",
+    "switchRole": "Switch role",
+    "settings": "Settings",
+    "language": "Language",
+    "languageHint": "{{count}} languages",
+    "simpleView": "Simple view",
+    "simpleViewHint": "Bigger buttons and fewer choices",
+    "help": "Help and support",
+    "helpHint": "Call or WhatsApp us, 9 AM to 8 PM",
+    "logout": "Log out",
+    "logoutConfirmTitle": "Log out?",
+    "logoutConfirmBody": "You will need an OTP to log in again."
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "We're building this screen next."
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again."
+  },
+  "search": {
+    "placeholder": "Search mason, plumber, electrician…",
+    "filterWithin": "Within {{km}} km",
+    "filterVerified": "Verified",
+    "filterAvailable": "Available today",
+    "resultCount_one": "{{count}} worker near you",
+    "resultCount_other": "{{count}} workers near you",
+    "sortedByDistance": "Sorted by distance",
+    "noResults": "No workers match",
+    "noResultsHint": "Try fewer filters or another word.",
+    "clearFilters": "Clear filters"
+  },
+  "workers": {
+    "topRated": "Top rated",
+    "away": "{{distance}} away",
+    "reviewCount_one": "{{count}} review",
+    "reviewCount_other": "{{count}} reviews",
+    "experience": "experience",
+    "years_one": "{{count}} yr",
+    "years_other": "{{count}} yrs",
+    "perDay": "per day",
+    "worksWithin": "works within",
+    "distanceKm": "{{km}} km",
+    "skills": "Skills",
+    "pastWork": "Past work",
+    "availability": "Availability",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet",
+    "free": "Free",
+    "busy": "Busy",
+    "off": "Off",
+    "notFound": "We couldn't load this profile."
+  },
+  "workerSignup": {
+    "title": "Create worker profile",
+    "subtitle": "Basic details",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Your name as on your ID",
+    "mobileLabel": "Mobile number",
+    "otpVerified": "OTP verified",
+    "skillsTitle": "Your skills",
+    "skillsCount": "{{count}}/{{max}} selected",
+    "skillsLimit": "You can pick up to {{max}} skills",
+    "groups": {
+      "labour": "Labour",
+      "machines": "Machines",
+      "contractors": "Contractors",
+      "professionals": "Professionals"
+    },
+    "experienceTitle": "Experience and rate",
+    "experienceLabel": "Experience",
+    "rateLabel": "Daily rate",
+    "ratePlaceholder": "e.g. 900",
+    "radiusTitle": "Working radius",
+    "radiusLabel": "I can travel up to",
+    "save": "Save profile",
+    "privacy": "Your number is shown only after you accept a job.",
+    "saveFailed": "We couldn't save your profile. Try again.",
+    "errors": {
+      "name": "Enter your name (2 to 60 letters)",
+      "skills": "Pick 1 to 5 skills",
+      "rate": "Enter a daily rate between ₹100 and ₹20,000"
+    }
+  },
+  "skills": {
+    "mason": "Mason",
+    "helper": "Helper",
+    "carpenter": "Carpenter",
+    "shutteringCarpenter": "Shuttering Carpenter",
+    "barBender": "Bar Bender",
+    "plumber": "Plumber",
+    "electrician": "Electrician",
+    "painter": "Painter",
+    "tileMason": "Tile Mason",
+    "welder": "Welder",
+    "jcb": "JCB",
+    "crane": "Crane",
+    "transitMixer": "Transit Mixer",
+    "tractorTrolley": "Tractor-Trolley",
+    "waterTanker": "Water Tanker",
+    "civil": "Civil",
+    "houseBuilding": "House Building",
+    "road": "Road",
+    "interior": "Interior",
+    "waterproofing": "Waterproofing",
+    "architect": "Architect",
+    "siteEngineer": "Site Engineer",
+    "supervisor": "Supervisor",
+    "surveyor": "Surveyor"
+  },
+  "forms": {
+    "locationTitle": "Location",
+    "addressLabel": "Address",
+    "addressPlaceholder": "House, street, area",
+    "cityLabel": "City",
+    "pincodeLabel": "Pincode",
+    "districtLabel": "District",
+    "stateLabel": "State",
+    "errors": {
+      "address": "Enter your address",
+      "required": "This field is needed",
+      "pincode": "Enter a 6-digit pincode"
+    }
+  },
+  "machineSignup": {
+    "title": "Add your machine",
+    "typeTitle": "Machine type",
+    "detailsTitle": "Machine details",
+    "modelLabel": "Model",
+    "modelPlaceholder": "e.g. JCB 3DX Super",
+    "yearLabel": "Year",
+    "plateLabel": "Number plate",
+    "ratesTitle": "Your rates",
+    "ratePerHour": "Per hour",
+    "ratePerDay": "Per day",
+    "ratePerTrip": "Per trip",
+    "optional": "Optional",
+    "operatorTitle": "Operator",
+    "operatorQuestion": "Is an operator included in the rate?",
+    "operatorName": "Operator name",
+    "radiusTitle": "Service radius",
+    "radiusLabel": "Machine can go up to",
+    "parkingTitle": "Parking location",
+    "save": "Save machine",
+    "saveFailed": "We couldn't save your machine. Try again.",
+    "errors": {
+      "type": "Choose a machine type",
+      "year": "Enter the year it was made, e.g. 2021",
+      "plate": "Enter the number plate, e.g. RJ 14 GB 4521",
+      "rate": "Enter a rate between ₹100 and ₹5,00,000",
+      "operator": "Enter the operator's name"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "Excavator",
+    "crane": "Crane",
+    "transitMixer": "Transit Mixer",
+    "tractorTrolley": "Tractor-Trolley",
+    "tipperDumper": "Tipper / Dumper",
+    "waterTanker": "Water Tanker",
+    "roadRoller": "Road Roller",
+    "concretePump": "Concrete Pump"
+  },
+  "supplierSignup": {
+    "title": "Register your shop",
+    "shopName": "Shop name",
+    "ownerName": "Owner name",
+    "gstNumber": "GST number",
+    "productsTitle": "What do you sell?",
+    "productsCount": "{{count}} selected",
+    "deliveryTitle": "Delivery radius",
+    "deliveryLabel": "We deliver up to",
+    "hoursTitle": "Opening hours",
+    "opensAt": "Opens",
+    "closesAt": "Closes",
+    "locationTitle": "Shop location",
+    "save": "Save shop",
+    "saveFailed": "We couldn't save your shop. Try again.",
+    "errors": {
+      "gst": "Enter a valid 15-character GST number, or leave it empty",
+      "products": "Pick at least one thing you sell",
+      "days": "Pick at least one day",
+      "hours": "Closing time must be after opening time"
+    }
+  },
+  "products": {
+    "cement": "Cement",
+    "steel": "Steel / TMT",
+    "sand": "Sand",
+    "aggregate": "Aggregate",
+    "bricks": "Bricks",
+    "tiles": "Tiles",
+    "paint": "Paint",
+    "plumbing": "Plumbing",
+    "electrical": "Electrical",
+    "hardware": "Hardware"
+  }
+}
