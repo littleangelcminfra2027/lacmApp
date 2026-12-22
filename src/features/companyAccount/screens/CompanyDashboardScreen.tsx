@@ -113,7 +113,6 @@ function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboa
   const projects = detail?.projects ?? [];
   const openNeeds = projects.reduce((sum, project) => sum + project.needs.length, 0);
   const applications = dashboard.vendorApplications;
-  const openCompanyPage = () => navigation.navigate('CompanyProfile', { companyId });
 
   return (
     <>
@@ -158,7 +157,7 @@ function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboa
           <QuickAction
             icon={FileSignature}
             label={t('companyDashboard.actions.contracts')}
-            onPress={() => navigation.navigate('Contracts', { companyId })}
+            onPress={() => navigation.navigate('Sites')}
           />
           <QuickAction
             icon={IndianRupee}
@@ -171,7 +170,7 @@ function ApprovedDashboard({ companyId, dashboard, navigation }: ApprovedDashboa
       <View style={styles.section}>
         <SectionHeader
           title={t('companyDashboard.projects')}
-          onSeeAll={openCompanyPage}
+          onSeeAll={() => navigation.navigate('Search')}
         />
         <Card>
           {projects.length > 0 ? (

@@ -1916,5 +1916,9 @@
     "errors": {
       "email": "सही काम का ईमेल डालें"
     }
+  },
+  "companyTabs": {
+    "projects": "प्रोजेक्ट",
+    "company": "कंपनी"
   }
 }
