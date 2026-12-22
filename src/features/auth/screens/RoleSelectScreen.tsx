@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Button, Screen } from '@/components';
-import { useHindiHint } from '@/i18n/useHindiHint';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { useSessionStore } from '@/store/sessionStore';
 import { colors, radius, spacing } from '@/theme';
@@ -20,14 +19,12 @@ type Props = RootStackScreenProps<'RoleSelect' | 'SwitchRole'>;
 /** "How will you use LACM?" (design screen 7). Also used to switch role later. */
 export function RoleSelectScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
-  const hindiHint = useHindiHint();
   const user = useSessionStore(state => state.user);
   const currentRole = useSessionStore(state => state.role);
   const saveRole = useSaveRole();
   const [selectedRole, setSelectedRole] = useState<UserRole | null>(currentRole);
 
   const isSwitching = route.name === 'SwitchRole';
-  const titleHint = hindiHint('role.title');
 
   const handleContinue = () => {
     if (!user || !selectedRole) {
@@ -90,11 +87,6 @@ export function RoleSelectScreen({ navigation, route }: Props) {
         <AppText variant="title" accessibilityRole="header">
           {t('role.title')}
         </AppText>
-        {titleHint ? (
-          <AppText variant="bodyStrong" color="textSecondary">
-            {titleHint}
-          </AppText>
-        ) : null}
       </View>
 
       <View style={styles.options} accessibilityRole="radiogroup">

@@ -15,12 +15,14 @@
     "perTrip": "/ట్రిప్",
     "verified": "ధృవీకరించబడింది",
     "live": "లైవ్",
-    "demoBanner": "డెమో మోడ్: నమూనా డేటా, OTP {{code}}"
+    "demoBanner": "డెమో మోడ్: నమూనా డేటా, OTP {{code}}",
+    "call": "కాల్ చేయండి",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "ఒకే యాప్ – నిర్మాణానికి అన్ని పరిష్కారాలు",
     "subTagline": "అభివృద్ధిని నిర్మిస్తాం, నమ్మకాన్ని పెంచుతాం",
-    "chooseLanguage": "భాషను ఎంచుకోండి · 23 భారతీయ భాషలు",
+    "chooseLanguage": "మీ భాషను ఎంచుకోండి",
     "moreLanguages": "మరో {{count}}",
     "getStarted": "ప్రారంభించండి",
     "features": {
@@ -49,8 +51,7 @@
     "continueIn": "{{language}} లో కొనసాగండి",
     "selected": "ఎంచుకున్నది: {{language}}",
     "sheetTitle": "భాష మార్చండి",
-    "sheetSubtitle": "మొత్తం యాప్ ఒకేసారి మారుతుంది",
-    "seeAll": "అన్ని {{count}} భాషలు చూడండి"
+    "sheetSubtitle": "మొత్తం యాప్ ఒకేసారి మారుతుంది"
   },
   "onboarding": {
     "workers": {

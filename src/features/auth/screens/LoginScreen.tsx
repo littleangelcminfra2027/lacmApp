@@ -18,7 +18,6 @@ import {
 } from '@/components';
 import { OTP_LENGTH, OTP_RESEND_SECONDS } from '@/config/constants';
 import { formatCountdown, useCountdown } from '@/hooks/useCountdown';
-import { useHindiHint } from '@/i18n/useHindiHint';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 import { formatIndianMobile, toDisplayPhone } from '@/utils/phone';
@@ -37,7 +36,6 @@ type Props = RootStackScreenProps<'Login'>;
 /** Phone number and OTP on one screen (design screen 6). */
 export function LoginScreen({ navigation }: Props) {
   const { t } = useTranslation();
-  const hindiHint = useHindiHint();
   const sendOtp = useSendOtp();
   const verifyOtp = useVerifyOtp();
   const resendTimer = useCountdown(OTP_RESEND_SECONDS);
@@ -100,7 +98,6 @@ export function LoginScreen({ navigation }: Props) {
   const verifyError = verifyOtp.error
     ? t(authErrorMessageKey(verifyOtp.error))
     : undefined;
-  const heading = hindiHint('auth.enterMobile');
 
   return (
     <Screen
@@ -110,7 +107,6 @@ export function LoginScreen({ navigation }: Props) {
       header={
         <AppHeader
           title={t('auth.loginTitle')}
-          subtitle={hindiHint('auth.loginTitle') ?? undefined}
           onBack={navigation.canGoBack() ? navigation.goBack : undefined}
         />
       }
@@ -138,11 +134,6 @@ export function LoginScreen({ navigation }: Props) {
         <AppText variant="title" accessibilityRole="header">
           {t('auth.enterMobile')}
         </AppText>
-        {heading ? (
-          <AppText variant="bodyStrong" color="textSecondary">
-            {heading}
-          </AppText>
-        ) : null}
       </View>
 
       <Controller

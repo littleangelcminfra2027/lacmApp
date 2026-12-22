@@ -12,7 +12,6 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, Logo, PageDots, Screen } from '@/components';
-import { useHindiHint } from '@/i18n/useHindiHint';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { colors, spacing } from '@/theme';
@@ -25,7 +24,6 @@ type Props = RootStackScreenProps<'Onboarding'>;
 /** Three intro slides (design screens 3 to 5). */
 export function OnboardingScreen({ navigation }: Props) {
   const { t } = useTranslation();
-  const hindiHint = useHindiHint();
   const { width } = useWindowDimensions();
   const completeOnboarding = usePreferencesStore(state => state.completeOnboarding);
   const listRef = useRef<FlatList<OnboardingSlide>>(null);
@@ -48,7 +46,6 @@ export function OnboardingScreen({ navigation }: Props) {
   };
 
   const renderSlide = ({ item }: { item: OnboardingSlide }) => {
-    const hint = hindiHint(`onboarding.${item.key}.title`);
     return (
       <View style={[styles.slide, { width }]}>
         <SlideIllustration
@@ -60,11 +57,6 @@ export function OnboardingScreen({ navigation }: Props) {
           <AppText variant="title" accessibilityRole="header">
             {t(`onboarding.${item.key}.title`)}
           </AppText>
-          {hint ? (
-            <AppText variant="bodyStrong" color="primary">
-              {hint}
-            </AppText>
-          ) : null}
           <AppText color="textSecondary">{t(`onboarding.${item.key}.body`)}</AppText>
         </View>
       </View>

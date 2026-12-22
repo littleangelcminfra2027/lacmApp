@@ -15,12 +15,14 @@
     "perTrip": "/ટ્રિપ",
     "verified": "ચકાસાયેલ",
     "live": "લાઇવ",
-    "demoBanner": "ડેમો મોડ: નમૂના ડેટા, OTP છે {{code}}"
+    "demoBanner": "ડેમો મોડ: નમૂના ડેટા, OTP છે {{code}}",
+    "call": "કૉલ કરો",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
     "subTagline": "વિકાસનું નિર્માણ, વિશ્વાસનો પાયો",
-    "chooseLanguage": "ભાષા પસંદ કરો · બધી 23 ભારતીય ભાષાઓ",
+    "chooseLanguage": "તમારી ભાષા પસંદ કરો",
     "moreLanguages": "{{count}} વધુ",
     "getStarted": "શરૂ કરો",
     "features": {
@@ -49,8 +51,7 @@
     "continueIn": "{{language}} માં આગળ વધો",
     "selected": "પસંદ કરેલી: {{language}}",
     "sheetTitle": "ભાષા બદલો",
-    "sheetSubtitle": "આખી એપ એકસાથે બદલાઈ જશે",
-    "seeAll": "બધી {{count}} ભાષાઓ જુઓ"
+    "sheetSubtitle": "આખી એપ એકસાથે બદલાઈ જશે"
   },
   "onboarding": {
     "workers": {

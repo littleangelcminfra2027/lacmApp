@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { DEFAULT_LANGUAGE, getLanguage, type LanguageCode } from './languages';
+import { DEFAULT_LANGUAGE, type LanguageCode } from './languages';
 import { resources } from './resources';
 
 void i18n.use(initReactI18next).init({
@@ -18,10 +18,6 @@ void i18n.use(initReactI18next).init({
 
 export function changeAppLanguage(code: LanguageCode): Promise<unknown> {
   return i18n.changeLanguage(code);
-}
-
-export function isRtlLanguage(code: LanguageCode): boolean {
-  return getLanguage(code).rtl === true;
 }
 
 export * from './languages';

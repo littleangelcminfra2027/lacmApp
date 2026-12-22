@@ -1,6 +1,6 @@
 # LACM Infra
 
-React Native app for **LACM Infra Construction**: a construction marketplace for India that connects customers, workers and contractors, machine owners, suppliers and companies. It supports all 23 scheduled Indian languages.
+React Native app for **LACM Infra Construction**: a construction marketplace for India that connects customers, workers and contractors, machine owners, suppliers and companies. It ships in seven languages: English, Hindi, Bengali, Marathi, Telugu, Tamil and Gujarati.
 
 ## Getting started
 

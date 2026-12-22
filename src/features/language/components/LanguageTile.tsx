@@ -28,7 +28,6 @@ export function LanguageTile({ language, selected, onPress }: LanguageTileProps)
           variant="subheading"
           color={selected ? 'textOnPrimary' : 'textPrimary'}
           numberOfLines={1}
-          style={language.rtl ? styles.rtl : null}
         >
           {language.nativeName}
         </AppText>
@@ -65,8 +64,5 @@ const styles = StyleSheet.create({
   names: {
     flex: 1,
     gap: spacing.xxs,
-  },
-  rtl: {
-    writingDirection: 'rtl',
   },
 });
