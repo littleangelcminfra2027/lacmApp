@@ -144,7 +144,9 @@
     "search": "খুঁজুন",
     "postJob": "কাজ দিন",
     "sites": "সাইট",
-    "profile": "প্রোফাইল"
+    "profile": "প্রোফাইল",
+    "dashboard": "ড্যাশবোর্ড",
+    "postNeed": "প্রয়োজন পোস্ট"
   },
   "home": {
     "searchPlaceholder": "রাজমিস্ত্রি, JCB, সিমেন্ট খুঁজুন…",
@@ -1603,6 +1605,136 @@
       "officerName": "নাম লিখুন",
       "email": "সঠিক কাজের ইমেল লিখুন",
       "duplicateEmail": "প্রত্যেক আধিকারিকের আলাদা ইমেল দরকার"
+    }
+  },
+  "companyDashboard": {
+    "title": "কোম্পানি ড্যাশবোর্ড",
+    "loggedInAs": "{{name}} হিসেবে লগ ইন · {{level}}",
+    "noAccount": "আপনার কোম্পানি অ্যাকাউন্ট পাওয়া যায়নি",
+    "reviewTitle": "আপনার কোম্পানি যাচাই করা হচ্ছে",
+    "reviewBody": "LACM সাধারণত 2 কাজের দিনের মধ্যে কোম্পানি যাচাই করে। অনুমোদন পেলেই আপনার ড্যাশবোর্ড এখানে খুলবে।",
+    "rejectedTitle": "আপনার কোম্পানি অনুমোদন পায়নি",
+    "rejectedBody": "LACM আপনার পাঠানো তথ্য যাচাই করতে পারেনি। ঠিক করতে প্রোফাইল থেকে সাহায্যে যোগাযোগ করুন।",
+    "activeProjects": "চালু প্রকল্প",
+    "openRequirements": "খোলা প্রয়োজন",
+    "registeredVendors": "নথিভুক্ত ভেন্ডর",
+    "billsToApprove": "অনুমোদনের অপেক্ষায় বিল",
+    "quickActions": "দ্রুত কাজ",
+    "actions": {
+      "postRequirement": "প্রয়োজন পোস্ট করুন",
+      "tenders": "টেন্ডার",
+      "directory": "ডিরেক্টরি",
+      "companyPage": "কোম্পানির পাতা"
+    },
+    "projects": "প্রকল্প",
+    "projectDetail_one": "{{capacity}} · {{count}}টি খোলা প্রয়োজন",
+    "projectDetail_other": "{{capacity}} · {{count}}টি খোলা প্রয়োজন",
+    "noProjects": "এখনও কোনো প্রকল্প নেই। কোম্পানি সেট হলে LACM এগুলি যোগ করে।",
+    "vendorApplications": "ভেন্ডরের আবেদন",
+    "newCount_one": "{{count}}টি নতুন",
+    "newCount_other": "{{count}}টি নতুন",
+    "noApplications": "কোনো ভেন্ডরের আবেদন অপেক্ষায় নেই।",
+    "vendorOffer": "{{offer}} · {{place}}-এ অবস্থিত",
+    "fleet": {
+      "dumpers_one": "{{count}}টি ডাম্পার",
+      "dumpers_other": "{{count}}টি ডাম্পার",
+      "hydra_one": "{{count}}টি হাইড্রা ক্রেন",
+      "hydra_other": "{{count}}টি হাইড্রা ক্রেন",
+      "campers_one": "{{count}}টি ক্যাম্পার",
+      "campers_other": "{{count}}টি ক্যাম্পার",
+      "excavators_one": "{{count}}টি এক্সক্যাভেটর",
+      "excavators_other": "{{count}}টি এক্সক্যাভেটর"
+    },
+    "decline": "বাতিল করুন",
+    "shortlist": "শর্টলিস্ট করুন",
+    "declineVendor": "{{vendor}}-কে বাতিল করুন",
+    "shortlistVendor": "{{vendor}}-কে শর্টলিস্ট করুন",
+    "decisionFailed": "এটি সেভ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
+  },
+  "postRequirement": {
+    "title": "প্রয়োজন পোস্ট করুন",
+    "subtitle": "ভেন্ডরদের ঠিক কী দরকার জানান",
+    "noProjects": "আপনার কোম্পানির এখনও পোস্ট করার মতো কোনো প্রকল্প নেই",
+    "whereTitle": "কোথায়",
+    "project": "প্রকল্প",
+    "siteLocation": "সাইটের জায়গা",
+    "siteLocationPlaceholder": "রাস্তা, শহর বা গ্রাম",
+    "howMany": "আপনার কতজন বা কতগুলি দরকার?",
+    "howManyOf": "কতগুলি {{line}}",
+    "lines": {
+      "labour": {
+        "title": "শ্রমিক ও সহকারী"
+      },
+      "operators": {
+        "title": "মেশিন অপারেটর"
+      },
+      "dumpers": {
+        "title": "ডাম্পার"
+      },
+      "hydra": {
+        "title": "হাইড্রা ক্রেন"
+      },
+      "campers": {
+        "title": "ক্যাম্পার"
+      },
+      "contractors": {
+        "title": "ঠিকাদার"
+      }
+    },
+    "units": {
+      "workers": "কর্মী",
+      "vehicles": "গাড়ি",
+      "machines": "মেশিন",
+      "subcontract": "সিভিল সাবকন্ট্র্যাক্ট"
+    },
+    "durationAndBudget": "সময়কাল ও বাজেট",
+    "startDate": "শুরুর তারিখ",
+    "duration": "সময়কাল",
+    "months_one": "{{count}} মাস",
+    "months_other": "{{count}} মাস",
+    "rateFrom": "দৈনিক মজুরি, কমপক্ষে",
+    "rateTo": "সর্বোচ্চ",
+    "paymentTerms": "পেমেন্টের শর্ত",
+    "days_one": "{{count}} দিন",
+    "days_other": "{{count}} দিন",
+    "alertHint": "সাইটের {{km}} কিমির মধ্যে মিলে যাওয়া ভেন্ডর ও কর্মীদের কাছে লাইভ অ্যালার্ট যায়।",
+    "post": "পোস্ট করুন ও অ্যালার্ট পাঠান",
+    "postFailed": "আপনার প্রয়োজন পোস্ট হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+    "postedTitle": "প্রয়োজন পোস্ট হয়েছে",
+    "postedBody": "সাইটের {{km}} কিমির মধ্যে মিলে যাওয়া ভেন্ডর ও কর্মীদের কাছে লাইভ অ্যালার্ট গেছে।",
+    "people": "মানুষ",
+    "vehicles": "গাড়ি",
+    "starts": "শুরু",
+    "goToDashboard": "ড্যাশবোর্ডে যান",
+    "postAnother": "আরও একটি পোস্ট করুন",
+    "counts": {
+      "labour_one": "{{count}} জন শ্রমিক",
+      "labour_other": "{{count}} জন শ্রমিক",
+      "operators_one": "{{count}} জন অপারেটর",
+      "operators_other": "{{count}} জন অপারেটর",
+      "contractors_one": "{{count}} জন ঠিকাদার",
+      "contractors_other": "{{count}} জন ঠিকাদার",
+      "dumpers_one": "{{count}}টি ডাম্পার",
+      "dumpers_other": "{{count}}টি ডাম্পার",
+      "hydra_one": "{{count}}টি হাইড্রা",
+      "hydra_other": "{{count}}টি হাইড্রা",
+      "campers_one": "{{count}}টি ক্যাম্পার",
+      "campers_other": "{{count}}টি ক্যাম্পার"
+    },
+    "detail": {
+      "dayRate": "দিনে {{min}} থেকে {{max}}",
+      "period_one": "{{date}} থেকে {{count}} মাসের জন্য",
+      "period_other": "{{date}} থেকে {{count}} মাসের জন্য",
+      "payment_one": "{{count}} দিনে বিল পেমেন্ট",
+      "payment_other": "{{count}} দিনে বিল পেমেন্ট"
+    },
+    "errors": {
+      "project": "একটি প্রকল্প বেছে নিন",
+      "siteLocation": "সাইট কোথায় লিখুন",
+      "quantities": "অন্তত একজন কর্মী, একটি গাড়ি বা একজন ঠিকাদার যোগ করুন",
+      "startsOn": "শুরুর তারিখ বেছে নিন",
+      "rate": "দৈনিক মজুরি টাকায় লিখুন",
+      "rateOrder": "সর্বোচ্চ মজুরি কমপক্ষের চেয়ে কম হতে পারে না"
     }
   }
 }

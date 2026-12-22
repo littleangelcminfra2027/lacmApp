@@ -28,6 +28,25 @@ import type {
 
 const DEMO_DELAY_MS = 200;
 
+/** A need as a company posts it; the server adds the id and the time. */
+export type NewProjectNeed = Omit<ProjectNeed, 'id' | 'postedAt'>;
+
+/** Needs posted from company accounts in demo mode, newest first, by project. */
+let demoPostedNeeds: Record<string, ProjectNeed[]> = {};
+let demoNeedCount = 0;
+
+/** Forgets needs posted in demo mode. Used by tests. */
+export function resetDemoPostedNeeds(): void {
+  demoPostedNeeds = {};
+  demoNeedCount = 0;
+}
+
+/** A sample project with the needs posted to it in demo mode on top. */
+function withPostedNeeds(project: Project): Project {
+  const posted = demoPostedNeeds[project.id];
+  return posted ? { ...project, needs: [...posted, ...project.needs] } : project;
+}
+
 interface CompanyRow {
   id: string;
   name: string;
@@ -148,7 +167,7 @@ async function loadProjects(
         (!filters.state || project.state === filters.state) &&
         (!filters.sector || project.sector === filters.sector) &&
         (!filters.companyId || project.companyId === filters.companyId),
-    );
+    ).map(withPostedNeeds);
   }
   let query = supabase
     .from('projects')
@@ -224,7 +243,8 @@ export async function fetchProjects(filters: ProjectFilters): Promise<Project[]>
 export async function fetchProject(projectId: string): Promise<Project | null> {
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
-    return SAMPLE_PROJECTS.find(project => project.id === projectId) ?? null;
+    const project = SAMPLE_PROJECTS.find(item => item.id === projectId);
+    return project ? withPostedNeeds(project) : null;
   }
   const { data, error } = await supabase
     .from('projects')
@@ -235,6 +255,43 @@ export async function fetchProject(projectId: string): Promise<Project | null> {
     throw new Error(error.message);
   }
   return data ? projectFromRow(data) : null;
+}
+
+/**
+ * Posts new needs on one of the company's own projects (design 47). They show
+ * at once on the project and in "Live requirements", which is what alerts
+ * matching vendors and workers.
+ */
+export async function postProjectNeeds(
+  projectId: string,
+  needs: readonly NewProjectNeed[],
+): Promise<void> {
+  if (!supabase) {
+    await delay(DEMO_DELAY_MS);
+    const postedAt = new Date().toISOString();
+    const posted = needs.map(need => {
+      demoNeedCount += 1;
+      return { ...need, id: `posted-${demoNeedCount}`, postedAt };
+    });
+    demoPostedNeeds = {
+      ...demoPostedNeeds,
+      [projectId]: [...posted, ...(demoPostedNeeds[projectId] ?? [])],
+    };
+    return;
+  }
+  const { error } = await supabase.from('project_needs').insert(
+    needs.map(need => ({
+      project_id: projectId,
+      kind: need.kind,
+      title: need.title,
+      detail: need.detail,
+      quantity: need.quantity,
+      rate_unit: need.rateUnit,
+    })),
+  );
+  if (error) {
+    throw new Error(error.message);
+  }
 }
 
 /**
