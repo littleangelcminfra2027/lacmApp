@@ -12,6 +12,7 @@ import { resetDemoLabour } from '@/features/labour/api/labourApi';
 import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
 import { resetDemoProvider } from '@/features/provider/api/providerApi';
 import { useAvailabilityStore } from '@/features/provider/store/availabilityStore';
+import { resetDemoPurchases } from '@/features/purchases/api/purchasesApi';
 import { resetDemoBookings } from '@/features/rentals/api/rentalsApi';
 import { resetDemoReports } from '@/features/reports/api/reportsApi';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
@@ -84,6 +85,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoReports();
     resetDemoBookings();
     resetDemoProvider();
+    resetDemoPurchases();
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
@@ -352,5 +354,39 @@ describe('App sign-up flow (demo mode)', () => {
     expect(
       await screen.findByLabelText('Anil Sharma reminded', {}, SCREEN_TIMEOUT),
     ).toBeTruthy();
+  }, 25000);
+
+  it('asks shops for cement quotes from a site and orders the cheapest', async () => {
+    await signInAs('98290 41245', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Materials'));
+    await fireEvent.press(await screen.findByText('Get quotes', {}, SCREEN_TIMEOUT));
+
+    await fireEvent.changeText(
+      await screen.findByLabelText('Item', {}, SCREEN_TIMEOUT),
+      'OPC 53 grade cement',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Quantity'), '120');
+    await fireEvent.press(
+      await screen.findByText('Ask 5 shops for quotes', {}, SCREEN_TIMEOUT),
+    );
+
+    expect(
+      await screen.findByText('3 quotes received · 2 more asked', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getAllByText('Accept quote')[0]!);
+
+    expect(
+      await screen.findByText(
+        'Order placed with Shree Balaji Building Material',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByText('Add to material log'));
+    expect(await screen.findByText('Material received', {}, SCREEN_TIMEOUT)).toBeTruthy();
   }, 25000);
 });

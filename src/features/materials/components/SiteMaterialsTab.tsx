@@ -1,4 +1,4 @@
-import { Package, Plus } from 'lucide-react-native';
+import { Package, Plus, ShoppingCart } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,10 +14,16 @@ import { StockTile } from './StockTile';
 export interface SiteMaterialsTabProps {
   siteId: string;
   onAddReceipt: () => void;
+  /** Opens the quote request for buying more material. */
+  onOrder: () => void;
 }
 
 /** Materials tab of a site (design screen 28): stock left and what was received. */
-export function SiteMaterialsTab({ siteId, onAddReceipt }: SiteMaterialsTabProps) {
+export function SiteMaterialsTab({
+  siteId,
+  onAddReceipt,
+  onOrder,
+}: SiteMaterialsTabProps) {
   const { t } = useTranslation();
   const receipts = useMaterialReceipts(siteId);
   const usage = useMaterialUsage(siteId);
@@ -54,7 +60,21 @@ export function SiteMaterialsTab({ siteId, onAddReceipt }: SiteMaterialsTabProps
         ))}
       </View>
 
-      <Button title={t('materials.addReceived')} onPress={onAddReceipt} icon={Plus} />
+      <View style={styles.buttons}>
+        <Button
+          title={t('materials.getQuotes')}
+          onPress={onOrder}
+          variant="outline"
+          icon={ShoppingCart}
+          style={styles.flex}
+        />
+        <Button
+          title={t('materials.addReceived')}
+          onPress={onAddReceipt}
+          icon={Plus}
+          style={styles.flex}
+        />
+      </View>
 
       <AppText variant="subheading" accessibilityRole="header">
         {t('materials.received')}
@@ -71,6 +91,13 @@ export function SiteMaterialsTab({ siteId, onAddReceipt }: SiteMaterialsTabProps
 }
 
 const styles = StyleSheet.create({
+  buttons: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  flex: {
+    flex: 1,
+  },
   content: {
     padding: spacing.lg,
     gap: spacing.md,

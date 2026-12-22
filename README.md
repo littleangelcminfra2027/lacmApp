@@ -59,6 +59,7 @@ src/
     reports/      Daily site report with material use
     rentals/      Machines for hire, booking, site machines tab
     provider/     Requests inbox, send quote, earnings for providers
+    purchases/    Material quote requests, compare quotes, place an order
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language

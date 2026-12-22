@@ -57,6 +57,9 @@ export type RootStackParamList = {
   Requests: undefined;
   SendQuote: { requestId: string };
   Earnings: undefined;
+  Materials: { site?: SiteRef } | undefined;
+  CompareQuotes: { requestId: string };
+  OrderPlaced: { requestId: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =
