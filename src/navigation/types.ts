@@ -39,6 +39,9 @@ export type RootStackParamList = {
   WageTracker: { siteId: string; siteName: string };
   AddAdvance: { siteId: string; siteName: string; workerId?: string };
   AddSiteWorker: { siteId: string; siteName: string };
+  MaterialReceived: { siteId: string; siteName: string };
+  SiteExpenses: { siteId: string; siteName: string };
+  AddExpense: { siteId: string; siteName: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

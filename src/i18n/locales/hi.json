@@ -530,7 +530,8 @@
     "onBudget": "बजट में · {{done}}% काम पर {{spent}}% खर्च",
     "overBudget": "बजट से ज़्यादा · {{done}}% काम पर {{spent}}% खर्च",
     "stagesTitle": "काम के चरण",
-    "notFound": "यह साइट नहीं मिली।"
+    "notFound": "यह साइट नहीं मिली।",
+    "seeExpenses": "सारे खर्च देखें"
   },
   "labour": {
     "today": "आज, {{date}}",
@@ -600,6 +601,100 @@
       "rate": "₹100 से ₹20,000 के बीच दैनिक रेट डालें",
       "worker": "चुनें कि किसे पैसे दिए",
       "advance": "₹50 से ₹1,00,000 के बीच रकम डालें",
+      "date": "आज तक की कोई तारीख चुनें"
+    }
+  },
+  "materials": {
+    "types": {
+      "cement": "सीमेंट",
+      "steel": "सरिया / TMT",
+      "sand": "रेत",
+      "aggregate": "गिट्टी",
+      "bricks": "ईंट",
+      "tiles": "टाइल्स"
+    },
+    "units": {
+      "bags": "बोरी",
+      "tonne": "टन",
+      "brass": "ब्रास",
+      "pieces": "नग",
+      "boxes": "डिब्बे",
+      "kg": "किलो"
+    },
+    "unitOne": {
+      "bags": "बोरी",
+      "tonne": "टन",
+      "brass": "ब्रास",
+      "pieces": "नग",
+      "boxes": "डिब्बा",
+      "kg": "किलो"
+    },
+    "stockLeft": "बचा हुआ माल",
+    "leftOnSite": "साइट पर बचा",
+    "lowStock": "माल कम है, फिर से मंगाएं",
+    "received": "आया हुआ माल",
+    "receiptTitle": "{{material}} · {{quantity}} {{unit}}",
+    "emptyTitle": "अभी कोई माल दर्ज नहीं",
+    "emptyBody": "हर डिलीवरी दर्ज करें ताकि पता रहे कितना खर्च हुआ और साइट पर कितना बचा है।",
+    "addReceived": "आया माल जोड़ें",
+    "addReceivedTitle": "आया माल",
+    "materialTitle": "सामान",
+    "deliveryTitle": "डिलीवरी",
+    "quantity": "मात्रा",
+    "unit": "इकाई",
+    "supplier": "सप्लायर",
+    "ratePer": "प्रति {{unit}} रेट",
+    "total": "कुल {{amount}}",
+    "receivedBy": "किसने लिया",
+    "receivedByPlaceholder": "वैकल्पिक, जैसे मुकेश, साइट सुपरवाइज़र",
+    "date": "तारीख",
+    "save": "एंट्री सेव करें",
+    "saveFailed": "यह एंट्री सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "errors": {
+      "quantity": "मात्रा डालें, जैसे 120 या 1.5",
+      "supplier": "सप्लायर का नाम डालें",
+      "rate": "रेट पूरे रुपये में डालें",
+      "date": "आज तक की कोई तारीख चुनें"
+    }
+  },
+  "expenses": {
+    "title": "साइट के खर्च",
+    "groups": {
+      "material": "सामान",
+      "labour": "मज़दूरी",
+      "machine": "मशीनें",
+      "other": "अन्य"
+    },
+    "types": {
+      "labour": "मज़दूरी",
+      "material": "सामान",
+      "machine": "मशीन",
+      "transport": "ढुलाई",
+      "food": "खाना",
+      "other": "अन्य"
+    },
+    "recent": "इस महीने के खर्च",
+    "emptyMonth": "इस महीने अभी कोई खर्च नहीं।",
+    "itemMeta": "{{date}} · {{type}}",
+    "materialLine": "{{supplier}} से {{material}}",
+    "add": "खर्च जोड़ें",
+    "share": "शेयर करें",
+    "shareTitle": "{{site}} का खर्च, {{month}}",
+    "shareLine": "{{group}}: {{amount}}",
+    "shareTotal": "कुल: {{amount}}",
+    "typeTitle": "प्रकार",
+    "materialHint": "सामग्री रजिस्टर की डिलीवरी पहले से गिनी जाती है।",
+    "detailsTitle": "जानकारी",
+    "amount": "रकम",
+    "paidTo": "किसे दिया",
+    "paidToPlaceholder": "जैसे श्याम ट्रैक्टर, रेत का फेरा",
+    "date": "तारीख",
+    "paidBy": "कैसे दिया",
+    "save": "खर्च सेव करें",
+    "saveFailed": "यह खर्च सेव नहीं हो सका। फिर से कोशिश करें।",
+    "errors": {
+      "amount": "रकम पूरे रुपये में डालें",
+      "paidTo": "लिखें किसे दिया या किस काम के लिए",
       "date": "आज तक की कोई तारीख चुनें"
     }
   }
