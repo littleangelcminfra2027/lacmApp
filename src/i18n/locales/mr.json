@@ -254,23 +254,13 @@
     "ratePlaceholder": "उदा. 900",
     "radiusTitle": "कामाचे अंतर",
     "radiusLabel": "मी इतक्या अंतरापर्यंत जाऊ शकतो",
-    "locationTitle": "पत्ता",
-    "addressLabel": "पत्ता",
-    "addressPlaceholder": "घर, गल्ली, परिसर",
-    "cityLabel": "शहर",
-    "pincodeLabel": "पिनकोड",
-    "districtLabel": "जिल्हा",
-    "stateLabel": "राज्य",
     "save": "प्रोफाइल सेव्ह करा",
     "privacy": "तुम्ही काम स्वीकारल्यावरच तुमचा नंबर दिसेल.",
     "saveFailed": "तुमची प्रोफाइल सेव्ह झाली नाही. पुन्हा प्रयत्न करा.",
     "errors": {
       "name": "तुमचे नाव टाका (२ ते ६० अक्षरे)",
       "skills": "१ ते ५ कौशल्ये निवडा",
-      "rate": "₹100 ते ₹20,000 दरम्यान रोजचा दर टाका",
-      "address": "तुमचा पत्ता टाका",
-      "required": "ही माहिती आवश्यक आहे",
-      "pincode": "६ अंकी पिनकोड टाका"
+      "rate": "₹100 ते ₹20,000 दरम्यान रोजचा दर टाका"
     }
   },
   "skills": {
@@ -298,5 +288,19 @@
     "siteEngineer": "साइट इंजिनिअर",
     "supervisor": "सुपरवायझर",
     "surveyor": "सर्व्हेअर"
+  },
+  "forms": {
+    "locationTitle": "पत्ता",
+    "addressLabel": "पत्ता",
+    "addressPlaceholder": "घर, गल्ली, परिसर",
+    "cityLabel": "शहर",
+    "pincodeLabel": "पिनकोड",
+    "districtLabel": "जिल्हा",
+    "stateLabel": "राज्य",
+    "errors": {
+      "address": "तुमचा पत्ता टाका",
+      "required": "ही माहिती आवश्यक आहे",
+      "pincode": "६ अंकी पिनकोड टाका"
+    }
   }
 }

@@ -254,23 +254,13 @@
     "ratePlaceholder": "जैसे 900",
     "radiusTitle": "काम की दूरी",
     "radiusLabel": "मैं इतनी दूर तक जा सकता हूँ",
-    "locationTitle": "पता",
-    "addressLabel": "पता",
-    "addressPlaceholder": "मकान, गली, इलाका",
-    "cityLabel": "शहर",
-    "pincodeLabel": "पिनकोड",
-    "districtLabel": "ज़िला",
-    "stateLabel": "राज्य",
     "save": "प्रोफ़ाइल सेव करें",
     "privacy": "आपका नंबर तभी दिखेगा जब आप कोई काम स्वीकार करेंगे।",
     "saveFailed": "आपकी प्रोफ़ाइल सेव नहीं हो पाई। फिर से कोशिश करें।",
     "errors": {
       "name": "अपना नाम डालें (2 से 60 अक्षर)",
       "skills": "1 से 5 काम चुनें",
-      "rate": "₹100 से ₹20,000 के बीच रोज़ का रेट डालें",
-      "address": "अपना पता डालें",
-      "required": "यह जानकारी ज़रूरी है",
-      "pincode": "6 अंकों का पिनकोड डालें"
+      "rate": "₹100 से ₹20,000 के बीच रोज़ का रेट डालें"
     }
   },
   "skills": {
@@ -298,5 +288,19 @@
     "siteEngineer": "साइट इंजीनियर",
     "supervisor": "सुपरवाइज़र",
     "surveyor": "सर्वेयर"
+  },
+  "forms": {
+    "locationTitle": "पता",
+    "addressLabel": "पता",
+    "addressPlaceholder": "मकान, गली, इलाका",
+    "cityLabel": "शहर",
+    "pincodeLabel": "पिनकोड",
+    "districtLabel": "ज़िला",
+    "stateLabel": "राज्य",
+    "errors": {
+      "address": "अपना पता डालें",
+      "required": "यह जानकारी ज़रूरी है",
+      "pincode": "6 अंकों का पिनकोड डालें"
+    }
   }
 }

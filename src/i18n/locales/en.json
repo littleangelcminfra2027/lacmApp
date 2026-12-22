@@ -254,23 +254,13 @@
     "ratePlaceholder": "e.g. 900",
     "radiusTitle": "Working radius",
     "radiusLabel": "I can travel up to",
-    "locationTitle": "Location",
-    "addressLabel": "Address",
-    "addressPlaceholder": "House, street, area",
-    "cityLabel": "City",
-    "pincodeLabel": "Pincode",
-    "districtLabel": "District",
-    "stateLabel": "State",
     "save": "Save profile",
     "privacy": "Your number is shown only after you accept a job.",
     "saveFailed": "We couldn't save your profile. Try again.",
     "errors": {
       "name": "Enter your name (2 to 60 letters)",
       "skills": "Pick 1 to 5 skills",
-      "rate": "Enter a daily rate between ₹100 and ₹20,000",
-      "address": "Enter your address",
-      "required": "This field is needed",
-      "pincode": "Enter a 6-digit pincode"
+      "rate": "Enter a daily rate between ₹100 and ₹20,000"
     }
   },
   "skills": {
@@ -298,5 +288,19 @@
     "siteEngineer": "Site Engineer",
     "supervisor": "Supervisor",
     "surveyor": "Surveyor"
+  },
+  "forms": {
+    "locationTitle": "Location",
+    "addressLabel": "Address",
+    "addressPlaceholder": "House, street, area",
+    "cityLabel": "City",
+    "pincodeLabel": "Pincode",
+    "districtLabel": "District",
+    "stateLabel": "State",
+    "errors": {
+      "address": "Enter your address",
+      "required": "This field is needed",
+      "pincode": "Enter a 6-digit pincode"
+    }
   }
 }

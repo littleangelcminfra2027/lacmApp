@@ -254,23 +254,13 @@
     "ratePlaceholder": "যেমন 900",
     "radiusTitle": "কাজের দূরত্ব",
     "radiusLabel": "আমি এতদূর পর্যন্ত যেতে পারি",
-    "locationTitle": "ঠিকানা",
-    "addressLabel": "ঠিকানা",
-    "addressPlaceholder": "বাড়ি, রাস্তা, এলাকা",
-    "cityLabel": "শহর",
-    "pincodeLabel": "পিনকোড",
-    "districtLabel": "জেলা",
-    "stateLabel": "রাজ্য",
     "save": "প্রোফাইল সেভ করুন",
     "privacy": "আপনি কোনো কাজ গ্রহণ করলে তবেই আপনার নম্বর দেখা যাবে।",
     "saveFailed": "আপনার প্রোফাইল সেভ করা গেল না। আবার চেষ্টা করুন।",
     "errors": {
       "name": "আপনার নাম দিন (২ থেকে ৬০ অক্ষর)",
       "skills": "১ থেকে ৫টি দক্ষতা বেছে নিন",
-      "rate": "₹100 থেকে ₹20,000-এর মধ্যে দৈনিক রেট দিন",
-      "address": "আপনার ঠিকানা দিন",
-      "required": "এই তথ্যটি দরকার",
-      "pincode": "৬ সংখ্যার পিনকোড দিন"
+      "rate": "₹100 থেকে ₹20,000-এর মধ্যে দৈনিক রেট দিন"
     }
   },
   "skills": {
@@ -298,5 +288,19 @@
     "siteEngineer": "সাইট ইঞ্জিনিয়ার",
     "supervisor": "সুপারভাইজার",
     "surveyor": "সার্ভেয়ার"
+  },
+  "forms": {
+    "locationTitle": "ঠিকানা",
+    "addressLabel": "ঠিকানা",
+    "addressPlaceholder": "বাড়ি, রাস্তা, এলাকা",
+    "cityLabel": "শহর",
+    "pincodeLabel": "পিনকোড",
+    "districtLabel": "জেলা",
+    "stateLabel": "রাজ্য",
+    "errors": {
+      "address": "আপনার ঠিকানা দিন",
+      "required": "এই তথ্যটি দরকার",
+      "pincode": "৬ সংখ্যার পিনকোড দিন"
+    }
   }
 }
