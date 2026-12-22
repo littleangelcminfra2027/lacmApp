@@ -50,6 +50,7 @@ import {
 import { DailyReportScreen } from '@/features/reports';
 import { RateReviewScreen } from '@/features/reviews';
 import { SavedScreen } from '@/features/saved';
+import { SearchFiltersScreen } from '@/features/search';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
 import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
@@ -148,6 +149,11 @@ export function RootNavigator() {
           <Stack.Screen name="Materials" component={MaterialsScreen} />
           <Stack.Screen name="CompareQuotes" component={CompareQuotesScreen} />
           <Stack.Screen name="Notifications" component={NotificationsScreen} />
+          <Stack.Screen
+            name="SearchFilters"
+            component={SearchFiltersScreen}
+            options={{ animation: 'slide_from_bottom' }}
+          />
           <Stack.Screen name="Contracts" component={ContractsScreen} />
           <Stack.Screen name="WorkOrder" component={WorkOrderScreen} />
           <Stack.Screen name="Billing" component={BillingScreen} />

@@ -87,6 +87,8 @@ export type RootStackParamList = {
   Notifications: undefined;
   RateReview: { name: string; work: string; area: string; finishedOn: string };
   Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;
+  /** All worker search filters; `query` is what is typed on Search, for the match count. */
+  SearchFilters: { query: string };
   Chat: { peer: ChatPeerRef; job?: ChatJobRef };
   /** A company's contracts (design 48); `tab` is one of the contracts feature's tabs. */
   Contracts: {
