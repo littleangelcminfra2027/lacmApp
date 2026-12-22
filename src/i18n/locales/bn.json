@@ -530,7 +530,8 @@
     "onBudget": "বাজেটের মধ্যে · {{done}}% কাজে {{spent}}% খরচ",
     "overBudget": "বাজেটের বেশি · {{done}}% কাজে {{spent}}% খরচ",
     "stagesTitle": "কাজের ধাপ",
-    "notFound": "এই সাইট খুঁজে পাওয়া গেল না।"
+    "notFound": "এই সাইট খুঁজে পাওয়া গেল না।",
+    "seeExpenses": "সব খরচ দেখুন"
   },
   "labour": {
     "today": "আজ, {{date}}",
@@ -600,6 +601,100 @@
       "rate": "₹100 থেকে ₹20,000-এর মধ্যে দৈনিক রেট লিখুন",
       "worker": "কাকে টাকা দিলেন বেছে নিন",
       "advance": "₹50 থেকে ₹1,00,000-এর মধ্যে পরিমাণ লিখুন",
+      "date": "আজ পর্যন্ত কোনো তারিখ বেছে নিন"
+    }
+  },
+  "materials": {
+    "types": {
+      "cement": "সিমেন্ট",
+      "steel": "রড / TMT",
+      "sand": "বালি",
+      "aggregate": "পাথরকুচি",
+      "bricks": "ইট",
+      "tiles": "টাইলস"
+    },
+    "units": {
+      "bags": "বস্তা",
+      "tonne": "টন",
+      "brass": "ব্রাস",
+      "pieces": "পিস",
+      "boxes": "বাক্স",
+      "kg": "কেজি"
+    },
+    "unitOne": {
+      "bags": "বস্তা",
+      "tonne": "টন",
+      "brass": "ব্রাস",
+      "pieces": "পিস",
+      "boxes": "বাক্স",
+      "kg": "কেজি"
+    },
+    "stockLeft": "বাকি মাল",
+    "leftOnSite": "সাইটে বাকি",
+    "lowStock": "মাল কম, আবার অর্ডার দিন",
+    "received": "এসেছে",
+    "receiptTitle": "{{material}} · {{quantity}} {{unit}}",
+    "emptyTitle": "এখনও কোনো মাল লেখা হয়নি",
+    "emptyBody": "প্রতিটা ডেলিভারি লিখুন, তাহলে খরচ আর সাইটে কতটা বাকি তা জানা যাবে।",
+    "addReceived": "আসা মাল যোগ করুন",
+    "addReceivedTitle": "আসা মাল",
+    "materialTitle": "মাল",
+    "deliveryTitle": "ডেলিভারি",
+    "quantity": "পরিমাণ",
+    "unit": "একক",
+    "supplier": "সাপ্লায়ার",
+    "ratePer": "প্রতি {{unit}} রেট",
+    "total": "মোট {{amount}}",
+    "receivedBy": "কে নিয়েছেন",
+    "receivedByPlaceholder": "ঐচ্ছিক, যেমন মুকেশ, সাইট সুপারভাইজার",
+    "date": "তারিখ",
+    "save": "এন্ট্রি সেভ করুন",
+    "saveFailed": "এই এন্ট্রি সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "quantity": "পরিমাণ লিখুন, যেমন 120 বা 1.5",
+      "supplier": "সাপ্লায়ারের নাম লিখুন",
+      "rate": "রেট পুরো টাকায় লিখুন",
+      "date": "আজ পর্যন্ত কোনো তারিখ বেছে নিন"
+    }
+  },
+  "expenses": {
+    "title": "সাইটের খরচ",
+    "groups": {
+      "material": "মাল",
+      "labour": "মজুরি",
+      "machine": "মেশিন",
+      "other": "অন্য"
+    },
+    "types": {
+      "labour": "মজুরি",
+      "material": "মাল",
+      "machine": "মেশিন",
+      "transport": "পরিবহন",
+      "food": "খাবার",
+      "other": "অন্য"
+    },
+    "recent": "এই মাসের খরচ",
+    "emptyMonth": "এই মাসে এখনও কোনো খরচ নেই।",
+    "itemMeta": "{{date}} · {{type}}",
+    "materialLine": "{{supplier}} থেকে {{material}}",
+    "add": "খরচ যোগ করুন",
+    "share": "শেয়ার করুন",
+    "shareTitle": "{{site}}-এর খরচ, {{month}}",
+    "shareLine": "{{group}}: {{amount}}",
+    "shareTotal": "মোট: {{amount}}",
+    "typeTitle": "ধরন",
+    "materialHint": "মালের খাতার ডেলিভারি আগেই ধরা আছে।",
+    "detailsTitle": "বিবরণ",
+    "amount": "টাকার পরিমাণ",
+    "paidTo": "কাকে দিলেন",
+    "paidToPlaceholder": "যেমন শ্যাম ট্রাক্টর, বালির ট্রিপ",
+    "date": "তারিখ",
+    "paidBy": "কীভাবে দিলেন",
+    "save": "খরচ সেভ করুন",
+    "saveFailed": "এই খরচ সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "errors": {
+      "amount": "পুরো টাকায় পরিমাণ লিখুন",
+      "paidTo": "কাকে দিলেন বা কীসের জন্য লিখুন",
       "date": "আজ পর্যন্ত কোনো তারিখ বেছে নিন"
     }
   }

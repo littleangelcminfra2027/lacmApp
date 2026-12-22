@@ -6,8 +6,10 @@ import {
   within,
 } from '@testing-library/react-native';
 
+import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
+import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
@@ -60,6 +62,8 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoJobs();
     resetDemoSites();
     resetDemoLabour();
+    resetDemoMaterials();
+    resetDemoExpenses();
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -217,5 +221,35 @@ describe('App sign-up flow (demo mode)', () => {
     await fireEvent.press(screen.getByText('Wage tracker'));
     expect(await screen.findByText('Balance due', {}, SCREEN_TIMEOUT)).toBeTruthy();
     expect(screen.getByText('Per worker')).toBeTruthy();
+  }, 20000);
+
+  it('logs material on a site and opens its expenses', async () => {
+    await signInAs('98290 41241', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Materials'));
+    expect(
+      await screen.findAllByText('Low stock, reorder', {}, SCREEN_TIMEOUT),
+    ).toHaveLength(2);
+
+    await fireEvent.press(screen.getByText('Add material received'));
+    await fireEvent.changeText(await screen.findByLabelText('Quantity'), '40');
+    await fireEvent.changeText(screen.getByLabelText('Supplier'), 'Shree Balaji');
+    await fireEvent.changeText(screen.getByLabelText('Rate per bag'), '385');
+    await fireEvent.press(screen.getByText('Save entry'));
+    // 46 + 40 bags of cement is no longer low.
+    await waitFor(
+      () => expect(screen.getAllByText('Low stock, reorder')).toHaveLength(1),
+      SCREEN_TIMEOUT,
+    );
+
+    await fireEvent.press(screen.getByText('Overview'));
+    await fireEvent.press(await screen.findByText('See all expenses'));
+    expect(
+      await screen.findByText('Expenses this month', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getAllByText('Materials').length).toBeGreaterThan(0);
   }, 20000);
 });
