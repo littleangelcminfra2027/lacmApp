@@ -51,6 +51,8 @@ export interface MachineBooking {
   machineId: string;
   machineTitle: string;
   machineType: string;
+  /** The owner's user id, for chat. */
+  ownerId: string;
   ownerName: string;
   ownerPhone: string;
   site: BookingSite;

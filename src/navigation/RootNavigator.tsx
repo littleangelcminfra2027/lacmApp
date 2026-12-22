@@ -33,6 +33,7 @@ import { NotificationsScreen } from '@/features/notifications';
 import { EditProfileScreen } from '@/features/profile';
 import {
   EarningsScreen,
+  RequestAcceptedScreen,
   RequestsInboxScreen,
   SendQuoteScreen,
 } from '@/features/provider';
@@ -148,6 +149,7 @@ export function RootNavigator() {
           <Stack.Screen name="MachineBooking" component={MachineBookingScreen} />
           <Stack.Screen name="Requests" component={RequestsInboxScreen} />
           <Stack.Screen name="SendQuote" component={SendQuoteScreen} />
+          <Stack.Screen name="RequestAccepted" component={RequestAcceptedScreen} />
           <Stack.Screen name="Earnings" component={EarningsScreen} />
           <Stack.Screen name="Materials" component={MaterialsScreen} />
           <Stack.Screen name="CompareQuotes" component={CompareQuotesScreen} />

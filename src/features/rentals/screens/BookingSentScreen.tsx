@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import { DoneView, LoadingView } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
-import { callPhone } from '@/utils/contact';
 import { formatShortDate } from '@/utils/date';
 import { formatHour, formatRupees } from '@/utils/format';
 
@@ -43,8 +42,16 @@ export function BookingSentScreen({ navigation, route }: Props) {
         { label: t('rentals.sentEstimate'), value: formatRupees(booking.estimate) },
       ]}
       primaryAction={{
-        title: t('rentals.callOwner', { owner: booking.ownerName }),
-        onPress: () => callPhone(booking.ownerPhone),
+        title: t('rentals.chatWithOwner', { owner: booking.ownerName }),
+        onPress: () =>
+          navigation.replace('Chat', {
+            peer: {
+              id: booking.ownerId,
+              name: booking.ownerName,
+              phone: booking.ownerPhone,
+              verified: false,
+            },
+          }),
       }}
       secondaryAction={{
         title: t('rentals.backHome'),
