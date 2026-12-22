@@ -1,0 +1,118 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+
+import { usePreferencesStore } from '@/store/preferencesStore';
+import { useSessionStore } from '@/store/sessionStore';
+
+import App from '../App';
+
+const SCREEN_TIMEOUT = { timeout: 3000 };
+
+/** Welcome -> skip the intro slides -> phone and demo OTP -> pick a role. */
+async function signInAs(phone: string, roleName: string) {
+  await render(<App />);
+
+  await fireEvent.press(await screen.findByText('Get started'));
+  await fireEvent.press(await screen.findByText('Skip'));
+
+  await fireEvent.changeText(await screen.findByLabelText('Mobile number'), phone);
+  await fireEvent.press(screen.getByText('Send OTP'));
+  await fireEvent.changeText(
+    await screen.findByLabelText('Enter the 6-digit code'),
+    '123456',
+  );
+
+  await fireEvent.press(await screen.findByText(roleName, {}, SCREEN_TIMEOUT));
+  await fireEvent.press(screen.getByText(`Continue as ${roleName}`));
+}
+
+/** Fills the shared address section used by every signup form. */
+async function fillAddress() {
+  await fireEvent.changeText(screen.getByLabelText('Address'), 'Plot 14, Kumawat Colony');
+  await fireEvent.changeText(screen.getByLabelText('City'), 'Jaipur');
+  await fireEvent.changeText(screen.getByLabelText('Pincode'), '302012');
+  await fireEvent.changeText(screen.getByLabelText('District'), 'Jaipur');
+  await fireEvent.changeText(screen.getByLabelText('State'), 'Rajasthan');
+}
+
+async function expectHome() {
+  await waitFor(
+    () => expect(screen.getByText(/All construction solutions/)).toBeTruthy(),
+    SCREEN_TIMEOUT,
+  );
+}
+
+/**
+ * Walks the sign-up flow in demo mode for each role, through any signup form,
+ * to Home. Catches screens that crash or links that go nowhere.
+ */
+describe('App sign-up flow (demo mode)', () => {
+  // Stores live for the whole file, so start every test signed out.
+  beforeEach(() => {
+    useSessionStore.getState().clearSession();
+    usePreferencesStore.setState({
+      languageCode: null,
+      hasCompletedOnboarding: false,
+      homeMode: 'full',
+    });
+  });
+
+  it('signs a customer in and opens a worker profile from Home', async () => {
+    await signInAs('98290 41234', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('Ramesh Kumawat', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Top rated')).toBeTruthy();
+  }, 20000);
+
+  it('asks a new worker for their profile before Home', async () => {
+    await signInAs('98290 41235', 'Worker / Contractor');
+
+    // Saving an empty form shows the errors instead of moving on.
+    await fireEvent.press(await screen.findByText('Save profile', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Pick 1 to 5 skills')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Full name'), 'Ramesh Kumawat');
+    await fireEvent.press(screen.getByText('Mason'));
+    await fireEvent.changeText(screen.getByLabelText('Daily rate'), '900');
+    await fillAddress();
+    await fireEvent.press(screen.getByText('Save profile'));
+
+    await expectHome();
+  }, 20000);
+
+  it('asks a new machine owner for their first machine before Home', async () => {
+    await signInAs('98290 41236', 'Machine owner');
+
+    await fireEvent.press(await screen.findByText('Save machine', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText(/Enter the number plate/)).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Model'), 'JCB 3DX Super');
+    await fireEvent.changeText(screen.getByLabelText('Year'), '2021');
+    await fireEvent.changeText(screen.getByLabelText('Number plate'), 'RJ 14 GB 4521');
+    await fireEvent.changeText(screen.getByLabelText('Per hour'), '1100');
+    await fireEvent.changeText(screen.getByLabelText('Per day'), '8500');
+    await fireEvent.changeText(screen.getByLabelText('Operator name'), 'Sohan Lal');
+    await fillAddress();
+    await fireEvent.press(screen.getByText('Save machine'));
+
+    await expectHome();
+  }, 20000);
+
+  it('asks a new supplier for their shop before Home', async () => {
+    await signInAs('98290 41237', 'Supplier');
+
+    await fireEvent.press(await screen.findByText('Save shop', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Pick at least one thing you sell')).toBeTruthy();
+
+    await fireEvent.changeText(
+      screen.getByLabelText('Shop name'),
+      'Shree Balaji Building Material',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Owner name'), 'Mahesh Agarwal');
+    await fireEvent.press(screen.getByText('Cement'));
+    await fillAddress();
+    await fireEvent.press(screen.getByText('Save shop'));
+
+    await expectHome();
+  }, 20000);
+});
