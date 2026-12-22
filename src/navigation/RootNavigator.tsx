@@ -12,6 +12,7 @@ import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
+import { NotificationsScreen } from '@/features/notifications';
 import {
   EarningsScreen,
   RequestsInboxScreen,
@@ -29,6 +30,8 @@ import {
   OrderPlacedScreen,
 } from '@/features/purchases';
 import { DailyReportScreen } from '@/features/reports';
+import { RateReviewScreen } from '@/features/reviews';
+import { SavedScreen } from '@/features/saved';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
 import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
@@ -124,6 +127,9 @@ export function RootNavigator() {
           <Stack.Screen name="Earnings" component={EarningsScreen} />
           <Stack.Screen name="Materials" component={MaterialsScreen} />
           <Stack.Screen name="CompareQuotes" component={CompareQuotesScreen} />
+          <Stack.Screen name="Notifications" component={NotificationsScreen} />
+          <Stack.Screen name="RateReview" component={RateReviewScreen} />
+          <Stack.Screen name="Saved" component={SavedScreen} />
           <Stack.Screen
             name="OrderPlaced"
             component={OrderPlacedScreen}

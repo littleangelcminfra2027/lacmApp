@@ -1,4 +1,4 @@
-export type ReceivedAgo =
+export type TimeAgo =
   | { unit: 'justNow' }
   | { unit: 'minutes' | 'hours' | 'days'; count: number }
   | { unit: 'yesterday' };
@@ -6,9 +6,9 @@ export type ReceivedAgo =
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
 
-/** How long ago a request came in, as words the inbox can translate. */
-export function receivedAgo(receivedAt: string, now: Date = new Date()): ReceivedAgo {
-  const received = new Date(receivedAt);
+/** How long ago something happened, as parts the screen can translate with `common.ago`. */
+export function timeAgo(isoDateTime: string, now: Date = new Date()): TimeAgo {
+  const received = new Date(isoDateTime);
   const elapsed = Math.max(0, now.getTime() - received.getTime());
   if (elapsed < MINUTE_MS) {
     return { unit: 'justNow' };
