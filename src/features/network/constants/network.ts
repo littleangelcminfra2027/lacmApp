@@ -138,3 +138,32 @@ export type MeetingMode = (typeof MEETING_MODES)[number];
 /** Hours offered for a meeting, 24-hour. */
 export const MEETING_HOURS = [10, 12, 15, 17] as const;
 export type MeetingHour = (typeof MEETING_HOURS)[number];
+
+/** Officer levels in the company directory (design 42), most senior first. */
+export const OFFICER_LEVELS = [
+  'md',
+  'ceo',
+  'gm',
+  'agm',
+  'stateHead',
+  'projectHead',
+  'projectManager',
+  'procurementHead',
+  'hrHead',
+  'adminHead',
+  'fleetManager',
+  'siteEngineer',
+] as const;
+export type OfficerLevel = (typeof OFFICER_LEVELS)[number];
+
+/** Kinds of tender on "Tender & BOQ" (design 41). */
+export const TENDER_TYPES = ['tender', 'workOrder', 'subcontract'] as const;
+export type TenderType = (typeof TENDER_TYPES)[number];
+
+/** How far away a requirement can be and still raise an alert; null means all India. */
+export const ALERT_DISTANCES_KM = [50, 150, 300, null] as const;
+export type AlertDistanceKm = (typeof ALERT_DISTANCES_KM)[number];
+
+/** Ways an alert can reach the user (design 66). */
+export const ALERT_CHANNELS = ['app', 'whatsapp', 'sms'] as const;
+export type AlertChannel = (typeof ALERT_CHANNELS)[number];

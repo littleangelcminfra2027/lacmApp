@@ -1,6 +1,13 @@
-import type { Company, OfficeContact, Project } from './types';
+import type { Company, OfficeContact, Project, Tender } from './types';
 
-/** Sample companies and projects from designs 36 to 39. Phone numbers are dummies. */
+/** Sample companies, projects and tenders from designs 36 to 43. Phone numbers are dummies. */
+
+const MINUTE_MS = 60_000;
+
+/** An ISO timestamp `minutes` before the app started, so "posted 5 min ago" stays fresh. */
+function postedMinutesAgo(minutes: number): string {
+  return new Date(Date.now() - minutes * MINUTE_MS).toISOString();
+}
 
 function officeContacts(prefix: string, offset: number): OfficeContact[] {
   return [
@@ -36,6 +43,36 @@ export const SAMPLE_COMPANIES: readonly Company[] = [
     verified: true,
     vendorCount: 212,
     contacts: officeContacts('co-1', 1),
+    officers: [
+      {
+        id: 'co-1-o1',
+        name: 'Vikram Singh Shekhawat',
+        level: 'projectManager',
+        title: 'Project Manager',
+        purpose: 'Jaisalmer Solar Park',
+        phone: '+910000000211',
+        state: 'RJ',
+        projectName: 'Jaisalmer Solar Park',
+      },
+      {
+        id: 'co-1-o2',
+        name: 'Rohit Agarwal',
+        level: 'procurementHead',
+        title: 'Procurement Head',
+        purpose: 'Company office',
+        phone: '+910000000212',
+        state: 'RJ',
+      },
+      {
+        id: 'co-1-o3',
+        name: 'Kavita Rathore',
+        level: 'md',
+        title: 'Managing Director',
+        purpose: 'Company office',
+        phone: '+910000000213',
+        state: 'RJ',
+      },
+    ],
   },
   {
     id: 'co-2',
@@ -47,6 +84,27 @@ export const SAMPLE_COMPANIES: readonly Company[] = [
     verified: true,
     vendorCount: 148,
     contacts: officeContacts('co-2', 2),
+    officers: [
+      {
+        id: 'co-2-o1',
+        name: 'Neha Joshi',
+        level: 'projectManager',
+        title: 'Project Manager',
+        purpose: 'Jodhpur–Pali Highway',
+        phone: '+910000000221',
+        state: 'RJ',
+        projectName: 'Jodhpur–Pali Highway',
+      },
+      {
+        id: 'co-2-o2',
+        name: 'Suresh Bishnoi',
+        level: 'stateHead',
+        title: 'State Head',
+        purpose: 'Company office',
+        phone: '+910000000222',
+        state: 'RJ',
+      },
+    ],
   },
   {
     id: 'co-3',
@@ -58,6 +116,27 @@ export const SAMPLE_COMPANIES: readonly Company[] = [
     verified: true,
     vendorCount: 96,
     contacts: officeContacts('co-3', 3),
+    officers: [
+      {
+        id: 'co-3-o1',
+        name: 'Arvind Rathore',
+        level: 'projectManager',
+        title: 'Project Manager',
+        purpose: 'Barmer pipe rack works',
+        phone: '+910000000231',
+        state: 'RJ',
+        projectName: 'Barmer pipe rack works',
+      },
+      {
+        id: 'co-3-o2',
+        name: 'Manoj Chaudhary',
+        level: 'hrHead',
+        title: 'HR Head',
+        purpose: 'Company office',
+        phone: '+910000000232',
+        state: 'RJ',
+      },
+    ],
   },
   {
     id: 'co-4',
@@ -69,6 +148,27 @@ export const SAMPLE_COMPANIES: readonly Company[] = [
     verified: true,
     vendorCount: 120,
     contacts: officeContacts('co-4', 4),
+    officers: [
+      {
+        id: 'co-4-o1',
+        name: 'Hetal Patel',
+        level: 'projectHead',
+        title: 'Project Head',
+        purpose: 'Kutch Wind Farm',
+        phone: '+910000000241',
+        state: 'GJ',
+        projectName: 'Kutch Wind Farm',
+      },
+      {
+        id: 'co-4-o2',
+        name: 'Jignesh Shah',
+        level: 'fleetManager',
+        title: 'Fleet Manager',
+        purpose: 'Company office',
+        phone: '+910000000242',
+        state: 'GJ',
+      },
+    ],
   },
   {
     id: 'co-5',
@@ -80,6 +180,17 @@ export const SAMPLE_COMPANIES: readonly Company[] = [
     verified: true,
     vendorCount: 84,
     contacts: officeContacts('co-5', 5),
+    officers: [
+      {
+        id: 'co-5-o1',
+        name: 'Dinesh Jain',
+        level: 'gm',
+        title: 'General Manager',
+        purpose: 'Company office',
+        phone: '+910000000251',
+        state: 'RJ',
+      },
+    ],
   },
   {
     id: 'co-6',
@@ -91,6 +202,18 @@ export const SAMPLE_COMPANIES: readonly Company[] = [
     verified: false,
     vendorCount: 37,
     contacts: officeContacts('co-6', 6),
+    officers: [
+      {
+        id: 'co-6-o1',
+        name: 'Pooja Mehta',
+        level: 'siteEngineer',
+        title: 'Site Engineer',
+        purpose: 'Udaipur Hospital Block',
+        phone: '+910000000261',
+        state: 'RJ',
+        projectName: 'Udaipur Hospital Block',
+      },
+    ],
   },
 ];
 
@@ -109,6 +232,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2027-01-01',
     endsOn: '2028-03-01',
     progress: 40,
+    distanceKm: 45,
     needs: [
       {
         id: 'pr-1-n1',
@@ -117,6 +241,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '₹650 to ₹750 a day · from 5 Jan',
         quantity: 120,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(5),
       },
       {
         id: 'pr-1-n2',
@@ -125,6 +250,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With driver · 3 months',
         quantity: 10,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(12),
       },
       {
         id: 'pr-1-n3',
@@ -133,6 +259,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With operator · 60 days',
         quantity: 6,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(30),
       },
       {
         id: 'pr-1-n4',
@@ -141,6 +268,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'Monthly rent with driver',
         quantity: 4,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(45),
       },
       {
         id: 'pr-1-n5',
@@ -149,6 +277,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'Module mounting structures, 80 MW block',
         quantity: 1,
         rateUnit: 'job',
+        postedAt: postedMinutesAgo(180),
       },
     ],
     documents: [
@@ -178,6 +307,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2027-04-01',
     endsOn: '2028-06-01',
     progress: 0,
+    distanceKm: 120,
     needs: [
       {
         id: 'pr-2-n1',
@@ -186,6 +316,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'Monthly rent with driver',
         quantity: 4,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(60),
       },
     ],
     documents: [
@@ -214,6 +345,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2026-10-01',
     endsOn: '2028-09-01',
     progress: 18,
+    distanceKm: 140,
     needs: [
       {
         id: 'pr-3-n1',
@@ -222,6 +354,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With operator · 4 months',
         quantity: 8,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(90),
       },
       {
         id: 'pr-3-n2',
@@ -230,6 +363,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With driver · 4 months',
         quantity: 14,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(240),
       },
       {
         id: 'pr-3-n3',
@@ -238,6 +372,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '₹600 to ₹700 a day',
         quantity: 60,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(20),
       },
     ],
     documents: [],
@@ -264,6 +399,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2026-11-01',
     endsOn: '2028-02-01',
     progress: 25,
+    distanceKm: 480,
     needs: [
       {
         id: 'pr-4-n1',
@@ -272,6 +408,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With operator · 90 days',
         quantity: 2,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(300),
       },
       {
         id: 'pr-4-n2',
@@ -280,6 +417,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With driver · 3 months',
         quantity: 6,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(600),
       },
       {
         id: 'pr-4-n3',
@@ -288,6 +426,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '₹650 a day · from 10 Jan',
         quantity: 45,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(1440),
       },
     ],
     documents: [],
@@ -314,6 +453,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2026-12-01',
     endsOn: '2027-06-01',
     progress: 60,
+    distanceKm: 210,
     needs: [
       {
         id: 'pr-5-n1',
@@ -322,6 +462,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '₹900 a day · gate pass needed',
         quantity: 25,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(1500),
       },
       {
         id: 'pr-5-n2',
@@ -330,6 +471,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With operator · 30 days',
         quantity: 4,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(2000),
       },
       {
         id: 'pr-5-n3',
@@ -338,6 +480,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'Monthly rent with driver',
         quantity: 3,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(2880),
       },
     ],
     documents: [],
@@ -364,6 +507,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2026-09-01',
     endsOn: '2027-12-01',
     progress: 15,
+    distanceKm: 95,
     needs: [
       {
         id: 'pr-6-n1',
@@ -372,6 +516,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '₹700 to ₹900 a day',
         quantity: 40,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(3000),
       },
       {
         id: 'pr-6-n2',
@@ -380,6 +525,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: 'With driver · 2 months',
         quantity: 4,
         rateUnit: 'month',
+        postedAt: postedMinutesAgo(3500),
       },
     ],
     documents: [],
@@ -406,6 +552,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     startsOn: '2026-06-01',
     endsOn: '2027-10-01',
     progress: 55,
+    distanceKm: 260,
     needs: [
       {
         id: 'pr-7-n1',
@@ -414,6 +561,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '₹900 a day',
         quantity: 30,
         rateUnit: 'day',
+        postedAt: postedMinutesAgo(4000),
       },
       {
         id: 'pr-7-n2',
@@ -422,6 +570,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         detail: '2,000 bags a month',
         quantity: 1,
         rateUnit: 'bag',
+        postedAt: postedMinutesAgo(4500),
       },
     ],
     documents: [],
@@ -433,5 +582,58 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
         phone: '+910000000197',
       },
     ],
+  },
+];
+
+export const SAMPLE_TENDERS: readonly Tender[] = [
+  {
+    id: 'td-1',
+    projectId: 'pr-1',
+    companyName: 'Suryaveer Renewables',
+    type: 'tender',
+    title: 'Civil works, 80 MW solar block',
+    city: 'Jaisalmer',
+    valueCrore: 42,
+    lastDate: '2026-12-30',
+  },
+  {
+    id: 'td-2',
+    projectId: 'pr-3',
+    companyName: 'Marukesh Highways',
+    type: 'tender',
+    title: 'Earthwork and embankment, 18 km',
+    city: 'Pali',
+    valueCrore: 26,
+    lastDate: '2027-01-04',
+  },
+  {
+    id: 'td-3',
+    projectId: 'pr-5',
+    companyName: 'Tharprabha Petrochem',
+    type: 'subcontract',
+    title: 'Pipe rack fabrication',
+    city: 'Barmer',
+    valueCrore: 8.5,
+    lastDate: '2027-01-09',
+  },
+  {
+    id: 'td-4',
+    projectId: 'pr-4',
+    companyName: 'Pavanveer Wind Energy',
+    type: 'workOrder',
+    title: 'Wind tower foundations, 25 nos',
+    city: 'Kutch',
+    valueCrore: 14,
+    lastDate: '2027-01-12',
+  },
+  {
+    id: 'td-5',
+    projectId: 'pr-2',
+    companyName: 'Suryaveer Renewables',
+    type: 'tender',
+    title: 'Module mounting structures, Block C',
+    city: 'Bikaner',
+    valueCrore: 31,
+    lastDate: '2027-01-15',
   },
 ];
