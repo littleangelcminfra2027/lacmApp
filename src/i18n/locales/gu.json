@@ -1105,5 +1105,153 @@
     "locationLabel": "સ્થળ: {{place}}",
     "photoLabel": "ફોટો: {{caption}}",
     "openMap": "{{place}} નકશામાં ખોલો"
+  },
+  "network": {
+    "sectors": {
+      "infra": "ઇન્ફ્રા અને બાંધકામ",
+      "solar": "સોલર",
+      "wind": "પવન ઊર્જા",
+      "steel": "સ્ટીલ અને સિમેન્ટ",
+      "refinery": "રિફાઇનરી",
+      "roads": "રસ્તા"
+    },
+    "states": {
+      "RJ": "રાજસ્થાન",
+      "GJ": "ગુજરાત",
+      "MP": "મધ્ય પ્રદેશ",
+      "MH": "મહારાષ્ટ્ર"
+    },
+    "stages": {
+      "tender": "ટેન્ડર ખુલ્લું",
+      "earthwork": "માટીકામ",
+      "foundations": "પાયો",
+      "civil": "સિવિલ અને માળખું",
+      "maintenance": "જાળવણી"
+    },
+    "departments": {
+      "title": "બધા વિભાગ",
+      "subtitle_one": "આખા ભારતમાં {{count}} ક્ષેત્ર",
+      "subtitle_other": "આખા ભારતમાં {{count}} ક્ષેત્રો",
+      "intro": "મોટી કંપનીઓથી લઈને એકલા કારીગર સુધી, ઇન્ફ્રા અને બાંધકામનો દરેક ભાગ એક જગ્યાએ.",
+      "comingSoon": "જલ્દી આવી રહ્યું છે",
+      "sectors": {
+        "infra": {
+          "title": "ઇન્ફ્રા અને બાંધકામ કંપનીઓ",
+          "description": "EPC, ટર્નકી અને બિલ્ડિંગ પ્રોજેક્ટ, વેન્ડર અને કામ"
+        },
+        "solar": {
+          "title": "સોલર અને રિન્યુએબલ ઊર્જા",
+          "description": "સોલર સિવિલ, માળખાં, માટીકામ અને વાહનો"
+        },
+        "wind": {
+          "title": "પવન ઊર્જા",
+          "description": "ટાવરનો પાયો, ક્રેન, કેમ્પર અને પરિવહન"
+        },
+        "steel": {
+          "title": "સ્ટીલ, લોખંડ અને સિમેન્ટ",
+          "description": "સપ્લાય, સામગ્રી, મજૂરો અને પરિવહન"
+        },
+        "refinery": {
+          "title": "રિફાઇનરી અને પેટ્રોકેમિકલ",
+          "description": "સિવિલ, જાળવણી, મશીનરી અને માનવબળ"
+        },
+        "roads": {
+          "title": "રસ્તા, હાઇવે, પુલ અને રેલવે",
+          "description": "હાઇવે, રેલ, મેટ્રો, પુલ, સિંચાઈ, પાઇપલાઇન"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "મશીન અને વાહન ભાડે",
+          "description": "એક્સકેવેટર, JCB, ડમ્પર, કેમ્પર, ક્રેન, હાઇડ્રા, ટેન્કર"
+        },
+        "labour": {
+          "title": "મજૂર અને માનવબળ સપ્લાય",
+          "description": "મજૂરો, હેલ્પર, ડ્રાઇવર, ઓપરેટર, એન્જિનિયર, સુરક્ષા"
+        },
+        "materials": {
+          "title": "કાચો માલ અને સપ્લાયર",
+          "description": "સિમેન્ટ, સ્ટીલ, પાઇપ, કપચી, રેતી, ડીઝલ, સ્પેરપાર્ટ"
+        },
+        "tenders": {
+          "title": "ટેન્ડર, BOQ અને સબકોન્ટ્રાક્ટ",
+          "description": "નવા ટેન્ડર, વર્ક ઓર્ડર, સબકોન્ટ્રાક્ટ, BOQ અને ભાવ"
+        },
+        "officers": {
+          "title": "કંપની અધિકારીઓ અને પ્રોફેશનલ નેટવર્ક",
+          "description": "MD થી સાઇટ ઇન-ચાર્જ સુધી, ફક્ત કંપનીએ મંજૂર કરેલા સંપર્કો"
+        },
+        "finance": {
+          "title": "નાણાં, બિલિંગ અને ચુકવણી",
+          "description": "બિલિંગ, મશીન ભાડું, GST બિલ અને કમિશન"
+        }
+      }
+    },
+    "companies": {
+      "title": "કંપનીઓ",
+      "subtitle": "આખા ભારતની ચકાસાયેલ કંપનીઓ",
+      "searchPlaceholder": "કંપની, શહેર અથવા પ્રોજેક્ટ",
+      "empty": "કોઈ કંપની મળી નહીં. બીજું ક્ષેત્ર અથવા શોધ અજમાવો."
+    },
+    "projects": {
+      "title": "આખા ભારતના પ્રોજેક્ટ",
+      "subtitle": "સરકારી અને ખાનગી",
+      "empty": "અહીં હજુ કોઈ પ્રોજેક્ટ નથી. બીજું રાજ્ય અથવા પ્રકાર અજમાવો."
+    },
+    "project": {
+      "title": "પ્રોજેક્ટ",
+      "share": "પ્રોજેક્ટ શેર કરો",
+      "shareMessage": "{{company}} નો {{name}}, {{place}}. LACM Infra પર જોયું.",
+      "site": "{{name}} સાઇટ",
+      "value": "કિંમત",
+      "capacity": "ક્ષમતા",
+      "stage": "તબક્કો",
+      "timeline": "સમયગાળો",
+      "timelineValue": "{{from}} થી {{to}}",
+      "workDone": "થયેલું કામ",
+      "needsTitle": "આ પ્રોજેક્ટને શું જોઈએ છે",
+      "applyDirectly": "સીધી અરજી કરો",
+      "documentsTitle": "ટેન્ડર અને BOQ",
+      "contactsTitle": "પ્રોજેક્ટ સંપર્કો"
+    },
+    "stats": {
+      "projects": "ચાલુ પ્રોજેક્ટ",
+      "openNeeds": "ખુલ્લી જરૂરિયાતો",
+      "vendors": "વેન્ડર"
+    },
+    "allSectors": "બધાં ક્ષેત્રો",
+    "allStates": "બધાં રાજ્યો",
+    "allTypes": "બધા પ્રકાર",
+    "loadFailed": "આ લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "companyNotFound": "આ કંપની મળી નહીં.",
+    "projectNotFound": "આ પ્રોજેક્ટ મળ્યો નહીં.",
+    "companyMeta_one": "{{sector}} · {{city}} · {{count}} રાજ્યમાં કામ",
+    "companyMeta_other": "{{sector}} · {{city}} · {{count}} રાજ્યોમાં કામ",
+    "companyHeadline": "{{sector}} · મુખ્ય ઓફિસ {{city}}",
+    "worksInStates_one": "{{count}} રાજ્યમાં કામ",
+    "worksInStates_other": "{{count}} રાજ્યોમાં કામ",
+    "verifiedCompany": "ચકાસાયેલ કંપની",
+    "companyCount_one": "{{count}} કંપની",
+    "companyCount_other": "{{count}} કંપનીઓ",
+    "projectCount_one": "{{count}} પ્રોજેક્ટ",
+    "projectCount_other": "{{count}} પ્રોજેક્ટ",
+    "openNeedCount_one": "{{count}} ખુલ્લી જરૂરિયાત",
+    "openNeedCount_other": "{{count}} ખુલ્લી જરૂરિયાતો",
+    "activeCount_one": "{{count}} ચાલુ",
+    "activeCount_other": "{{count}} ચાલુ",
+    "openRequirements": "ખુલ્લી જરૂરિયાતો",
+    "projectsTitle": "પ્રોજેક્ટ",
+    "authorisedContacts": "અધિકૃત સંપર્કો",
+    "sharedByCompany": "કંપનીએ શેર કરેલા",
+    "companyAuthorised": "કંપનીએ અધિકૃત કરેલા",
+    "contactsNote": "ફક્ત કંપનીએ મંજૂર કરેલા ઓફિસ સંપર્કો. કોઈ અંગત નંબર નહીં.",
+    "callContact": "{{name}} ને કૉલ કરો",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} જોઈએ",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} જોઈએ",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "હમણાં જોઈએ:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%"
   }
 }

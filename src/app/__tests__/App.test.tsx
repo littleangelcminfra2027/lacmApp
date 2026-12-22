@@ -446,6 +446,30 @@ describe('App sign-up flow (demo mode)', () => {
     ]);
   }, 25000);
 
+  it('finds a company from Home and opens one of its projects', async () => {
+    await signInAs('98290 41249', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('Companies', {}, SCREEN_TIMEOUT));
+    await fireEvent.changeText(
+      await screen.findByLabelText('Company, city or project', {}, SCREEN_TIMEOUT),
+      'Jaisalmer',
+    );
+    await fireEvent.press(
+      await screen.findByText('Suryaveer Renewables Pvt Ltd', {}, SCREEN_TIMEOUT),
+    );
+    expect(
+      await screen.findByText(/Authorised contacts/, {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Jaisalmer Solar Park, Phase 2'));
+    expect(
+      await screen.findByText(/What this project needs/, {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getByText('Civil subcontract')).toBeTruthy();
+    expect(screen.getByText('₹1,450 Cr')).toBeTruthy();
+  }, 25000);
+
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');
     await expectHome();

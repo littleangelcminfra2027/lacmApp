@@ -14,8 +14,21 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 
+export type HomeCategoryKey =
+  | 'companies'
+  | 'solarWind'
+  | 'industries'
+  | 'contractors'
+  | 'manpower'
+  | 'vehicles'
+  | 'rawMaterials'
+  | 'tenders'
+  | 'directory'
+  | 'billing'
+  | 'projects';
+
 export interface HomeCategory {
-  key: string;
+  key: HomeCategoryKey;
   labelKey: ParseKeys;
   icon: LucideIcon;
   tone: 'primary' | 'accent';
