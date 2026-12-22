@@ -22,7 +22,8 @@
     "decrease": "குறை",
     "increase": "கூட்டு",
     "yes": "ஆம்",
-    "no": "இல்லை"
+    "no": "இல்லை",
+    "previous": "முந்தைய"
   },
   "splash": {
     "tagline": "ஒரே ஆப் – கட்டுமானத்தின் அனைத்துத் தீர்வுகளும்",
@@ -457,5 +458,78 @@
     "hiredSite": "தளம்",
     "callWorker": "{{name}} அவர்களை அழைக்கவும்",
     "backToJobs": "என் வேலைகளுக்குத் திரும்பு"
+  },
+  "sites": {
+    "title": "என் தளங்கள்",
+    "addTitle": "புதிய தளம் சேர்க்கவும்",
+    "activeSites": "நடக்கும் தளங்கள்",
+    "workersTodayTitle": "இன்றைய தொழிலாளர்கள்",
+    "spentIn": "{{month}} செலவு",
+    "running": "நடக்கும் தளங்கள்",
+    "cardSubtitle": "{{address}} · {{type}} · {{floors}}",
+    "percent": "{{value}}%",
+    "nowStage": "இப்போது: {{stage}}",
+    "workersToday": "இன்று {{count}} தொழிலாளர்கள்",
+    "spentThisMonth": "இந்த மாதம் {{amount}}",
+    "emptyTitle": "இன்னும் தளங்கள் இல்லை",
+    "emptyBody": "தளத்தைச் சேர்த்து அதன் வேலை, கூலி, பணத்தை ஒரே இடத்தில் பாருங்கள்.",
+    "workTypes": {
+      "house": "வீடு",
+      "duplex": "டூப்ளெக்ஸ்",
+      "shops": "கடைகள்",
+      "flats": "அடுக்குமாடி",
+      "repair": "பழுது",
+      "other": "மற்றவை"
+    },
+    "stages": {
+      "foundation": "அடித்தளம் மற்றும் பிளிந்த்",
+      "structure": "சுவர்கள், தூண்கள் மற்றும் தளங்கள்",
+      "plaster": "பூச்சு மற்றும் தரை",
+      "finishing": "கதவுகள், ஜன்னல்கள் மற்றும் பொருத்துதல்",
+      "handover": "பெயிண்ட் மற்றும் ஒப்படைப்பு"
+    },
+    "stageDone": "முடிந்தது",
+    "stageDoneOn": "{{date}} அன்று முடிந்தது",
+    "stageCurrent": "நடக்கிறது",
+    "stageUpcoming": "தொடங்கவில்லை",
+    "siteTitle": "தளம்",
+    "nameLabel": "தளத்தின் பெயர்",
+    "namePlaceholder": "எ.கா. அகர்வால் ஹவுஸ்",
+    "addressLabel": "முகவரி",
+    "addressPlaceholder": "மனை, பகுதி, நகரம்",
+    "workTypeTitle": "வேலை வகை",
+    "detailsTitle": "விவரங்கள்",
+    "floorsLabel": "மாடிகள்",
+    "floorsHint": "தரைத்தளம் உட்பட",
+    "startDateLabel": "தொடங்கும் தேதி",
+    "startDatePlaceholder": "தேதியைத் தேர்ந்தெடுக்கவும்",
+    "budgetLabel": "பட்ஜெட்",
+    "save": "தளத்தைச் சேமிக்கவும்",
+    "saveFailed": "இந்தத் தளத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    "errors": {
+      "name": "தளத்தின் பெயரை உள்ளிடவும்",
+      "address": "தளத்தின் முகவரியை உள்ளிடவும்",
+      "startDate": "தொடங்கும் தேதியைத் தேர்ந்தெடுக்கவும்",
+      "budget": "₹10,000 முதல் ₹100 கோடி வரை பட்ஜெட்டை உள்ளிடவும்"
+    },
+    "tabs": {
+      "overview": "சுருக்கம்",
+      "labour": "தொழிலாளர்",
+      "materials": "பொருட்கள்",
+      "machines": "இயந்திரங்கள்"
+    },
+    "workDone": "முடிந்த வேலை",
+    "started": "தொடங்கியது",
+    "handoverTarget": "ஒப்படைப்பு இலக்கு",
+    "owner": "உரிமையாளர்",
+    "engineer": "தளப் பொறியாளர்",
+    "notSet": "அமைக்கவில்லை",
+    "budgetTitle": "பட்ஜெட்",
+    "spentSoFar": "இதுவரை செலவு",
+    "ofBudget": "{{amount}}-இல்",
+    "onBudget": "பட்ஜெட்டுக்குள் · {{done}}% வேலைக்கு {{spent}}% செலவு",
+    "overBudget": "பட்ஜெட்டை மீறியது · {{done}}% வேலைக்கு {{spent}}% செலவு",
+    "stagesTitle": "வேலை நிலைகள்",
+    "notFound": "இந்தத் தளம் கிடைக்கவில்லை."
   }
 }

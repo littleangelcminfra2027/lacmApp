@@ -22,7 +22,8 @@
     "decrease": "తగ్గించు",
     "increase": "పెంచు",
     "yes": "అవును",
-    "no": "కాదు"
+    "no": "కాదు",
+    "previous": "వెనుకటి"
   },
   "splash": {
     "tagline": "ఒకే యాప్ – నిర్మాణానికి అన్ని పరిష్కారాలు",
@@ -457,5 +458,78 @@
     "hiredSite": "సైట్",
     "callWorker": "{{name}}కి కాల్ చేయండి",
     "backToJobs": "నా పనులకు తిరిగి"
+  },
+  "sites": {
+    "title": "నా సైట్లు",
+    "addTitle": "కొత్త సైట్ జోడించండి",
+    "activeSites": "నడుస్తున్న సైట్లు",
+    "workersTodayTitle": "ఈరోజు కార్మికులు",
+    "spentIn": "{{month}}లో ఖర్చు",
+    "running": "నడుస్తున్న సైట్లు",
+    "cardSubtitle": "{{address}} · {{type}} · {{floors}}",
+    "percent": "{{value}}%",
+    "nowStage": "ఇప్పుడు: {{stage}}",
+    "workersToday": "ఈరోజు {{count}} మంది కార్మికులు",
+    "spentThisMonth": "ఈ నెల {{amount}}",
+    "emptyTitle": "ఇంకా సైట్లు లేవు",
+    "emptyBody": "సైట్ జోడించి దాని పని, కూలీ, డబ్బు ఒకే చోట చూడండి.",
+    "workTypes": {
+      "house": "ఇల్లు",
+      "duplex": "డూప్లెక్స్",
+      "shops": "షాపులు",
+      "flats": "ఫ్లాట్లు",
+      "repair": "మరమ్మతు",
+      "other": "ఇతర"
+    },
+    "stages": {
+      "foundation": "పునాది మరియు ప్లింత్",
+      "structure": "గోడలు, స్తంభాలు మరియు స్లాబ్‌లు",
+      "plaster": "ప్లాస్టర్ మరియు ఫ్లోరింగ్",
+      "finishing": "తలుపులు, కిటికీలు మరియు ఫిట్టింగ్‌లు",
+      "handover": "పెయింట్ మరియు అప్పగింత"
+    },
+    "stageDone": "పూర్తయింది",
+    "stageDoneOn": "{{date}}న పూర్తయింది",
+    "stageCurrent": "జరుగుతోంది",
+    "stageUpcoming": "ప్రారంభం కాలేదు",
+    "siteTitle": "సైట్",
+    "nameLabel": "సైట్ పేరు",
+    "namePlaceholder": "ఉదా. అగర్వాల్ హౌస్",
+    "addressLabel": "చిరునామా",
+    "addressPlaceholder": "ప్లాట్, ప్రాంతం, నగరం",
+    "workTypeTitle": "పని రకం",
+    "detailsTitle": "వివరాలు",
+    "floorsLabel": "అంతస్తులు",
+    "floorsHint": "గ్రౌండ్‌తో కలిపి",
+    "startDateLabel": "ప్రారంభ తేదీ",
+    "startDatePlaceholder": "తేదీ ఎంచుకోండి",
+    "budgetLabel": "బడ్జెట్",
+    "save": "సైట్ సేవ్ చేయండి",
+    "saveFailed": "ఈ సైట్ సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "name": "సైట్ పేరు నమోదు చేయండి",
+      "address": "సైట్ చిరునామా నమోదు చేయండి",
+      "startDate": "ప్రారంభ తేదీ ఎంచుకోండి",
+      "budget": "₹10,000 నుండి ₹100 కోట్ల మధ్య బడ్జెట్ నమోదు చేయండి"
+    },
+    "tabs": {
+      "overview": "సారాంశం",
+      "labour": "కూలీలు",
+      "materials": "సామగ్రి",
+      "machines": "మెషిన్లు"
+    },
+    "workDone": "జరిగిన పని",
+    "started": "ప్రారంభం",
+    "handoverTarget": "అప్పగింత లక్ష్యం",
+    "owner": "యజమాని",
+    "engineer": "సైట్ ఇంజనీర్",
+    "notSet": "నిర్ణయించలేదు",
+    "budgetTitle": "బడ్జెట్",
+    "spentSoFar": "ఇప్పటి వరకు ఖర్చు",
+    "ofBudget": "{{amount}}లో",
+    "onBudget": "బడ్జెట్‌లో ఉంది · {{done}}% పనికి {{spent}}% ఖర్చు",
+    "overBudget": "బడ్జెట్ దాటింది · {{done}}% పనికి {{spent}}% ఖర్చు",
+    "stagesTitle": "పని దశలు",
+    "notFound": "ఈ సైట్ కనిపించలేదు."
   }
 }

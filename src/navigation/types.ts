@@ -33,6 +33,8 @@ export type RootStackParamList = {
   MyJobs: undefined;
   /** Confirmation after hiring an applicant. */
   WorkerHired: { jobId: string; workerId: string };
+  AddSite: undefined;
+  SiteOverview: { siteId: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

@@ -22,7 +22,8 @@
     "decrease": "कमी करा",
     "increase": "वाढवा",
     "yes": "होय",
-    "no": "नाही"
+    "no": "नाही",
+    "previous": "मागील"
   },
   "splash": {
     "tagline": "एक ॲप – बांधकामाचे सर्व उपाय",
@@ -457,5 +458,78 @@
     "hiredSite": "साइट",
     "callWorker": "{{name}} यांना कॉल करा",
     "backToJobs": "माझ्या कामांवर परत"
+  },
+  "sites": {
+    "title": "माझ्या साइट",
+    "addTitle": "नवीन साइट जोडा",
+    "activeSites": "सुरू साइट",
+    "workersTodayTitle": "आजचे कामगार",
+    "spentIn": "{{month}} मधील खर्च",
+    "running": "सुरू साइट",
+    "cardSubtitle": "{{address}} · {{type}} · {{floors}}",
+    "percent": "{{value}}%",
+    "nowStage": "सध्या: {{stage}}",
+    "workersToday": "आज {{count}} कामगार",
+    "spentThisMonth": "या महिन्यात {{amount}}",
+    "emptyTitle": "अजून एकही साइट नाही",
+    "emptyBody": "साइट जोडा आणि तिचे काम, मजुरी आणि पैसा एका ठिकाणी पहा.",
+    "workTypes": {
+      "house": "घर",
+      "duplex": "ड्युप्लेक्स",
+      "shops": "दुकाने",
+      "flats": "फ्लॅट",
+      "repair": "दुरुस्ती",
+      "other": "इतर"
+    },
+    "stages": {
+      "foundation": "पाया आणि जोते",
+      "structure": "भिंती, कॉलम आणि स्लॅब",
+      "plaster": "प्लास्टर आणि फरशी",
+      "finishing": "दारे, खिडक्या आणि फिटिंग",
+      "handover": "रंग आणि हस्तांतरण"
+    },
+    "stageDone": "पूर्ण",
+    "stageDoneOn": "{{date}} रोजी पूर्ण",
+    "stageCurrent": "सुरू आहे",
+    "stageUpcoming": "सुरू झाले नाही",
+    "siteTitle": "साइट",
+    "nameLabel": "साइटचे नाव",
+    "namePlaceholder": "उदा. अग्रवाल हाउस",
+    "addressLabel": "पत्ता",
+    "addressPlaceholder": "प्लॉट, परिसर, शहर",
+    "workTypeTitle": "कामाचा प्रकार",
+    "detailsTitle": "माहिती",
+    "floorsLabel": "मजले",
+    "floorsHint": "तळमजल्यासह",
+    "startDateLabel": "सुरुवातीची तारीख",
+    "startDatePlaceholder": "तारीख निवडा",
+    "budgetLabel": "बजेट",
+    "save": "साइट सेव्ह करा",
+    "saveFailed": "ही साइट सेव्ह झाली नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "name": "साइटचे नाव लिहा",
+      "address": "साइटचा पत्ता लिहा",
+      "startDate": "सुरुवातीची तारीख निवडा",
+      "budget": "₹10,000 ते ₹100 कोटी दरम्यान बजेट लिहा"
+    },
+    "tabs": {
+      "overview": "सारांश",
+      "labour": "मजूर",
+      "materials": "साहित्य",
+      "machines": "मशीन"
+    },
+    "workDone": "झालेले काम",
+    "started": "सुरुवात",
+    "handoverTarget": "हस्तांतरणाचे लक्ष्य",
+    "owner": "मालक",
+    "engineer": "साइट इंजिनिअर",
+    "notSet": "ठरलेले नाही",
+    "budgetTitle": "बजेट",
+    "spentSoFar": "आतापर्यंत खर्च",
+    "ofBudget": "{{amount}} पैकी",
+    "onBudget": "बजेटमध्ये · {{done}}% कामावर {{spent}}% खर्च",
+    "overBudget": "बजेटपेक्षा जास्त · {{done}}% कामावर {{spent}}% खर्च",
+    "stagesTitle": "कामाचे टप्पे",
+    "notFound": "ही साइट सापडली नाही."
   }
 }
