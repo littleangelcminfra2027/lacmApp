@@ -4,7 +4,9 @@ import {
   addMaterialReceipt,
   fetchMaterialReceipts,
   fetchMaterialUsage,
+  saveMaterialUsage,
 } from '../api/materialsApi';
+import type { MaterialUsage } from '../api/types';
 import type { MaterialReceiptValues } from '../schemas/materialReceiptSchema';
 
 export const materialQueryKeys = {
@@ -31,6 +33,21 @@ export function useAddMaterialReceipt(siteId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (values: MaterialReceiptValues) => addMaterialReceipt(siteId, values),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: materialQueryKeys.site(siteId) }),
+  });
+}
+
+export function useSaveMaterialUsage(siteId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      date,
+      entries,
+    }: {
+      date: string;
+      entries: readonly Omit<MaterialUsage, 'siteId' | 'date'>[];
+    }) => saveMaterialUsage(siteId, date, entries),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: materialQueryKeys.site(siteId) }),
   });

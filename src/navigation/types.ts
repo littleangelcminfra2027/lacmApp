@@ -42,6 +42,7 @@ export type RootStackParamList = {
   MaterialReceived: { siteId: string; siteName: string };
   SiteExpenses: { siteId: string; siteName: string };
   AddExpense: { siteId: string; siteName: string };
+  DailyReport: { siteId: string; siteName: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

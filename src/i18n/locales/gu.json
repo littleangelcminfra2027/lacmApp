@@ -531,7 +531,11 @@
     "overBudget": "બજેટથી વધુ · {{done}}% કામ પર {{spent}}% ખર્ચ",
     "stagesTitle": "કામના તબક્કા",
     "notFound": "આ સાઇટ મળી નહીં.",
-    "seeExpenses": "બધા ખર્ચ જુઓ"
+    "seeExpenses": "બધા ખર્ચ જુઓ",
+    "quickActions": "ઝડપી કામ",
+    "markAttendance": "હાજરી પૂરો",
+    "addMaterial": "સામાન ઉમેરો",
+    "dailyReport": "દૈનિક રિપોર્ટ"
   },
   "labour": {
     "today": "આજે, {{date}}",
@@ -696,6 +700,36 @@
       "amount": "રકમ પૂરા રૂપિયામાં લખો",
       "paidTo": "કોને આપ્યા અથવા શેના માટે તે લખો",
       "date": "આજ સુધીની કોઈ તારીખ પસંદ કરો"
+    }
+  },
+  "reports": {
+    "title": "દૈનિક સાઇટ રિપોર્ટ",
+    "todayTitle": "આજે સાઇટ પર",
+    "workDone": "થયેલું કામ",
+    "workDonePlaceholder": "દા.ત. પહેલા માળની સ્લેબનું શટરિંગ પૂરું થયું.",
+    "issues": "સમસ્યા",
+    "issuesPlaceholder": "વૈકલ્પિક, દા.ત. રેતી ઓછી છે, માત્ર 2 બ્રાસ બાકી",
+    "materialTitle": "વપરાયેલો સામાન",
+    "noMaterial": "આજે વપરાયેલો સામાન ઉમેરો, જેથી બાકી માલનો હિસાબ સાચો રહે.",
+    "addMaterial": "વપરાયેલો સામાન ઉમેરો",
+    "quantityOf": "{{material}}નો જથ્થો",
+    "removeMaterial": "{{material}} કાઢો",
+    "filledInTitle": "આજની માહિતીમાંથી ભરેલું",
+    "workers": "કારીગર",
+    "workersLine": "{{present}} હાજર, {{half}} અડધો દિવસ, {{absent}} ગેરહાજર",
+    "attendanceNotMarked": "હજી હાજરી પૂરી નથી",
+    "save": "રિપોર્ટ સેવ કરો",
+    "saved": "રિપોર્ટ સેવ થયો",
+    "saveFailed": "રિપોર્ટ સેવ ન થઈ શક્યો. ફરી પ્રયાસ કરો.",
+    "share": "શેર કરો",
+    "shareTitle": "{{site}} દૈનિક રિપોર્ટ, {{date}}",
+    "shareWork": "થયેલું કામ: {{text}}",
+    "shareIssues": "સમસ્યા: {{text}}",
+    "shareWorkers": "કારીગર: {{text}}",
+    "shareMaterial": "વપરાશ: {{quantity}} {{unit}} {{material}}",
+    "errors": {
+      "workDone": "આજે શું કામ થયું તે લખો",
+      "quantity": "કેટલું વપરાયું તે લખો"
     }
   }
 }
