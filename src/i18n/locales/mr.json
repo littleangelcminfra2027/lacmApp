@@ -15,12 +15,14 @@
     "perTrip": "/फेरी",
     "verified": "पडताळलेले",
     "live": "लाइव्ह",
-    "demoBanner": "डेमो मोड: नमुना माहिती, OTP आहे {{code}}"
+    "demoBanner": "डेमो मोड: नमुना माहिती, OTP आहे {{code}}",
+    "call": "कॉल करा",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "एक ॲप – बांधकामाचे सर्व उपाय",
     "subTagline": "प्रगतीची उभारणी, विश्वासाचा पाया",
-    "chooseLanguage": "भाषा निवडा · सर्व २३ भारतीय भाषा",
+    "chooseLanguage": "तुमची भाषा निवडा",
     "moreLanguages": "आणखी {{count}}",
     "getStarted": "सुरू करा",
     "features": {
@@ -49,8 +51,7 @@
     "continueIn": "{{language}} मध्ये पुढे जा",
     "selected": "निवडलेली: {{language}}",
     "sheetTitle": "भाषा बदला",
-    "sheetSubtitle": "संपूर्ण ॲप एकाच वेळी बदलेल",
-    "seeAll": "सर्व {{count}} भाषा पहा"
+    "sheetSubtitle": "संपूर्ण ॲप एकाच वेळी बदलेल"
   },
   "onboarding": {
     "workers": {

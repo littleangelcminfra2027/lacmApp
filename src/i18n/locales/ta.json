@@ -15,12 +15,14 @@
     "perTrip": "/பயணம்",
     "verified": "சரிபார்க்கப்பட்டது",
     "live": "நேரலை",
-    "demoBanner": "டெமோ முறை: மாதிரித் தரவு, OTP {{code}}"
+    "demoBanner": "டெமோ முறை: மாதிரித் தரவு, OTP {{code}}",
+    "call": "அழை",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "ஒரே ஆப் – கட்டுமானத்தின் அனைத்துத் தீர்வுகளும்",
     "subTagline": "வளர்ச்சியைக் கட்டுகிறோம், நம்பிக்கையை வளர்க்கிறோம்",
-    "chooseLanguage": "மொழியைத் தேர்ந்தெடுக்கவும் · 23 இந்திய மொழிகள்",
+    "chooseLanguage": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
     "moreLanguages": "மேலும் {{count}}",
     "getStarted": "தொடங்குங்கள்",
     "features": {
@@ -49,8 +51,7 @@
     "continueIn": "{{language}} மொழியில் தொடரவும்",
     "selected": "தேர்ந்தெடுத்தது: {{language}}",
     "sheetTitle": "மொழியை மாற்று",
-    "sheetSubtitle": "முழு ஆப்பும் ஒரே நேரத்தில் மாறும்",
-    "seeAll": "அனைத்து {{count}} மொழிகளையும் காண்க"
+    "sheetSubtitle": "முழு ஆப்பும் ஒரே நேரத்தில் மாறும்"
   },
   "onboarding": {
     "workers": {

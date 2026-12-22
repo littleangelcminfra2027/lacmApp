@@ -15,12 +15,14 @@
     "perTrip": "/ট্রিপ",
     "verified": "যাচাই করা",
     "live": "লাইভ",
-    "demoBanner": "ডেমো মোড: নমুনা ডেটা, OTP হল {{code}}"
+    "demoBanner": "ডেমো মোড: নমুনা ডেটা, OTP হল {{code}}",
+    "call": "কল করুন",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "একটি অ্যাপ – নির্মাণের সব সমাধান",
     "subTagline": "উন্নতি গড়ি, ভরসা গড়ি",
-    "chooseLanguage": "ভাষা বেছে নিন · ২৩টি ভারতীয় ভাষা",
+    "chooseLanguage": "আপনার ভাষা বেছে নিন",
     "moreLanguages": "আরও {{count}}টি",
     "getStarted": "শুরু করুন",
     "features": {
@@ -49,8 +51,7 @@
     "continueIn": "{{language}} ভাষায় এগিয়ে যান",
     "selected": "বেছে নেওয়া: {{language}}",
     "sheetTitle": "ভাষা বদলান",
-    "sheetSubtitle": "পুরো অ্যাপ একসাথে বদলে যাবে",
-    "seeAll": "সব {{count}}টি ভাষা দেখুন"
+    "sheetSubtitle": "পুরো অ্যাপ একসাথে বদলে যাবে"
   },
   "onboarding": {
     "workers": {

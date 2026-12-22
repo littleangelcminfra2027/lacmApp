@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Button, Logo, Screen, TextField } from '@/components';
 import { getLanguage, type Language, type LanguageCode } from '@/i18n';
-import { useHindiHint } from '@/i18n/useHindiHint';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 
@@ -21,7 +20,6 @@ type Props = RootStackScreenProps<'Language'>;
 
 export function LanguageScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
-  const hindiHint = useHindiHint();
   const { languageCode, setLanguage } = useAppLanguage();
   const [selectedCode, setSelectedCode] = useState<LanguageCode>(languageCode);
   const [query, setQuery] = useState('');
@@ -111,11 +109,6 @@ export function LanguageScreen({ navigation, route }: Props) {
             <AppText variant="title" color="textOnPrimary" accessibilityRole="header">
               {t('language.title')}
             </AppText>
-            {hindiHint('language.title') ? (
-              <AppText variant="bodyStrong" color="textOnPrimary">
-                {hindiHint('language.title')}
-              </AppText>
-            ) : null}
             <AppText variant="caption" color="textOnPrimary" style={styles.subtitle}>
               {t('language.subtitle')}
             </AppText>

@@ -1,10 +1,10 @@
-import { ChevronRight, Globe } from 'lucide-react-native';
+import { Globe } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, IconTile } from '@/components';
-import { getLanguage, LANGUAGES, type LanguageCode } from '@/i18n';
+import { LANGUAGES } from '@/i18n';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
 
@@ -12,28 +12,10 @@ import { useAppLanguage } from '../hooks/useAppLanguage';
 
 type Props = RootStackScreenProps<'LanguageSheet'>;
 
-/** The most spoken languages, shown for one-tap switching. */
-const QUICK_LANGUAGES: readonly LanguageCode[] = [
-  'en',
-  'hi',
-  'bn',
-  'mr',
-  'gu',
-  'ta',
-  'te',
-  'kn',
-  'pa',
-];
-
 export function LanguageSheetScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { languageCode, setLanguage } = useAppLanguage();
-
-  const openFullList = () => {
-    navigation.goBack();
-    navigation.navigate('Language', { mode: 'settings' });
-  };
 
   return (
     <View style={styles.backdrop}>
@@ -58,8 +40,8 @@ export function LanguageSheetScreen({ navigation }: Props) {
         </View>
 
         <View style={styles.grid}>
-          {QUICK_LANGUAGES.map(code => {
-            const language = getLanguage(code);
+          {LANGUAGES.map(language => {
+            const { code } = language;
             const selected = code === languageCode;
             return (
               <Pressable
@@ -80,17 +62,6 @@ export function LanguageSheetScreen({ navigation }: Props) {
             );
           })}
         </View>
-
-        <Pressable
-          onPress={openFullList}
-          style={styles.seeAll}
-          accessibilityRole="button"
-        >
-          <AppText variant="label" color="primary">
-            {t('language.seeAll', { count: LANGUAGES.length })}
-          </AppText>
-          <ChevronRight size={16} color={colors.primary} />
-        </Pressable>
 
         <Button title={t('common.done')} onPress={navigation.goBack} />
       </View>
@@ -146,13 +117,5 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     borderWidth: 2,
     backgroundColor: colors.primarySoft,
-  },
-  seeAll: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: spacing.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.background,
   },
 });

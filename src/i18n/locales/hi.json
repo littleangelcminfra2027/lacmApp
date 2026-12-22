@@ -16,12 +16,14 @@
     "perTrip": "/ट्रिप",
     "verified": "सत्यापित",
     "live": "लाइव",
-    "demoBanner": "डेमो मोड: सैंपल डेटा, OTP है {{code}}"
+    "demoBanner": "डेमो मोड: सैंपल डेटा, OTP है {{code}}",
+    "call": "कॉल करें",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "एक ऐप – निर्माण के सभी समाधान",
     "subTagline": "विकास का निर्माण, भरोसे की नींव",
-    "chooseLanguage": "भाषा चुनें · सभी 23 भारतीय भाषाएँ",
+    "chooseLanguage": "अपनी भाषा चुनें",
     "moreLanguages": "{{count}} और",
     "getStarted": "शुरू करें",
     "features": {
@@ -50,8 +52,7 @@
     "continueIn": "{{language}} में जारी रखें",
     "selected": "चुनी गई: {{language}}",
     "sheetTitle": "भाषा बदलें",
-    "sheetSubtitle": "पूरा ऐप एक साथ बदल जाएगा",
-    "seeAll": "सभी {{count}} भाषाएँ देखें"
+    "sheetSubtitle": "पूरा ऐप एक साथ बदल जाएगा"
   },
   "onboarding": {
     "workers": {

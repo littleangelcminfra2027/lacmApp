@@ -16,12 +16,14 @@
     "perTrip": "/trip",
     "verified": "Verified",
     "live": "Live",
-    "demoBanner": "Demo mode: sample data, OTP is {{code}}"
+    "demoBanner": "Demo mode: sample data, OTP is {{code}}",
+    "call": "Call",
+    "whatsapp": "WhatsApp"
   },
   "splash": {
     "tagline": "One App – All Construction Solutions",
     "subTagline": "Engineering Growth, Building Trust",
-    "chooseLanguage": "Choose language · all 23 Indian languages",
+    "chooseLanguage": "Choose your language",
     "moreLanguages": "{{count}} more",
     "getStarted": "Get started",
     "features": {
@@ -50,8 +52,7 @@
     "continueIn": "Continue in {{language}}",
     "selected": "Selected: {{language}}",
     "sheetTitle": "Change language",
-    "sheetSubtitle": "The whole app switches at once",
-    "seeAll": "See all {{count}} languages"
+    "sheetSubtitle": "The whole app switches at once"
   },
   "onboarding": {
     "workers": {
