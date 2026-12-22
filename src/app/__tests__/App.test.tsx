@@ -241,6 +241,16 @@ describe('App sign-up flow (demo mode)', () => {
       ),
     ).toBeTruthy();
     expect(useSessionStore.getState().role).toBe('company_officer');
+
+    // Companies have their own tabs: Projects lists theirs, Company is their profile.
+    await fireEvent.press(screen.getByRole('tab', { name: 'Projects' }));
+    expect(
+      await screen.findByText('Bikaner Solar Block C', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Company' }));
+    expect(
+      await screen.findByText('rohit.agarwal@suryaveer.example', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
   }, 30000);
 
   it('asks a new worker for their profile before Home', async () => {
@@ -963,7 +973,9 @@ describe('App sign-up flow (demo mode)', () => {
   it('lets a company review a work order and approve its bill', async () => {
     await registerCompany('98290 41257');
 
-    await fireEvent.press(screen.getByLabelText('Contracts'));
+    // The Contracts shortcut jumps to the company's Contracts tab.
+    await fireEvent.press(screen.getByRole('button', { name: 'Contracts' }));
+    expect(screen.getByRole('tab', { name: 'Contracts', selected: true })).toBeTruthy();
     await fireEvent.press(
       await screen.findByText('Dumpers, 6 nos · Gurjar Earthmovers', {}, SCREEN_TIMEOUT),
     );

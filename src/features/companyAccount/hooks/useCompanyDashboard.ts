@@ -29,3 +29,14 @@ export function useDecideVendorApplication() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: dashboardKey(userId) }),
   });
 }
+
+/**
+ * The network company the signed-in account acts for, once LACM has
+ * approved and linked it; null until then.
+ */
+export function useCompanyId() {
+  const { data, isPending } = useCompanyDashboard();
+  const companyId =
+    data?.account.status === 'approved' ? data.account.companyId ?? null : null;
+  return { companyId, isPending };
+}

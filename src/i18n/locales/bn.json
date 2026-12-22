@@ -1916,5 +1916,9 @@
     "errors": {
       "email": "সঠিক কাজের ইমেল লিখুন"
     }
+  },
+  "companyTabs": {
+    "projects": "প্রকল্প",
+    "company": "কোম্পানি"
   }
 }

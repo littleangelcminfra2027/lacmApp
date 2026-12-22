@@ -1916,5 +1916,9 @@
     "errors": {
       "email": "સાચો ઓફિસ ઇમેઇલ લખો"
     }
+  },
+  "companyTabs": {
+    "projects": "પ્રોજેક્ટ",
+    "company": "કંપની"
   }
 }

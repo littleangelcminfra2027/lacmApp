@@ -1916,5 +1916,9 @@
     "errors": {
       "email": "योग्य कामाचा ईमेल टाका"
     }
+  },
+  "companyTabs": {
+    "projects": "प्रकल्प",
+    "company": "कंपनी"
   }
 }

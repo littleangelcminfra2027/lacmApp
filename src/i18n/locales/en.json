@@ -1916,5 +1916,9 @@
     "errors": {
       "email": "Enter a valid work email"
     }
+  },
+  "companyTabs": {
+    "projects": "Projects",
+    "company": "Company"
   }
 }

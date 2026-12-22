@@ -43,8 +43,13 @@ export function MainTabBar({ state, descriptors, navigation }: BottomTabBarProps
         const name = route.name as keyof MainTabParamList;
         const focused = state.index === index;
         const Icon = TAB_ICONS[name];
-        // A screen's title, when set, names the tab for this role, e.g. "Dashboard".
-        const label = descriptors[route.key]?.options.title ?? t(TAB_LABEL_KEYS[name]);
+        const options = descriptors[route.key]?.options;
+        // A screen's title and icon, when set, name the tab for this role, e.g. "Dashboard".
+        const label = options?.title ?? t(TAB_LABEL_KEYS[name]);
+        const iconColor = focused ? colors.primary : colors.textMuted;
+        const icon = options?.tabBarIcon?.({ focused, color: iconColor, size: 22 }) ?? (
+          <Icon size={22} color={iconColor} />
+        );
         const isCenter = name === 'PostJob';
 
         const onPress = () => {
@@ -73,7 +78,7 @@ export function MainTabBar({ state, descriptors, navigation }: BottomTabBarProps
               </View>
             ) : (
               <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
-                <Icon size={22} color={focused ? colors.primary : colors.textMuted} />
+                {icon}
               </View>
             )}
             <AppText
