@@ -8,6 +8,7 @@ import {
 
 import { Dimensions, type ScaledSize } from 'react-native';
 
+import { resetDemoChats } from '@/features/chat/api/chatApi';
 import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
@@ -93,6 +94,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoPurchases();
     resetDemoNotifications();
     resetDemoReviews();
+    resetDemoChats();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -194,7 +196,27 @@ describe('App sign-up flow (demo mode)', () => {
     expect(
       await screen.findByText('Ramesh Kumawat is hired', {}, SCREEN_TIMEOUT),
     ).toBeTruthy();
-  }, 20000);
+
+    // The hired screen opens a chat about the job.
+    await fireEvent.press(screen.getByText('Chat with Ramesh'));
+    expect(
+      await screen.findByText(
+        'Ramesh ji, can you start Monday with 2 more masons? Wall is 120 ft.',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('View job')).toBeTruthy();
+
+    await fireEvent.changeText(
+      screen.getByLabelText('Type a message...'),
+      'Please bring the level too.',
+    );
+    await fireEvent.press(screen.getByLabelText('Send message'));
+    expect(
+      await screen.findByText('Please bring the level too.', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+  }, 25000);
 
   it('shows a site and adds a new one', async () => {
     await signInAs('98290 41239', 'Customer');
