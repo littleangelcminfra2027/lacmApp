@@ -58,7 +58,11 @@ export function CompanyDashboardScreen({ navigation }: Props) {
   if (!dashboard) {
     return (
       <Screen edges={[]} header={header}>
-        <EmptyState icon={Building2} title={t('companyDashboard.noAccount')} />
+        <EmptyState
+          icon={Building2}
+          title={t('companyDashboard.noAccount')}
+          body={t('companyDashboard.noAccountHint')}
+        />
       </Screen>
     );
   }

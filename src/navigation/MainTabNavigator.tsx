@@ -20,12 +20,15 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 const renderTabBar = (props: BottomTabBarProps) => <MainTabBar {...props} />;
 
 /**
- * The same five tabs for everyone. A company gets its dashboard (design 46)
- * on the first tab and posts requirements (47) from the middle button.
+ * The same five tabs for everyone. A company, and its officers, get the
+ * dashboard (design 46) on the first tab and post requirements (47) from the
+ * middle button.
  */
 export function MainTabNavigator() {
   const { t } = useTranslation();
-  const isCompany = useSessionStore(state => state.role === 'company');
+  const isCompany = useSessionStore(
+    state => state.role === 'company' || state.role === 'company_officer',
+  );
 
   return (
     <Tab.Navigator screenOptions={{ headerShown: false }} tabBar={renderTabBar}>

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { useSessionStore } from '@/store/sessionStore';
-import type { AuthUser } from '@/types/user';
+import { requirePhone, type AuthUser } from '@/types/user';
 
 import { saveMachineListing } from '../api/machinesApi';
 import type { MachineListingValues } from '../schemas/machineListingSchema';
@@ -12,7 +12,7 @@ export function useSaveMachineListing() {
 
   return useMutation({
     mutationFn: ({ user, listing }: { user: AuthUser; listing: MachineListingValues }) =>
-      saveMachineListing(user.id, user.phone, listing),
+      saveMachineListing(user.id, requirePhone(user), listing),
     onSuccess: () => markSignupComplete('machine_owner'),
   });
 }

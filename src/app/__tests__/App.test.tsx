@@ -187,6 +187,53 @@ describe('App sign-up flow (demo mode)', () => {
     expect(screen.getByLabelText('Filters · 3')).toBeTruthy();
   }, 30000);
 
+  it('logs a company officer in with their work email', async () => {
+    await render(<App />);
+    await fireEvent.press(await screen.findByText('Get started'));
+    await fireEvent.press(await screen.findByText('Skip'));
+    await fireEvent.press(
+      await screen.findByText('Company or officer? Log in with work email'),
+    );
+
+    // An email no company has added doesn't get in.
+    await fireEvent.changeText(
+      await screen.findByLabelText('Work email', {}, SCREEN_TIMEOUT),
+      'stranger@example.com',
+    );
+    await fireEvent.press(screen.getByText('Send code'));
+    await fireEvent.changeText(
+      await screen.findByLabelText('Enter the 6-digit code', {}, SCREEN_TIMEOUT),
+      '123456',
+    );
+    expect(
+      await screen.findByText(
+        'No company has added this email. Ask your company admin to add you.',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Change'));
+    await fireEvent.changeText(
+      screen.getByLabelText('Work email'),
+      'Rohit.Agarwal@suryaveer.example',
+    );
+    await fireEvent.press(screen.getByText('Send code'));
+    await fireEvent.changeText(
+      await screen.findByLabelText('Enter the 6-digit code', {}, SCREEN_TIMEOUT),
+      '123456',
+    );
+
+    expect(
+      await screen.findByText(
+        'Logged in as Rohit Agarwal · Procurement Head',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+    expect(useSessionStore.getState().role).toBe('company_officer');
+  }, 30000);
+
   it('asks a new worker for their profile before Home', async () => {
     await signInAs('98290 41235', 'Worker / Contractor');
 

@@ -5,6 +5,7 @@ import {
 import {
   decideVendorApplication,
   fetchCompanyDashboard,
+  findOfficerAccount,
   resetDemoCompanyDashboard,
 } from '../api/companyDashboardApi';
 import { EMPTY_COMPANY_SIGNUP } from '../schemas/companySignupSchema';
@@ -18,7 +19,7 @@ describe('companyDashboardApi (demo)', () => {
   });
 
   it('has no dashboard before the company registers', async () => {
-    expect(await fetchCompanyDashboard(USER_ID)).toBeNull();
+    expect(await fetchCompanyDashboard({ id: USER_ID })).toBeNull();
   });
 
   it('links a registered company to the sample company', async () => {
@@ -35,7 +36,7 @@ describe('companyDashboardApi (demo)', () => {
       ],
     });
 
-    const dashboard = await fetchCompanyDashboard(USER_ID);
+    const dashboard = await fetchCompanyDashboard({ id: USER_ID });
     expect(dashboard?.account).toEqual({
       name: 'Suryaveer Renewables Pvt Ltd',
       status: 'approved',
@@ -48,8 +49,16 @@ describe('companyDashboardApi (demo)', () => {
       'va-2',
     ]);
 
+    // An officer the company added logs in with their work email instead.
+    const officer = await fetchCompanyDashboard({
+      id: 'officer-user',
+      email: 'procurement@suryaveer.example',
+    });
+    expect(officer?.account.officerName).toBe('Rohit Agarwal');
+    expect(await findOfficerAccount('stranger@example.com')).toBeNull();
+
     await decideVendorApplication('va-1', 'declined');
-    const after = await fetchCompanyDashboard(USER_ID);
+    const after = await fetchCompanyDashboard({ id: USER_ID });
     expect(after?.vendorApplications.map(application => application.id)).toEqual([
       'va-2',
     ]);

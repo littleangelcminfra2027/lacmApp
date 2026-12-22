@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { useSessionStore } from '@/store/sessionStore';
-import type { AuthUser } from '@/types/user';
+import { requirePhone, type AuthUser } from '@/types/user';
 
 import { saveWorkerProfile } from '../api/workersApi';
 import type { WorkerProfileValues } from '../schemas/workerProfileSchema';
@@ -12,7 +12,7 @@ export function useSaveWorkerProfile() {
 
   return useMutation({
     mutationFn: ({ user, profile }: { user: AuthUser; profile: WorkerProfileValues }) =>
-      saveWorkerProfile(user.id, user.phone, profile),
+      saveWorkerProfile(user.id, requirePhone(user), profile),
     onSuccess: () => markSignupComplete('worker'),
   });
 }

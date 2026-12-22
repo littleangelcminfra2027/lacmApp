@@ -7,6 +7,7 @@ const MESSAGE_KEYS: Record<AuthErrorCode, ParseKeys> = {
   send_failed: 'auth.errors.sendFailed',
   rate_limited: 'auth.errors.tooManyAttempts',
   save_failed: 'role.saveFailed',
+  not_an_officer: 'companyLogin.notAnOfficer',
   unknown: 'errors.generic',
 };
 

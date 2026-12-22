@@ -50,6 +50,8 @@ export function ProfileScreen({ navigation }: Props) {
   const { language } = useAppLanguage();
   const signOut = useSignOut();
   const { data: profile } = useMyProfile();
+  // Officers sign in with their work email and have no phone on the account.
+  const contact = user?.phone ? toDisplayPhone(user.phone) : user?.email ?? '';
 
   const inviteFriend = () => {
     Share.share({ message: t('profile.inviteMessage') }).catch(() => {
@@ -91,9 +93,7 @@ export function ProfileScreen({ navigation }: Props) {
               </AppText>
             ) : null}
             <AppText variant="bodyStrong" color="textOnPrimary">
-              {profile?.area
-                ? `${toDisplayPhone(user.phone)} · ${profile.area}`
-                : toDisplayPhone(user.phone)}
+              {profile?.area ? `${contact} · ${profile.area}` : contact}
             </AppText>
           </View>
         ) : null}
