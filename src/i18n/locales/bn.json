@@ -531,7 +531,11 @@
     "overBudget": "বাজেটের বেশি · {{done}}% কাজে {{spent}}% খরচ",
     "stagesTitle": "কাজের ধাপ",
     "notFound": "এই সাইট খুঁজে পাওয়া গেল না।",
-    "seeExpenses": "সব খরচ দেখুন"
+    "seeExpenses": "সব খরচ দেখুন",
+    "quickActions": "দ্রুত কাজ",
+    "markAttendance": "হাজিরা দিন",
+    "addMaterial": "মাল যোগ করুন",
+    "dailyReport": "দৈনিক রিপোর্ট"
   },
   "labour": {
     "today": "আজ, {{date}}",
@@ -696,6 +700,36 @@
       "amount": "পুরো টাকায় পরিমাণ লিখুন",
       "paidTo": "কাকে দিলেন বা কীসের জন্য লিখুন",
       "date": "আজ পর্যন্ত কোনো তারিখ বেছে নিন"
+    }
+  },
+  "reports": {
+    "title": "দৈনিক সাইট রিপোর্ট",
+    "todayTitle": "আজ সাইটে",
+    "workDone": "কাজ হয়েছে",
+    "workDonePlaceholder": "যেমন দোতলার স্ল্যাবের শাটারিং শেষ।",
+    "issues": "সমস্যা",
+    "issuesPlaceholder": "ঐচ্ছিক, যেমন বালি কম, মাত্র 2 ব্রাস বাকি",
+    "materialTitle": "ব্যবহার হওয়া মাল",
+    "noMaterial": "আজ যা মাল লেগেছে তা যোগ করুন, তাহলে বাকি মালের হিসাব ঠিক থাকবে।",
+    "addMaterial": "ব্যবহার হওয়া মাল যোগ করুন",
+    "quantityOf": "{{material}}-এর পরিমাণ",
+    "removeMaterial": "{{material}} সরান",
+    "filledInTitle": "আজকের তথ্য থেকে ভরা",
+    "workers": "কর্মী",
+    "workersLine": "{{present}} জন উপস্থিত, {{half}} জন অর্ধেক দিন, {{absent}} জন অনুপস্থিত",
+    "attendanceNotMarked": "এখনও হাজিরা দেওয়া হয়নি",
+    "save": "রিপোর্ট সেভ করুন",
+    "saved": "রিপোর্ট সেভ হয়েছে",
+    "saveFailed": "রিপোর্ট সেভ করা গেল না। আবার চেষ্টা করুন।",
+    "share": "শেয়ার করুন",
+    "shareTitle": "{{site}} দৈনিক রিপোর্ট, {{date}}",
+    "shareWork": "কাজ হয়েছে: {{text}}",
+    "shareIssues": "সমস্যা: {{text}}",
+    "shareWorkers": "কর্মী: {{text}}",
+    "shareMaterial": "ব্যবহার: {{quantity}} {{unit}} {{material}}",
+    "errors": {
+      "workDone": "আজ কী কাজ হয়েছে লিখুন",
+      "quantity": "কতটা ব্যবহার হয়েছে লিখুন"
     }
   }
 }

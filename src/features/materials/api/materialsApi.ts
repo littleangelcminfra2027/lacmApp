@@ -130,3 +130,45 @@ export async function addMaterialReceipt(
     throw new Error(error.message);
   }
 }
+
+/**
+ * Saves what was used on one day, replacing anything saved for that day
+ * before, so editing a daily report never counts the same use twice.
+ */
+export async function saveMaterialUsage(
+  siteId: string,
+  date: string,
+  entries: readonly Omit<MaterialUsage, 'siteId' | 'date'>[],
+): Promise<void> {
+  if (!supabase) {
+    await delay(DEMO_DELAY_MS);
+    demoUsage = [
+      ...demoUsage.filter(used => !(used.siteId === siteId && used.date === date)),
+      ...entries.map(entry => ({ ...entry, siteId, date })),
+    ];
+    return;
+  }
+  const { error: deleteError } = await supabase
+    .from(USAGE_TABLE)
+    .delete()
+    .eq('site_id', siteId)
+    .eq('date', date);
+  if (deleteError) {
+    throw new Error(deleteError.message);
+  }
+  if (entries.length === 0) {
+    return;
+  }
+  const { error } = await supabase.from(USAGE_TABLE).insert(
+    entries.map(entry => ({
+      site_id: siteId,
+      date,
+      material: entry.material,
+      quantity: entry.quantity,
+      unit: entry.unit,
+    })),
+  );
+  if (error) {
+    throw new Error(error.message);
+  }
+}

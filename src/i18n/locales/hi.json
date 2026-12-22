@@ -531,7 +531,11 @@
     "overBudget": "बजट से ज़्यादा · {{done}}% काम पर {{spent}}% खर्च",
     "stagesTitle": "काम के चरण",
     "notFound": "यह साइट नहीं मिली।",
-    "seeExpenses": "सारे खर्च देखें"
+    "seeExpenses": "सारे खर्च देखें",
+    "quickActions": "जल्दी के काम",
+    "markAttendance": "हाज़िरी लगाएं",
+    "addMaterial": "सामान जोड़ें",
+    "dailyReport": "दैनिक रिपोर्ट"
   },
   "labour": {
     "today": "आज, {{date}}",
@@ -696,6 +700,36 @@
       "amount": "रकम पूरे रुपये में डालें",
       "paidTo": "लिखें किसे दिया या किस काम के लिए",
       "date": "आज तक की कोई तारीख चुनें"
+    }
+  },
+  "reports": {
+    "title": "दैनिक साइट रिपोर्ट",
+    "todayTitle": "आज साइट पर",
+    "workDone": "किया गया काम",
+    "workDonePlaceholder": "जैसे पहली मंज़िल की स्लैब शटरिंग पूरी हुई।",
+    "issues": "समस्या",
+    "issuesPlaceholder": "वैकल्पिक, जैसे रेत कम है, सिर्फ 2 ब्रास बची",
+    "materialTitle": "इस्तेमाल हुआ सामान",
+    "noMaterial": "आज जो सामान लगा वह जोड़ें ताकि बचा माल सही दिखे।",
+    "addMaterial": "इस्तेमाल हुआ सामान जोड़ें",
+    "quantityOf": "{{material}} की मात्रा",
+    "removeMaterial": "{{material}} हटाएं",
+    "filledInTitle": "आज से अपने आप भरा गया",
+    "workers": "कारीगर",
+    "workersLine": "{{present}} हाज़िर, {{half}} आधा दिन, {{absent}} गैरहाज़िर",
+    "attendanceNotMarked": "अभी हाज़िरी नहीं लगी",
+    "save": "रिपोर्ट सेव करें",
+    "saved": "रिपोर्ट सेव हो गई",
+    "saveFailed": "रिपोर्ट सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "share": "शेयर करें",
+    "shareTitle": "{{site}} दैनिक रिपोर्ट, {{date}}",
+    "shareWork": "किया गया काम: {{text}}",
+    "shareIssues": "समस्या: {{text}}",
+    "shareWorkers": "कारीगर: {{text}}",
+    "shareMaterial": "इस्तेमाल: {{quantity}} {{unit}} {{material}}",
+    "errors": {
+      "workDone": "लिखें कि आज क्या काम हुआ",
+      "quantity": "लिखें कितना इस्तेमाल हुआ"
     }
   }
 }

@@ -531,7 +531,11 @@
     "overBudget": "బడ్జెట్ దాటింది · {{done}}% పనికి {{spent}}% ఖర్చు",
     "stagesTitle": "పని దశలు",
     "notFound": "ఈ సైట్ కనిపించలేదు.",
-    "seeExpenses": "అన్ని ఖర్చులు చూడండి"
+    "seeExpenses": "అన్ని ఖర్చులు చూడండి",
+    "quickActions": "త్వరిత పనులు",
+    "markAttendance": "హాజరు వేయండి",
+    "addMaterial": "సామగ్రి జోడించండి",
+    "dailyReport": "రోజువారీ నివేదిక"
   },
   "labour": {
     "today": "ఈరోజు, {{date}}",
@@ -696,6 +700,36 @@
       "amount": "మొత్తాన్ని పూర్తి రూపాయల్లో నమోదు చేయండి",
       "paidTo": "ఎవరికి ఇచ్చారో లేదా దేనికోసమో రాయండి",
       "date": "ఈరోజు వరకు ఉన్న తేదీ ఎంచుకోండి"
+    }
+  },
+  "reports": {
+    "title": "రోజువారీ సైట్ నివేదిక",
+    "todayTitle": "ఈరోజు సైట్‌లో",
+    "workDone": "జరిగిన పని",
+    "workDonePlaceholder": "ఉదా. మొదటి అంతస్తు స్లాబ్ షట్టరింగ్ పూర్తయింది.",
+    "issues": "సమస్యలు",
+    "issuesPlaceholder": "ఐచ్ఛికం, ఉదా. ఇసుక తక్కువ, 2 బ్రాస్ మాత్రమే మిగిలింది",
+    "materialTitle": "వాడిన సామగ్రి",
+    "noMaterial": "ఈరోజు వాడిన సామగ్రి జోడిస్తే మిగిలిన సరుకు లెక్క సరిగ్గా ఉంటుంది.",
+    "addMaterial": "వాడిన సామగ్రి జోడించండి",
+    "quantityOf": "{{material}} పరిమాణం",
+    "removeMaterial": "{{material}} తీసివేయండి",
+    "filledInTitle": "ఈరోజు వివరాల నుండి నింపినది",
+    "workers": "కార్మికులు",
+    "workersLine": "{{present}} హాజరు, {{half}} సగం రోజు, {{absent}} గైర్హాజరు",
+    "attendanceNotMarked": "ఇంకా హాజరు వేయలేదు",
+    "save": "నివేదిక సేవ్ చేయండి",
+    "saved": "నివేదిక సేవ్ అయింది",
+    "saveFailed": "నివేదిక సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+    "share": "షేర్ చేయండి",
+    "shareTitle": "{{site}} రోజువారీ నివేదిక, {{date}}",
+    "shareWork": "జరిగిన పని: {{text}}",
+    "shareIssues": "సమస్యలు: {{text}}",
+    "shareWorkers": "కార్మికులు: {{text}}",
+    "shareMaterial": "వాడినది: {{quantity}} {{unit}} {{material}}",
+    "errors": {
+      "workDone": "ఈరోజు ఏ పని జరిగిందో రాయండి",
+      "quantity": "ఎంత వాడారో నమోదు చేయండి"
     }
   }
 }

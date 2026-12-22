@@ -531,7 +531,11 @@
     "overBudget": "बजेटपेक्षा जास्त · {{done}}% कामावर {{spent}}% खर्च",
     "stagesTitle": "कामाचे टप्पे",
     "notFound": "ही साइट सापडली नाही.",
-    "seeExpenses": "सर्व खर्च पहा"
+    "seeExpenses": "सर्व खर्च पहा",
+    "quickActions": "झटपट कामे",
+    "markAttendance": "हजेरी लावा",
+    "addMaterial": "साहित्य जोडा",
+    "dailyReport": "दैनिक अहवाल"
   },
   "labour": {
     "today": "आज, {{date}}",
@@ -696,6 +700,36 @@
       "amount": "रक्कम पूर्ण रुपयांत लिहा",
       "paidTo": "कोणाला दिले किंवा कशासाठी ते लिहा",
       "date": "आजपर्यंतची तारीख निवडा"
+    }
+  },
+  "reports": {
+    "title": "दैनिक साइट अहवाल",
+    "todayTitle": "आज साइटवर",
+    "workDone": "झालेले काम",
+    "workDonePlaceholder": "उदा. पहिल्या मजल्याच्या स्लॅबचे शटरिंग पूर्ण झाले.",
+    "issues": "अडचणी",
+    "issuesPlaceholder": "पर्यायी, उदा. वाळू कमी आहे, फक्त 2 ब्रास उरली",
+    "materialTitle": "वापरलेले साहित्य",
+    "noMaterial": "आज वापरलेले साहित्य जोडा, म्हणजे उरलेल्या मालाचा हिशेब बरोबर राहील.",
+    "addMaterial": "वापरलेले साहित्य जोडा",
+    "quantityOf": "{{material}} चे प्रमाण",
+    "removeMaterial": "{{material}} काढा",
+    "filledInTitle": "आजच्या माहितीवरून भरले",
+    "workers": "कामगार",
+    "workersLine": "{{present}} हजर, {{half}} अर्धा दिवस, {{absent}} गैरहजर",
+    "attendanceNotMarked": "अजून हजेरी लावलेली नाही",
+    "save": "अहवाल सेव्ह करा",
+    "saved": "अहवाल सेव्ह झाला",
+    "saveFailed": "अहवाल सेव्ह झाला नाही. पुन्हा प्रयत्न करा.",
+    "share": "शेअर करा",
+    "shareTitle": "{{site}} दैनिक अहवाल, {{date}}",
+    "shareWork": "झालेले काम: {{text}}",
+    "shareIssues": "अडचणी: {{text}}",
+    "shareWorkers": "कामगार: {{text}}",
+    "shareMaterial": "वापर: {{quantity}} {{unit}} {{material}}",
+    "errors": {
+      "workDone": "आज कोणते काम झाले ते लिहा",
+      "quantity": "किती वापरले ते लिहा"
     }
   }
 }
