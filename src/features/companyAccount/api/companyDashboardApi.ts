@@ -12,9 +12,9 @@ import type {
 } from './types';
 
 /**
- * The company's own dashboard (design 46): who is logged in, vendors waiting
- * for a decision and bills to approve. Projects and counts come from the
- * network, through the company the account is linked to.
+ * The company's own dashboard (design 46): who is logged in and vendors
+ * waiting for a decision. Projects come from the network and bills from
+ * contracts, through the company the account is linked to.
  *
  * Demo mode treats a registered company as approved and links it to the
  * sample company, so the dashboard has projects to show.
@@ -22,7 +22,6 @@ import type {
 
 const DEMO_DELAY_MS = 250;
 export const DEMO_LINKED_COMPANY_ID = 'co-1';
-const DEMO_BILLS_TO_APPROVE_RUPEES = 24_000_000;
 
 const SAMPLE_VENDOR_APPLICATIONS: readonly VendorApplication[] = [
   {
@@ -140,8 +139,6 @@ export async function fetchCompanyDashboard(
     vendorApplications: account.companyId
       ? await loadVendorApplications(account.companyId)
       : [],
-    // Billing (design 49) isn't built yet, so live accounts have nothing to approve.
-    billsToApproveRupees: supabase ? null : DEMO_BILLS_TO_APPROVE_RUPEES,
   };
 }
 

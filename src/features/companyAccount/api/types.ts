@@ -28,6 +28,4 @@ export interface CompanyDashboard {
   account: CompanyAccount;
   /** Applications still waiting for a decision, newest first. */
   vendorApplications: VendorApplication[];
-  /** Total of vendor bills waiting for approval; null until billing is built. */
-  billsToApproveRupees: number | null;
 }

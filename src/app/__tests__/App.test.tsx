@@ -12,6 +12,7 @@ import { Dimensions, type ScaledSize } from 'react-native';
 
 import { resetDemoChats } from '@/features/chat/api/chatApi';
 import { resetDemoCompanyDashboard } from '@/features/companyAccount/api/companyDashboardApi';
+import { resetDemoContracts } from '@/features/contracts/api/contractsApi';
 import {
   demoCompanyRegistration,
   resetDemoCompanyRegistrations,
@@ -84,6 +85,30 @@ async function signUpWorker(phone: string) {
   await fireEvent.press(screen.getByText('Save profile'));
 }
 
+/** Registers a company in demo mode with the fewest steps, ending on its dashboard. */
+async function registerCompany(phone: string) {
+  await signInAs(phone, 'Company');
+  await fireEvent.changeText(
+    await screen.findByLabelText('Company name', {}, SCREEN_TIMEOUT),
+    'Suryaveer Renewables Pvt Ltd',
+  );
+  await fireEvent.changeText(screen.getByLabelText('GSTIN'), '08ABCDE1234F1Z5');
+  await fireEvent.changeText(screen.getByLabelText('Head office'), 'Jaipur');
+  await fireEvent.press(screen.getByText('Solar'));
+  await fireEvent.press(screen.getByText('Rajasthan'));
+  await fireEvent.changeText(screen.getByLabelText('Name'), 'Rohit Agarwal');
+  await fireEvent.changeText(
+    screen.getByLabelText('Work email'),
+    'rohit@suryaveer.example',
+  );
+  await fireEvent.press(screen.getByText('Next: Add officers'));
+  await fireEvent.press(
+    await screen.findByText('Submit for verification', {}, SCREEN_TIMEOUT),
+  );
+  await fireEvent.press(await screen.findByText('Go to home', {}, SCREEN_TIMEOUT));
+  await screen.findByText('Quick actions', {}, SCREEN_TIMEOUT);
+}
+
 async function expectHome() {
   await waitFor(
     () => expect(screen.getByText(/All construction solutions/)).toBeTruthy(),
@@ -115,6 +140,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoProfiles();
     resetDemoCompanyRegistrations();
     resetDemoCompanyDashboard();
+    resetDemoContracts();
     resetDemoPostedNeeds();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
@@ -838,6 +864,30 @@ describe('App sign-up flow (demo mode)', () => {
 
     await fireEvent.press(screen.getByText('Go to dashboard'));
     expect(await screen.findByText('Quick actions', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 40000);
+
+  it('lets a company review a work order and approve its bill', async () => {
+    await registerCompany('98290 41257');
+
+    await fireEvent.press(screen.getByLabelText('Contracts'));
+    await fireEvent.press(
+      await screen.findByText('Dumpers, 6 nos · Gurjar Earthmovers', {}, SCREEN_TIMEOUT),
+    );
+    expect(
+      await screen.findByText(/INV-2412-0458 · waiting for approval/, {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Review bill INV-2412-0458'));
+    expect(
+      await screen.findByLabelText('Vendor receives, ₹10,06,068', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByText('Approve bill'));
+
+    expect(await screen.findByText('Bill approved', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('₹10,26,600')).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Back to contracts'));
+    expect(await screen.findByText('Approved', {}, SCREEN_TIMEOUT)).toBeTruthy();
   }, 40000);
 
   it('saves a worker and finds them in Saved', async () => {

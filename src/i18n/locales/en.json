@@ -1623,8 +1623,8 @@
     "actions": {
       "postRequirement": "Post requirement",
       "tenders": "Tenders",
-      "directory": "Directory",
-      "companyPage": "Company page"
+      "contracts": "Contracts",
+      "billing": "Billing"
     },
     "projects": "Projects",
     "projectDetail_one": "{{capacity}} · {{count}} open need",
@@ -1736,5 +1736,91 @@
       "rate": "Enter the day rate in rupees",
       "rateOrder": "The top rate must be at least the lowest"
     }
+  },
+  "contracts": {
+    "title": "Contracts",
+    "subtitle": "Work orders, agreements, bills and payments",
+    "tabs": {
+      "workOrders": "Work orders",
+      "agreements": "Agreements",
+      "bills": "Bills",
+      "payments": "Payments"
+    },
+    "active": "Active",
+    "awaitingSign": "Awaiting sign",
+    "totalValue": "Total value",
+    "status": {
+      "awaitingSign": "Awaiting sign",
+      "accepted": "Accepted",
+      "billed": "Billed",
+      "paid": "Paid"
+    },
+    "billStatus": {
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "paid": "Paid"
+    },
+    "empty": {
+      "workOrders": "No work orders yet",
+      "agreements": "No agreements yet",
+      "bills": "No bills yet",
+      "payments": "No payments yet"
+    },
+    "dueOn": "Due {{date}}",
+    "paidFor": "{{code}} · paid {{date}}",
+    "advancePaid": "Advance · paid {{date}}",
+    "signedOn": "Signed {{date}}",
+    "waitingForSignature": "Waiting for signature",
+    "download": "Download {{name}}",
+    "workOrderNotFound": "This work order isn't available",
+    "workOrderOf": "Work order · {{project}}",
+    "rate": "Rate",
+    "rateEach": "{{rate}} a {{unit}} each",
+    "value": "Value",
+    "period": "Period",
+    "periodRange": "{{from}} to {{to}}",
+    "paymentTerms": "Payment terms",
+    "paymentDays_one": "{{count}} day from bill",
+    "paymentDays_other": "{{count}} days from bill",
+    "progress": "Progress",
+    "steps": {
+      "issued": "Work order issued",
+      "signed": "Signed by vendor",
+      "started": "Work started",
+      "billRaised": "Bill raised"
+    },
+    "stepBy": "{{date}} · {{by}}",
+    "billWaiting": "{{number}} · waiting for approval",
+    "billDone": "{{number}} · {{date}}",
+    "documents": "Documents",
+    "reviewBill": "Review bill {{number}}",
+    "chatWithVendor": "Chat with vendor",
+    "billingTitle": "Billing & payments",
+    "gstInvoiceFor": "GST invoice · {{code}}",
+    "noBillsWaiting": "No bills waiting for approval",
+    "taxInvoice": "Tax invoice · {{number}}",
+    "billedTo": "to {{company}}",
+    "taxes": {
+      "cgst": "CGST {{percent}}%",
+      "sgst": "SGST {{percent}}%",
+      "igst": "IGST {{percent}}%"
+    },
+    "invoiceTotal": "Invoice total",
+    "howMoneyMoves": "How the money moves",
+    "companyPays": "Company pays vendor",
+    "lacmFee": "LACM service fee, {{percent}}%",
+    "gstOnFee": "GST on fee, {{percent}}%",
+    "vendorReceives": "Vendor receives",
+    "wagesNote": "Worker wages are paid by the company straight to each worker. LACM takes no cut from wages.",
+    "invoicePdf": "Invoice PDF",
+    "approveBill": "Approve bill",
+    "approveFailed": "The bill wasn't approved. Check your internet and try again.",
+    "recentPayments": "Recent payments",
+    "approvedTitle": "Bill approved",
+    "approvedBody": "Payment to {{vendor}} is set for {{date}}. They get a notification now.",
+    "invoice": "Invoice",
+    "amount": "Amount",
+    "payBy": "Pay by",
+    "backToContracts": "Back to contracts"
   }
 }

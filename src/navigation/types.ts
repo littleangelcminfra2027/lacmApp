@@ -88,6 +88,14 @@ export type RootStackParamList = {
   RateReview: { name: string; work: string; area: string; finishedOn: string };
   Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;
   Chat: { peer: ChatPeerRef; job?: ChatJobRef };
+  /** A company's contracts (design 48); `tab` is one of the contracts feature's tabs. */
+  Contracts: {
+    companyId: string;
+    tab?: 'workOrders' | 'agreements' | 'bills' | 'payments';
+  };
+  WorkOrder: { workOrderId: string; companyId: string };
+  /** A vendor bill to approve (49); without `billId`, the bill due soonest. */
+  Billing: { companyId: string; billId?: string };
   /** Corporate infrastructure network. `sector` is one of the network's sector keys. */
   Departments: undefined;
   Companies: { sector?: NetworkSector } | undefined;
