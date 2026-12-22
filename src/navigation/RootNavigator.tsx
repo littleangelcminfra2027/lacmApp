@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { ChatScreen } from '@/features/chat';
+import { CompanySignupScreen } from '@/features/companyAccount';
 import { AddExpenseScreen, SiteExpensesScreen } from '@/features/expenses';
 import { MyJobsScreen, WorkerHiredScreen } from '@/features/jobs';
 import {
@@ -116,6 +117,8 @@ export function RootNavigator() {
           <Stack.Screen name="WorkerSignup" component={WorkerSignupScreen} />
         ) : role === 'machine_owner' ? (
           <Stack.Screen name="MachineSignup" component={MachineSignupScreen} />
+        ) : role === 'company' ? (
+          <Stack.Screen name="CompanySignup" component={CompanySignupScreen} />
         ) : (
           <Stack.Screen name="SupplierSignup" component={SupplierSignupScreen} />
         )
