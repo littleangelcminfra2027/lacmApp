@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import {
   FlatList,
   Pressable,
+  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -14,17 +15,21 @@ import { useTranslation } from 'react-i18next';
 import { AppText, Button, Logo, PageDots, Screen } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { usePreferencesStore } from '@/store/preferencesStore';
-import { colors, spacing } from '@/theme';
+import { colors, MAX_APP_WIDTH, spacing } from '@/theme';
 
 import { SlideIllustration } from '../components/SlideIllustration';
 import { ONBOARDING_SLIDES, type OnboardingSlide } from '../data/slides';
+import { onboardingIllustrationHeight } from '../utils/layout';
 
 type Props = RootStackScreenProps<'Onboarding'>;
 
 /** Three intro slides (design screens 3 to 5). */
 export function OnboardingScreen({ navigation }: Props) {
   const { t } = useTranslation();
-  const { width } = useWindowDimensions();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  // Pages are as wide as the app column, which is narrower than a tablet's screen.
+  const width = Math.min(windowWidth, MAX_APP_WIDTH);
+  const illustrationHeight = onboardingIllustrationHeight(windowHeight);
   const completeOnboarding = usePreferencesStore(state => state.completeOnboarding);
   const listRef = useRef<FlatList<OnboardingSlide>>(null);
   const [index, setIndex] = useState(0);
@@ -46,12 +51,19 @@ export function OnboardingScreen({ navigation }: Props) {
   };
 
   const renderSlide = ({ item }: { item: OnboardingSlide }) => {
+    // Each page scrolls on its own in case very large text makes it taller than the screen.
     return (
-      <View style={[styles.slide, { width }]}>
+      <ScrollView
+        style={{ width }}
+        contentContainerStyle={styles.slide}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+      >
         <SlideIllustration
           primaryIcon={item.primaryIcon}
           secondaryIcon={item.secondaryIcon}
           badge={t(`onboarding.${item.key}.badge`)}
+          height={illustrationHeight}
         />
         <View style={styles.copy}>
           <AppText variant="title" accessibilityRole="header">
@@ -59,7 +71,7 @@ export function OnboardingScreen({ navigation }: Props) {
           </AppText>
           <AppText color="textSecondary">{t(`onboarding.${item.key}.body`)}</AppText>
         </View>
-      </View>
+      </ScrollView>
     );
   };
 

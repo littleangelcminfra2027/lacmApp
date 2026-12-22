@@ -4,6 +4,7 @@ import { Alert, FlatList, Pressable, RefreshControl, StyleSheet } from 'react-na
 import { useTranslation } from 'react-i18next';
 
 import {
+  AnimatedListItem,
   AppHeader,
   EmptyState,
   LoadingView,
@@ -99,19 +100,21 @@ export function MyJobsScreen({ navigation }: Props) {
               tintColor={colors.primary}
             />
           }
-          renderItem={({ item }) => (
-            <JobCard
-              job={item}
-              onHire={applicant => hireApplicant(item.id, applicant)}
-              hiringWorkerId={
-                hire.isPending && hire.variables.jobId === item.id
-                  ? hire.variables.workerId
-                  : undefined
-              }
-              onOpenWorker={workerId =>
-                navigation.navigate('WorkerProfile', { workerId })
-              }
-            />
+          renderItem={({ item, index }) => (
+            <AnimatedListItem index={index}>
+              <JobCard
+                job={item}
+                onHire={applicant => hireApplicant(item.id, applicant)}
+                hiringWorkerId={
+                  hire.isPending && hire.variables.jobId === item.id
+                    ? hire.variables.workerId
+                    : undefined
+                }
+                onOpenWorker={workerId =>
+                  navigation.navigate('WorkerProfile', { workerId })
+                }
+              />
+            </AnimatedListItem>
           )}
           ListEmptyComponent={
             <EmptyState

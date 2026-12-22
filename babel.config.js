@@ -22,5 +22,7 @@ module.exports = {
         },
       },
     ],
+    // Compiles Reanimated worklets so animations run on the UI thread. Must be last.
+    'react-native-worklets/plugin',
   ],
 };

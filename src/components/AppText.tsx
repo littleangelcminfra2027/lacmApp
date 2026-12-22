@@ -1,6 +1,12 @@
 import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 
-import { colors, typography, type ColorName, type TypographyVariant } from '@/theme';
+import {
+  colors,
+  MAX_FONT_SCALE,
+  typography,
+  type ColorName,
+  type TypographyVariant,
+} from '@/theme';
 
 export interface AppTextProps extends TextProps {
   variant?: TypographyVariant;
@@ -14,10 +20,12 @@ export function AppText({
   color = 'textPrimary',
   align,
   style,
+  maxFontSizeMultiplier = MAX_FONT_SCALE,
   ...rest
 }: AppTextProps) {
   return (
     <Text
+      maxFontSizeMultiplier={maxFontSizeMultiplier}
       style={[
         styles.base,
         typography[variant],

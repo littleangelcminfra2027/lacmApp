@@ -6,6 +6,8 @@ import {
   within,
 } from '@testing-library/react-native';
 
+import { Dimensions, type ScaledSize } from 'react-native';
+
 import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
@@ -389,4 +391,53 @@ describe('App sign-up flow (demo mode)', () => {
     await fireEvent.press(screen.getByText('Add to material log'));
     expect(await screen.findByText('Material received', {}, SCREEN_TIMEOUT)).toBeTruthy();
   }, 25000);
+});
+
+/**
+ * The same flows on the smallest phones still sold (320 × 568 dp) with the
+ * largest text we allow, and on a tablet. Jest doesn't lay screens out, so this
+ * catches size-dependent code that crashes or hides a step, not overlaps.
+ */
+describe('App on small and large screens', () => {
+  const original = Dimensions.get('window');
+
+  const useWindow = (window: ScaledSize) => Dimensions.set({ window, screen: window });
+
+  beforeEach(() => {
+    resetDemoSites();
+    resetDemoMaterials();
+    resetDemoPurchases();
+    useSessionStore.getState().clearSession();
+    usePreferencesStore.setState({
+      languageCode: null,
+      hasCompletedOnboarding: false,
+      homeMode: 'full',
+    });
+  });
+
+  afterEach(() => useWindow(original));
+
+  it.each([
+    [
+      'a small phone with large text',
+      { width: 320, height: 568, scale: 2, fontScale: 1.35 },
+    ],
+    ['a tablet', { width: 1280, height: 800, scale: 2, fontScale: 1 }],
+  ])(
+    'signs in and asks for quotes on %s',
+    async (_, window) => {
+      useWindow(window);
+      await signInAs('98290 41246', 'Customer');
+      await expectHome();
+
+      await fireEvent.press(screen.getByText('Raw Materials'));
+      expect(
+        await screen.findByText('Browse by category', {}, SCREEN_TIMEOUT),
+      ).toBeTruthy();
+      expect(
+        await screen.findByText('Ask 5 shops for quotes', {}, SCREEN_TIMEOUT),
+      ).toBeTruthy();
+    },
+    25000,
+  );
 });

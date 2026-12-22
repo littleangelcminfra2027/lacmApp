@@ -1,3 +1,4 @@
+export { AnimatedListItem } from './AnimatedListItem';
 export { AppHeader } from './AppHeader';
 export type { AppHeaderProps } from './AppHeader';
 export { AppText } from './AppText';

@@ -55,15 +55,25 @@ export function QuoteTable({ quotes, highlights, perUnitLabel }: QuoteTableProps
                 </AppText>
               ) : null}
             </View>
-            <AppText style={styles.number}>{formatRupees(quote.unitPrice)}</AppText>
+            <AppText
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+              style={styles.number}
+            >
+              {formatRupees(quote.unitPrice)}
+            </AppText>
             <AppText
               variant="bodyStrong"
               color={best ? 'success' : 'textPrimary'}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
               style={styles.number}
             >
               {formatRupees(quote.total)}
             </AppText>
-            <AppText variant="caption" style={styles.number}>
+            <AppText variant="caption" numberOfLines={2} style={styles.number}>
               {formatShortDate(quote.deliveryDate, i18n.language)}
             </AppText>
           </View>
