@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
+import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 
@@ -48,6 +50,8 @@ async function expectHome() {
 describe('App sign-up flow (demo mode)', () => {
   // Stores live for the whole file, so start every test signed out.
   beforeEach(() => {
+    resetDemoJobs();
+    resetDemoSites();
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -114,5 +118,73 @@ describe('App sign-up flow (demo mode)', () => {
     await fireEvent.press(screen.getByText('Save shop'));
 
     await expectHome();
+  }, 20000);
+
+  it('lets a customer post a job and hire someone who applied', async () => {
+    await signInAs('98290 41238', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Post Job'));
+    await fireEvent.press(await screen.findByText('Plumber'));
+    await fireEvent.changeText(
+      screen.getByLabelText('Work details'),
+      'Kitchen sink line and two bathroom taps.',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Site location'), 'Vaishali Nagar');
+    await fireEvent.changeText(screen.getByLabelText('Amount'), '800');
+    await fireEvent.press(screen.getByText('Post job'));
+
+    // The new job shows first in My jobs, ahead of the sample jobs.
+    expect(
+      await screen.findByText(
+        'Kitchen sink line and two bathroom taps.',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+
+    const [hireRamesh] = screen.getAllByText('Hire');
+    if (!hireRamesh) {
+      throw new Error('Expected a Hire button on the sample job');
+    }
+    await fireEvent.press(hireRamesh);
+    expect(
+      await screen.findByText('Ramesh Kumawat is hired', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+  }, 20000);
+
+  it('shows a site and adds a new one', async () => {
+    await signInAs('98290 41239', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText(/^On budget/)).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Back'));
+
+    await fireEvent.press(await screen.findByLabelText('Add a site'));
+    await fireEvent.changeText(
+      await screen.findByLabelText('Site name'),
+      'Agarwal House',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Address'), 'Plot 14, Pratap Nagar');
+    await fireEvent.press(screen.getByLabelText('Start date'));
+    const now = new Date();
+    const fifteenth = new Date(now.getFullYear(), now.getMonth(), 15);
+    await fireEvent.press(
+      screen.getByLabelText(
+        fifteenth.toLocaleDateString('en', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      ),
+    );
+    await fireEvent.changeText(screen.getByLabelText('Budget'), '1800000');
+    await fireEvent.press(screen.getByText('Save site'));
+
+    // Saving opens the new site's overview.
+    expect(await screen.findByText('Agarwal House', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getAllByText('Not started')).toHaveLength(4);
   }, 20000);
 });

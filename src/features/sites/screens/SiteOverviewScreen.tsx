@@ -1,0 +1,181 @@
+import { Construction } from 'lucide-react-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import {
+  AppHeader,
+  AppText,
+  Card,
+  EmptyState,
+  LoadingView,
+  ProgressBar,
+  Screen,
+  TopTabs,
+  type TopTab,
+} from '@/components';
+import type { RootStackScreenProps } from '@/navigation/types';
+import { colors, spacing } from '@/theme';
+import { parseIsoDate } from '@/utils/date';
+import { formatRupeesCompact } from '@/utils/format';
+
+import type { Site } from '../api/types';
+import { StageList } from '../components/StageList';
+import { useMySite } from '../hooks/useSites';
+import { budgetHealth, floorsLabel } from '../utils/siteUtils';
+
+type Props = RootStackScreenProps<'SiteOverview'>;
+
+const TABS = ['overview', 'labour', 'materials', 'machines'] as const;
+type SiteTab = (typeof TABS)[number];
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.fact}>
+      <AppText variant="caption" color="textSecondary">
+        {label}
+      </AppText>
+      <AppText variant="bodyStrong">{value}</AppText>
+    </View>
+  );
+}
+
+function SiteOverview({ site }: { site: Site }) {
+  const { t, i18n } = useTranslation();
+  const { health, spentPercent } = budgetHealth(site);
+  const formatDate = (isoDate: string | null) =>
+    isoDate
+      ? parseIsoDate(isoDate).toLocaleDateString(i18n.language, {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : t('sites.notSet');
+
+  return (
+    <ScrollView contentContainerStyle={styles.content}>
+      <Card style={styles.card}>
+        <View style={styles.spread}>
+          <AppText variant="bodyStrong">{t('sites.workDone')}</AppText>
+          <AppText variant="heading" color="primary">
+            {t('sites.percent', { value: site.progressPercent })}
+          </AppText>
+        </View>
+        <ProgressBar percent={site.progressPercent} tone="accent" />
+        <View style={styles.facts}>
+          <Fact label={t('sites.started')} value={formatDate(site.startDate)} />
+          <Fact label={t('sites.handoverTarget')} value={formatDate(site.handoverDate)} />
+        </View>
+        <View style={styles.facts}>
+          <Fact label={t('sites.owner')} value={site.ownerName ?? t('sites.notSet')} />
+          <Fact
+            label={t('sites.engineer')}
+            value={site.engineerName ?? t('sites.notSet')}
+          />
+        </View>
+      </Card>
+
+      <AppText variant="subheading" accessibilityRole="header">
+        {t('sites.budgetTitle')}
+      </AppText>
+      <Card style={styles.card}>
+        <View style={styles.spread}>
+          <AppText variant="caption" color="textSecondary">
+            {t('sites.spentSoFar')}
+          </AppText>
+          <AppText variant="caption" color="textSecondary">
+            {t('sites.ofBudget', { amount: formatRupeesCompact(site.budget) })}
+          </AppText>
+        </View>
+        <AppText variant="title">{formatRupeesCompact(site.spent)}</AppText>
+        <ProgressBar percent={spentPercent} />
+        <AppText variant="label" color={health === 'onBudget' ? 'success' : 'danger'}>
+          {t(`sites.${health}`, {
+            spent: spentPercent,
+            done: site.progressPercent,
+          })}
+        </AppText>
+      </Card>
+
+      <AppText variant="subheading" accessibilityRole="header">
+        {t('sites.stagesTitle')}
+      </AppText>
+      <StageList stages={site.stages} />
+    </ScrollView>
+  );
+}
+
+/** "Site overview" (design screen 25): progress, budget and stages of one site. */
+export function SiteOverviewScreen({ navigation, route }: Props) {
+  const { t } = useTranslation();
+  const { data: site, isPending } = useMySite(route.params.siteId);
+  const [tab, setTab] = useState<SiteTab>('overview');
+
+  const tabs: TopTab<SiteTab>[] = TABS.map(key => ({
+    key,
+    label: t(`sites.tabs.${key}`),
+  }));
+
+  return (
+    <Screen
+      edges={['bottom']}
+      header={
+        <>
+          <AppHeader
+            title={site?.name}
+            subtitle={
+              site
+                ? t('sites.cardSubtitle', {
+                    address: site.address,
+                    type: t(`sites.workTypes.${site.workType}`),
+                    floors: floorsLabel(site.floorsAboveGround),
+                  })
+                : undefined
+            }
+            onBack={navigation.goBack}
+          />
+          <TopTabs tabs={tabs} activeKey={tab} onChange={setTab} />
+        </>
+      }
+    >
+      {isPending ? (
+        <LoadingView />
+      ) : !site ? (
+        <EmptyState icon={Construction} title={t('sites.notFound')} />
+      ) : tab === 'overview' ? (
+        <SiteOverview site={site} />
+      ) : (
+        <EmptyState
+          icon={Construction}
+          title={t('comingSoon.title')}
+          body={t('comingSoon.body')}
+        />
+      )}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    padding: spacing.lg,
+    gap: spacing.md,
+    paddingBottom: spacing.huge,
+    backgroundColor: colors.background,
+  },
+  card: {
+    gap: spacing.md,
+  },
+  spread: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  facts: {
+    flexDirection: 'row',
+    gap: spacing.md,
+  },
+  fact: {
+    flex: 1,
+    gap: spacing.xxs,
+  },
+});

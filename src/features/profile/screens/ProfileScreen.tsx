@@ -1,4 +1,10 @@
-import { CircleHelp, Globe, LayoutGrid, LogOut } from 'lucide-react-native';
+import {
+  CircleHelp,
+  ClipboardList,
+  Globe,
+  LayoutGrid,
+  LogOut,
+} from 'lucide-react-native';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -63,6 +69,15 @@ export function ProfileScreen({ navigation }: Props) {
             </View>
           </Card>
         ) : null}
+
+        <Card style={styles.settings}>
+          <SettingsRow
+            icon={ClipboardList}
+            title={t('profile.myJobs')}
+            subtitle={t('profile.myJobsHint')}
+            onPress={() => navigation.navigate('MyJobs')}
+          />
+        </Card>
 
         <AppText variant="label" color="textSecondary">
           {t('profile.settings')}
