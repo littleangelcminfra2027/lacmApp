@@ -23,6 +23,7 @@ export interface SimpleHomeViewProps {
   onSearch: () => void;
   onPostJob: () => void;
   onSwitchToFull: () => void;
+  onOpenMaterials: () => void;
   /** Shown at the top of the page, e.g. a provider's requests card. */
   banner?: ReactNode;
 }
@@ -61,6 +62,7 @@ export function SimpleHomeView({
   onSearch,
   onPostJob,
   onSwitchToFull,
+  onOpenMaterials,
   banner,
 }: SimpleHomeViewProps) {
   const { t } = useTranslation();
@@ -127,7 +129,7 @@ export function SimpleHomeView({
             icon={Package}
             title={t('simpleHome.materials')}
             hint={t('simpleHome.materialsHint')}
-            onPress={onSearch}
+            onPress={onOpenMaterials}
           />
           <BigTile
             icon={Plus}

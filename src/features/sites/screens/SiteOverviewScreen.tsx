@@ -262,6 +262,11 @@ export function SiteOverviewScreen({ navigation, route }: Props) {
               siteName: site.name,
             })
           }
+          onOrder={() =>
+            navigation.navigate('Materials', {
+              site: { id: site.id, name: site.name, address: site.address },
+            })
+          }
         />
       ) : tab === 'labour' ? (
         <SiteLabourTab
