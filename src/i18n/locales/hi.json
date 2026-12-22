@@ -531,5 +531,76 @@
     "overBudget": "बजट से ज़्यादा · {{done}}% काम पर {{spent}}% खर्च",
     "stagesTitle": "काम के चरण",
     "notFound": "यह साइट नहीं मिली।"
+  },
+  "labour": {
+    "today": "आज, {{date}}",
+    "marks": {
+      "present": "हाज़िर",
+      "half": "आधा",
+      "absent": "गैरहाज़िर"
+    },
+    "counts": {
+      "present": "हाज़िर",
+      "half": "आधा दिन",
+      "absent": "गैरहाज़िर"
+    },
+    "workerMeta": "{{skill}} · {{rate}}",
+    "emptyTitle": "इस साइट पर अभी कोई कारीगर नहीं",
+    "emptyBody": "यहाँ काम करने वालों को जोड़ें, फिर उनकी हाज़िरी लगाएं और मज़दूरी का हिसाब रखें।",
+    "addWorker": "कारीगर जोड़ें",
+    "addWorkerFailed": "यह कारीगर जोड़ा नहीं जा सका। फिर से कोशिश करें।",
+    "workerDetails": "कारीगर",
+    "workerName": "नाम",
+    "dailyRate": "दैनिक रेट",
+    "phoneOptional": "मोबाइल नंबर (वैकल्पिक)",
+    "workerSkill": "काम",
+    "saveWorker": "कारीगर सेव करें",
+    "save": "हाज़िरी सेव करें",
+    "saved": "हाज़िरी सेव हो गई",
+    "saveFailed": "हाज़िरी सेव नहीं हो सकी। फिर से कोशिश करें।",
+    "wageTracker": "मज़दूरी हिसाब",
+    "weekLabel": "{{from}} से {{to}}",
+    "wagesEarned": "कमाई गई मज़दूरी",
+    "advancePaid": "दिया गया एडवांस",
+    "balanceDue": "बाकी रकम",
+    "perWorker": "हर कारीगर का हिसाब",
+    "table": {
+      "worker": "कारीगर",
+      "days": "दिन",
+      "rate": "रेट",
+      "advance": "एडवांस",
+      "due": "बाकी",
+      "total": "कुल"
+    },
+    "weeklyPayout": "साप्ताहिक भुगतान",
+    "payday": "भुगतान का दिन: {{date}}",
+    "workersToPay": "{{count}} कारीगरों को भुगतान",
+    "addAdvance": "एडवांस जोड़ें",
+    "share": "शेयर करें",
+    "shareTitle": "{{site}} की मज़दूरी, {{week}}",
+    "shareLine": "{{name}}: {{days}} दिन, {{due}} बाकी",
+    "shareTotal": "कुल बाकी {{due}}, भुगतान {{payday}} को",
+    "payTo": "किसे दिया",
+    "advanceDetails": "रकम",
+    "amount": "रकम",
+    "date": "तारीख",
+    "paidBy": "कैसे दिया",
+    "methods": {
+      "cash": "नकद",
+      "upi": "UPI",
+      "bank": "बैंक"
+    },
+    "note": "नोट",
+    "notePlaceholder": "वैकल्पिक, जैसे पारिवारिक कार्यक्रम के लिए",
+    "advanceHint": "यह {{date}} को {{name}} की मज़दूरी से काटा जाएगा।",
+    "saveAdvance": "एडवांस सेव करें",
+    "advanceFailed": "यह एडवांस सेव नहीं हो सका। फिर से कोशिश करें।",
+    "errors": {
+      "name": "कारीगर का नाम डालें",
+      "rate": "₹100 से ₹20,000 के बीच दैनिक रेट डालें",
+      "worker": "चुनें कि किसे पैसे दिए",
+      "advance": "₹50 से ₹1,00,000 के बीच रकम डालें",
+      "date": "आज तक की कोई तारीख चुनें"
+    }
   }
 }

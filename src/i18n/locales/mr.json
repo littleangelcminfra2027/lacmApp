@@ -531,5 +531,76 @@
     "overBudget": "बजेटपेक्षा जास्त · {{done}}% कामावर {{spent}}% खर्च",
     "stagesTitle": "कामाचे टप्पे",
     "notFound": "ही साइट सापडली नाही."
+  },
+  "labour": {
+    "today": "आज, {{date}}",
+    "marks": {
+      "present": "हजर",
+      "half": "अर्धा",
+      "absent": "गैरहजर"
+    },
+    "counts": {
+      "present": "हजर",
+      "half": "अर्धा दिवस",
+      "absent": "गैरहजर"
+    },
+    "workerMeta": "{{skill}} · {{rate}}",
+    "emptyTitle": "या साइटवर अजून कामगार नाहीत",
+    "emptyBody": "इथे काम करणाऱ्यांना जोडा, मग त्यांची हजेरी लावा आणि मजुरीचा हिशेब ठेवा.",
+    "addWorker": "कामगार जोडा",
+    "addWorkerFailed": "हा कामगार जोडता आला नाही. पुन्हा प्रयत्न करा.",
+    "workerDetails": "कामगार",
+    "workerName": "नाव",
+    "dailyRate": "रोजचा दर",
+    "phoneOptional": "मोबाईल नंबर (पर्यायी)",
+    "workerSkill": "काम",
+    "saveWorker": "कामगार सेव्ह करा",
+    "save": "हजेरी सेव्ह करा",
+    "saved": "हजेरी सेव्ह झाली",
+    "saveFailed": "हजेरी सेव्ह झाली नाही. पुन्हा प्रयत्न करा.",
+    "wageTracker": "मजुरी हिशेब",
+    "weekLabel": "{{from}} ते {{to}}",
+    "wagesEarned": "कमावलेली मजुरी",
+    "advancePaid": "दिलेली उचल",
+    "balanceDue": "बाकी रक्कम",
+    "perWorker": "प्रत्येक कामगाराचा हिशेब",
+    "table": {
+      "worker": "कामगार",
+      "days": "दिवस",
+      "rate": "दर",
+      "advance": "उचल",
+      "due": "बाकी",
+      "total": "एकूण"
+    },
+    "weeklyPayout": "आठवड्याचे पेमेंट",
+    "payday": "पेमेंटचा दिवस: {{date}}",
+    "workersToPay": "{{count}} कामगारांना पैसे द्यायचे",
+    "addAdvance": "उचल जोडा",
+    "share": "शेअर करा",
+    "shareTitle": "{{site}} मजुरी, {{week}}",
+    "shareLine": "{{name}}: {{days}} दिवस, {{due}} बाकी",
+    "shareTotal": "एकूण बाकी {{due}}, पेमेंट {{payday}} रोजी",
+    "payTo": "कोणाला दिले",
+    "advanceDetails": "रक्कम",
+    "amount": "रक्कम",
+    "date": "तारीख",
+    "paidBy": "कसे दिले",
+    "methods": {
+      "cash": "रोख",
+      "upi": "UPI",
+      "bank": "बँक"
+    },
+    "note": "नोंद",
+    "notePlaceholder": "पर्यायी, उदा. घरगुती कार्यक्रमासाठी",
+    "advanceHint": "ही रक्कम {{date}} रोजी {{name}} यांच्या मजुरीतून कापली जाईल.",
+    "saveAdvance": "उचल सेव्ह करा",
+    "advanceFailed": "ही उचल सेव्ह झाली नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "name": "कामगाराचे नाव लिहा",
+      "rate": "₹100 ते ₹20,000 दरम्यान रोजचा दर लिहा",
+      "worker": "कोणाला पैसे दिले ते निवडा",
+      "advance": "₹50 ते ₹1,00,000 दरम्यान रक्कम लिहा",
+      "date": "आजपर्यंतची तारीख निवडा"
+    }
   }
 }
