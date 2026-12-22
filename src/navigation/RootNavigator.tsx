@@ -3,9 +3,12 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
+import { MachineSignupScreen } from '@/features/machines';
+import { SupplierSignupScreen } from '@/features/suppliers';
 import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
+import { roleNeedsSignup } from '@/types/user';
 
 import { MainTabNavigator } from './MainTabNavigator';
 import type { RootStackParamList } from './types';
@@ -17,7 +20,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
  * Home and signed-in users can't go back to Login:
  *   signed out          -> welcome, language, intro slides, login
  *   signed in, no role  -> role selection
- *   worker, no profile  -> worker signup form
+ *   role with a signup form not yet filled in -> that form
+ *     (worker profile, machine listing or supplier shop)
  *   signed in with role -> main tabs
  * Returning users who already saw the intro start at Login.
  *
@@ -27,8 +31,9 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 export function RootNavigator() {
   const user = useSessionStore(state => state.user);
   const role = useSessionStore(state => state.role);
-  const workerProfileComplete = useSessionStore(state => state.workerProfileComplete);
-  const needsWorkerSignup = role === 'worker' && !workerProfileComplete;
+  const completedSignups = useSessionStore(state => state.completedSignups);
+  const needsSignup =
+    role !== null && roleNeedsSignup(role) && !completedSignups.includes(role);
   const hasCompletedOnboarding = usePreferencesStore(
     state => state.hasCompletedOnboarding,
   );
@@ -61,8 +66,14 @@ export function RootNavigator() {
         )
       ) : !role ? (
         <Stack.Screen name="RoleSelect" component={RoleSelectScreen} />
-      ) : needsWorkerSignup ? (
-        <Stack.Screen name="WorkerSignup" component={WorkerSignupScreen} />
+      ) : needsSignup ? (
+        role === 'worker' ? (
+          <Stack.Screen name="WorkerSignup" component={WorkerSignupScreen} />
+        ) : role === 'machine_owner' ? (
+          <Stack.Screen name="MachineSignup" component={MachineSignupScreen} />
+        ) : (
+          <Stack.Screen name="SupplierSignup" component={SupplierSignupScreen} />
+        )
       ) : (
         <Stack.Group>
           <Stack.Screen name="Main" component={MainTabNavigator} />

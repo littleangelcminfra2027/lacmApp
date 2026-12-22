@@ -48,6 +48,8 @@ src/
     home/         Full and simple customer home
     workers/      Worker data, profile screen and list items
     search/       Worker search with quick filters
+    machines/     Machine owner signup: first machine listing
+    suppliers/    Supplier signup: shop details
     profile/      Profile and settings
     jobs/ sites/  Placeholders for the next flows
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)

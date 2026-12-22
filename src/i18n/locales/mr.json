@@ -20,7 +20,9 @@
     "call": "कॉल करा",
     "whatsapp": "WhatsApp",
     "decrease": "कमी करा",
-    "increase": "वाढवा"
+    "increase": "वाढवा",
+    "yes": "होय",
+    "no": "नाही"
   },
   "splash": {
     "tagline": "एक ॲप – बांधकामाचे सर्व उपाय",
@@ -302,5 +304,79 @@
       "required": "ही माहिती आवश्यक आहे",
       "pincode": "६ अंकी पिनकोड टाका"
     }
+  },
+  "machineSignup": {
+    "title": "तुमचे मशीन जोडा",
+    "typeTitle": "मशीनचा प्रकार",
+    "detailsTitle": "मशीनची माहिती",
+    "modelLabel": "मॉडेल",
+    "modelPlaceholder": "उदा. JCB 3DX Super",
+    "yearLabel": "वर्ष",
+    "plateLabel": "नंबर प्लेट",
+    "ratesTitle": "तुमचे दर",
+    "ratePerHour": "प्रति तास",
+    "ratePerDay": "प्रति दिवस",
+    "ratePerTrip": "प्रति फेरी",
+    "optional": "पर्यायी",
+    "operatorTitle": "ऑपरेटर",
+    "operatorQuestion": "दरात ऑपरेटर समाविष्ट आहे का?",
+    "operatorName": "ऑपरेटरचे नाव",
+    "radiusTitle": "सेवेचे अंतर",
+    "radiusLabel": "मशीन इथपर्यंत जाऊ शकते",
+    "parkingTitle": "पार्किंगची जागा",
+    "save": "मशीन सेव्ह करा",
+    "saveFailed": "तुमचे मशीन सेव्ह झाले नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "type": "मशीनचा प्रकार निवडा",
+      "year": "बनवल्याचे वर्ष लिहा, उदा. 2021",
+      "plate": "नंबर प्लेट लिहा, उदा. RJ 14 GB 4521",
+      "rate": "₹100 ते ₹5,00,000 दरम्यान दर लिहा",
+      "operator": "ऑपरेटरचे नाव लिहा"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "एक्स्कॅव्हेटर",
+    "crane": "क्रेन",
+    "transitMixer": "ट्रान्झिट मिक्सर",
+    "tractorTrolley": "ट्रॅक्टर-ट्रॉली",
+    "tipperDumper": "टिपर / डंपर",
+    "waterTanker": "पाण्याचा टँकर",
+    "roadRoller": "रोड रोलर",
+    "concretePump": "काँक्रीट पंप"
+  },
+  "supplierSignup": {
+    "title": "तुमचे दुकान नोंदवा",
+    "shopName": "दुकानाचे नाव",
+    "ownerName": "मालकाचे नाव",
+    "gstNumber": "GST नंबर",
+    "productsTitle": "तुम्ही काय विकता?",
+    "productsCount": "{{count}} निवडले",
+    "deliveryTitle": "डिलिव्हरीचे अंतर",
+    "deliveryLabel": "आम्ही इथपर्यंत डिलिव्हरी करतो",
+    "hoursTitle": "उघडण्याची वेळ",
+    "opensAt": "उघडते",
+    "closesAt": "बंद होते",
+    "locationTitle": "दुकानाची जागा",
+    "save": "दुकान सेव्ह करा",
+    "saveFailed": "तुमचे दुकान सेव्ह झाले नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "gst": "15 अक्षरी योग्य GST नंबर लिहा, किंवा रिकामे ठेवा",
+      "products": "तुम्ही विकता अशी किमान एक वस्तू निवडा",
+      "days": "किमान एक दिवस निवडा",
+      "hours": "बंद होण्याची वेळ उघडण्याच्या वेळेनंतर असावी"
+    }
+  },
+  "products": {
+    "cement": "सिमेंट",
+    "steel": "सळई / TMT",
+    "sand": "वाळू",
+    "aggregate": "खडी",
+    "bricks": "विटा",
+    "tiles": "टाइल्स",
+    "paint": "रंग",
+    "plumbing": "प्लंबिंग",
+    "electrical": "इलेक्ट्रिकल",
+    "hardware": "हार्डवेअर"
   }
 }

@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
 
-import { hasWorkerProfile } from '@/features/workers';
 import { useSessionStore } from '@/store/sessionStore';
 import type { AuthUser, UserRole } from '@/types/user';
 
 import { fetchSavedRole, saveRole, sendOtp, signOut, verifyOtp } from '../api/authApi';
+import { hasFinishedSignup } from '../api/signupProfiles';
 
 export function useSendOtp() {
   return useMutation({
@@ -19,22 +19,22 @@ export function useSendOtp() {
 export function useVerifyOtp() {
   const setUser = useSessionStore(state => state.setUser);
   const setRole = useSessionStore(state => state.setRole);
-  const setWorkerProfileComplete = useSessionStore(
-    state => state.setWorkerProfileComplete,
-  );
+  const markSignupComplete = useSessionStore(state => state.markSignupComplete);
 
   return useMutation({
     mutationFn: async ({ phone, code }: { phone: string; code: string }) => {
       const user = await verifyOtp(phone, code);
       const role = await fetchSavedRole(user.id);
-      const workerProfileSaved = role === 'worker' && (await hasWorkerProfile(user.id));
-      return { user, role, workerProfileSaved };
+      const signupFinished = role ? await hasFinishedSignup(role, user.id) : false;
+      return { user, role, signupFinished };
     },
-    onSuccess: ({ user, role, workerProfileSaved }) => {
+    onSuccess: ({ user, role, signupFinished }) => {
       if (role) {
         setRole(role);
+        if (signupFinished) {
+          markSignupComplete(role);
+        }
       }
-      setWorkerProfileComplete(workerProfileSaved);
       setUser(user);
     },
   });

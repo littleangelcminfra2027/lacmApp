@@ -20,7 +20,9 @@
     "call": "Call",
     "whatsapp": "WhatsApp",
     "decrease": "Less",
-    "increase": "More"
+    "increase": "More",
+    "yes": "Yes",
+    "no": "No"
   },
   "splash": {
     "tagline": "One App – All Construction Solutions",
@@ -302,5 +304,79 @@
       "required": "This field is needed",
       "pincode": "Enter a 6-digit pincode"
     }
+  },
+  "machineSignup": {
+    "title": "Add your machine",
+    "typeTitle": "Machine type",
+    "detailsTitle": "Machine details",
+    "modelLabel": "Model",
+    "modelPlaceholder": "e.g. JCB 3DX Super",
+    "yearLabel": "Year",
+    "plateLabel": "Number plate",
+    "ratesTitle": "Your rates",
+    "ratePerHour": "Per hour",
+    "ratePerDay": "Per day",
+    "ratePerTrip": "Per trip",
+    "optional": "Optional",
+    "operatorTitle": "Operator",
+    "operatorQuestion": "Is an operator included in the rate?",
+    "operatorName": "Operator name",
+    "radiusTitle": "Service radius",
+    "radiusLabel": "Machine can go up to",
+    "parkingTitle": "Parking location",
+    "save": "Save machine",
+    "saveFailed": "We couldn't save your machine. Try again.",
+    "errors": {
+      "type": "Choose a machine type",
+      "year": "Enter the year it was made, e.g. 2021",
+      "plate": "Enter the number plate, e.g. RJ 14 GB 4521",
+      "rate": "Enter a rate between ₹100 and ₹5,00,000",
+      "operator": "Enter the operator's name"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "Excavator",
+    "crane": "Crane",
+    "transitMixer": "Transit Mixer",
+    "tractorTrolley": "Tractor-Trolley",
+    "tipperDumper": "Tipper / Dumper",
+    "waterTanker": "Water Tanker",
+    "roadRoller": "Road Roller",
+    "concretePump": "Concrete Pump"
+  },
+  "supplierSignup": {
+    "title": "Register your shop",
+    "shopName": "Shop name",
+    "ownerName": "Owner name",
+    "gstNumber": "GST number",
+    "productsTitle": "What do you sell?",
+    "productsCount": "{{count}} selected",
+    "deliveryTitle": "Delivery radius",
+    "deliveryLabel": "We deliver up to",
+    "hoursTitle": "Opening hours",
+    "opensAt": "Opens",
+    "closesAt": "Closes",
+    "locationTitle": "Shop location",
+    "save": "Save shop",
+    "saveFailed": "We couldn't save your shop. Try again.",
+    "errors": {
+      "gst": "Enter a valid 15-character GST number, or leave it empty",
+      "products": "Pick at least one thing you sell",
+      "days": "Pick at least one day",
+      "hours": "Closing time must be after opening time"
+    }
+  },
+  "products": {
+    "cement": "Cement",
+    "steel": "Steel / TMT",
+    "sand": "Sand",
+    "aggregate": "Aggregate",
+    "bricks": "Bricks",
+    "tiles": "Tiles",
+    "paint": "Paint",
+    "plumbing": "Plumbing",
+    "electrical": "Electrical",
+    "hardware": "Hardware"
   }
 }

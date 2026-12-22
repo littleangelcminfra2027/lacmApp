@@ -20,7 +20,9 @@
     "call": "કૉલ કરો",
     "whatsapp": "WhatsApp",
     "decrease": "ઘટાડો",
-    "increase": "વધારો"
+    "increase": "વધારો",
+    "yes": "હા",
+    "no": "ના"
   },
   "splash": {
     "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
@@ -302,5 +304,79 @@
       "required": "આ વિગત જરૂરી છે",
       "pincode": "6 અંકનો પિનકોડ દાખલ કરો"
     }
+  },
+  "machineSignup": {
+    "title": "તમારું મશીન ઉમેરો",
+    "typeTitle": "મશીનનો પ્રકાર",
+    "detailsTitle": "મશીનની વિગતો",
+    "modelLabel": "મોડલ",
+    "modelPlaceholder": "દા.ત. JCB 3DX Super",
+    "yearLabel": "વર્ષ",
+    "plateLabel": "નંબર પ્લેટ",
+    "ratesTitle": "તમારા દર",
+    "ratePerHour": "પ્રતિ કલાક",
+    "ratePerDay": "પ્રતિ દિવસ",
+    "ratePerTrip": "પ્રતિ ટ્રિપ",
+    "optional": "વૈકલ્પિક",
+    "operatorTitle": "ઓપરેટર",
+    "operatorQuestion": "શું દરમાં ઓપરેટર સામેલ છે?",
+    "operatorName": "ઓપરેટરનું નામ",
+    "radiusTitle": "સેવાનું અંતર",
+    "radiusLabel": "મશીન અહીં સુધી જઈ શકે છે",
+    "parkingTitle": "પાર્કિંગની જગ્યા",
+    "save": "મશીન સેવ કરો",
+    "saveFailed": "તમારું મશીન સેવ ન થઈ શક્યું. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "type": "મશીનનો પ્રકાર પસંદ કરો",
+      "year": "બન્યાનું વર્ષ લખો, દા.ત. 2021",
+      "plate": "નંબર પ્લેટ લખો, દા.ત. RJ 14 GB 4521",
+      "rate": "₹100 થી ₹5,00,000 વચ્ચે દર લખો",
+      "operator": "ઓપરેટરનું નામ લખો"
+    }
+  },
+  "machineTypes": {
+    "jcb": "JCB",
+    "excavator": "એક્સકેવેટર",
+    "crane": "ક્રેન",
+    "transitMixer": "ટ્રાન્ઝિટ મિક્સર",
+    "tractorTrolley": "ટ્રેક્ટર-ટ્રોલી",
+    "tipperDumper": "ટિપર / ડમ્પર",
+    "waterTanker": "પાણીનું ટેન્કર",
+    "roadRoller": "રોડ રોલર",
+    "concretePump": "કોંક્રિટ પંપ"
+  },
+  "supplierSignup": {
+    "title": "તમારી દુકાન નોંધાવો",
+    "shopName": "દુકાનનું નામ",
+    "ownerName": "માલિકનું નામ",
+    "gstNumber": "GST નંબર",
+    "productsTitle": "તમે શું વેચો છો?",
+    "productsCount": "{{count}} પસંદ કર્યા",
+    "deliveryTitle": "ડિલિવરીનું અંતર",
+    "deliveryLabel": "અમે અહીં સુધી ડિલિવરી કરીએ છીએ",
+    "hoursTitle": "ખુલવાનો સમય",
+    "opensAt": "ખુલે છે",
+    "closesAt": "બંધ થાય છે",
+    "locationTitle": "દુકાનની જગ્યા",
+    "save": "દુકાન સેવ કરો",
+    "saveFailed": "તમારી દુકાન સેવ ન થઈ શકી. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "gst": "15 અક્ષરનો સાચો GST નંબર લખો, અથવા ખાલી રાખો",
+      "products": "તમે વેચો છો એવી ઓછામાં ઓછી એક વસ્તુ પસંદ કરો",
+      "days": "ઓછામાં ઓછો એક દિવસ પસંદ કરો",
+      "hours": "બંધ થવાનો સમય ખુલવાના સમય પછી હોવો જોઈએ"
+    }
+  },
+  "products": {
+    "cement": "સિમેન્ટ",
+    "steel": "સળિયા / TMT",
+    "sand": "રેતી",
+    "aggregate": "કપચી",
+    "bricks": "ઈંટ",
+    "tiles": "ટાઇલ્સ",
+    "paint": "રંગ",
+    "plumbing": "પ્લમ્બિંગ",
+    "electrical": "ઇલેક્ટ્રિકલ",
+    "hardware": "હાર્ડવેર"
   }
 }
