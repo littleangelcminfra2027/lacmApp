@@ -10,6 +10,7 @@ import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
 import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
+import { resetDemoReports } from '@/features/reports/api/reportsApi';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
@@ -64,6 +65,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoLabour();
     resetDemoMaterials();
     resetDemoExpenses();
+    resetDemoReports();
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -251,5 +253,29 @@ describe('App sign-up flow (demo mode)', () => {
       await screen.findByText('Expenses this month', {}, SCREEN_TIMEOUT),
     ).toBeTruthy();
     expect(screen.getAllByText('Materials').length).toBeGreaterThan(0);
+  }, 20000);
+
+  it('writes a daily report and takes the material used off the stock', async () => {
+    await signInAs('98290 41242', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Daily report', {}, SCREEN_TIMEOUT));
+
+    await fireEvent.changeText(
+      await screen.findByLabelText('Work done', {}, SCREEN_TIMEOUT),
+      'First floor slab shuttering finished.',
+    );
+    await fireEvent.press(screen.getByText('Add material used'));
+    await fireEvent.press(screen.getByText('Cement'));
+    await fireEvent.changeText(screen.getByLabelText('Quantity of Cement'), '14');
+    await fireEvent.press(screen.getByText('Save report'));
+    expect(await screen.findByText('Report saved', {}, SCREEN_TIMEOUT)).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Back'));
+    await fireEvent.press(await screen.findByText('Materials'));
+    // 46 bags of cement less the 14 used today.
+    expect(await screen.findByText('32', {}, SCREEN_TIMEOUT)).toBeTruthy();
   }, 20000);
 });

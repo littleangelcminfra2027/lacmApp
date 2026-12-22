@@ -56,6 +56,7 @@ src/
     labour/       Site attendance, wage tracker, advances
     materials/    Material log, stock left, material received
     expenses/     Site expenses by month, add expense
+    reports/      Daily site report with material use
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language
