@@ -1,5 +1,7 @@
+import { addDays } from '@/utils/date';
+
 import type { Advance, AttendanceEntry, SiteWorker } from '../api/types';
-import { addDays, paydayOf, weekRange, weekStartOf, weeklyWages } from '../utils/wages';
+import { paydayOf, weekRange, weekStartOf, weeklyWages } from '../utils/wages';
 
 const ramesh: SiteWorker = {
   id: 'sw-1',

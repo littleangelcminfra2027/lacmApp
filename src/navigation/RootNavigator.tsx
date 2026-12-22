@@ -13,6 +13,11 @@ import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
 import {
+  EarningsScreen,
+  RequestsInboxScreen,
+  SendQuoteScreen,
+} from '@/features/provider';
+import {
   BookingSentScreen,
   MachineBookingScreen,
   MachineListScreen,
@@ -109,6 +114,9 @@ export function RootNavigator() {
           <Stack.Screen name="MachineList" component={MachineListScreen} />
           <Stack.Screen name="MachineProfile" component={MachineProfileScreen} />
           <Stack.Screen name="MachineBooking" component={MachineBookingScreen} />
+          <Stack.Screen name="Requests" component={RequestsInboxScreen} />
+          <Stack.Screen name="SendQuote" component={SendQuoteScreen} />
+          <Stack.Screen name="Earnings" component={EarningsScreen} />
           <Stack.Screen
             name="BookingSent"
             component={BookingSentScreen}

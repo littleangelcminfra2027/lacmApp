@@ -4,9 +4,9 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, Card, LoadingView, StatTile } from '@/components';
-import { monthRange, useExpenses } from '@/features/expenses';
+import { useExpenses } from '@/features/expenses';
 import { colors, spacing } from '@/theme';
-import { formatShortDate, toIsoDate } from '@/utils/date';
+import { formatShortDate, monthRange, toIsoDate } from '@/utils/date';
 import { formatRupees } from '@/utils/format';
 
 import { useMyBookings } from '../hooks/useRentals';

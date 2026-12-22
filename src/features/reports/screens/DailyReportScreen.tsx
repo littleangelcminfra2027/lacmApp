@@ -27,7 +27,7 @@ import {
 import { FormSection, useFieldErrorText } from '@/forms';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
-import { daysFromToday, formatShortDate, parseIsoDate, toIsoDate } from '@/utils/date';
+import { addDays, daysFromToday, formatShortDate, toIsoDate } from '@/utils/date';
 
 import { useDailyReport, useSaveDailyReport } from '../hooks/useDailyReport';
 import {
@@ -38,12 +38,6 @@ import {
 } from '../schemas/dailyReportSchema';
 
 type Props = RootStackScreenProps<'DailyReport'>;
-
-function shiftDay(isoDate: string, step: number): string {
-  const date = parseIsoDate(isoDate);
-  date.setDate(date.getDate() + step);
-  return toIsoDate(date);
-}
 
 /** "Daily site report" (design screen 31): the day's work, problems and material use. */
 export function DailyReportScreen({ navigation, route }: Props) {
@@ -88,7 +82,7 @@ export function DailyReportScreen({ navigation, route }: Props) {
 
   const moveDay = (step: number) => {
     save.reset();
-    setDate(current => shiftDay(current, step));
+    setDate(current => addDays(current, step));
   };
 
   const addMaterial = (material: SiteMaterial) => {

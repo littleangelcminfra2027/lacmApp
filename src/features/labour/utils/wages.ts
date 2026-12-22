@@ -1,4 +1,4 @@
-import { parseIsoDate, toIsoDate } from '@/utils/date';
+import { addDays, parseIsoDate, toIsoDate } from '@/utils/date';
 
 import { DAYS_WORKED, PAYDAY, WEEK_STARTS_ON } from '../constants/labour';
 import type { Advance, AttendanceEntry, SiteWorker } from '../api/types';
@@ -8,13 +8,6 @@ export function weekStartOf(isoDate: string): string {
   const date = parseIsoDate(isoDate);
   const daysSinceStart = (date.getDay() - WEEK_STARTS_ON + 7) % 7;
   date.setDate(date.getDate() - daysSinceStart);
-  return toIsoDate(date);
-}
-
-/** `isoDate` moved by whole days. */
-export function addDays(isoDate: string, days: number): string {
-  const date = parseIsoDate(isoDate);
-  date.setDate(date.getDate() + days);
   return toIsoDate(date);
 }
 

@@ -13,12 +13,11 @@ import {
   PeriodNavigator,
 } from '@/components';
 import { colors, spacing } from '@/theme';
-import { daysFromToday, formatShortDate, toIsoDate } from '@/utils/date';
+import { addDays, daysFromToday, formatShortDate, toIsoDate } from '@/utils/date';
 import { formatRupees } from '@/utils/format';
 
 import { ATTENDANCE_MARKS, type AttendanceMark } from '../constants/labour';
 import { useAttendance, useSaveAttendance, useSiteWorkers } from '../hooks/useLabour';
-import { addDays } from '../utils/wages';
 import { AttendanceCounts } from './AttendanceCounts';
 import { MarkButtons } from './MarkButtons';
 

@@ -1,5 +1,7 @@
 import type { SpendingItem } from '../api/types';
-import { monthRange, monthSpending, shiftMonth } from '../utils/spending';
+import { monthRange, shiftMonth } from '@/utils/date';
+
+import { monthSpending } from '../utils/spending';
 
 function item(id: string, type: SpendingItem['type'], amount: number, date: string) {
   return { id, type, title: id, amount, date, source: 'expense' as const };
