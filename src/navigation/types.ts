@@ -82,6 +82,8 @@ export type RootStackParamList = {
   BookingSent: { bookingId: string };
   Requests: undefined;
   SendQuote: { requestId: string };
+  /** Confirmation after accepting a job, hire or booking (design 72). */
+  RequestAccepted: { requestId: string };
   Earnings: undefined;
   Materials: { site?: SiteRef } | undefined;
   CompareQuotes: { requestId: string };

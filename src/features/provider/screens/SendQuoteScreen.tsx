@@ -17,6 +17,7 @@ import {
   Button,
   Card,
   DatePickerField,
+  DoneView,
   EmptyState,
   IconTile,
   LoadingView,
@@ -33,6 +34,7 @@ import type { QuoteRequest } from '../api/types';
 import { LineItemRow } from '../components/LineItemRow';
 import { MAX_LINE_ITEMS, QUOTE_VALID_DAYS } from '../constants/provider';
 import { useRequest, useSendQuote } from '../hooks/useProvider';
+import { customerPeer } from '../utils/peers';
 import {
   EMPTY_LINE_ITEM,
   emptyQuote,
@@ -47,9 +49,10 @@ type Props = RootStackScreenProps<'SendQuote'>;
 interface QuoteFormProps {
   request: QuoteRequest;
   onClose: () => void;
+  onOpenChat: () => void;
 }
 
-function QuoteForm({ request, onClose }: QuoteFormProps) {
+function QuoteForm({ request, onClose, onOpenChat }: QuoteFormProps) {
   const { t, i18n } = useTranslation();
   const errorText = useFieldErrorText();
   const send = useSendQuote();
@@ -96,20 +99,46 @@ function QuoteForm({ request, onClose }: QuoteFormProps) {
 
   const submit = handleSubmit(
     values =>
-      send.mutate(
-        {
-          requestId: request.id,
-          lineItems: values.lineItems,
-          total: values.lineItems.reduce((sum, item) => sum + item.amount, 0),
-          startDate: values.startDate,
-          finishBy: values.finishBy,
-          note: values.note,
-          validUntil: values.validForWeek ? validUntil : null,
-        },
-        { onSuccess: onClose },
-      ),
+      send.mutate({
+        requestId: request.id,
+        lineItems: values.lineItems,
+        total: values.lineItems.reduce((sum, item) => sum + item.amount, 0),
+        startDate: values.startDate,
+        finishBy: values.finishBy,
+        note: values.note,
+        validUntil: values.validForWeek ? validUntil : null,
+      }),
     showFirstBadLine,
   );
+
+  if (send.isSuccess) {
+    const sent = send.variables;
+    return (
+      <DoneView
+        title={t('provider.quoteSentTitle', { name: request.customerName })}
+        body={t(
+          sent.validUntil ? 'provider.quoteSentBodyValid' : 'provider.quoteSentBody',
+          {
+            count: QUOTE_VALID_DAYS,
+          },
+        )}
+        details={[
+          { label: t('provider.sentWork'), value: request.title },
+          { label: t('provider.sentQuote'), value: formatRupees(sent.total) },
+          ...(sent.validUntil
+            ? [
+                {
+                  label: t('provider.sentValidTill'),
+                  value: formatShortDate(sent.validUntil, i18n.language),
+                },
+              ]
+            : []),
+        ]}
+        primaryAction={{ title: t('provider.backToRequests'), onPress: onClose }}
+        secondaryAction={{ title: t('provider.openChat'), onPress: onOpenChat }}
+      />
+    );
+  }
 
   return (
     <Screen
@@ -297,7 +326,13 @@ export function SendQuoteScreen({ navigation, route }: Props) {
       </Screen>
     );
   }
-  return <QuoteForm request={request} onClose={navigation.goBack} />;
+  return (
+    <QuoteForm
+      request={request}
+      onClose={navigation.goBack}
+      onOpenChat={() => navigation.replace('Chat', { peer: customerPeer(request) })}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

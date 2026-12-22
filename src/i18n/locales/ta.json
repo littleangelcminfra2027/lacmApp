@@ -864,7 +864,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "சைட்",
     "sentEstimate": "மதிப்பீடு",
-    "callOwner": "{{owner}}-ஐ அழையுங்கள்",
     "backHome": "முகப்புக்குத் திரும்பு",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -881,7 +880,8 @@
     "usedThisMonth": "இந்த மாதம் பயன்படுத்தியவை",
     "noneUsed": "இந்த மாதம் இன்னும் இயந்திரச் செலவு இல்லை.",
     "bookMachine": "இயந்திரம் புக் செய்யுங்கள்",
-    "chat": "சாட்"
+    "chat": "சாட்",
+    "chatWithOwner": "{{owner}} உடன் அரட்டை"
   },
   "provider": {
     "inboxTitle": "கோரிக்கைகள்",
@@ -984,7 +984,27 @@
     "nothingPaid": "இன்னும் பணம் வரவில்லை.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "உங்கள் வருமானத்தை ஏற்ற முடியவில்லை."
+    "earningsFailed": "உங்கள் வருமானத்தை ஏற்ற முடியவில்லை.",
+    "jobAcceptedTitle": "பணி ஏற்கப்பட்டது",
+    "bookingAcceptedTitle": "முன்பதிவு ஏற்கப்பட்டது",
+    "acceptedBody": "{{name}} இப்போது உங்கள் எண்ணைப் பார்க்கலாம், உறுதிசெய்ய அழைப்பார்.",
+    "sentWork": "பணி",
+    "sentMachine": "இயந்திரம்",
+    "sentSite": "தளம்",
+    "sentStarts": "தொடக்கம்",
+    "sentRate": "விலை",
+    "sentFor": "காலம்",
+    "sentEstimate": "மதிப்பீடு",
+    "ratePerDay": "நாளுக்கு {{rate}}",
+    "chatWith": "{{name}} உடன் அரட்டை",
+    "backToRequests": "கோரிக்கைகளுக்குத் திரும்பு",
+    "quoteSentTitle": "{{name}}-க்கு விலைப்புள்ளி அனுப்பப்பட்டது",
+    "quoteSentBody": "அவர்கள் இதை ஏற்கலாம் அல்லது உங்களுடன் அரட்டை அடிக்கலாம்.",
+    "quoteSentBodyValid_one": "அவர்கள் இதை ஏற்கலாம் அல்லது உங்களுடன் அரட்டை அடிக்கலாம். விலைப்புள்ளி {{count}} நாள் திறந்திருக்கும்.",
+    "quoteSentBodyValid_other": "அவர்கள் இதை ஏற்கலாம் அல்லது உங்களுடன் அரட்டை அடிக்கலாம். விலைப்புள்ளி {{count}} நாட்கள் திறந்திருக்கும்.",
+    "sentQuote": "விலைப்புள்ளி",
+    "sentValidTill": "செல்லுபடி வரை",
+    "openChat": "அரட்டையைத் திற"
   },
   "purchases": {
     "title": "பொருட்கள்",

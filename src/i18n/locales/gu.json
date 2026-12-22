@@ -864,7 +864,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "સાઇટ",
     "sentEstimate": "અંદાજ",
-    "callOwner": "{{owner}} ને કૉલ કરો",
     "backHome": "હોમ પર પાછા",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -881,7 +880,8 @@
     "usedThisMonth": "આ મહિને વપરાયેલા",
     "noneUsed": "આ મહિને હજી મશીનનો કોઈ ખર્ચ નથી.",
     "bookMachine": "મશીન બુક કરો",
-    "chat": "ચેટ"
+    "chat": "ચેટ",
+    "chatWithOwner": "{{owner}} સાથે ચેટ કરો"
   },
   "provider": {
     "inboxTitle": "વિનંતીઓ",
@@ -984,7 +984,27 @@
     "nothingPaid": "હજી કોઈ ચૂકવણી નથી.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "તમારી કમાણી લોડ થઈ શકી નહીં."
+    "earningsFailed": "તમારી કમાણી લોડ થઈ શકી નહીં.",
+    "jobAcceptedTitle": "કામ સ્વીકાર્યું",
+    "bookingAcceptedTitle": "બુકિંગ સ્વીકાર્યું",
+    "acceptedBody": "{{name}} હવે તમારો નંબર જોઈ શકે છે અને પાકું કરવા કૉલ કરશે.",
+    "sentWork": "કામ",
+    "sentMachine": "મશીન",
+    "sentSite": "સાઇટ",
+    "sentStarts": "શરૂઆત",
+    "sentRate": "દર",
+    "sentFor": "સમયગાળો",
+    "sentEstimate": "અંદાજ",
+    "ratePerDay": "રોજના {{rate}}",
+    "chatWith": "{{name}} સાથે ચેટ કરો",
+    "backToRequests": "વિનંતીઓ પર પાછા",
+    "quoteSentTitle": "{{name}} ને ક્વોટ મોકલ્યો",
+    "quoteSentBody": "તેઓ તે સ્વીકારી શકે અથવા તમારી સાથે ચેટ કરી શકે.",
+    "quoteSentBodyValid_one": "તેઓ તે સ્વીકારી શકે અથવા તમારી સાથે ચેટ કરી શકે. ક્વોટ {{count}} દિવસ ખુલ્લો રહેશે.",
+    "quoteSentBodyValid_other": "તેઓ તે સ્વીકારી શકે અથવા તમારી સાથે ચેટ કરી શકે. ક્વોટ {{count}} દિવસ ખુલ્લો રહેશે.",
+    "sentQuote": "ક્વોટ",
+    "sentValidTill": "સુધી માન્ય",
+    "openChat": "ચેટ ખોલો"
   },
   "purchases": {
     "title": "સામગ્રી",

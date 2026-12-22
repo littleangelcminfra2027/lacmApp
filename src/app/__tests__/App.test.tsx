@@ -472,6 +472,10 @@ describe('App sign-up flow (demo mode)', () => {
     expect(
       await screen.findByText('Booking request sent', {}, SCREEN_TIMEOUT),
     ).toBeTruthy();
+    await fireEvent.press(screen.getByText('Chat with Prakash Gurjar'));
+    expect(
+      await screen.findByLabelText('Call Prakash Gurjar', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
   }, 20000);
 
   it('lets a worker answer requests, send a quote and remind a customer', async () => {
@@ -485,6 +489,10 @@ describe('App sign-up flow (demo mode)', () => {
 
     // Newest first: the job is the first card with Accept.
     await fireEvent.press(screen.getAllByText('Accept')[0]!);
+    expect(await screen.findByText('Job accepted', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('₹900 a day')).toBeTruthy();
+    expect(screen.getByText('Chat with Anil')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Back to requests'));
     expect(await screen.findByText('Accepted', {}, SCREEN_TIMEOUT)).toBeTruthy();
 
     await fireEvent.press(screen.getByText('Quotes · 1'));
@@ -495,6 +503,9 @@ describe('App sign-up flow (demo mode)', () => {
     await fireEvent.changeText(screen.getByLabelText('Item'), 'Tile laying labour');
     await fireEvent.changeText(screen.getByLabelText('Amount'), '6160');
     await fireEvent.press(screen.getByText('Send quote · ₹6,160'));
+    expect(await screen.findByText(/^Quote sent to /, {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('₹6,160')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Back to requests'));
     expect(
       await screen.findByText('Quote sent · ₹6,160', {}, SCREEN_TIMEOUT),
     ).toBeTruthy();

@@ -83,7 +83,16 @@ export function RequestsInboxScreen({ navigation }: Props) {
   const answeringId = respond.isPending ? respond.variables.requestId : null;
 
   const answer = (requestId: string, choice: 'accepted' | 'declined') =>
-    respond.mutate({ requestId, answer: choice });
+    respond.mutate(
+      { requestId, answer: choice },
+      {
+        onSuccess: () => {
+          if (choice === 'accepted') {
+            navigation.navigate('RequestAccepted', { requestId });
+          }
+        },
+      },
+    );
 
   return (
     <Screen

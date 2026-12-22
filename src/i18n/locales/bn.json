@@ -864,7 +864,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "সাইট",
     "sentEstimate": "অনুমান",
-    "callOwner": "{{owner}}-কে কল করুন",
     "backHome": "হোমে ফিরুন",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -881,7 +880,8 @@
     "usedThisMonth": "এই মাসে ব্যবহৃত",
     "noneUsed": "এই মাসে এখনও মেশিনের কোনো খরচ নেই।",
     "bookMachine": "মেশিন বুক করুন",
-    "chat": "চ্যাট"
+    "chat": "চ্যাট",
+    "chatWithOwner": "{{owner}}-এর সঙ্গে চ্যাট করুন"
   },
   "provider": {
     "inboxTitle": "অনুরোধ",
@@ -984,7 +984,27 @@
     "nothingPaid": "এখনও কোনো পেমেন্ট নেই।",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "আপনার আয় লোড করা যায়নি।"
+    "earningsFailed": "আপনার আয় লোড করা যায়নি।",
+    "jobAcceptedTitle": "কাজ গ্রহণ করা হয়েছে",
+    "bookingAcceptedTitle": "বুকিং গ্রহণ করা হয়েছে",
+    "acceptedBody": "{{name}} এখন আপনার নম্বর দেখতে পাচ্ছেন এবং নিশ্চিত করতে কল করবেন।",
+    "sentWork": "কাজ",
+    "sentMachine": "মেশিন",
+    "sentSite": "সাইট",
+    "sentStarts": "শুরু",
+    "sentRate": "দর",
+    "sentFor": "সময়কাল",
+    "sentEstimate": "আনুমানিক",
+    "ratePerDay": "দিনে {{rate}}",
+    "chatWith": "{{name}}-এর সঙ্গে চ্যাট করুন",
+    "backToRequests": "অনুরোধে ফিরুন",
+    "quoteSentTitle": "{{name}}-কে কোটেশন পাঠানো হয়েছে",
+    "quoteSentBody": "তাঁরা এটি গ্রহণ করতে বা আপনার সঙ্গে চ্যাট করতে পারেন।",
+    "quoteSentBodyValid_one": "তাঁরা এটি গ্রহণ করতে বা আপনার সঙ্গে চ্যাট করতে পারেন। কোটেশন {{count}} দিন খোলা থাকবে।",
+    "quoteSentBodyValid_other": "তাঁরা এটি গ্রহণ করতে বা আপনার সঙ্গে চ্যাট করতে পারেন। কোটেশন {{count}} দিন খোলা থাকবে।",
+    "sentQuote": "কোটেশন",
+    "sentValidTill": "বৈধ থাকবে",
+    "openChat": "চ্যাট খুলুন"
   },
   "purchases": {
     "title": "মালপত্র",

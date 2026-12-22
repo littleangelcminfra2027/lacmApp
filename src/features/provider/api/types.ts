@@ -3,6 +3,8 @@ import type { DurationUnit, RequestStatus } from '../constants/provider';
 interface RequestBase {
   id: string;
   title: string;
+  /** The customer's user id, for chat. Sample data uses made-up ids. */
+  customerId: string;
   customerName: string;
   /** Customer's rating out of 5, or null when they have none yet. */
   customerRating: number | null;

@@ -864,7 +864,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "साइट",
     "sentEstimate": "अनुमान",
-    "callOwner": "{{owner}} को कॉल करें",
     "backHome": "होम पर वापस",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -881,7 +880,8 @@
     "usedThisMonth": "इस महीने इस्तेमाल",
     "noneUsed": "इस महीने अभी मशीन का कोई खर्च नहीं।",
     "bookMachine": "मशीन बुक करें",
-    "chat": "चैट"
+    "chat": "चैट",
+    "chatWithOwner": "{{owner}} से चैट करें"
   },
   "provider": {
     "inboxTitle": "अनुरोध",
@@ -984,7 +984,27 @@
     "nothingPaid": "अभी तक कोई भुगतान नहीं।",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "आपकी कमाई लोड नहीं हो पाई।"
+    "earningsFailed": "आपकी कमाई लोड नहीं हो पाई।",
+    "jobAcceptedTitle": "काम स्वीकार किया",
+    "bookingAcceptedTitle": "बुकिंग स्वीकार की",
+    "acceptedBody": "{{name}} अब आपका नंबर देख सकते हैं और पक्का करने के लिए कॉल करेंगे।",
+    "sentWork": "काम",
+    "sentMachine": "मशीन",
+    "sentSite": "साइट",
+    "sentStarts": "शुरू",
+    "sentRate": "दर",
+    "sentFor": "अवधि",
+    "sentEstimate": "अनुमान",
+    "ratePerDay": "{{rate}} प्रति दिन",
+    "chatWith": "{{name}} से चैट करें",
+    "backToRequests": "अनुरोधों पर वापस",
+    "quoteSentTitle": "{{name}} को कोटेशन भेजा",
+    "quoteSentBody": "वे इसे स्वीकार कर सकते हैं या आपसे चैट कर सकते हैं।",
+    "quoteSentBodyValid_one": "वे इसे स्वीकार कर सकते हैं या आपसे चैट कर सकते हैं। कोटेशन {{count}} दिन तक खुला रहेगा।",
+    "quoteSentBodyValid_other": "वे इसे स्वीकार कर सकते हैं या आपसे चैट कर सकते हैं। कोटेशन {{count}} दिन तक खुला रहेगा।",
+    "sentQuote": "कोटेशन",
+    "sentValidTill": "कब तक मान्य",
+    "openChat": "चैट खोलें"
   },
   "purchases": {
     "title": "सामग्री",
