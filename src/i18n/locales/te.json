@@ -23,7 +23,17 @@
     "increase": "పెంచు",
     "yes": "అవును",
     "no": "కాదు",
-    "previous": "వెనుకటి"
+    "previous": "వెనుకటి",
+    "ago": {
+      "justNow": "ఇప్పుడే",
+      "minutes_one": "{{count}} నిమిషం క్రితం",
+      "minutes_other": "{{count}} నిమిషాల క్రితం",
+      "hours_one": "{{count}} గంట క్రితం",
+      "hours_other": "{{count}} గంటల క్రితం",
+      "yesterday": "నిన్న",
+      "days_one": "{{count}} రోజు క్రితం",
+      "days_other": "{{count}} రోజుల క్రితం"
+    }
   },
   "splash": {
     "tagline": "ఒకే యాప్ – నిర్మాణానికి అన్ని పరిష్కారాలు",
@@ -845,16 +855,6 @@
       "booking": "బుకింగ్ అభ్యర్థన",
       "quote": "కొటేషన్ అభ్యర్థన"
     },
-    "received": {
-      "justNow": "ఇప్పుడే",
-      "minutes_one": "{{count}} నిమిషం క్రితం",
-      "minutes_other": "{{count}} నిమిషాల క్రితం",
-      "hours_one": "{{count}} గంట క్రితం",
-      "hours_other": "{{count}} గంటల క్రితం",
-      "yesterday": "నిన్న",
-      "days_one": "{{count}} రోజు క్రితం",
-      "days_other": "{{count}} రోజుల క్రితం"
-    },
     "duration": {
       "hour_one": "{{count}} గంట",
       "hour_other": "{{count}} గంటలు",
@@ -998,5 +998,92 @@
     "addToLog": "సామగ్రి లాగ్‌లో జోడించండి",
     "callShop": "{{shop}}కి కాల్ చేయండి",
     "backHome": "హోమ్‌కు వెళ్లండి"
+  },
+  "notifications": {
+    "title": "నోటిఫికేషన్లు",
+    "markAllRead": "అన్నీ చదివినట్టు గుర్తించండి",
+    "today": "ఈరోజు",
+    "earlier": "ఇంతకు ముందు",
+    "emptyTitle": "ఇంకా నోటిఫికేషన్లు లేవు",
+    "emptyBody": "కొటేషన్లు, బుకింగ్‌లు, దరఖాస్తులు, కూలీ గుర్తింపులు ఇక్కడ కనిపిస్తాయి.",
+    "loadFailed": "మీ నోటిఫికేషన్లను లోడ్ చేయలేకపోయాం.",
+    "unreadLabel": "కొత్తది: {{title}}",
+    "bellUnread_one": "నోటిఫికేషన్లు, {{count}} కొత్తది",
+    "bellUnread_other": "నోటిఫికేషన్లు, {{count}} కొత్తవి",
+    "quotesReceived": {
+      "title_one": "{{material}} కోసం {{count}} కొటేషన్ వచ్చింది",
+      "title_other": "{{material}} కోసం {{count}} కొటేషన్లు వచ్చాయి",
+      "body": "అతి తక్కువ {{amount}}, {{shop}} నుండి."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} బుకింగ్ ధృవీకరించబడింది",
+      "body": "{{owner}} {{date}} న {{time}}కి {{place}} చేరుకుంటారు."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} కొత్త దరఖాస్తు",
+      "title_other": "{{count}} కొత్త దరఖాస్తులు",
+      "body": "{{names}} {{job}} కోసం దరఖాస్తు చేశారు."
+    },
+    "wagesDue": {
+      "title": "శనివారం కూలీ చెల్లించాలి",
+      "body_one": "{{site}}లో {{count}} కార్మికుడికి {{amount}}.",
+      "body_other": "{{site}}లో {{count}} కార్మికులకు {{amount}}."
+    },
+    "verified": {
+      "title": "మీరు ధృవీకరించబడ్డారు",
+      "body": "ఇప్పుడు మీ ప్రొఫైల్‌పై ఆకుపచ్చ బ్యాడ్జ్ కనిపిస్తుంది."
+    },
+    "rateWorker": {
+      "title": "{{name}}కి రేటింగ్ ఇవ్వండి",
+      "body": "{{area}}లో {{work}} ఎలా ఉంది?"
+    }
+  },
+  "reviews": {
+    "title": "మీ అనుభవాన్ని చెప్పండి",
+    "subjectMeta": "{{work}} · {{area}} · {{date}}న పూర్తయింది",
+    "starLabel_one": "{{count}} స్టార్",
+    "starLabel_other": "{{count}} స్టార్లు",
+    "tapToRate": "రేటింగ్ కోసం స్టార్ నొక్కండి",
+    "ratingWords": {
+      "1": "బాగాలేదు",
+      "2": "పర్వాలేదు",
+      "3": "బాగుంది",
+      "4": "చాలా బాగుంది",
+      "5": "అద్భుతం"
+    },
+    "wentWell": "ఏది బాగుంది?",
+    "tags": {
+      "onTime": "సమయానికి",
+      "neatWork": "శుభ్రమైన పని",
+      "fairPrice": "సరైన ధర",
+      "polite": "మర్యాదగా",
+      "cleanedUp": "తర్వాత శుభ్రం చేశారు"
+    },
+    "writeReview": "రివ్యూ రాయండి (ఐచ్ఛికం)",
+    "reviewPlaceholder": "ఈ పని గురించి పొరుగువారికి ఏం చెబుతారు?",
+    "submit": "రివ్యూ పంపండి",
+    "submitFailed": "మీ రివ్యూ పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "rating": "1 నుండి 5 స్టార్లు ఎంచుకోండి"
+    }
+  },
+  "saved": {
+    "title": "సేవ్ చేసినవి",
+    "profileHint": "మీరు ఉంచుకున్న కార్మికులు, మెషీన్లు, షాపులు",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "కార్మికులు",
+      "machines": "మెషీన్లు",
+      "suppliers": "సరఫరాదారులు"
+    },
+    "empty": {
+      "workers": "ఇంకా సేవ్ చేసిన కార్మికులు లేరు",
+      "machines": "ఇంకా సేవ్ చేసిన మెషీన్లు లేవు",
+      "suppliers": "ఇంకా సేవ్ చేసిన షాపులు లేవు"
+    },
+    "emptyHint": "ప్రొఫైల్ లేదా షాపుపై హార్ట్ నొక్కితే అది ఇక్కడ ఉంటుంది.",
+    "save": "{{name}}ని సేవ్ చేయండి",
+    "unsave": "{{name}}ని సేవ్ చేసినవాటి నుండి తీసేయండి",
+    "requestQuote": "కొటేషన్ అడగండి"
   }
 }

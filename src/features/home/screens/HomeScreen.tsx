@@ -18,6 +18,7 @@ export function HomeScreen({ navigation }: Props) {
   const openSearch = () => navigation.navigate('Search');
   const openPostJob = () => navigation.navigate('PostJob');
   const openMaterials = () => navigation.navigate('Materials');
+  const openNotifications = () => navigation.navigate('Notifications');
   const banner = isProviderRole(role) ? (
     <RequestsBanner onPress={() => navigation.navigate('Requests')} />
   ) : null;
@@ -29,6 +30,7 @@ export function HomeScreen({ navigation }: Props) {
         onPostJob={openPostJob}
         onSwitchToFull={() => setHomeMode('full')}
         onOpenMaterials={openMaterials}
+        onOpenNotifications={openNotifications}
         banner={banner}
       />
     );
@@ -40,6 +42,7 @@ export function HomeScreen({ navigation }: Props) {
       onPostJob={openPostJob}
       onSwitchToSimple={() => setHomeMode('simple')}
       onOpenMaterials={openMaterials}
+      onOpenNotifications={openNotifications}
       banner={banner}
       onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
       onOpenMachine={machineId => navigation.navigate('MachineProfile', { machineId })}

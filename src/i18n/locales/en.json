@@ -23,7 +23,17 @@
     "increase": "More",
     "yes": "Yes",
     "no": "No",
-    "previous": "Previous"
+    "previous": "Previous",
+    "ago": {
+      "justNow": "Just now",
+      "minutes_one": "{{count}} min ago",
+      "minutes_other": "{{count}} min ago",
+      "hours_one": "{{count}} hr ago",
+      "hours_other": "{{count}} hrs ago",
+      "yesterday": "Yesterday",
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago"
+    }
   },
   "splash": {
     "tagline": "One App – All Construction Solutions",
@@ -845,16 +855,6 @@
       "booking": "Booking request",
       "quote": "Quote request"
     },
-    "received": {
-      "justNow": "Just now",
-      "minutes_one": "{{count}} min ago",
-      "minutes_other": "{{count}} min ago",
-      "hours_one": "{{count}} hr ago",
-      "hours_other": "{{count}} hrs ago",
-      "yesterday": "Yesterday",
-      "days_one": "{{count}} day ago",
-      "days_other": "{{count}} days ago"
-    },
     "duration": {
       "hour_one": "{{count}} hour",
       "hour_other": "{{count}} hours",
@@ -998,5 +998,92 @@
     "addToLog": "Add to material log",
     "callShop": "Call {{shop}}",
     "backHome": "Back to home"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "today": "Today",
+    "earlier": "Earlier",
+    "emptyTitle": "No notifications yet",
+    "emptyBody": "Quotes, bookings, applicants and wage reminders show up here.",
+    "loadFailed": "We couldn't load your notifications.",
+    "unreadLabel": "New: {{title}}",
+    "bellUnread_one": "Notifications, {{count}} new",
+    "bellUnread_other": "Notifications, {{count}} new",
+    "quotesReceived": {
+      "title_one": "{{count}} quote received for {{material}}",
+      "title_other": "{{count}} quotes received for {{material}}",
+      "body": "Lowest is {{amount}} from {{shop}}."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} booking confirmed",
+      "body": "{{owner}} will reach {{place}} on {{date}} at {{time}}."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} new applicant",
+      "title_other": "{{count}} new applicants",
+      "body": "{{names}} applied for {{job}}."
+    },
+    "wagesDue": {
+      "title": "Wages due on Saturday",
+      "body_one": "{{amount}} to {{count}} worker at {{site}}.",
+      "body_other": "{{amount}} to {{count}} workers at {{site}}."
+    },
+    "verified": {
+      "title": "You are verified",
+      "body": "The green badge now shows on your profile."
+    },
+    "rateWorker": {
+      "title": "Rate {{name}}",
+      "body": "How was the {{work}} at {{area}}?"
+    }
+  },
+  "reviews": {
+    "title": "Rate your experience",
+    "subjectMeta": "{{work}} · {{area}} · finished {{date}}",
+    "starLabel_one": "{{count}} star",
+    "starLabel_other": "{{count}} stars",
+    "tapToRate": "Tap a star to rate",
+    "ratingWords": {
+      "1": "Poor",
+      "2": "Okay",
+      "3": "Good",
+      "4": "Very good",
+      "5": "Excellent"
+    },
+    "wentWell": "What went well?",
+    "tags": {
+      "onTime": "On time",
+      "neatWork": "Neat work",
+      "fairPrice": "Fair price",
+      "polite": "Polite",
+      "cleanedUp": "Cleaned up after"
+    },
+    "writeReview": "Write a review (optional)",
+    "reviewPlaceholder": "What would you tell a neighbour about this work?",
+    "submit": "Submit review",
+    "submitFailed": "We couldn't send your review. Try again.",
+    "errors": {
+      "rating": "Pick from 1 to 5 stars"
+    }
+  },
+  "saved": {
+    "title": "Saved",
+    "profileHint": "Workers, machines and shops you kept",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "Workers",
+      "machines": "Machines",
+      "suppliers": "Suppliers"
+    },
+    "empty": {
+      "workers": "No saved workers yet",
+      "machines": "No saved machines yet",
+      "suppliers": "No saved shops yet"
+    },
+    "emptyHint": "Tap the heart on a profile or shop to keep it here.",
+    "save": "Save {{name}}",
+    "unsave": "Remove {{name}} from saved",
+    "requestQuote": "Request quote"
   }
 }

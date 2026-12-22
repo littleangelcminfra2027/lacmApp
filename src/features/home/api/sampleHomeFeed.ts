@@ -82,6 +82,7 @@ export const SAMPLE_HOME_FEED: HomeFeed = {
     {
       id: 's-1',
       name: 'Shree Balaji Building Material',
+      phone: '+910000000501',
       products: ['Cement', 'Steel', 'Sand'],
       rating: 4.7,
       distanceKm: 1.8,
@@ -89,6 +90,7 @@ export const SAMPLE_HOME_FEED: HomeFeed = {
     {
       id: 's-2',
       name: 'Mahaveer Traders',
+      phone: '+910000000503',
       products: ['Tiles', 'Paint', 'Sanitary'],
       rating: 4.5,
       distanceKm: 2.9,

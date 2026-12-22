@@ -62,13 +62,16 @@ src/
     rentals/      Machines for hire, booking, site machines tab
     provider/     Requests inbox, send quote, earnings for providers
     purchases/    Material quote requests, compare quotes, place an order
+    notifications/ Bell on Home, notification list, opens the screen each one is about
+    reviews/      Rate and review finished work
+    saved/        Saved workers, machines and suppliers (kept on the phone)
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language
   services/       Supabase client and storage
   store/          Persisted app state (zustand): preferences and session
   hooks/          Shared hooks
-  utils/          Pure helpers (phone numbers, formatting)
+  utils/          Pure helpers (phone numbers, dates, formatting)
   config/         Environment and constants
   types/          Shared types
 ```

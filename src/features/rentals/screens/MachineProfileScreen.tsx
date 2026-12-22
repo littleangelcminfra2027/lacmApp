@@ -14,6 +14,7 @@ import {
   Rating,
   Screen,
 } from '@/components';
+import { SaveButton } from '@/features/saved';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
 import { callPhone } from '@/utils/contact';
@@ -22,6 +23,7 @@ import { formatDistanceKm } from '@/utils/format';
 import type { RentalMachine } from '../api/types';
 import { RateTiles } from '../components/RateTiles';
 import { useMachine } from '../hooks/useRentals';
+import { headlineRate } from '../utils/estimate';
 
 type Props = RootStackScreenProps<'MachineProfile'>;
 
@@ -56,6 +58,32 @@ function MachineDetails({ machine }: { machine: RentalMachine }) {
   );
 }
 
+/** Heart in the header that keeps the machine in Saved. */
+function SaveMachineButton({ machine }: { machine: RentalMachine }) {
+  const headline = headlineRate(machine);
+  if (!headline) {
+    return null;
+  }
+  return (
+    <SaveButton
+      kind="machines"
+      tone="onDark"
+      name={machine.title}
+      item={{
+        id: machine.id,
+        title: machine.title,
+        ownerName: machine.ownerName,
+        area: machine.area,
+        distanceKm: machine.distanceKm,
+        rating: machine.rating,
+        rate: headline.rate,
+        rateUnit: headline.unit,
+        availableToday: machine.availableToday,
+      }}
+    />
+  );
+}
+
 /** "Machine profile" (design screen 18). */
 export function MachineProfileScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
@@ -65,7 +93,13 @@ export function MachineProfileScreen({ navigation, route }: Props) {
   return (
     <Screen
       edges={['bottom']}
-      header={<AppHeader title={machine?.model ?? ''} onBack={navigation.goBack} />}
+      header={
+        <AppHeader
+          title={machine?.model ?? ''}
+          onBack={navigation.goBack}
+          right={machine ? <SaveMachineButton machine={machine} /> : undefined}
+        />
+      }
       footer={
         machine ? (
           <View style={styles.buttons}>
