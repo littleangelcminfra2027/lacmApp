@@ -12,11 +12,14 @@ import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
 import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
+import { resetDemoNotifications } from '@/features/notifications/api/notificationsApi';
 import { resetDemoProvider } from '@/features/provider/api/providerApi';
 import { useAvailabilityStore } from '@/features/provider/store/availabilityStore';
 import { resetDemoPurchases } from '@/features/purchases/api/purchasesApi';
 import { resetDemoBookings } from '@/features/rentals/api/rentalsApi';
 import { resetDemoReports } from '@/features/reports/api/reportsApi';
+import { demoReviewsWritten, resetDemoReviews } from '@/features/reviews/api/reviewsApi';
+import { useSavedStore } from '@/features/saved/store/savedStore';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
@@ -88,6 +91,9 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoBookings();
     resetDemoProvider();
     resetDemoPurchases();
+    resetDemoNotifications();
+    resetDemoReviews();
+    useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
@@ -390,6 +396,49 @@ describe('App sign-up flow (demo mode)', () => {
     ).toBeTruthy();
     await fireEvent.press(screen.getByText('Add to material log'));
     expect(await screen.findByText('Material received', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 25000);
+  it('opens a notification and rates the worker it asks about', async () => {
+    await signInAs('98290 41247', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(
+      await screen.findByLabelText('Notifications, 4 new', {}, SCREEN_TIMEOUT),
+    );
+    expect(
+      await screen.findByText('Wages due on Saturday', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByText('Rate Hemraj Prajapat'));
+
+    // Sending without stars asks for a rating first.
+    await fireEvent.press(await screen.findByText('Submit review', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Pick from 1 to 5 stars')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('4 stars'));
+    expect(await screen.findByText('Very good')).toBeTruthy();
+    await fireEvent.press(screen.getByText('On time'));
+    await fireEvent.press(screen.getByText('Submit review'));
+
+    expect(await screen.findByText('Mark all read', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(demoReviewsWritten()).toEqual([
+      expect.objectContaining({ rating: 4, tags: ['onTime'] }),
+    ]);
+  }, 25000);
+
+  it('saves a worker and finds them in Saved', async () => {
+    await signInAs('98290 41248', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('Ramesh Kumawat', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(
+      await screen.findByLabelText('Save Ramesh Kumawat', {}, SCREEN_TIMEOUT),
+    );
+    expect(await screen.findByLabelText('Remove Ramesh Kumawat from saved')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Back'));
+    await fireEvent.press(await screen.findByText('Profile', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Saved', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Workers · 1', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Ramesh Kumawat')).toBeTruthy();
   }, 25000);
 });
 

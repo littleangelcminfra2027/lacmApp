@@ -2,6 +2,7 @@ import {
   CircleHelp,
   ClipboardList,
   Globe,
+  Heart,
   Inbox,
   LayoutGrid,
   LogOut,
@@ -79,6 +80,13 @@ export function ProfileScreen({ navigation }: Props) {
             title={t('profile.myJobs')}
             subtitle={t('profile.myJobsHint')}
             onPress={() => navigation.navigate('MyJobs')}
+          />
+          <View style={styles.divider} />
+          <SettingsRow
+            icon={Heart}
+            title={t('saved.title')}
+            subtitle={t('saved.profileHint')}
+            onPress={() => navigation.navigate('Saved')}
           />
           {isProviderRole(role) ? (
             <>

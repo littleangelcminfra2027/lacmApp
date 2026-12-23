@@ -23,7 +23,17 @@
     "increase": "बढ़ाएं",
     "yes": "हाँ",
     "no": "नहीं",
-    "previous": "पिछला"
+    "previous": "पिछला",
+    "ago": {
+      "justNow": "अभी",
+      "minutes_one": "{{count}} मिनट पहले",
+      "minutes_other": "{{count}} मिनट पहले",
+      "hours_one": "{{count}} घंटा पहले",
+      "hours_other": "{{count}} घंटे पहले",
+      "yesterday": "कल",
+      "days_one": "{{count}} दिन पहले",
+      "days_other": "{{count}} दिन पहले"
+    }
   },
   "splash": {
     "tagline": "एक ऐप – निर्माण के सभी समाधान",
@@ -845,16 +855,6 @@
       "booking": "बुकिंग अनुरोध",
       "quote": "कोटेशन अनुरोध"
     },
-    "received": {
-      "justNow": "अभी",
-      "minutes_one": "{{count}} मिनट पहले",
-      "minutes_other": "{{count}} मिनट पहले",
-      "hours_one": "{{count}} घंटा पहले",
-      "hours_other": "{{count}} घंटे पहले",
-      "yesterday": "कल",
-      "days_one": "{{count}} दिन पहले",
-      "days_other": "{{count}} दिन पहले"
-    },
     "duration": {
       "hour_one": "{{count}} घंटा",
       "hour_other": "{{count}} घंटे",
@@ -998,5 +998,92 @@
     "addToLog": "सामग्री लॉग में जोड़ें",
     "callShop": "{{shop}} को कॉल करें",
     "backHome": "होम पर वापस"
+  },
+  "notifications": {
+    "title": "सूचनाएँ",
+    "markAllRead": "सब पढ़ा हुआ करें",
+    "today": "आज",
+    "earlier": "पहले की",
+    "emptyTitle": "अभी कोई सूचना नहीं",
+    "emptyBody": "कोटेशन, बुकिंग, आवेदन और मज़दूरी की याद यहाँ दिखेगी।",
+    "loadFailed": "आपकी सूचनाएँ लोड नहीं हो पाईं।",
+    "unreadLabel": "नई: {{title}}",
+    "bellUnread_one": "सूचनाएँ, {{count}} नई",
+    "bellUnread_other": "सूचनाएँ, {{count}} नई",
+    "quotesReceived": {
+      "title_one": "{{material}} के लिए {{count}} कोटेशन मिला",
+      "title_other": "{{material}} के लिए {{count}} कोटेशन मिले",
+      "body": "सबसे कम {{amount}}, {{shop}} से।"
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} की बुकिंग पक्की",
+      "body": "{{owner}} {{date}} को {{time}} पर {{place}} पहुँचेंगे।"
+    },
+    "newApplicants": {
+      "title_one": "{{count}} नया आवेदन",
+      "title_other": "{{count}} नए आवेदन",
+      "body": "{{names}} ने {{job}} के लिए आवेदन किया।"
+    },
+    "wagesDue": {
+      "title": "शनिवार को मज़दूरी देनी है",
+      "body_one": "{{site}} पर {{count}} मज़दूर को {{amount}}।",
+      "body_other": "{{site}} पर {{count}} मज़दूरों को {{amount}}।"
+    },
+    "verified": {
+      "title": "आप वेरिफ़ाइड हैं",
+      "body": "अब आपकी प्रोफ़ाइल पर हरा बैज दिखता है।"
+    },
+    "rateWorker": {
+      "title": "{{name}} को रेटिंग दें",
+      "body": "{{area}} में {{work}} कैसा रहा?"
+    }
+  },
+  "reviews": {
+    "title": "अपना अनुभव बताएँ",
+    "subjectMeta": "{{work}} · {{area}} · {{date}} को पूरा",
+    "starLabel_one": "{{count}} स्टार",
+    "starLabel_other": "{{count}} स्टार",
+    "tapToRate": "रेटिंग के लिए स्टार दबाएँ",
+    "ratingWords": {
+      "1": "खराब",
+      "2": "ठीक-ठाक",
+      "3": "अच्छा",
+      "4": "बहुत अच्छा",
+      "5": "शानदार"
+    },
+    "wentWell": "क्या अच्छा लगा?",
+    "tags": {
+      "onTime": "समय पर",
+      "neatWork": "साफ़ काम",
+      "fairPrice": "सही दाम",
+      "polite": "अच्छा व्यवहार",
+      "cleanedUp": "बाद में सफ़ाई की"
+    },
+    "writeReview": "रिव्यू लिखें (ज़रूरी नहीं)",
+    "reviewPlaceholder": "इस काम के बारे में आप पड़ोसी को क्या बताएँगे?",
+    "submit": "रिव्यू भेजें",
+    "submitFailed": "आपका रिव्यू नहीं भेजा जा सका। फिर से कोशिश करें।",
+    "errors": {
+      "rating": "1 से 5 स्टार चुनें"
+    }
+  },
+  "saved": {
+    "title": "पसंदीदा",
+    "profileHint": "आपके रखे हुए कारीगर, मशीनें और दुकानें",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "कारीगर",
+      "machines": "मशीनें",
+      "suppliers": "सप्लायर"
+    },
+    "empty": {
+      "workers": "अभी कोई पसंदीदा कारीगर नहीं",
+      "machines": "अभी कोई पसंदीदा मशीन नहीं",
+      "suppliers": "अभी कोई पसंदीदा दुकान नहीं"
+    },
+    "emptyHint": "किसी प्रोफ़ाइल या दुकान पर दिल दबाएँ, वह यहाँ आ जाएगी।",
+    "save": "{{name}} को पसंदीदा में रखें",
+    "unsave": "{{name}} को पसंदीदा से हटाएँ",
+    "requestQuote": "कोटेशन मंगाएँ"
   }
 }

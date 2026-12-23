@@ -23,7 +23,17 @@
     "increase": "વધારો",
     "yes": "હા",
     "no": "ના",
-    "previous": "પાછલું"
+    "previous": "પાછલું",
+    "ago": {
+      "justNow": "હમણાં જ",
+      "minutes_one": "{{count}} મિનિટ પહેલાં",
+      "minutes_other": "{{count}} મિનિટ પહેલાં",
+      "hours_one": "{{count}} કલાક પહેલાં",
+      "hours_other": "{{count}} કલાક પહેલાં",
+      "yesterday": "ગઈકાલે",
+      "days_one": "{{count}} દિવસ પહેલાં",
+      "days_other": "{{count}} દિવસ પહેલાં"
+    }
   },
   "splash": {
     "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
@@ -845,16 +855,6 @@
       "booking": "બુકિંગ વિનંતી",
       "quote": "ક્વોટ વિનંતી"
     },
-    "received": {
-      "justNow": "હમણાં જ",
-      "minutes_one": "{{count}} મિનિટ પહેલાં",
-      "minutes_other": "{{count}} મિનિટ પહેલાં",
-      "hours_one": "{{count}} કલાક પહેલાં",
-      "hours_other": "{{count}} કલાક પહેલાં",
-      "yesterday": "ગઈકાલે",
-      "days_one": "{{count}} દિવસ પહેલાં",
-      "days_other": "{{count}} દિવસ પહેલાં"
-    },
     "duration": {
       "hour_one": "{{count}} કલાક",
       "hour_other": "{{count}} કલાક",
@@ -998,5 +998,92 @@
     "addToLog": "સામગ્રી લૉગમાં ઉમેરો",
     "callShop": "{{shop}} ને કૉલ કરો",
     "backHome": "હોમ પર પાછા"
+  },
+  "notifications": {
+    "title": "સૂચનાઓ",
+    "markAllRead": "બધું વાંચ્યું તરીકે ચિહ્નિત કરો",
+    "today": "આજે",
+    "earlier": "પહેલાંની",
+    "emptyTitle": "હજી કોઈ સૂચના નથી",
+    "emptyBody": "ક્વોટ, બુકિંગ, અરજીઓ અને મજૂરીની યાદ અહીં દેખાશે.",
+    "loadFailed": "તમારી સૂચનાઓ લોડ થઈ શકી નહીં.",
+    "unreadLabel": "નવી: {{title}}",
+    "bellUnread_one": "સૂચનાઓ, {{count}} નવી",
+    "bellUnread_other": "સૂચનાઓ, {{count}} નવી",
+    "quotesReceived": {
+      "title_one": "{{material}} માટે {{count}} ક્વોટ મળ્યો",
+      "title_other": "{{material}} માટે {{count}} ક્વોટ મળ્યા",
+      "body": "સૌથી ઓછો {{amount}}, {{shop}} તરફથી."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} બુકિંગ પાકું",
+      "body": "{{owner}} {{date}} એ {{time}} વાગ્યે {{place}} પહોંચશે."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} નવી અરજી",
+      "title_other": "{{count}} નવી અરજીઓ",
+      "body": "{{names}} એ {{job}} માટે અરજી કરી."
+    },
+    "wagesDue": {
+      "title": "શનિવારે મજૂરી ચૂકવવાની છે",
+      "body_one": "{{site}} પર {{count}} કારીગરને {{amount}}.",
+      "body_other": "{{site}} પર {{count}} કારીગરોને {{amount}}."
+    },
+    "verified": {
+      "title": "તમે વેરિફાઇડ છો",
+      "body": "હવે તમારી પ્રોફાઇલ પર લીલો બેજ દેખાય છે."
+    },
+    "rateWorker": {
+      "title": "{{name}} ને રેટિંગ આપો",
+      "body": "{{area}} માં {{work}} કેવું રહ્યું?"
+    }
+  },
+  "reviews": {
+    "title": "તમારો અનુભવ જણાવો",
+    "subjectMeta": "{{work}} · {{area}} · {{date}} એ પૂરું",
+    "starLabel_one": "{{count}} સ્ટાર",
+    "starLabel_other": "{{count}} સ્ટાર",
+    "tapToRate": "રેટિંગ માટે સ્ટાર દબાવો",
+    "ratingWords": {
+      "1": "ખરાબ",
+      "2": "ઠીક",
+      "3": "સારું",
+      "4": "ખૂબ સારું",
+      "5": "ઉત્તમ"
+    },
+    "wentWell": "શું સારું લાગ્યું?",
+    "tags": {
+      "onTime": "સમયસર",
+      "neatWork": "સાફ કામ",
+      "fairPrice": "વાજબી ભાવ",
+      "polite": "નમ્ર",
+      "cleanedUp": "પછી સફાઈ કરી"
+    },
+    "writeReview": "રિવ્યૂ લખો (વૈકલ્પિક)",
+    "reviewPlaceholder": "આ કામ વિશે તમે પાડોશીને શું કહેશો?",
+    "submit": "રિવ્યૂ મોકલો",
+    "submitFailed": "તમારો રિવ્યૂ મોકલી શકાયો નહીં. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "rating": "1 થી 5 સ્ટાર પસંદ કરો"
+    }
+  },
+  "saved": {
+    "title": "પસંદીદા",
+    "profileHint": "તમે રાખેલા કારીગરો, મશીનો અને દુકાનો",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "કારીગરો",
+      "machines": "મશીનો",
+      "suppliers": "સપ્લાયર"
+    },
+    "empty": {
+      "workers": "હજી કોઈ પસંદીદા કારીગર નથી",
+      "machines": "હજી કોઈ પસંદીદા મશીન નથી",
+      "suppliers": "હજી કોઈ પસંદીદા દુકાન નથી"
+    },
+    "emptyHint": "પ્રોફાઇલ કે દુકાન પરનું દિલ દબાવો, તે અહીં આવી જશે.",
+    "save": "{{name}} ને પસંદીદામાં રાખો",
+    "unsave": "{{name}} ને પસંદીદામાંથી કાઢો",
+    "requestQuote": "ક્વોટ મંગાવો"
   }
 }

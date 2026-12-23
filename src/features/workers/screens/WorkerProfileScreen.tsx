@@ -20,6 +20,7 @@ import {
   LoadingView,
   SectionHeader,
 } from '@/components';
+import { SaveButton } from '@/features/saved';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 import { formatDistanceKm, formatRupees } from '@/utils/format';
@@ -91,7 +92,32 @@ export function WorkerProfileScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
   const { data: worker, isPending, isError, refetch } = useWorker(route.params.workerId);
 
-  const header = <AppHeader onBack={navigation.goBack} title={worker?.name} />;
+  const header = (
+    <AppHeader
+      onBack={navigation.goBack}
+      title={worker?.name}
+      right={
+        worker ? (
+          <SaveButton
+            kind="workers"
+            tone="onDark"
+            name={worker.name}
+            item={{
+              id: worker.id,
+              name: worker.name,
+              skills: worker.skills,
+              area: worker.area,
+              distanceKm: worker.distanceKm,
+              rating: worker.rating,
+              dailyRate: worker.dailyRate,
+              verified: worker.verified,
+              availableToday: worker.availableToday,
+            }}
+          />
+        ) : undefined
+      }
+    />
+  );
 
   if (isPending) {
     return (

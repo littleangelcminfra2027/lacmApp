@@ -1,15 +1,15 @@
-import { ChevronRight } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText, Avatar, Rating } from '@/components';
-import { colors, spacing } from '@/theme';
+import { SaveButton } from '@/features/saved';
+import { spacing } from '@/theme';
 import { formatDistanceKm } from '@/utils/format';
 
 import type { SupplierSummary } from '../api/types';
 
 export function SupplierRow({ supplier }: { supplier: SupplierSummary }) {
   return (
-    <View style={styles.row} accessible accessibilityLabel={supplier.name}>
+    <View style={styles.row}>
       <Avatar name={supplier.name} size={40} />
       <View style={styles.body}>
         <AppText variant="bodyStrong" numberOfLines={1}>
@@ -20,7 +20,19 @@ export function SupplierRow({ supplier }: { supplier: SupplierSummary }) {
         </AppText>
       </View>
       <Rating value={supplier.rating} />
-      <ChevronRight size={18} color={colors.textMuted} />
+      <SaveButton
+        kind="suppliers"
+        name={supplier.name}
+        size={20}
+        item={{
+          id: supplier.id,
+          name: supplier.name,
+          products: supplier.products,
+          distanceKm: supplier.distanceKm,
+          rating: supplier.rating,
+          phone: supplier.phone,
+        }}
+      />
     </View>
   );
 }
