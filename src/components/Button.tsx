@@ -8,7 +8,9 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { usePressScale } from '@/hooks/usePressScale';
 import { colors, gradients, radius, shadows, spacing, type ColorName } from '@/theme';
 
 import { AppText } from './AppText';
@@ -29,6 +31,8 @@ export interface ButtonProps {
   style?: StyleProp<ViewStyle>;
   accessibilityHint?: string;
 }
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const TEXT_COLOR: Record<ButtonVariant, ColorName> = {
   primary: 'textOnPrimary',
@@ -51,6 +55,7 @@ export function Button({
   accessibilityHint,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
+  const press = usePressScale();
   const textColor = TEXT_COLOR[variant];
   const icon = Icon ? (
     <Icon size={18} color={colors[textColor]} strokeWidth={2.2} />
@@ -61,7 +66,15 @@ export function Button({
   ) : (
     <View style={styles.row}>
       {iconPosition === 'left' && icon}
-      <AppText variant="bodyStrong" color={textColor} numberOfLines={1}>
+      {/* Long translations shrink a little instead of being cut off. */}
+      <AppText
+        variant="bodyStrong"
+        color={textColor}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        style={styles.title}
+      >
         {title}
       </AppText>
       {iconPosition === 'right' && icon}
@@ -71,19 +84,21 @@ export function Button({
   const sizeStyle = size === 'lg' ? styles.large : styles.medium;
 
   return (
-    <Pressable
+    <AnimatedPressable
       onPress={onPress}
+      onPressIn={press.onPressIn}
+      onPressOut={press.onPressOut}
       disabled={isDisabled}
       accessibilityRole="button"
       accessibilityLabel={title}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: isDisabled, busy: loading }}
-      style={({ pressed }) => [
+      style={[
         styles.base,
         variant !== 'ghost' && variant !== 'outline' && shadows.card,
         isDisabled && styles.disabled,
-        pressed && styles.pressed,
         style,
+        press.animatedStyle,
       ]}
     >
       {variant === 'primary' || variant === 'accent' ? (
@@ -97,7 +112,7 @@ export function Button({
       ) : (
         <View style={[styles.fill, sizeStyle, variantStyles[variant]]}>{content}</View>
       )}
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -116,17 +131,19 @@ const styles = StyleSheet.create({
   },
   medium: {
     minHeight: 42,
+    paddingHorizontal: spacing.md,
   },
   row: {
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
   },
+  title: {
+    flexShrink: 1,
+  },
   disabled: {
     opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.85,
   },
 });
 

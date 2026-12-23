@@ -8,6 +8,8 @@ export interface SlideIllustrationProps {
   primaryIcon: LucideIcon;
   secondaryIcon: LucideIcon;
   badge: string;
+  /** Height of the drawing; everything in it scales with it. Defaults to the design's 260. */
+  height?: number;
 }
 
 /** Two overlapping icon tiles and a small "toast", as in the onboarding designs. */
@@ -15,17 +17,31 @@ export function SlideIllustration({
   primaryIcon: PrimaryIcon,
   secondaryIcon: SecondaryIcon,
   badge,
+  height = DESIGN_HEIGHT,
 }: SlideIllustrationProps) {
+  // Sizes below are from the 260-high design and shrink with smaller phones.
+  const scale = height / DESIGN_HEIGHT;
+  const box = (size: number) => ({ width: size * scale, height: size * scale });
+
   return (
-    <View style={styles.canvas} importantForAccessibility="no-hide-descendants">
-      <View style={styles.blob} />
-      <View style={[styles.tile, styles.primaryTile]}>
-        <PrimaryIcon size={52} color={colors.textPrimary} strokeWidth={1.8} />
+    <View
+      style={[styles.canvas, { height }]}
+      importantForAccessibility="no-hide-descendants"
+    >
+      <View
+        style={[
+          styles.blob,
+          box(160),
+          { top: -30 * scale, right: -30 * scale, borderRadius: 80 * scale },
+        ]}
+      />
+      <View style={[styles.tile, styles.primaryTile, box(120), { top: 36 * scale }]}>
+        <PrimaryIcon size={52 * scale} color={colors.textPrimary} strokeWidth={1.8} />
       </View>
-      <View style={[styles.tile, styles.secondaryTile]}>
-        <SecondaryIcon size={40} color={colors.textOnPrimary} strokeWidth={1.8} />
+      <View style={[styles.tile, styles.secondaryTile, box(96), { top: 76 * scale }]}>
+        <SecondaryIcon size={40 * scale} color={colors.textOnPrimary} strokeWidth={1.8} />
       </View>
-      <View style={styles.badge}>
+      <View style={[styles.badge, { bottom: 28 * scale }]}>
         <Check size={14} color={colors.success} strokeWidth={3} />
         <AppText variant="label" style={styles.badgeText}>
           {badge}
@@ -35,20 +51,16 @@ export function SlideIllustration({
   );
 }
 
+const DESIGN_HEIGHT = 260;
+
 const styles = StyleSheet.create({
   canvas: {
-    height: 260,
     borderRadius: radius.xl,
     backgroundColor: colors.primarySoft,
     overflow: 'hidden',
   },
   blob: {
     position: 'absolute',
-    top: -30,
-    right: -30,
-    width: 160,
-    height: 160,
-    borderRadius: 80,
     backgroundColor: colors.accentSoft,
   },
   tile: {
@@ -59,23 +71,16 @@ const styles = StyleSheet.create({
     ...shadows.raised,
   },
   primaryTile: {
-    top: 36,
     left: '18%',
-    width: 120,
-    height: 120,
     backgroundColor: colors.accent,
   },
   secondaryTile: {
-    top: 76,
     left: '50%',
-    width: 96,
-    height: 96,
     backgroundColor: colors.primary,
   },
   badge: {
     position: 'absolute',
     left: '12%',
-    bottom: 28,
     maxWidth: '70%',
     flexDirection: 'row',
     alignItems: 'center',

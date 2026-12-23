@@ -79,6 +79,8 @@ export function MainTabBar({ state, navigation }: BottomTabBarProps) {
               variant="tiny"
               color={focused ? 'primary' : 'textMuted'}
               numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
             >
               {label}
             </AppText>
