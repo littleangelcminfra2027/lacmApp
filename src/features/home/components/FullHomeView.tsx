@@ -27,6 +27,7 @@ export interface FullHomeViewProps {
   onSwitchToSimple: () => void;
   onOpenWorker: (workerId: string) => void;
   onOpenMachine: (machineId: string) => void;
+  onOpenMaterials: () => void;
   /** Shown above the departments, e.g. a provider's requests card. */
   banner?: ReactNode;
 }
@@ -38,6 +39,7 @@ export function FullHomeView({
   onSwitchToSimple,
   onOpenWorker,
   onOpenMachine,
+  onOpenMaterials,
   banner,
 }: FullHomeViewProps) {
   const { t } = useTranslation();
@@ -146,7 +148,12 @@ export function FullHomeView({
             hint={String(HOME_CATEGORIES.length)}
             onSeeAll={onSearch}
           />
-          <CategoryGrid categories={HOME_CATEGORIES} onSelect={onSearch} />
+          <CategoryGrid
+            categories={HOME_CATEGORIES}
+            onSelect={category =>
+              category.key === 'rawMaterials' ? onOpenMaterials() : onSearch()
+            }
+          />
         </View>
         {renderListings()}
       </ScrollView>

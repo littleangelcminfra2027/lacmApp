@@ -23,6 +23,11 @@ import {
   MachineListScreen,
   MachineProfileScreen,
 } from '@/features/rentals';
+import {
+  CompareQuotesScreen,
+  MaterialsScreen,
+  OrderPlacedScreen,
+} from '@/features/purchases';
 import { DailyReportScreen } from '@/features/reports';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
@@ -117,6 +122,13 @@ export function RootNavigator() {
           <Stack.Screen name="Requests" component={RequestsInboxScreen} />
           <Stack.Screen name="SendQuote" component={SendQuoteScreen} />
           <Stack.Screen name="Earnings" component={EarningsScreen} />
+          <Stack.Screen name="Materials" component={MaterialsScreen} />
+          <Stack.Screen name="CompareQuotes" component={CompareQuotesScreen} />
+          <Stack.Screen
+            name="OrderPlaced"
+            component={OrderPlacedScreen}
+            options={{ gestureEnabled: false }}
+          />
           <Stack.Screen
             name="BookingSent"
             component={BookingSentScreen}
