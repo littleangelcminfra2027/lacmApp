@@ -53,6 +53,12 @@ src/
     jobs/         Post a job, My jobs, hiring an applicant
     profile/      Profile and settings
     sites/        My sites, Add a site, Site overview
+    labour/       Site attendance, wage tracker, advances
+    materials/    Material log, stock left, material received
+    expenses/     Site expenses by month, add expense
+    reports/      Daily site report with material use
+    rentals/      Machines for hire, booking, site machines tab
+    provider/     Requests inbox, send quote, earnings for providers
   components/     Shared UI kit (AppText, Button, Card, TextField, ...)
   theme/          Colours, spacing, radius, typography, shadows
   i18n/           i18next setup, language list, one JSON file per language

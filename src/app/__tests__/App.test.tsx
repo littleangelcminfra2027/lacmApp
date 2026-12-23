@@ -1,6 +1,19 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
 
+import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
+import { resetDemoLabour } from '@/features/labour/api/labourApi';
+import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
+import { resetDemoProvider } from '@/features/provider/api/providerApi';
+import { useAvailabilityStore } from '@/features/provider/store/availabilityStore';
+import { resetDemoBookings } from '@/features/rentals/api/rentalsApi';
+import { resetDemoReports } from '@/features/reports/api/reportsApi';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
@@ -36,6 +49,19 @@ async function fillAddress() {
   await fireEvent.changeText(screen.getByLabelText('State'), 'Rajasthan');
 }
 
+/** Signs in as a new worker and fills the worker profile. */
+async function signUpWorker(phone: string) {
+  await signInAs(phone, 'Worker / Contractor');
+  await fireEvent.changeText(
+    await screen.findByLabelText('Full name', {}, SCREEN_TIMEOUT),
+    'Ramesh Kumawat',
+  );
+  await fireEvent.press(screen.getByText('Mason'));
+  await fireEvent.changeText(screen.getByLabelText('Daily rate'), '900');
+  await fillAddress();
+  await fireEvent.press(screen.getByText('Save profile'));
+}
+
 async function expectHome() {
   await waitFor(
     () => expect(screen.getByText(/All construction solutions/)).toBeTruthy(),
@@ -52,6 +78,13 @@ describe('App sign-up flow (demo mode)', () => {
   beforeEach(() => {
     resetDemoJobs();
     resetDemoSites();
+    resetDemoLabour();
+    resetDemoMaterials();
+    resetDemoExpenses();
+    resetDemoReports();
+    resetDemoBookings();
+    resetDemoProvider();
+    useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -187,4 +220,137 @@ describe('App sign-up flow (demo mode)', () => {
     expect(await screen.findByText('Agarwal House', {}, SCREEN_TIMEOUT)).toBeTruthy();
     expect(screen.getAllByText('Not started')).toHaveLength(4);
   }, 20000);
+
+  it('marks attendance on a site and opens the wage tracker', async () => {
+    await signInAs('98290 41240', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Labour'));
+
+    // Today starts unmarked, so saving is off until something changes.
+    const rameshMarks = await screen.findByLabelText(
+      'Ramesh Kumawat',
+      {},
+      SCREEN_TIMEOUT,
+    );
+    await fireEvent.press(within(rameshMarks).getByText('Present'));
+    await fireEvent.press(screen.getByText('Save attendance'));
+    expect(await screen.findByText('Attendance saved', {}, SCREEN_TIMEOUT)).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Wage tracker'));
+    expect(await screen.findByText('Balance due', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Per worker')).toBeTruthy();
+  }, 20000);
+
+  it('logs material on a site and opens its expenses', async () => {
+    await signInAs('98290 41241', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Materials'));
+    expect(
+      await screen.findAllByText('Low stock, reorder', {}, SCREEN_TIMEOUT),
+    ).toHaveLength(2);
+
+    await fireEvent.press(screen.getByText('Add material received'));
+    await fireEvent.changeText(await screen.findByLabelText('Quantity'), '40');
+    await fireEvent.changeText(screen.getByLabelText('Supplier'), 'Shree Balaji');
+    await fireEvent.changeText(screen.getByLabelText('Rate per bag'), '385');
+    await fireEvent.press(screen.getByText('Save entry'));
+    // 46 + 40 bags of cement is no longer low.
+    await waitFor(
+      () => expect(screen.getAllByText('Low stock, reorder')).toHaveLength(1),
+      SCREEN_TIMEOUT,
+    );
+
+    await fireEvent.press(screen.getByText('Overview'));
+    await fireEvent.press(await screen.findByText('See all expenses'));
+    expect(
+      await screen.findByText('Expenses this month', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getAllByText('Materials').length).toBeGreaterThan(0);
+  }, 20000);
+
+  it('writes a daily report and takes the material used off the stock', async () => {
+    await signInAs('98290 41242', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Daily report', {}, SCREEN_TIMEOUT));
+
+    await fireEvent.changeText(
+      await screen.findByLabelText('Work done', {}, SCREEN_TIMEOUT),
+      'First floor slab shuttering finished.',
+    );
+    await fireEvent.press(screen.getByText('Add material used'));
+    await fireEvent.press(screen.getByText('Cement'));
+    await fireEvent.changeText(screen.getByLabelText('Quantity of Cement'), '14');
+    await fireEvent.press(screen.getByText('Save report'));
+    expect(await screen.findByText('Report saved', {}, SCREEN_TIMEOUT)).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Back'));
+    await fireEvent.press(await screen.findByText('Materials'));
+    // 46 bags of cement less the 14 used today.
+    expect(await screen.findByText('32', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 20000);
+
+  it('books a machine for a site', async () => {
+    await signInAs('98290 41243', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Sites'));
+    await fireEvent.press(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Machines'));
+    expect(await screen.findByText('Confirmed', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Requested')).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Book a machine'));
+    await fireEvent.press(
+      await screen.findByText('JCB 3DX Super backhoe loader', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(await screen.findByText('Book now', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Total estimate', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Request booking'));
+
+    expect(
+      await screen.findByText('Booking request sent', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+  }, 20000);
+
+  it('lets a worker answer requests, send a quote and remind a customer', async () => {
+    await signUpWorker('98290 41244');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('4 new requests', {}, SCREEN_TIMEOUT));
+    expect(
+      await screen.findByText('Boundary wall · 3 masons needed', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    // Newest first: the job is the first card with Accept.
+    await fireEvent.press(screen.getAllByText('Accept')[0]!);
+    expect(await screen.findByText('Accepted', {}, SCREEN_TIMEOUT)).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Quotes · 1'));
+    await fireEvent.press(screen.getByText('Send quote'));
+    await fireEvent.press(await screen.findByText('Send quote · ₹0', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Name this item')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Tile laying labour');
+    await fireEvent.changeText(screen.getByLabelText('Amount'), '6160');
+    await fireEvent.press(screen.getByText('Send quote · ₹6,160'));
+    expect(
+      await screen.findByText('Quote sent · ₹6,160', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Earnings'));
+    expect(await screen.findByText('Pending payments', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Remind Anil Sharma'));
+    expect(
+      await screen.findByLabelText('Anil Sharma reminded', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+  }, 25000);
 });

@@ -9,6 +9,7 @@ import {
   Truck,
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -22,6 +23,8 @@ export interface SimpleHomeViewProps {
   onSearch: () => void;
   onPostJob: () => void;
   onSwitchToFull: () => void;
+  /** Shown at the top of the page, e.g. a provider's requests card. */
+  banner?: ReactNode;
 }
 
 interface BigTileProps {
@@ -58,6 +61,7 @@ export function SimpleHomeView({
   onSearch,
   onPostJob,
   onSwitchToFull,
+  banner,
 }: SimpleHomeViewProps) {
   const { t } = useTranslation();
 
@@ -89,6 +93,7 @@ export function SimpleHomeView({
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        {banner}
         <Card
           onPress={onSearch}
           style={styles.micCard}

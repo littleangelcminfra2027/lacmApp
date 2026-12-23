@@ -39,3 +39,25 @@ export function formatShortDate(isoDate: string, locale: string): string {
     month: 'short',
   });
 }
+
+/** First and last ISO day of the month that holds `isoDate`. */
+export function monthRange(isoDate: string): { from: string; to: string } {
+  const [year = 0, month = 1] = isoDate.split('-').map(Number);
+  return {
+    from: toIsoDate(new Date(year, month - 1, 1)),
+    to: toIsoDate(new Date(year, month, 0)),
+  };
+}
+
+/** The first day of the month `step` months away, as an ISO date. */
+export function shiftMonth(isoDate: string, step: number): string {
+  const [year = 0, month = 1] = isoDate.split('-').map(Number);
+  return toIsoDate(new Date(year, month - 1 + step, 1));
+}
+
+/** `isoDate` moved by whole days (negative moves back). */
+export function addDays(isoDate: string, days: number): string {
+  const date = parseIsoDate(isoDate);
+  date.setDate(date.getDate() + days);
+  return toIsoDate(date);
+}
