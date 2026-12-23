@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import {
+  AnimatedListItem,
   AppHeader,
   AppText,
   Card,
@@ -115,23 +116,24 @@ export function CompareQuotesScreen({ navigation, route }: Props) {
               {t('purchases.acceptFailed')}
             </AppText>
           ) : null}
-          {quotes.map(quote => (
-            <QuoteCard
-              key={quote.id}
-              quote={quote}
-              item={request.item}
-              bestPrice={quote.id === highlights.bestPriceId}
-              ordered={
-                request.orderedQuoteId === null
-                  ? null
-                  : request.orderedQuoteId === quote.id
-                  ? 'this'
-                  : 'other'
-              }
-              accepting={acceptingId === quote.id}
-              onAccept={() => acceptQuote(quote.id)}
-              onCall={() => callPhone(quote.supplierPhone)}
-            />
+          {quotes.map((quote, index) => (
+            <AnimatedListItem key={quote.id} index={index}>
+              <QuoteCard
+                quote={quote}
+                item={request.item}
+                bestPrice={quote.id === highlights.bestPriceId}
+                ordered={
+                  request.orderedQuoteId === null
+                    ? null
+                    : request.orderedQuoteId === quote.id
+                    ? 'this'
+                    : 'other'
+                }
+                accepting={acceptingId === quote.id}
+                onAccept={() => acceptQuote(quote.id)}
+                onCall={() => callPhone(quote.supplierPhone)}
+              />
+            </AnimatedListItem>
           ))}
         </>
       )}

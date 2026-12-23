@@ -3,6 +3,7 @@ import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-nat
 import { useTranslation } from 'react-i18next';
 
 import {
+  AnimatedListItem,
   AppHeader,
   AppText,
   EmptyState,
@@ -97,11 +98,13 @@ export function MySitesScreen({ navigation }: Props) {
               </View>
             ) : undefined
           }
-          renderItem={({ item }) => (
-            <SiteCard
-              site={item}
-              onPress={() => navigation.navigate('SiteOverview', { siteId: item.id })}
-            />
+          renderItem={({ item, index }) => (
+            <AnimatedListItem index={index}>
+              <SiteCard
+                site={item}
+                onPress={() => navigation.navigate('SiteOverview', { siteId: item.id })}
+              />
+            </AnimatedListItem>
           )}
           ListEmptyComponent={
             <EmptyState

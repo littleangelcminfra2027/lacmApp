@@ -14,6 +14,8 @@ npm run android        # in a second terminal
 npm run ios            # iOS uses Swift Package Manager; native libraries are picked up on the next build
 ```
 
+After pulling changes that add a native library (for example Reanimated), run `npm install`, restart Metro with `npm start -- --reset-cache` and build the app again with `npm run android` / `npm run ios`.
+
 ### Demo mode
 
 While `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `.env` are empty, the app runs in demo mode:
@@ -91,6 +93,16 @@ features/auth/
 - **Data:** screens get server data through React Query hooks in the feature's `hooks/` folder, which call the feature's `api/` functions. App-wide state that must survive restarts goes in `src/store`.
 - **Forms:** React Hook Form with a Zod schema; schema error messages are i18n keys.
 - **Navigation:** routes and params are typed in `src/navigation/types.ts`. Which screens exist depends on the session (signed out, signed in without a role, signed in), so users can't reach screens they shouldn't.
+- **Animations:** use Reanimated through the presets in `@/theme` (`motion`, `listItemEntering`) and `AnimatedListItem`. Animate only opacity and transforms, so they run on the UI thread and stay smooth on low-end phones. Every preset uses `ReduceMotion.System`, so phones with animations turned off get none.
+- **Screen sizes:** lay out with flex, gaps and percentages, never fixed widths for content. Text follows the phone's font size up to 1.35× (`MAX_FONT_SCALE`), button labels and tight table cells shrink to fit, and on tablets the app is a centred column up to 720 dp (`MAX_APP_WIDTH`).
+
+### Checking screen sizes
+
+Jest can't see layouts, so check new screens in the Android emulator on these Device Manager profiles:
+
+1. **Small Phone** (720 × 1280, 320 dpi, about 360 × 640 dp), with Settings > Display > Font size at the largest step.
+2. A **Medium Phone** or **Pixel** profile at normal font size.
+3. **Pixel Tablet**, or a foldable unfolded, in portrait and landscape.
 
 ## Translations
 
