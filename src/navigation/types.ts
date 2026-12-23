@@ -13,6 +13,13 @@ export type MainTabParamList = {
   Profile: undefined;
 };
 
+/** A site passed along when booking from it, so the booking knows where to go. */
+export interface SiteRef {
+  id: string;
+  name: string;
+  address: string;
+}
+
 export type RootStackParamList = {
   Welcome: undefined;
   Language: { mode: 'onboarding' | 'settings' };
@@ -35,6 +42,21 @@ export type RootStackParamList = {
   WorkerHired: { jobId: string; workerId: string };
   AddSite: undefined;
   SiteOverview: { siteId: string };
+  /** Site labour screens get the site's name for their header. */
+  WageTracker: { siteId: string; siteName: string };
+  AddAdvance: { siteId: string; siteName: string; workerId?: string };
+  AddSiteWorker: { siteId: string; siteName: string };
+  MaterialReceived: { siteId: string; siteName: string };
+  SiteExpenses: { siteId: string; siteName: string };
+  AddExpense: { siteId: string; siteName: string };
+  DailyReport: { siteId: string; siteName: string };
+  MachineList: { site?: SiteRef } | undefined;
+  MachineProfile: { machineId: string; site?: SiteRef };
+  MachineBooking: { machineId: string; site?: SiteRef };
+  BookingSent: { bookingId: string };
+  Requests: undefined;
+  SendQuote: { requestId: string };
+  Earnings: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

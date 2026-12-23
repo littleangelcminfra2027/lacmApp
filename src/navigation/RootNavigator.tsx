@@ -1,10 +1,29 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
+import { AddExpenseScreen, SiteExpensesScreen } from '@/features/expenses';
 import { MyJobsScreen, WorkerHiredScreen } from '@/features/jobs';
+import {
+  AddAdvanceScreen,
+  AddSiteWorkerScreen,
+  WageTrackerScreen,
+} from '@/features/labour';
 import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
+import { MaterialReceivedScreen } from '@/features/materials';
+import {
+  EarningsScreen,
+  RequestsInboxScreen,
+  SendQuoteScreen,
+} from '@/features/provider';
+import {
+  BookingSentScreen,
+  MachineBookingScreen,
+  MachineListScreen,
+  MachineProfileScreen,
+} from '@/features/rentals';
+import { DailyReportScreen } from '@/features/reports';
 import { AddSiteScreen, SiteOverviewScreen } from '@/features/sites';
 import { SupplierSignupScreen } from '@/features/suppliers';
 import { WorkerProfileScreen, WorkerSignupScreen } from '@/features/workers';
@@ -85,6 +104,24 @@ export function RootNavigator() {
           <Stack.Screen name="MyJobs" component={MyJobsScreen} />
           <Stack.Screen name="AddSite" component={AddSiteScreen} />
           <Stack.Screen name="SiteOverview" component={SiteOverviewScreen} />
+          <Stack.Screen name="WageTracker" component={WageTrackerScreen} />
+          <Stack.Screen name="AddAdvance" component={AddAdvanceScreen} />
+          <Stack.Screen name="AddSiteWorker" component={AddSiteWorkerScreen} />
+          <Stack.Screen name="MaterialReceived" component={MaterialReceivedScreen} />
+          <Stack.Screen name="SiteExpenses" component={SiteExpensesScreen} />
+          <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
+          <Stack.Screen name="DailyReport" component={DailyReportScreen} />
+          <Stack.Screen name="MachineList" component={MachineListScreen} />
+          <Stack.Screen name="MachineProfile" component={MachineProfileScreen} />
+          <Stack.Screen name="MachineBooking" component={MachineBookingScreen} />
+          <Stack.Screen name="Requests" component={RequestsInboxScreen} />
+          <Stack.Screen name="SendQuote" component={SendQuoteScreen} />
+          <Stack.Screen name="Earnings" component={EarningsScreen} />
+          <Stack.Screen
+            name="BookingSent"
+            component={BookingSentScreen}
+            options={{ gestureEnabled: false }}
+          />
           <Stack.Screen
             name="WorkerHired"
             component={WorkerHiredScreen}
