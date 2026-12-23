@@ -23,7 +23,17 @@
     "increase": "বাড়ান",
     "yes": "হ্যাঁ",
     "no": "না",
-    "previous": "আগের"
+    "previous": "আগের",
+    "ago": {
+      "justNow": "এইমাত্র",
+      "minutes_one": "{{count}} মিনিট আগে",
+      "minutes_other": "{{count}} মিনিট আগে",
+      "hours_one": "{{count}} ঘণ্টা আগে",
+      "hours_other": "{{count}} ঘণ্টা আগে",
+      "yesterday": "গতকাল",
+      "days_one": "{{count}} দিন আগে",
+      "days_other": "{{count}} দিন আগে"
+    }
   },
   "splash": {
     "tagline": "একটি অ্যাপ – নির্মাণের সব সমাধান",
@@ -845,16 +855,6 @@
       "booking": "বুকিংয়ের অনুরোধ",
       "quote": "কোটেশনের অনুরোধ"
     },
-    "received": {
-      "justNow": "এইমাত্র",
-      "minutes_one": "{{count}} মিনিট আগে",
-      "minutes_other": "{{count}} মিনিট আগে",
-      "hours_one": "{{count}} ঘণ্টা আগে",
-      "hours_other": "{{count}} ঘণ্টা আগে",
-      "yesterday": "গতকাল",
-      "days_one": "{{count}} দিন আগে",
-      "days_other": "{{count}} দিন আগে"
-    },
     "duration": {
       "hour_one": "{{count}} ঘণ্টা",
       "hour_other": "{{count}} ঘণ্টা",
@@ -998,5 +998,92 @@
     "addToLog": "মালপত্রের খাতায় যোগ করুন",
     "callShop": "{{shop}}-কে কল করুন",
     "backHome": "হোমে ফিরুন"
+  },
+  "notifications": {
+    "title": "বিজ্ঞপ্তি",
+    "markAllRead": "সব পড়া হয়েছে",
+    "today": "আজ",
+    "earlier": "আগের",
+    "emptyTitle": "এখনও কোনো বিজ্ঞপ্তি নেই",
+    "emptyBody": "কোটেশন, বুকিং, আবেদন আর মজুরির মনে করানো এখানে দেখাবে।",
+    "loadFailed": "আপনার বিজ্ঞপ্তি লোড করা যায়নি।",
+    "unreadLabel": "নতুন: {{title}}",
+    "bellUnread_one": "বিজ্ঞপ্তি, {{count}}টি নতুন",
+    "bellUnread_other": "বিজ্ঞপ্তি, {{count}}টি নতুন",
+    "quotesReceived": {
+      "title_one": "{{material}}-এর জন্য {{count}}টি কোটেশন এসেছে",
+      "title_other": "{{material}}-এর জন্য {{count}}টি কোটেশন এসেছে",
+      "body": "সবচেয়ে কম {{amount}}, {{shop}}-এর কাছ থেকে।"
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} বুকিং নিশ্চিত",
+      "body": "{{owner}} {{date}} তারিখে {{time}}-এ {{place}} পৌঁছাবেন।"
+    },
+    "newApplicants": {
+      "title_one": "{{count}}টি নতুন আবেদন",
+      "title_other": "{{count}}টি নতুন আবেদন",
+      "body": "{{names}} {{job}}-এর জন্য আবেদন করেছেন।"
+    },
+    "wagesDue": {
+      "title": "শনিবার মজুরি দিতে হবে",
+      "body_one": "{{site}}-এ {{count}} জন শ্রমিককে {{amount}}।",
+      "body_other": "{{site}}-এ {{count}} জন শ্রমিককে {{amount}}।"
+    },
+    "verified": {
+      "title": "আপনি যাচাই করা হয়েছেন",
+      "body": "এখন আপনার প্রোফাইলে সবুজ ব্যাজ দেখা যায়।"
+    },
+    "rateWorker": {
+      "title": "{{name}}-কে রেটিং দিন",
+      "body": "{{area}}-এ {{work}} কেমন হল?"
+    }
+  },
+  "reviews": {
+    "title": "আপনার অভিজ্ঞতা জানান",
+    "subjectMeta": "{{work}} · {{area}} · {{date}}-এ শেষ",
+    "starLabel_one": "{{count}} স্টার",
+    "starLabel_other": "{{count}} স্টার",
+    "tapToRate": "রেটিং দিতে স্টার চাপুন",
+    "ratingWords": {
+      "1": "খারাপ",
+      "2": "মোটামুটি",
+      "3": "ভালো",
+      "4": "খুব ভালো",
+      "5": "অসাধারণ"
+    },
+    "wentWell": "কী ভালো লেগেছে?",
+    "tags": {
+      "onTime": "সময়মতো",
+      "neatWork": "পরিষ্কার কাজ",
+      "fairPrice": "ন্যায্য দাম",
+      "polite": "ভদ্র",
+      "cleanedUp": "পরে পরিষ্কার করেছেন"
+    },
+    "writeReview": "রিভিউ লিখুন (ঐচ্ছিক)",
+    "reviewPlaceholder": "এই কাজ সম্পর্কে প্রতিবেশীকে কী বলবেন?",
+    "submit": "রিভিউ পাঠান",
+    "submitFailed": "আপনার রিভিউ পাঠানো যায়নি। আবার চেষ্টা করুন।",
+    "errors": {
+      "rating": "1 থেকে 5 স্টার বেছে নিন"
+    }
+  },
+  "saved": {
+    "title": "পছন্দের",
+    "profileHint": "আপনার রাখা শ্রমিক, মেশিন আর দোকান",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "শ্রমিক",
+      "machines": "মেশিন",
+      "suppliers": "সরবরাহকারী"
+    },
+    "empty": {
+      "workers": "এখনও কোনো পছন্দের শ্রমিক নেই",
+      "machines": "এখনও কোনো পছন্দের মেশিন নেই",
+      "suppliers": "এখনও কোনো পছন্দের দোকান নেই"
+    },
+    "emptyHint": "কোনো প্রোফাইল বা দোকানের হার্ট চাপুন, সেটি এখানে থাকবে।",
+    "save": "{{name}}-কে পছন্দের তালিকায় রাখুন",
+    "unsave": "{{name}}-কে পছন্দের তালিকা থেকে সরান",
+    "requestQuote": "কোটেশন চান"
   }
 }

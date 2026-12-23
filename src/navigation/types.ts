@@ -60,6 +60,9 @@ export type RootStackParamList = {
   Materials: { site?: SiteRef } | undefined;
   CompareQuotes: { requestId: string };
   OrderPlaced: { requestId: string };
+  Notifications: undefined;
+  RateReview: { name: string; work: string; area: string; finishedOn: string };
+  Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

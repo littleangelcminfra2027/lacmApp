@@ -23,7 +23,17 @@
     "increase": "वाढवा",
     "yes": "होय",
     "no": "नाही",
-    "previous": "मागील"
+    "previous": "मागील",
+    "ago": {
+      "justNow": "आत्ताच",
+      "minutes_one": "{{count}} मिनिटापूर्वी",
+      "minutes_other": "{{count}} मिनिटांपूर्वी",
+      "hours_one": "{{count}} तासापूर्वी",
+      "hours_other": "{{count}} तासांपूर्वी",
+      "yesterday": "काल",
+      "days_one": "{{count}} दिवसापूर्वी",
+      "days_other": "{{count}} दिवसांपूर्वी"
+    }
   },
   "splash": {
     "tagline": "एक ॲप – बांधकामाचे सर्व उपाय",
@@ -845,16 +855,6 @@
       "booking": "बुकिंग विनंती",
       "quote": "कोटेशन विनंती"
     },
-    "received": {
-      "justNow": "आत्ताच",
-      "minutes_one": "{{count}} मिनिटापूर्वी",
-      "minutes_other": "{{count}} मिनिटांपूर्वी",
-      "hours_one": "{{count}} तासापूर्वी",
-      "hours_other": "{{count}} तासांपूर्वी",
-      "yesterday": "काल",
-      "days_one": "{{count}} दिवसापूर्वी",
-      "days_other": "{{count}} दिवसांपूर्वी"
-    },
     "duration": {
       "hour_one": "{{count}} तास",
       "hour_other": "{{count}} तास",
@@ -998,5 +998,92 @@
     "addToLog": "साहित्य नोंदीत जोडा",
     "callShop": "{{shop}} ला कॉल करा",
     "backHome": "होमवर परत"
+  },
+  "notifications": {
+    "title": "सूचना",
+    "markAllRead": "सर्व वाचले म्हणून खूण करा",
+    "today": "आज",
+    "earlier": "आधीच्या",
+    "emptyTitle": "अजून एकही सूचना नाही",
+    "emptyBody": "कोटेशन, बुकिंग, अर्ज आणि मजुरीची आठवण इथे दिसेल.",
+    "loadFailed": "तुमच्या सूचना लोड झाल्या नाहीत.",
+    "unreadLabel": "नवीन: {{title}}",
+    "bellUnread_one": "सूचना, {{count}} नवीन",
+    "bellUnread_other": "सूचना, {{count}} नवीन",
+    "quotesReceived": {
+      "title_one": "{{material}} साठी {{count}} कोटेशन मिळाले",
+      "title_other": "{{material}} साठी {{count}} कोटेशन मिळाले",
+      "body": "सर्वात कमी {{amount}}, {{shop}} कडून."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} बुकिंग निश्चित",
+      "body": "{{owner}} {{date}} रोजी {{time}} वाजता {{place}} येथे पोहोचतील."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} नवीन अर्ज",
+      "title_other": "{{count}} नवीन अर्ज",
+      "body": "{{names}} यांनी {{job}} साठी अर्ज केला."
+    },
+    "wagesDue": {
+      "title": "शनिवारी मजुरी द्यायची आहे",
+      "body_one": "{{site}} येथे {{count}} कामगाराला {{amount}}.",
+      "body_other": "{{site}} येथे {{count}} कामगारांना {{amount}}."
+    },
+    "verified": {
+      "title": "तुम्ही व्हेरिफाइड आहात",
+      "body": "आता तुमच्या प्रोफाइलवर हिरवा बॅज दिसतो."
+    },
+    "rateWorker": {
+      "title": "{{name}} यांना रेटिंग द्या",
+      "body": "{{area}} येथील {{work}} कसे झाले?"
+    }
+  },
+  "reviews": {
+    "title": "तुमचा अनुभव सांगा",
+    "subjectMeta": "{{work}} · {{area}} · {{date}} रोजी पूर्ण",
+    "starLabel_one": "{{count}} स्टार",
+    "starLabel_other": "{{count}} स्टार",
+    "tapToRate": "रेटिंगसाठी स्टार दाबा",
+    "ratingWords": {
+      "1": "वाईट",
+      "2": "ठीक",
+      "3": "चांगले",
+      "4": "खूप चांगले",
+      "5": "उत्कृष्ट"
+    },
+    "wentWell": "काय चांगले वाटले?",
+    "tags": {
+      "onTime": "वेळेवर",
+      "neatWork": "नीटनेटके काम",
+      "fairPrice": "योग्य दर",
+      "polite": "नम्र",
+      "cleanedUp": "नंतर साफसफाई केली"
+    },
+    "writeReview": "रिव्ह्यू लिहा (ऐच्छिक)",
+    "reviewPlaceholder": "या कामाबद्दल तुम्ही शेजाऱ्यांना काय सांगाल?",
+    "submit": "रिव्ह्यू पाठवा",
+    "submitFailed": "तुमचा रिव्ह्यू पाठवता आला नाही. पुन्हा प्रयत्न करा.",
+    "errors": {
+      "rating": "1 ते 5 स्टार निवडा"
+    }
+  },
+  "saved": {
+    "title": "आवडते",
+    "profileHint": "तुम्ही ठेवलेले कामगार, मशीन आणि दुकाने",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "कामगार",
+      "machines": "मशीन",
+      "suppliers": "पुरवठादार"
+    },
+    "empty": {
+      "workers": "अजून एकही आवडता कामगार नाही",
+      "machines": "अजून एकही आवडती मशीन नाही",
+      "suppliers": "अजून एकही आवडते दुकान नाही"
+    },
+    "emptyHint": "प्रोफाइल किंवा दुकानावरचे हृदय दाबा, ते इथे दिसेल.",
+    "save": "{{name}} आवडत्यांमध्ये ठेवा",
+    "unsave": "{{name}} आवडत्यांमधून काढा",
+    "requestQuote": "कोटेशन मागवा"
   }
 }

@@ -29,6 +29,7 @@ export interface FullHomeViewProps {
   onOpenWorker: (workerId: string) => void;
   onOpenMachine: (machineId: string) => void;
   onOpenMaterials: () => void;
+  onOpenNotifications: () => void;
   /** Shown above the departments, e.g. a provider's requests card. */
   banner?: ReactNode;
 }
@@ -41,6 +42,7 @@ export function FullHomeView({
   onOpenWorker,
   onOpenMachine,
   onOpenMaterials,
+  onOpenNotifications,
   banner,
 }: FullHomeViewProps) {
   const { t } = useTranslation();
@@ -128,7 +130,11 @@ export function FullHomeView({
 
   return (
     <View style={styles.flex}>
-      <HomeHeader onSearchPress={onSearch} onSimpleViewPress={onSwitchToSimple} />
+      <HomeHeader
+        onSearchPress={onSearch}
+        onSimpleViewPress={onSwitchToSimple}
+        onNotificationsPress={onOpenNotifications}
+      />
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
