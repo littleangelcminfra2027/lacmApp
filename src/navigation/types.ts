@@ -94,6 +94,10 @@ export type RootStackParamList = {
   Projects: { sector?: NetworkSector } | undefined;
   ProjectDetail: { projectId: string };
   ApplyForWork: { projectId: string };
+  LiveRequirements: undefined;
+  AlertSettings: undefined;
+  Tenders: undefined;
+  Directory: undefined;
   VendorRegistration: { companyId: string };
   /** With a contact from the company, or from the project when `projectId` is given. */
   RequestMeeting: { companyId: string; contactId: string; projectId?: string };

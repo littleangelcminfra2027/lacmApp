@@ -3,17 +3,28 @@ import { useQuery } from '@tanstack/react-query';
 import {
   fetchCompanies,
   fetchCompany,
+  fetchDirectory,
+  fetchLiveRequirements,
   fetchProject,
   fetchProjects,
+  fetchTenders,
 } from '../api/networkApi';
-import type { CompanyFilters, ProjectFilters } from '../api/types';
+import type { AlertSettings, CompanyFilters, ProjectFilters } from '../api/types';
+import type { TenderType } from '../constants/network';
 
 export const networkQueryKeys = {
   companies: (filters: CompanyFilters) => ['network', 'companies', filters] as const,
   company: (companyId: string) => ['network', 'company', companyId] as const,
   projects: (filters: ProjectFilters) => ['network', 'projects', filters] as const,
   project: (projectId: string) => ['network', 'project', projectId] as const,
+  live: (settings: Pick<AlertSettings, 'kinds' | 'distanceKm'>) =>
+    ['network', 'live', settings] as const,
+  tenders: (type: TenderType | null) => ['network', 'tenders', type] as const,
+  directory: () => ['network', 'directory'] as const,
 };
+
+/** Live requirements are checked again every minute while the screen is open. */
+const LIVE_REFRESH_MS = 60_000;
 
 /** The network changes slowly, so keep what was loaded for a few minutes. */
 const STALE_MS = 5 * 60_000;
@@ -48,6 +59,32 @@ export function useProject(projectId: string | undefined) {
     queryKey: networkQueryKeys.project(projectId ?? ''),
     queryFn: () => fetchProject(projectId ?? ''),
     enabled: projectId !== undefined,
+    staleTime: STALE_MS,
+  });
+}
+
+export function useLiveRequirements(
+  settings: Pick<AlertSettings, 'kinds' | 'distanceKm'>,
+) {
+  return useQuery({
+    queryKey: networkQueryKeys.live(settings),
+    queryFn: () => fetchLiveRequirements(settings),
+    refetchInterval: LIVE_REFRESH_MS,
+  });
+}
+
+export function useTenders(type: TenderType | null) {
+  return useQuery({
+    queryKey: networkQueryKeys.tenders(type),
+    queryFn: () => fetchTenders(type),
+    staleTime: STALE_MS,
+  });
+}
+
+export function useDirectory() {
+  return useQuery({
+    queryKey: networkQueryKeys.directory(),
+    queryFn: fetchDirectory,
     staleTime: STALE_MS,
   });
 }

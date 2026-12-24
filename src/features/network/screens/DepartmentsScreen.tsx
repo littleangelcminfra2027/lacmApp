@@ -26,8 +26,8 @@ export function DepartmentsScreen({ navigation }: Props) {
     machinery: () => navigation.navigate('MachineList'),
     labour: () => navigation.navigate('Main', { screen: 'Search' }),
     materials: () => navigation.navigate('Materials'),
-    tenders: () => navigation.navigate('Projects'),
-    officers: () => navigation.navigate('Companies'),
+    tenders: () => navigation.navigate('Tenders'),
+    officers: () => navigation.navigate('Directory'),
     // Billing and GST invoices (design 49) are not built yet.
     finance: undefined,
   };
