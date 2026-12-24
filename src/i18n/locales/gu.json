@@ -144,7 +144,9 @@
     "search": "શોધો",
     "postJob": "કામ મૂકો",
     "sites": "સાઇટ",
-    "profile": "પ્રોફાઇલ"
+    "profile": "પ્રોફાઇલ",
+    "dashboard": "ડેશબોર્ડ",
+    "postNeed": "જરૂરિયાત પોસ્ટ"
   },
   "home": {
     "searchPlaceholder": "કડિયા, JCB, સિમેન્ટ શોધો…",
@@ -1603,6 +1605,136 @@
       "officerName": "નામ લખો",
       "email": "સાચો ઓફિસ ઇમેઇલ લખો",
       "duplicateEmail": "દરેક અધિકારીનો ઇમેઇલ અલગ હોવો જોઈએ"
+    }
+  },
+  "companyDashboard": {
+    "title": "કંપની ડેશબોર્ડ",
+    "loggedInAs": "{{name}} તરીકે લૉગ ઇન · {{level}}",
+    "noAccount": "તમારું કંપની એકાઉન્ટ મળ્યું નહીં",
+    "reviewTitle": "તમારી કંપનીની ચકાસણી ચાલુ છે",
+    "reviewBody": "LACM સામાન્ય રીતે 2 કામકાજના દિવસમાં કંપની તપાસે છે. મંજૂરી મળતાં જ તમારું ડેશબોર્ડ અહીં ખૂલશે.",
+    "rejectedTitle": "તમારી કંપનીને મંજૂરી મળી નહીં",
+    "rejectedBody": "LACM તમે મોકલેલી વિગતો ચકાસી શક્યું નહીં. સુધારવા માટે પ્રોફાઇલમાંથી મદદનો સંપર્ક કરો.",
+    "activeProjects": "ચાલુ પ્રોજેક્ટ",
+    "openRequirements": "ખુલ્લી જરૂરિયાતો",
+    "registeredVendors": "નોંધાયેલા વેન્ડર",
+    "billsToApprove": "મંજૂરી બાકી બિલ",
+    "quickActions": "ઝડપી કામ",
+    "actions": {
+      "postRequirement": "જરૂરિયાત પોસ્ટ કરો",
+      "tenders": "ટેન્ડર",
+      "directory": "ડિરેક્ટરી",
+      "companyPage": "કંપની પેજ"
+    },
+    "projects": "પ્રોજેક્ટ",
+    "projectDetail_one": "{{capacity}} · {{count}} ખુલ્લી જરૂરિયાત",
+    "projectDetail_other": "{{capacity}} · {{count}} ખુલ્લી જરૂરિયાતો",
+    "noProjects": "હજી કોઈ પ્રોજેક્ટ નથી. કંપની સેટ થાય ત્યારે LACM તે ઉમેરે છે.",
+    "vendorApplications": "વેન્ડરની અરજીઓ",
+    "newCount_one": "{{count}} નવી",
+    "newCount_other": "{{count}} નવી",
+    "noApplications": "કોઈ વેન્ડરની અરજી બાકી નથી.",
+    "vendorOffer": "{{offer}} · {{place}} સ્થિત",
+    "fleet": {
+      "dumpers_one": "{{count}} ડમ્પર",
+      "dumpers_other": "{{count}} ડમ્પર",
+      "hydra_one": "{{count}} હાઇડ્રા ક્રેન",
+      "hydra_other": "{{count}} હાઇડ્રા ક્રેન",
+      "campers_one": "{{count}} કેમ્પર",
+      "campers_other": "{{count}} કેમ્પર",
+      "excavators_one": "{{count}} એક્સકેવેટર",
+      "excavators_other": "{{count}} એક્સકેવેટર"
+    },
+    "decline": "નકારો",
+    "shortlist": "શોર્ટલિસ્ટ કરો",
+    "declineVendor": "{{vendor}} ને નકારો",
+    "shortlistVendor": "{{vendor}} ને શોર્ટલિસ્ટ કરો",
+    "decisionFailed": "આ સેવ ન થયું. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો."
+  },
+  "postRequirement": {
+    "title": "જરૂરિયાત પોસ્ટ કરો",
+    "subtitle": "વેન્ડરોને બરાબર શું જોઈએ તે કહો",
+    "noProjects": "તમારી કંપની પાસે હજી પોસ્ટ કરવા માટે કોઈ પ્રોજેક્ટ નથી",
+    "whereTitle": "ક્યાં",
+    "project": "પ્રોજેક્ટ",
+    "siteLocation": "સાઇટનું સ્થળ",
+    "siteLocationPlaceholder": "રસ્તો, શહેર કે ગામ",
+    "howMany": "તમને કેટલા જોઈએ?",
+    "howManyOf": "કેટલા {{line}}",
+    "lines": {
+      "labour": {
+        "title": "મજૂરો અને હેલ્પર"
+      },
+      "operators": {
+        "title": "મશીન ઓપરેટર"
+      },
+      "dumpers": {
+        "title": "ડમ્પર"
+      },
+      "hydra": {
+        "title": "હાઇડ્રા ક્રેન"
+      },
+      "campers": {
+        "title": "કેમ્પર"
+      },
+      "contractors": {
+        "title": "કોન્ટ્રાક્ટર"
+      }
+    },
+    "units": {
+      "workers": "કામદારો",
+      "vehicles": "વાહનો",
+      "machines": "મશીનો",
+      "subcontract": "સિવિલ સબકોન્ટ્રાક્ટ"
+    },
+    "durationAndBudget": "સમયગાળો અને બજેટ",
+    "startDate": "શરૂઆતની તારીખ",
+    "duration": "સમયગાળો",
+    "months_one": "{{count}} મહિનો",
+    "months_other": "{{count}} મહિના",
+    "rateFrom": "રોજની મજૂરી, ઓછામાં ઓછી",
+    "rateTo": "વધુમાં વધુ",
+    "paymentTerms": "ચુકવણીની શરતો",
+    "days_one": "{{count}} દિવસ",
+    "days_other": "{{count}} દિવસ",
+    "alertHint": "સાઇટથી {{km}} કિમીની અંદર મેળ ખાતા વેન્ડર અને કામદારોને લાઇવ એલર્ટ જાય છે.",
+    "post": "પોસ્ટ કરો અને એલર્ટ મોકલો",
+    "postFailed": "તમારી જરૂરિયાત પોસ્ટ ન થઈ. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "postedTitle": "જરૂરિયાત પોસ્ટ થઈ",
+    "postedBody": "સાઇટથી {{km}} કિમીની અંદર મેળ ખાતા વેન્ડર અને કામદારોને લાઇવ એલર્ટ ગયો.",
+    "people": "લોકો",
+    "vehicles": "વાહનો",
+    "starts": "શરૂઆત",
+    "goToDashboard": "ડેશબોર્ડ પર જાઓ",
+    "postAnother": "બીજી પોસ્ટ કરો",
+    "counts": {
+      "labour_one": "{{count}} મજૂર",
+      "labour_other": "{{count}} મજૂર",
+      "operators_one": "{{count}} ઓપરેટર",
+      "operators_other": "{{count}} ઓપરેટર",
+      "contractors_one": "{{count}} કોન્ટ્રાક્ટર",
+      "contractors_other": "{{count}} કોન્ટ્રાક્ટર",
+      "dumpers_one": "{{count}} ડમ્પર",
+      "dumpers_other": "{{count}} ડમ્પર",
+      "hydra_one": "{{count}} હાઇડ્રા",
+      "hydra_other": "{{count}} હાઇડ્રા",
+      "campers_one": "{{count}} કેમ્પર",
+      "campers_other": "{{count}} કેમ્પર"
+    },
+    "detail": {
+      "dayRate": "રોજના {{min}} થી {{max}}",
+      "period_one": "{{date}} થી {{count}} મહિના માટે",
+      "period_other": "{{date}} થી {{count}} મહિના માટે",
+      "payment_one": "બિલની ચુકવણી {{count}} દિવસમાં",
+      "payment_other": "બિલની ચુકવણી {{count}} દિવસમાં"
+    },
+    "errors": {
+      "project": "એક પ્રોજેક્ટ પસંદ કરો",
+      "siteLocation": "સાઇટ ક્યાં છે તે લખો",
+      "quantities": "ઓછામાં ઓછો એક કામદાર, વાહન કે કોન્ટ્રાક્ટર ઉમેરો",
+      "startsOn": "શરૂઆતની તારીખ પસંદ કરો",
+      "rate": "રોજની મજૂરી રૂપિયામાં લખો",
+      "rateOrder": "વધુમાં વધુ દર ઓછામાં ઓછા દરથી ઓછો ન હોઈ શકે"
     }
   }
 }

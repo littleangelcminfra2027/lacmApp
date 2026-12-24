@@ -29,6 +29,8 @@ export interface ButtonProps {
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** Read out instead of the title when the title alone is unclear, e.g. on a list row. */
+  accessibilityLabel?: string;
   accessibilityHint?: string;
 }
 
@@ -52,6 +54,7 @@ export function Button({
   loading = false,
   disabled = false,
   style,
+  accessibilityLabel,
   accessibilityHint,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
@@ -90,7 +93,7 @@ export function Button({
       onPressOut={press.onPressOut}
       disabled={isDisabled}
       accessibilityRole="button"
-      accessibilityLabel={title}
+      accessibilityLabel={accessibilityLabel ?? title}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       style={[

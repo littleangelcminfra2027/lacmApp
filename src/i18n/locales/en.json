@@ -144,7 +144,9 @@
     "search": "Search",
     "postJob": "Post Job",
     "sites": "Sites",
-    "profile": "Profile"
+    "profile": "Profile",
+    "dashboard": "Dashboard",
+    "postNeed": "Post need"
   },
   "home": {
     "searchPlaceholder": "Search mason, JCB, cement…",
@@ -1603,6 +1605,136 @@
       "officerName": "Enter the name",
       "email": "Enter a valid work email",
       "duplicateEmail": "Each officer needs their own email"
+    }
+  },
+  "companyDashboard": {
+    "title": "Company dashboard",
+    "loggedInAs": "Logged in as {{name}} · {{level}}",
+    "noAccount": "We couldn't find your company account",
+    "reviewTitle": "Your company is being checked",
+    "reviewBody": "LACM usually checks a company within 2 working days. Your dashboard opens here once it's approved.",
+    "rejectedTitle": "Your company wasn't approved",
+    "rejectedBody": "LACM couldn't verify the details you sent. Contact Help from your profile to fix them.",
+    "activeProjects": "Active projects",
+    "openRequirements": "Open requirements",
+    "registeredVendors": "Registered vendors",
+    "billsToApprove": "Bills to approve",
+    "quickActions": "Quick actions",
+    "actions": {
+      "postRequirement": "Post requirement",
+      "tenders": "Tenders",
+      "directory": "Directory",
+      "companyPage": "Company page"
+    },
+    "projects": "Projects",
+    "projectDetail_one": "{{capacity}} · {{count}} open need",
+    "projectDetail_other": "{{capacity}} · {{count}} open needs",
+    "noProjects": "No projects yet. LACM adds them when your company is set up.",
+    "vendorApplications": "Vendor applications",
+    "newCount_one": "{{count}} new",
+    "newCount_other": "{{count}} new",
+    "noApplications": "No vendor applications waiting.",
+    "vendorOffer": "{{offer}} · based in {{place}}",
+    "fleet": {
+      "dumpers_one": "{{count}} dumper",
+      "dumpers_other": "{{count}} dumpers",
+      "hydra_one": "{{count}} hydra crane",
+      "hydra_other": "{{count}} hydra cranes",
+      "campers_one": "{{count}} camper",
+      "campers_other": "{{count}} campers",
+      "excavators_one": "{{count}} excavator",
+      "excavators_other": "{{count}} excavators"
+    },
+    "decline": "Decline",
+    "shortlist": "Shortlist",
+    "declineVendor": "Decline {{vendor}}",
+    "shortlistVendor": "Shortlist {{vendor}}",
+    "decisionFailed": "That didn't save. Check your internet and try again."
+  },
+  "postRequirement": {
+    "title": "Post a requirement",
+    "subtitle": "Tell vendors exactly what you need",
+    "noProjects": "Your company has no projects to post for yet",
+    "whereTitle": "Where",
+    "project": "Project",
+    "siteLocation": "Site location",
+    "siteLocationPlaceholder": "Road, town or village",
+    "howMany": "How many do you need?",
+    "howManyOf": "How many {{line}}",
+    "lines": {
+      "labour": {
+        "title": "Labour and helpers"
+      },
+      "operators": {
+        "title": "Machine operators"
+      },
+      "dumpers": {
+        "title": "Dumpers"
+      },
+      "hydra": {
+        "title": "Hydra cranes"
+      },
+      "campers": {
+        "title": "Campers"
+      },
+      "contractors": {
+        "title": "Contractors"
+      }
+    },
+    "units": {
+      "workers": "Workers",
+      "vehicles": "Vehicles",
+      "machines": "Machines",
+      "subcontract": "Civil subcontract"
+    },
+    "durationAndBudget": "Duration and budget",
+    "startDate": "Start date",
+    "duration": "Duration",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "rateFrom": "Labour rate a day, from",
+    "rateTo": "Up to",
+    "paymentTerms": "Payment terms",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "alertHint": "A live alert goes to matching vendors and workers within {{km}} km of the site.",
+    "post": "Post and send alerts",
+    "postFailed": "Your requirement wasn't posted. Check your internet and try again.",
+    "postedTitle": "Requirement posted",
+    "postedBody": "A live alert went to matching vendors and workers within {{km}} km of the site.",
+    "people": "People",
+    "vehicles": "Vehicles",
+    "starts": "Starts",
+    "goToDashboard": "Go to dashboard",
+    "postAnother": "Post another",
+    "counts": {
+      "labour_one": "{{count}} labour",
+      "labour_other": "{{count}} labour",
+      "operators_one": "{{count}} operator",
+      "operators_other": "{{count}} operators",
+      "contractors_one": "{{count}} contractor",
+      "contractors_other": "{{count}} contractors",
+      "dumpers_one": "{{count}} dumper",
+      "dumpers_other": "{{count}} dumpers",
+      "hydra_one": "{{count}} hydra",
+      "hydra_other": "{{count}} hydra",
+      "campers_one": "{{count}} camper",
+      "campers_other": "{{count}} campers"
+    },
+    "detail": {
+      "dayRate": "{{min}} to {{max}} a day",
+      "period_one": "From {{date}} for {{count}} month",
+      "period_other": "From {{date}} for {{count}} months",
+      "payment_one": "Bills paid in {{count}} day",
+      "payment_other": "Bills paid in {{count}} days"
+    },
+    "errors": {
+      "project": "Pick a project",
+      "siteLocation": "Enter where the site is",
+      "quantities": "Add at least one worker, vehicle or contractor",
+      "startsOn": "Pick a start date",
+      "rate": "Enter the day rate in rupees",
+      "rateOrder": "The top rate must be at least the lowest"
     }
   }
 }

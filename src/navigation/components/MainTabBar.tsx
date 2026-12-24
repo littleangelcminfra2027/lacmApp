@@ -33,7 +33,7 @@ const TAB_LABEL_KEYS = {
 } as const satisfies Record<keyof MainTabParamList, string>;
 
 /** Bottom tabs with the raised gold "Post Job" button in the middle. */
-export function MainTabBar({ state, navigation }: BottomTabBarProps) {
+export function MainTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
@@ -43,7 +43,8 @@ export function MainTabBar({ state, navigation }: BottomTabBarProps) {
         const name = route.name as keyof MainTabParamList;
         const focused = state.index === index;
         const Icon = TAB_ICONS[name];
-        const label = t(TAB_LABEL_KEYS[name]);
+        // A screen's title, when set, names the tab for this role, e.g. "Dashboard".
+        const label = descriptors[route.key]?.options.title ?? t(TAB_LABEL_KEYS[name]);
         const isCenter = name === 'PostJob';
 
         const onPress = () => {

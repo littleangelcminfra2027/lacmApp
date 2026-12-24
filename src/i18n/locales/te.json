@@ -144,7 +144,9 @@
     "search": "వెతకండి",
     "postJob": "పని పోస్ట్",
     "sites": "సైట్లు",
-    "profile": "ప్రొఫైల్"
+    "profile": "ప్రొఫైల్",
+    "dashboard": "డ్యాష్‌బోర్డ్",
+    "postNeed": "అవసరం పోస్ట్"
   },
   "home": {
     "searchPlaceholder": "మేస్త్రీ, JCB, సిమెంట్ వెతకండి…",
@@ -1603,6 +1605,136 @@
       "officerName": "పేరు రాయండి",
       "email": "సరైన ఆఫీస్ ఈమెయిల్ రాయండి",
       "duplicateEmail": "ప్రతి అధికారికి వేర్వేరు ఈమెయిల్ ఉండాలి"
+    }
+  },
+  "companyDashboard": {
+    "title": "కంపెనీ డ్యాష్‌బోర్డ్",
+    "loggedInAs": "{{name}}గా లాగిన్ · {{level}}",
+    "noAccount": "మీ కంపెనీ ఖాతా దొరకలేదు",
+    "reviewTitle": "మీ కంపెనీని పరిశీలిస్తున్నాం",
+    "reviewBody": "LACM సాధారణంగా 2 పని దినాల్లో కంపెనీని పరిశీలిస్తుంది. ఆమోదం రాగానే మీ డ్యాష్‌బోర్డ్ ఇక్కడ తెరుచుకుంటుంది.",
+    "rejectedTitle": "మీ కంపెనీకి ఆమోదం రాలేదు",
+    "rejectedBody": "మీరు పంపిన వివరాలను LACM ధృవీకరించలేకపోయింది. సరిచేయడానికి ప్రొఫైల్‌లోని సహాయాన్ని సంప్రదించండి.",
+    "activeProjects": "నడుస్తున్న ప్రాజెక్టులు",
+    "openRequirements": "తెరిచిన అవసరాలు",
+    "registeredVendors": "నమోదైన వెండర్లు",
+    "billsToApprove": "ఆమోదించాల్సిన బిల్లులు",
+    "quickActions": "త్వరిత పనులు",
+    "actions": {
+      "postRequirement": "అవసరం పోస్ట్ చేయండి",
+      "tenders": "టెండర్లు",
+      "directory": "డైరెక్టరీ",
+      "companyPage": "కంపెనీ పేజీ"
+    },
+    "projects": "ప్రాజెక్టులు",
+    "projectDetail_one": "{{capacity}} · {{count}} తెరిచిన అవసరం",
+    "projectDetail_other": "{{capacity}} · {{count}} తెరిచిన అవసరాలు",
+    "noProjects": "ఇంకా ప్రాజెక్టులు లేవు. కంపెనీ సెటప్ అయ్యాక LACM వాటిని జోడిస్తుంది.",
+    "vendorApplications": "వెండర్ దరఖాస్తులు",
+    "newCount_one": "{{count}} కొత్తది",
+    "newCount_other": "{{count}} కొత్తవి",
+    "noApplications": "ఏ వెండర్ దరఖాస్తూ వేచి లేదు.",
+    "vendorOffer": "{{offer}} · {{place}}లో ఉన్నారు",
+    "fleet": {
+      "dumpers_one": "{{count}} డంపర్",
+      "dumpers_other": "{{count}} డంపర్లు",
+      "hydra_one": "{{count}} హైడ్రా క్రేన్",
+      "hydra_other": "{{count}} హైడ్రా క్రేన్లు",
+      "campers_one": "{{count}} క్యాంపర్",
+      "campers_other": "{{count}} క్యాంపర్లు",
+      "excavators_one": "{{count}} ఎక్స్‌కవేటర్",
+      "excavators_other": "{{count}} ఎక్స్‌కవేటర్లు"
+    },
+    "decline": "తిరస్కరించండి",
+    "shortlist": "షార్ట్‌లిస్ట్ చేయండి",
+    "declineVendor": "{{vendor}}ని తిరస్కరించండి",
+    "shortlistVendor": "{{vendor}}ని షార్ట్‌లిస్ట్ చేయండి",
+    "decisionFailed": "ఇది సేవ్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి."
+  },
+  "postRequirement": {
+    "title": "అవసరం పోస్ట్ చేయండి",
+    "subtitle": "మీకు సరిగ్గా ఏమి కావాలో వెండర్లకు చెప్పండి",
+    "noProjects": "మీ కంపెనీకి ఇంకా పోస్ట్ చేయడానికి ప్రాజెక్టులు లేవు",
+    "whereTitle": "ఎక్కడ",
+    "project": "ప్రాజెక్ట్",
+    "siteLocation": "సైట్ ప్రదేశం",
+    "siteLocationPlaceholder": "రోడ్డు, పట్టణం లేదా గ్రామం",
+    "howMany": "మీకు ఎన్ని కావాలి?",
+    "howManyOf": "ఎన్ని {{line}}",
+    "lines": {
+      "labour": {
+        "title": "కూలీలు మరియు సహాయకులు"
+      },
+      "operators": {
+        "title": "మెషిన్ ఆపరేటర్లు"
+      },
+      "dumpers": {
+        "title": "డంపర్లు"
+      },
+      "hydra": {
+        "title": "హైడ్రా క్రేన్లు"
+      },
+      "campers": {
+        "title": "క్యాంపర్లు"
+      },
+      "contractors": {
+        "title": "కాంట్రాక్టర్లు"
+      }
+    },
+    "units": {
+      "workers": "కార్మికులు",
+      "vehicles": "వాహనాలు",
+      "machines": "యంత్రాలు",
+      "subcontract": "సివిల్ సబ్‌కాంట్రాక్ట్"
+    },
+    "durationAndBudget": "వ్యవధి మరియు బడ్జెట్",
+    "startDate": "ప్రారంభ తేదీ",
+    "duration": "వ్యవధి",
+    "months_one": "{{count}} నెల",
+    "months_other": "{{count}} నెలలు",
+    "rateFrom": "రోజు కూలీ, కనీసం",
+    "rateTo": "గరిష్ఠం",
+    "paymentTerms": "చెల్లింపు నిబంధనలు",
+    "days_one": "{{count}} రోజు",
+    "days_other": "{{count}} రోజులు",
+    "alertHint": "సైట్‌కు {{km}} కి.మీ. లోపల సరిపోయే వెండర్లు, కార్మికులకు లైవ్ అలర్ట్ వెళ్తుంది.",
+    "post": "పోస్ట్ చేసి అలర్ట్‌లు పంపండి",
+    "postFailed": "మీ అవసరం పోస్ట్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "postedTitle": "అవసరం పోస్ట్ అయింది",
+    "postedBody": "సైట్‌కు {{km}} కి.మీ. లోపల సరిపోయే వెండర్లు, కార్మికులకు లైవ్ అలర్ట్ వెళ్లింది.",
+    "people": "మనుషులు",
+    "vehicles": "వాహనాలు",
+    "starts": "ప్రారంభం",
+    "goToDashboard": "డ్యాష్‌బోర్డ్‌కి వెళ్లండి",
+    "postAnother": "మరొకటి పోస్ట్ చేయండి",
+    "counts": {
+      "labour_one": "{{count}} కూలీ",
+      "labour_other": "{{count}} కూలీలు",
+      "operators_one": "{{count}} ఆపరేటర్",
+      "operators_other": "{{count}} ఆపరేటర్లు",
+      "contractors_one": "{{count}} కాంట్రాక్టర్",
+      "contractors_other": "{{count}} కాంట్రాక్టర్లు",
+      "dumpers_one": "{{count}} డంపర్",
+      "dumpers_other": "{{count}} డంపర్లు",
+      "hydra_one": "{{count}} హైడ్రా",
+      "hydra_other": "{{count}} హైడ్రా",
+      "campers_one": "{{count}} క్యాంపర్",
+      "campers_other": "{{count}} క్యాంపర్లు"
+    },
+    "detail": {
+      "dayRate": "రోజుకు {{min}} నుండి {{max}}",
+      "period_one": "{{date}} నుండి {{count}} నెల",
+      "period_other": "{{date}} నుండి {{count}} నెలలు",
+      "payment_one": "{{count}} రోజులో బిల్లు చెల్లింపు",
+      "payment_other": "{{count}} రోజుల్లో బిల్లు చెల్లింపు"
+    },
+    "errors": {
+      "project": "ఒక ప్రాజెక్ట్ ఎంచుకోండి",
+      "siteLocation": "సైట్ ఎక్కడ ఉందో రాయండి",
+      "quantities": "కనీసం ఒక కార్మికుడు, వాహనం లేదా కాంట్రాక్టర్‌ను జోడించండి",
+      "startsOn": "ప్రారంభ తేదీ ఎంచుకోండి",
+      "rate": "రోజు కూలీని రూపాయల్లో రాయండి",
+      "rateOrder": "గరిష్ఠ రేటు కనీస రేటు కంటే తక్కువ ఉండకూడదు"
     }
   }
 }
