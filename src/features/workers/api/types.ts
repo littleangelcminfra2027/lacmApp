@@ -1,3 +1,5 @@
+import type { LanguageCode } from '@/i18n/languages';
+
 export interface WorkerReview {
   id: string;
   authorName: string;
@@ -15,6 +17,9 @@ export interface WorkerAvailabilityDay {
   status: DayStatus;
 }
 
+/** Star ratings a review can give. */
+export type ReviewStars = 1 | 2 | 3 | 4 | 5;
+
 export interface Worker {
   id: string;
   name: string;
@@ -23,6 +28,8 @@ export interface Worker {
   distanceKm: number;
   rating: number;
   reviewCount: number;
+  /** How many reviews gave each number of stars; adds up to `reviewCount`. */
+  ratingCounts: Record<ReviewStars, number>;
   experienceYears: number;
   dailyRate: number;
   workRadiusKm: number;
@@ -31,6 +38,8 @@ export interface Worker {
   verified: boolean;
   topRated: boolean;
   availableToday: boolean;
+  /** Languages the worker speaks. */
+  languages: LanguageCode[];
   pastWork: string[];
   availability: WorkerAvailabilityDay[];
   reviews: WorkerReview[];
@@ -41,4 +50,11 @@ export interface WorkerSearchFilters {
   maxDistanceKm: number | null;
   verifiedOnly: boolean;
   availableTodayOnly: boolean;
+  /** Any of these skills; empty means any skill. */
+  skills: string[];
+  minRating: number | null;
+  /** Daily rate range in rupees; null means any rate. */
+  dailyRate: { min: number; max: number } | null;
+  /** Only workers who speak this language. */
+  language: LanguageCode | null;
 }

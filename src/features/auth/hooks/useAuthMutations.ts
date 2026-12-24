@@ -1,9 +1,19 @@
 import { useMutation } from '@tanstack/react-query';
 
+import { findOfficerAccount } from '@/features/companyAccount';
 import { useSessionStore } from '@/store/sessionStore';
 import type { AuthUser, UserRole } from '@/types/user';
 
-import { fetchSavedRole, saveRole, sendOtp, signOut, verifyOtp } from '../api/authApi';
+import {
+  fetchSavedRole,
+  saveRole,
+  sendEmailOtp,
+  sendOtp,
+  signOut,
+  verifyEmailOtp,
+  verifyOtp,
+} from '../api/authApi';
+import { AuthError } from '../api/authErrors';
 import { hasFinishedSignup } from '../api/signupProfiles';
 
 export function useSendOtp() {
@@ -35,6 +45,38 @@ export function useVerifyOtp() {
           markSignupComplete(role);
         }
       }
+      setUser(user);
+    },
+  });
+}
+
+export function useSendEmailOtp() {
+  return useMutation({
+    mutationFn: (email: string) => sendEmailOtp(email),
+  });
+}
+
+/**
+ * Signs a company officer in with the code sent to their work email
+ * (design 56). Only emails a company has added get in; anyone else is
+ * signed out again with a message.
+ */
+export function useVerifyOfficerOtp() {
+  const setUser = useSessionStore(state => state.setUser);
+  const setRole = useSessionStore(state => state.setRole);
+
+  return useMutation({
+    mutationFn: async ({ email, code }: { email: string; code: string }) => {
+      const user = await verifyEmailOtp(email, code);
+      const account = await findOfficerAccount(email);
+      if (!account) {
+        await signOut();
+        throw new AuthError('not_an_officer');
+      }
+      return user;
+    },
+    onSuccess: user => {
+      setRole('company_officer');
       setUser(user);
     },
   });

@@ -1,4 +1,4 @@
-import { MapPin, Phone, ShieldCheck, Truck } from 'lucide-react-native';
+import { MapPin, MessageCircle, ShieldCheck, Truck } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -14,14 +14,15 @@ import {
   Rating,
   Screen,
 } from '@/components';
+import { SaveButton } from '@/features/saved';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, radius, spacing } from '@/theme';
-import { callPhone } from '@/utils/contact';
 import { formatDistanceKm } from '@/utils/format';
 
 import type { RentalMachine } from '../api/types';
 import { RateTiles } from '../components/RateTiles';
 import { useMachine } from '../hooks/useRentals';
+import { headlineRate } from '../utils/estimate';
 
 type Props = RootStackScreenProps<'MachineProfile'>;
 
@@ -56,6 +57,32 @@ function MachineDetails({ machine }: { machine: RentalMachine }) {
   );
 }
 
+/** Heart in the header that keeps the machine in Saved. */
+function SaveMachineButton({ machine }: { machine: RentalMachine }) {
+  const headline = headlineRate(machine);
+  if (!headline) {
+    return null;
+  }
+  return (
+    <SaveButton
+      kind="machines"
+      tone="onDark"
+      name={machine.title}
+      item={{
+        id: machine.id,
+        title: machine.title,
+        ownerName: machine.ownerName,
+        area: machine.area,
+        distanceKm: machine.distanceKm,
+        rating: machine.rating,
+        rate: headline.rate,
+        rateUnit: headline.unit,
+        availableToday: machine.availableToday,
+      }}
+    />
+  );
+}
+
 /** "Machine profile" (design screen 18). */
 export function MachineProfileScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
@@ -65,15 +92,30 @@ export function MachineProfileScreen({ navigation, route }: Props) {
   return (
     <Screen
       edges={['bottom']}
-      header={<AppHeader title={machine?.model ?? ''} onBack={navigation.goBack} />}
+      header={
+        <AppHeader
+          title={machine?.model ?? ''}
+          onBack={navigation.goBack}
+          right={machine ? <SaveMachineButton machine={machine} /> : undefined}
+        />
+      }
       footer={
         machine ? (
           <View style={styles.buttons}>
             <Button
-              title={t('common.call')}
-              onPress={() => callPhone(machine.ownerPhone)}
+              title={t('rentals.chat')}
+              onPress={() =>
+                navigation.navigate('Chat', {
+                  peer: {
+                    id: machine.ownerId,
+                    name: machine.ownerName,
+                    phone: machine.ownerPhone,
+                    verified: machine.verified,
+                  },
+                })
+              }
               variant="secondary"
-              icon={Phone}
+              icon={MessageCircle}
               style={styles.flex}
             />
             <Button

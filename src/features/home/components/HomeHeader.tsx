@@ -4,15 +4,21 @@ import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Logo } from '@/components';
 import { LanguagePill } from '@/features/language';
+import { NotificationBell } from '@/features/notifications';
 import { colors, radius, shadows, spacing } from '@/theme';
 
 export interface HomeHeaderProps {
   onSearchPress: () => void;
   onSimpleViewPress: () => void;
+  onNotificationsPress: () => void;
 }
 
 /** Green header of the full home screen: brand, language, search and view switch. */
-export function HomeHeader({ onSearchPress, onSimpleViewPress }: HomeHeaderProps) {
+export function HomeHeader({
+  onSearchPress,
+  onSimpleViewPress,
+  onNotificationsPress,
+}: HomeHeaderProps) {
   const { t } = useTranslation();
 
   return (
@@ -26,7 +32,12 @@ export function HomeHeader({ onSearchPress, onSimpleViewPress }: HomeHeaderProps
           </AppText>
         </View>
       }
-      right={<LanguagePill />}
+      right={
+        <View style={styles.actions}>
+          <NotificationBell onPress={onNotificationsPress} />
+          <LanguagePill />
+        </View>
+      }
     >
       <Pressable
         onPress={onSearchPress}
@@ -66,6 +77,11 @@ export function HomeHeader({ onSearchPress, onSimpleViewPress }: HomeHeaderProps
 }
 
 const styles = StyleSheet.create({
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',

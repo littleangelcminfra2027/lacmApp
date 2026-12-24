@@ -5,3 +5,5 @@ export type { Spacing } from './spacing';
 export { typography } from './typography';
 export type { TypographyVariant } from './typography';
 export { shadows } from './shadows';
+export { MAX_APP_WIDTH, MAX_FONT_SCALE } from './layout';
+export { DURATION, listItemEntering, motion } from './motion';

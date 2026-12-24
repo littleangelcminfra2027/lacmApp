@@ -24,6 +24,8 @@ export interface RentalMachine {
   /** Flat charge to bring the machine to the site. */
   transportCharge: number;
   specs: { key: SpecKey; value: string }[];
+  /** The owner's user id, for chat. Sample machines use sample ids. */
+  ownerId: string;
   ownerName: string;
   /** E.164 phone number; sample data uses dummies that reach nobody. */
   ownerPhone: string;
@@ -49,6 +51,8 @@ export interface MachineBooking {
   machineId: string;
   machineTitle: string;
   machineType: string;
+  /** The owner's user id, for chat. */
+  ownerId: string;
   ownerName: string;
   ownerPhone: string;
   site: BookingSite;

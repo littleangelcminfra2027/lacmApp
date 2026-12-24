@@ -23,7 +23,18 @@
     "increase": "పెంచు",
     "yes": "అవును",
     "no": "కాదు",
-    "previous": "వెనుకటి"
+    "previous": "వెనుకటి",
+    "ago": {
+      "justNow": "ఇప్పుడే",
+      "minutes_one": "{{count}} నిమిషం క్రితం",
+      "minutes_other": "{{count}} నిమిషాల క్రితం",
+      "hours_one": "{{count}} గంట క్రితం",
+      "hours_other": "{{count}} గంటల క్రితం",
+      "yesterday": "నిన్న",
+      "days_one": "{{count}} రోజు క్రితం",
+      "days_other": "{{count}} రోజుల క్రితం"
+    },
+    "loading": "లోడ్ అవుతోంది"
   },
   "splash": {
     "tagline": "ఒకే యాప్ – నిర్మాణానికి అన్ని పరిష్కారాలు",
@@ -94,7 +105,8 @@
       "invalidOtp": "ఈ కోడ్ సరైనది కాదు. SMS చూసి మళ్ళీ ప్రయత్నించండి.",
       "sendFailed": "OTP పంపలేకపోయాం. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి.",
       "tooManyAttempts": "చాలాసార్లు ప్రయత్నించారు. ఒక నిమిషం ఆగి మళ్ళీ ప్రయత్నించండి."
-    }
+    },
+    "companyLogin": "కంపెనీ లేదా అధికారా? ఆఫీస్ ఈమెయిల్‌తో లాగిన్ అవ్వండి"
   },
   "role": {
     "title": "మీరు LACM ను ఎలా ఉపయోగిస్తారు?",
@@ -133,7 +145,9 @@
     "search": "వెతకండి",
     "postJob": "పని పోస్ట్",
     "sites": "సైట్లు",
-    "profile": "ప్రొఫైల్"
+    "profile": "ప్రొఫైల్",
+    "dashboard": "డ్యాష్‌బోర్డ్",
+    "postNeed": "అవసరం పోస్ట్"
   },
   "home": {
     "searchPlaceholder": "మేస్త్రీ, JCB, సిమెంట్ వెతకండి…",
@@ -195,7 +209,30 @@
     "logoutConfirmTitle": "లాగ్ అవుట్ చేయాలా?",
     "logoutConfirmBody": "మళ్ళీ లాగిన్ అవ్వడానికి OTP అవసరం.",
     "myJobs": "నా పనులు",
-    "myJobsHint": "మీరు పోస్ట్ చేసిన పనులు, ఎవరు దరఖాస్తు చేశారు"
+    "myJobsHint": "మీరు పోస్ట్ చేసిన పనులు, ఎవరు దరఖాస్తు చేశారు",
+    "notificationsHint": "అభ్యర్థనలు, కొటేషన్లు, చెల్లింపు గుర్తింపులు",
+    "invite": "స్నేహితుడిని ఆహ్వానించండి",
+    "inviteHint": "WhatsAppలో కార్మికులు, షాపులను ఆహ్వానించండి",
+    "inviteMessage": "నిర్మాణ పనులకు కార్మికులు, యంత్రాలు, సామగ్రి కోసం నేను LACM Infra వాడుతున్నాను. నాకు చెప్పండి, యాప్ మీకు పంపిస్తాను.",
+    "edit": {
+      "title": "ప్రొఫైల్ మార్చండి",
+      "details": "మీ వివరాలు",
+      "name": "పేరు",
+      "mobile": "మొబైల్ నంబర్",
+      "otpVerified": "OTP ధృవీకరించబడింది",
+      "area": "ప్రాంతం",
+      "areaPlaceholder": "ఉదా. మానసరోవర్, జైపూర్",
+      "email": "ఈమెయిల్ (ఐచ్ఛికం)",
+      "emailPlaceholder": "ఈమెయిల్ జోడించండి",
+      "mobileHint": "మొబైల్ నంబర్ మార్చాలంటే కొత్త నంబర్‌తో మళ్లీ సైన్ ఇన్ చేయండి.",
+      "save": "మార్పులు సేవ్ చేయండి",
+      "saveFailed": "మీ మార్పులు సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+      "errors": {
+        "name": "మీ పేరు రాయండి",
+        "area": "మీ ప్రాంతం రాయండి",
+        "email": "సరైన ఈమెయిల్ రాయండి లేదా ఖాళీగా వదలండి"
+      }
+    }
   },
   "comingSoon": {
     "title": "త్వరలో వస్తోంది",
@@ -214,13 +251,34 @@
     "sortedByDistance": "దూరం ప్రకారం",
     "noResults": "ఏ కార్మికుడూ సరిపోలలేదు",
     "noResultsHint": "తక్కువ ఫిల్టర్లు లేదా వేరే పదంతో ప్రయత్నించండి.",
-    "clearFilters": "ఫిల్టర్లు తీసివేయి"
+    "clearFilters": "ఫిల్టర్లు తీసివేయి",
+    "filters": "ఫిల్టర్లు",
+    "filtersCount_one": "ఫిల్టర్లు · {{count}}",
+    "filtersCount_other": "ఫిల్టర్లు · {{count}}",
+    "clear": "తీసేయండి",
+    "distance": "సైట్ నుండి దూరం",
+    "any": "ఏదైనా",
+    "skill": "నైపుణ్యం",
+    "rating": "రేటింగ్",
+    "ratingAndUp": "{{rating}}★ మరియు పైన",
+    "dailyRate": "రోజు కూలీ",
+    "lowestRate": "అతి తక్కువ రోజు కూలీ",
+    "highestRate": "అతి ఎక్కువ రోజు కూలీ",
+    "more": "మరిన్ని",
+    "verifiedOnly": "ధృవీకరించినవారు మాత్రమే",
+    "verifiedHint": "LACM ID చూసింది",
+    "availableHint": "ఈరోజే మొదలుపెట్టగలరు",
+    "speaksHindi": "హిందీ మాట్లాడతారు",
+    "languageHint": "కార్మికుడు మాట్లాడే భాష",
+    "showResults_one": "{{count}} కార్మికుడిని చూపించు",
+    "showResults_other": "{{count}} మంది కార్మికులను చూపించు",
+    "showWorkers": "కార్మికులను చూపించు"
   },
   "workers": {
     "topRated": "టాప్ రేటెడ్",
     "away": "{{distance}} దూరంలో",
-    "reviewCount_one": "{{count}} రివ్యూ",
-    "reviewCount_other": "{{count}} రివ్యూలు",
+    "reviewCount_one": "{{count}} సమీక్ష",
+    "reviewCount_other": "{{count}} సమీక్షలు",
     "experience": "అనుభవం",
     "years_one": "{{count}} సం.",
     "years_other": "{{count}} సం.",
@@ -235,7 +293,12 @@
     "free": "ఖాళీ",
     "busy": "బిజీ",
     "off": "సెలవు",
-    "notFound": "ఈ ప్రొఫైల్ లోడ్ కాలేదు."
+    "notFound": "ఈ ప్రొఫైల్ లోడ్ కాలేదు.",
+    "photosAndReviews": "పని ఫోటోలు మరియు సమీక్షలు",
+    "starShare_one": "{{count}} స్టార్: {{reviews}} సమీక్షలు",
+    "starShare_other": "{{count}} స్టార్లు: {{reviews}} సమీక్షలు",
+    "latestReviews_one": "తాజా సమీక్ష చూపిస్తున్నాం.",
+    "latestReviews_other": "తాజా {{count}} సమీక్షలు చూపిస్తున్నాం."
   },
   "workerSignup": {
     "title": "కార్మికుడి ప్రొఫైల్ సృష్టించండి",
@@ -456,8 +519,10 @@
     "hiredRate": "రేటు",
     "hiredStarts": "ప్రారంభం",
     "hiredSite": "సైట్",
-    "callWorker": "{{name}}కి కాల్ చేయండి",
-    "backToJobs": "నా పనులకు తిరిగి"
+    "backToJobs": "నా పనులకు తిరిగి",
+    "chatWithWorker": "{{name}}తో చాట్ చేయండి",
+    "chatTopic_one": "{{work}} · {{count}} కార్మికుడు",
+    "chatTopic_other": "{{work}} · {{count}} కార్మికులు"
   },
   "sites": {
     "title": "నా సైట్లు",
@@ -660,7 +725,8 @@
       "supplier": "సరఫరాదారు పేరు నమోదు చేయండి",
       "rate": "రేటును పూర్తి రూపాయల్లో నమోదు చేయండి",
       "date": "ఈరోజు వరకు ఉన్న తేదీ ఎంచుకోండి"
-    }
+    },
+    "getQuotes": "కొటేషన్లు అడగండి"
   },
   "expenses": {
     "title": "సైట్ ఖర్చులు",
@@ -803,7 +869,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "సైట్",
     "sentEstimate": "అంచనా",
-    "callOwner": "{{owner}}కి కాల్ చేయండి",
     "backHome": "హోమ్‌కు వెళ్లండి",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -819,7 +884,9 @@
     "noUpcoming": "ఈ సైట్‌కు ఇంకా ఏ మెషీన్ బుక్ కాలేదు.",
     "usedThisMonth": "ఈ నెల వాడినవి",
     "noneUsed": "ఈ నెల ఇంకా మెషీన్ ఖర్చులు లేవు.",
-    "bookMachine": "మెషీన్ బుక్ చేయండి"
+    "bookMachine": "మెషీన్ బుక్ చేయండి",
+    "chat": "చాట్",
+    "chatWithOwner": "{{owner}}తో చాట్ చేయండి"
   },
   "provider": {
     "inboxTitle": "అభ్యర్థనలు",
@@ -843,16 +910,6 @@
       "hire": "పనికి పిలుపు",
       "booking": "బుకింగ్ అభ్యర్థన",
       "quote": "కొటేషన్ అభ్యర్థన"
-    },
-    "received": {
-      "justNow": "ఇప్పుడే",
-      "minutes_one": "{{count}} నిమిషం క్రితం",
-      "minutes_other": "{{count}} నిమిషాల క్రితం",
-      "hours_one": "{{count}} గంట క్రితం",
-      "hours_other": "{{count}} గంటల క్రితం",
-      "yesterday": "నిన్న",
-      "days_one": "{{count}} రోజు క్రితం",
-      "days_other": "{{count}} రోజుల క్రితం"
     },
     "duration": {
       "hour_one": "{{count}} గంట",
@@ -932,6 +989,936 @@
     "nothingPaid": "ఇంకా చెల్లింపులు లేవు.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "మీ సంపాదనను లోడ్ చేయలేకపోయాం."
+    "earningsFailed": "మీ సంపాదనను లోడ్ చేయలేకపోయాం.",
+    "jobAcceptedTitle": "పని అంగీకరించారు",
+    "bookingAcceptedTitle": "బుకింగ్ అంగీకరించారు",
+    "acceptedBody": "{{name}} ఇప్పుడు మీ నంబర్ చూడగలరు, ఖరారు చేయడానికి కాల్ చేస్తారు.",
+    "sentWork": "పని",
+    "sentMachine": "యంత్రం",
+    "sentSite": "సైట్",
+    "sentStarts": "ప్రారంభం",
+    "sentRate": "రేటు",
+    "sentFor": "వ్యవధి",
+    "sentEstimate": "అంచనా",
+    "ratePerDay": "రోజుకు {{rate}}",
+    "chatWith": "{{name}}తో చాట్ చేయండి",
+    "backToRequests": "అభ్యర్థనలకు తిరిగి",
+    "quoteSentTitle": "{{name}}కి కోట్ పంపాం",
+    "quoteSentBody": "వారు దీన్ని అంగీకరించవచ్చు లేదా మీతో చాట్ చేయవచ్చు.",
+    "quoteSentBodyValid_one": "వారు దీన్ని అంగీకరించవచ్చు లేదా మీతో చాట్ చేయవచ్చు. కోట్ {{count}} రోజు తెరిచి ఉంటుంది.",
+    "quoteSentBodyValid_other": "వారు దీన్ని అంగీకరించవచ్చు లేదా మీతో చాట్ చేయవచ్చు. కోట్ {{count}} రోజులు తెరిచి ఉంటుంది.",
+    "sentQuote": "కోట్",
+    "sentValidTill": "చెల్లుబాటు వరకు",
+    "openChat": "చాట్ తెరవండి"
+  },
+  "purchases": {
+    "title": "సామగ్రి",
+    "browse": "రకం వారీగా చూడండి",
+    "requestTitle": "కొటేషన్ అడగండి",
+    "item": "వస్తువు",
+    "itemPlaceholders": {
+      "cement": "ఉదా., OPC 53 గ్రేడ్ సిమెంట్",
+      "steel": "ఉదా., 12 mm TMT కడ్డీలు",
+      "sand": "ఉదా., నది ఇసుక",
+      "aggregate": "ఉదా., 20 mm కంకర",
+      "bricks": "ఉదా., ఎర్ర ఇటుకలు",
+      "tiles": "ఉదా., 2×2 అడుగుల విట్రిఫైడ్ టైల్స్",
+      "paint": "ఉదా., బయటి ఎమల్షన్, 20 లీటర్లు",
+      "plumbing": "ఉదా., 1 అంగుళం CPVC పైపు",
+      "electrical": "ఉదా., 2.5 sq mm వైరు, 90 మీటర్లు"
+    },
+    "quantity": "పరిమాణం",
+    "deliverBy": "ఎప్పటిలోపు డెలివరీ",
+    "unit": "యూనిట్",
+    "deliverTo": "ఎక్కడ డెలివరీ",
+    "deliverToPlaceholder": "సైట్ చిరునామా",
+    "shopsNearby_one": "{{km}} కి.మీ లోపు {{count}} షాపు {{category}} అమ్ముతుంది",
+    "shopsNearby_other": "{{km}} కి.మీ లోపు {{count}} షాపులు {{category}} అమ్ముతాయి",
+    "noShopsNearby": "{{km}} కి.మీ లోపు ఇంకా ఏ షాపూ {{category}} అమ్మడం లేదు",
+    "askShops_one": "{{count}} షాపును కొటేషన్ అడగండి",
+    "askShops_other": "{{count}} షాపులను కొటేషన్లు అడగండి",
+    "requestFailed": "మీ అభ్యర్థన పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "item": "ఏం కావాలో రాయండి",
+      "quantity": "ఎంత కావాలో రాయండి",
+      "unit": "యూనిట్ ఎంచుకోండి",
+      "deliverBy": "రాబోయే 30 రోజుల్లో ఒక రోజు ఎంచుకోండి",
+      "deliverTo": "డెలివరీ స్థలం రాయండి"
+    },
+    "compareTitle": "కొటేషన్ల పోలిక",
+    "loadFailed": "కొటేషన్లను లోడ్ చేయలేకపోయాం.",
+    "requestMeta": "{{quantity}} {{unit}} · {{date}} లోపు డెలివరీ",
+    "received_one": "{{count}} కొటేషన్ వచ్చింది",
+    "received_other": "{{count}} కొటేషన్లు వచ్చాయి",
+    "receivedAndWaiting_one": "{{count}} కొటేషన్ వచ్చింది · ఇంకా {{waiting}} షాపులను అడిగాం",
+    "receivedAndWaiting_other": "{{count}} కొటేషన్లు వచ్చాయి · ఇంకా {{waiting}} షాపులను అడిగాం",
+    "noQuotesYet": "ఇంకా కొటేషన్లు రాలేదు",
+    "noQuotesHint": "షాపులు సాధారణంగా కొన్ని గంటల్లో జవాబిస్తాయి.",
+    "supplier": "సరఫరాదారు",
+    "perUnit": "ఒక్కో {{unit}}కు",
+    "total": "మొత్తం",
+    "delivery": "డెలివరీ",
+    "bestPrice": "అతి తక్కువ ధర",
+    "fastest": "అతి వేగంగా",
+    "quoteDetails": "వివరాలు",
+    "freeUnloading": "దించడం ఉచితం",
+    "unloadingExtra": "దించడానికి {{amount}} అదనం",
+    "acceptQuote": "కొటేషన్ అంగీకరించండి",
+    "acceptFailed": "ఆర్డర్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "ordered": "ఆర్డర్ చేశారు",
+    "orderTitle": "{{shop}}తో ఆర్డర్ చేశారు",
+    "orderBody": "వారు మీ సైట్‌కు డెలివరీ చేస్తారు. సామగ్రి చూసుకుని డెలివరీ సమయంలో చెల్లించండి.",
+    "orderItem": "వస్తువు",
+    "orderItemValue": "{{item}} · {{quantity}} {{unit}}",
+    "orderSite": "సైట్",
+    "addToLog": "సామగ్రి లాగ్‌లో జోడించండి",
+    "callShop": "{{shop}}కి కాల్ చేయండి",
+    "backHome": "హోమ్‌కు వెళ్లండి"
+  },
+  "notifications": {
+    "title": "నోటిఫికేషన్లు",
+    "markAllRead": "అన్నీ చదివినట్టు గుర్తించండి",
+    "today": "ఈరోజు",
+    "earlier": "ఇంతకు ముందు",
+    "emptyTitle": "ఇంకా నోటిఫికేషన్లు లేవు",
+    "emptyBody": "కొటేషన్లు, బుకింగ్‌లు, దరఖాస్తులు, కూలీ గుర్తింపులు ఇక్కడ కనిపిస్తాయి.",
+    "loadFailed": "మీ నోటిఫికేషన్లను లోడ్ చేయలేకపోయాం.",
+    "unreadLabel": "కొత్తది: {{title}}",
+    "bellUnread_one": "నోటిఫికేషన్లు, {{count}} కొత్తది",
+    "bellUnread_other": "నోటిఫికేషన్లు, {{count}} కొత్తవి",
+    "quotesReceived": {
+      "title_one": "{{material}} కోసం {{count}} కొటేషన్ వచ్చింది",
+      "title_other": "{{material}} కోసం {{count}} కొటేషన్లు వచ్చాయి",
+      "body": "అతి తక్కువ {{amount}}, {{shop}} నుండి."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} బుకింగ్ ధృవీకరించబడింది",
+      "body": "{{owner}} {{date}} న {{time}}కి {{place}} చేరుకుంటారు."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} కొత్త దరఖాస్తు",
+      "title_other": "{{count}} కొత్త దరఖాస్తులు",
+      "body": "{{names}} {{job}} కోసం దరఖాస్తు చేశారు."
+    },
+    "wagesDue": {
+      "title": "శనివారం కూలీ చెల్లించాలి",
+      "body_one": "{{site}}లో {{count}} కార్మికుడికి {{amount}}.",
+      "body_other": "{{site}}లో {{count}} కార్మికులకు {{amount}}."
+    },
+    "verified": {
+      "title": "మీరు ధృవీకరించబడ్డారు",
+      "body": "ఇప్పుడు మీ ప్రొఫైల్‌పై ఆకుపచ్చ బ్యాడ్జ్ కనిపిస్తుంది."
+    },
+    "rateWorker": {
+      "title": "{{name}}కి రేటింగ్ ఇవ్వండి",
+      "body": "{{area}}లో {{work}} ఎలా ఉంది?"
+    }
+  },
+  "reviews": {
+    "title": "మీ అనుభవాన్ని చెప్పండి",
+    "subjectMeta": "{{work}} · {{area}} · {{date}}న పూర్తయింది",
+    "starLabel_one": "{{count}} స్టార్",
+    "starLabel_other": "{{count}} స్టార్లు",
+    "tapToRate": "రేటింగ్ కోసం స్టార్ నొక్కండి",
+    "ratingWords": {
+      "1": "బాగాలేదు",
+      "2": "పర్వాలేదు",
+      "3": "బాగుంది",
+      "4": "చాలా బాగుంది",
+      "5": "అద్భుతం"
+    },
+    "wentWell": "ఏది బాగుంది?",
+    "tags": {
+      "onTime": "సమయానికి",
+      "neatWork": "శుభ్రమైన పని",
+      "fairPrice": "సరైన ధర",
+      "polite": "మర్యాదగా",
+      "cleanedUp": "తర్వాత శుభ్రం చేశారు"
+    },
+    "writeReview": "రివ్యూ రాయండి (ఐచ్ఛికం)",
+    "reviewPlaceholder": "ఈ పని గురించి పొరుగువారికి ఏం చెబుతారు?",
+    "submit": "రివ్యూ పంపండి",
+    "submitFailed": "మీ రివ్యూ పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "errors": {
+      "rating": "1 నుండి 5 స్టార్లు ఎంచుకోండి"
+    }
+  },
+  "saved": {
+    "title": "సేవ్ చేసినవి",
+    "profileHint": "మీరు ఉంచుకున్న కార్మికులు, మెషీన్లు, షాపులు",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "కార్మికులు",
+      "machines": "మెషీన్లు",
+      "suppliers": "సరఫరాదారులు"
+    },
+    "empty": {
+      "workers": "ఇంకా సేవ్ చేసిన కార్మికులు లేరు",
+      "machines": "ఇంకా సేవ్ చేసిన మెషీన్లు లేవు",
+      "suppliers": "ఇంకా సేవ్ చేసిన షాపులు లేవు"
+    },
+    "emptyHint": "ప్రొఫైల్ లేదా షాపుపై హార్ట్ నొక్కితే అది ఇక్కడ ఉంటుంది.",
+    "save": "{{name}}ని సేవ్ చేయండి",
+    "unsave": "{{name}}ని సేవ్ చేసినవాటి నుండి తీసేయండి",
+    "requestQuote": "కొటేషన్ అడగండి"
+  },
+  "chat": {
+    "today": "ఈరోజు",
+    "placeholder": "సందేశం రాయండి...",
+    "send": "సందేశం పంపండి",
+    "sendFailed": "మీ సందేశం వెళ్లలేదు. మళ్లీ పంపడానికి పంపు నొక్కండి.",
+    "loadFailed": "ఈ చాట్‌ను లోడ్ చేయలేకపోయాం.",
+    "emptyTitle": "{{name}}కి నమస్కారం చెప్పండి",
+    "emptyBody": "మీరు పంపిన సందేశాలు ఇక్కడ కనిపిస్తాయి.",
+    "jobMeta": "{{area}} · {{date}} నుండి మొదలు",
+    "viewJob": "పని చూడండి",
+    "callPeer": "{{name}}కి కాల్ చేయండి",
+    "sentLabel": "మీరు, {{time}}: {{message}}",
+    "receivedLabel": "{{time}}: {{message}}",
+    "locationLabel": "లొకేషన్: {{place}}",
+    "photoLabel": "ఫోటో: {{caption}}",
+    "openMap": "{{place}}ని మ్యాప్‌లో తెరవండి"
+  },
+  "network": {
+    "sectors": {
+      "infra": "ఇన్‌ఫ్రా & నిర్మాణం",
+      "solar": "సోలార్",
+      "wind": "పవన శక్తి",
+      "steel": "స్టీల్ & సిమెంట్",
+      "refinery": "రిఫైనరీ",
+      "roads": "రోడ్లు"
+    },
+    "states": {
+      "RJ": "రాజస్థాన్",
+      "GJ": "గుజరాత్",
+      "MP": "మధ్యప్రదేశ్",
+      "MH": "మహారాష్ట్ర"
+    },
+    "stages": {
+      "tender": "టెండర్ తెరిచి ఉంది",
+      "earthwork": "మట్టి పని",
+      "foundations": "పునాదులు",
+      "civil": "సివిల్ & నిర్మాణాలు",
+      "maintenance": "నిర్వహణ"
+    },
+    "departments": {
+      "title": "అన్ని విభాగాలు",
+      "subtitle_one": "భారతదేశమంతటా {{count}} రంగం",
+      "subtitle_other": "భారతదేశమంతటా {{count}} రంగాలు",
+      "intro": "పెద్ద కంపెనీల నుండి ఒక్క కార్మికుడి వరకు, మౌలిక సదుపాయాలు, నిర్మాణంలో ప్రతి భాగం ఒకే చోట.",
+      "comingSoon": "త్వరలో వస్తోంది",
+      "sectors": {
+        "infra": {
+          "title": "ఇన్‌ఫ్రా & నిర్మాణ కంపెనీలు",
+          "description": "EPC, టర్న్‌కీ, భవన ప్రాజెక్టులు, వెండర్లు, పని"
+        },
+        "solar": {
+          "title": "సోలార్ & పునరుత్పాదక శక్తి",
+          "description": "సోలార్ సివిల్, నిర్మాణాలు, మట్టి పని, వాహనాలు"
+        },
+        "wind": {
+          "title": "పవన శక్తి",
+          "description": "టవర్ పునాదులు, క్రేన్లు, క్యాంపర్లు, రవాణా"
+        },
+        "steel": {
+          "title": "స్టీల్, ఇనుము & సిమెంట్",
+          "description": "సరఫరా, సామగ్రి, కూలీలు, రవాణా"
+        },
+        "refinery": {
+          "title": "రిఫైనరీ & పెట్రోకెమికల్",
+          "description": "సివిల్, నిర్వహణ, యంత్రాలు, మానవ వనరులు"
+        },
+        "roads": {
+          "title": "రోడ్లు, హైవేలు, వంతెనలు & రైల్వేలు",
+          "description": "హైవేలు, రైలు, మెట్రో, వంతెనలు, నీటిపారుదల, పైప్‌లైన్లు"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "యంత్రాలు & వాహనాల అద్దె",
+          "description": "ఎక్స్‌కవేటర్, JCB, డంపర్, క్యాంపర్, క్రేన్, హైడ్రా, ట్యాంకర్"
+        },
+        "labour": {
+          "title": "కూలీలు & మానవ వనరుల సరఫరా",
+          "description": "కూలీలు, హెల్పర్లు, డ్రైవర్లు, ఆపరేటర్లు, ఇంజినీర్లు, భద్రత"
+        },
+        "materials": {
+          "title": "ముడి సామగ్రి & సరఫరాదారులు",
+          "description": "సిమెంట్, స్టీల్, పైపులు, కంకర, ఇసుక, డీజిల్, విడిభాగాలు"
+        },
+        "tenders": {
+          "title": "టెండర్, BOQ & సబ్‌కాంట్రాక్ట్",
+          "description": "కొత్త టెండర్లు, వర్క్ ఆర్డర్లు, సబ్‌కాంట్రాక్టులు, BOQ, రేట్లు"
+        },
+        "officers": {
+          "title": "కంపెనీ అధికారులు & ప్రొఫెషనల్ నెట్‌వర్క్",
+          "description": "MD నుండి సైట్ ఇన్‌ఛార్జ్ వరకు, కంపెనీ ఆమోదించిన కాంటాక్టులు మాత్రమే"
+        },
+        "finance": {
+          "title": "ఆర్థికం, బిల్లింగ్ & చెల్లింపులు",
+          "description": "బిల్లింగ్, యంత్రాల అద్దె, GST ఇన్‌వాయిస్‌లు, కమీషన్"
+        }
+      }
+    },
+    "companies": {
+      "title": "కంపెనీలు",
+      "subtitle": "భారతదేశమంతటా ధృవీకరించిన కంపెనీలు",
+      "searchPlaceholder": "కంపెనీ, నగరం లేదా ప్రాజెక్ట్",
+      "empty": "ఏ కంపెనీ సరిపోలలేదు. వేరే రంగం లేదా శోధన ప్రయత్నించండి."
+    },
+    "projects": {
+      "title": "భారతదేశమంతటా ప్రాజెక్టులు",
+      "subtitle": "ప్రభుత్వ & ప్రైవేట్",
+      "empty": "ఇక్కడ ఇంకా ప్రాజెక్టులు లేవు. వేరే రాష్ట్రం లేదా రకం ప్రయత్నించండి."
+    },
+    "project": {
+      "title": "ప్రాజెక్ట్",
+      "share": "ప్రాజెక్ట్ షేర్ చేయండి",
+      "shareMessage": "{{company}} వారి {{name}}, {{place}}. LACM Infraలో చూశాను.",
+      "site": "{{name}} సైట్",
+      "value": "విలువ",
+      "capacity": "సామర్థ్యం",
+      "stage": "దశ",
+      "timeline": "కాలవ్యవధి",
+      "timelineValue": "{{from}} నుండి {{to}}",
+      "workDone": "పూర్తయిన పని",
+      "needsTitle": "ఈ ప్రాజెక్టుకు ఏం కావాలి",
+      "applyDirectly": "నేరుగా దరఖాస్తు చేయండి",
+      "documentsTitle": "టెండర్ & BOQ",
+      "contactsTitle": "ప్రాజెక్ట్ కాంటాక్టులు",
+      "apply": "ఈ పనికి దరఖాస్తు చేయండి"
+    },
+    "stats": {
+      "projects": "నడుస్తున్న ప్రాజెక్టులు",
+      "openNeeds": "తెరిచిన అవసరాలు",
+      "vendors": "వెండర్లు"
+    },
+    "allSectors": "అన్ని రంగాలు",
+    "allStates": "అన్ని రాష్ట్రాలు",
+    "allTypes": "అన్ని రకాలు",
+    "loadFailed": "దీన్ని లోడ్ చేయలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "companyNotFound": "ఈ కంపెనీ కనిపించలేదు.",
+    "projectNotFound": "ఈ ప్రాజెక్ట్ కనిపించలేదు.",
+    "companyMeta_one": "{{sector}} · {{city}} · {{count}} రాష్ట్రంలో పని",
+    "companyMeta_other": "{{sector}} · {{city}} · {{count}} రాష్ట్రాల్లో పని",
+    "companyHeadline": "{{sector}} · ప్రధాన కార్యాలయం {{city}}",
+    "worksInStates_one": "{{count}} రాష్ట్రంలో పని",
+    "worksInStates_other": "{{count}} రాష్ట్రాల్లో పని",
+    "verifiedCompany": "ధృవీకరించిన కంపెనీ",
+    "companyCount_one": "{{count}} కంపెనీ",
+    "companyCount_other": "{{count}} కంపెనీలు",
+    "projectCount_one": "{{count}} ప్రాజెక్ట్",
+    "projectCount_other": "{{count}} ప్రాజెక్టులు",
+    "openNeedCount_one": "{{count}} తెరిచిన అవసరం",
+    "openNeedCount_other": "{{count}} తెరిచిన అవసరాలు",
+    "activeCount_one": "{{count}} నడుస్తోంది",
+    "activeCount_other": "{{count}} నడుస్తున్నాయి",
+    "openRequirements": "తెరిచిన అవసరాలు",
+    "projectsTitle": "ప్రాజెక్టులు",
+    "authorisedContacts": "అధికారిక కాంటాక్టులు",
+    "sharedByCompany": "కంపెనీ పంచుకున్నవి",
+    "companyAuthorised": "కంపెనీ ఆమోదించినవి",
+    "contactsNote": "కంపెనీ ఆమోదించిన కార్యాలయ కాంటాక్టులు మాత్రమే. వ్యక్తిగత నంబర్లు లేవు.",
+    "callContact": "{{name}}కి కాల్ చేయండి",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} కావాలి",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} కావాలి",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "ఇప్పుడు కావాలి:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "రోజు",
+      "month": "నెల",
+      "job": "పని",
+      "bag": "బస్తా"
+    },
+    "sendFailed": "ఇది వెళ్లలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "backToCompany": "కంపెనీకి తిరిగి",
+    "registerAsVendor": "వెండర్‌గా చేరండి",
+    "requestMeeting": "మీటింగ్ అడగండి",
+    "meet": "కలవండి",
+    "meetContact": "{{name}}ని మీటింగ్ అడగండి",
+    "apply": {
+      "title": "పనికి దరఖాస్తు",
+      "direct": "మీ దరఖాస్తు నేరుగా {{company}}కి వెళ్తుంది. మధ్యవర్తి లేరు.",
+      "applyingAs": "నేను దరఖాస్తు చేస్తున్నది",
+      "roles": {
+        "machineOwner": "యంత్ర యజమాని",
+        "contractor": "కాంట్రాక్టర్",
+        "manpower": "మానవ వనరుల సరఫరాదారు",
+        "supplier": "సామగ్రి సరఫరాదారు"
+      },
+      "whatCanYouSupply": "మీరు ఏం సరఫరా చేయగలరు?",
+      "projectNeeds_one": "ప్రాజెక్టుకు {{count}} కావాలి",
+      "projectNeeds_other": "ప్రాజెక్టుకు {{count}} కావాలి",
+      "howMany": "మీరు ఎన్ని {{need}} ఇవ్వగలరు",
+      "nothingForRole": "ఈ ప్రాజెక్టుకు ఇప్పుడు {{role}} నుండి ఏమీ అవసరం లేదు.",
+      "yourRate": "మీ రేటు",
+      "rateLabel": "{{need}}: ఒక్కో {{unit}}కి రేటు",
+      "availability": "మీరు ఎప్పుడు మొదలుపెట్టగలరు",
+      "availableFrom": "ఎప్పటి నుండి అందుబాటులో",
+      "send": "దరఖాస్తు పంపండి",
+      "replyHint": "కంపెనీ జవాబు ఇచ్చినప్పుడు మీకు తెలియజేస్తాం.",
+      "sentTitle": "దరఖాస్తు పంపాం",
+      "sentBody": "{{company}}కి ఇది నేరుగా అందుతుంది. జవాబు వచ్చినప్పుడు మీకు తెలియజేస్తాం.",
+      "sentProject": "ప్రాజెక్ట్",
+      "sentLine_one": "{{count}} · ఒక్కో {{unit}}కి {{rate}}",
+      "sentLine_other": "{{count}} · ఒక్కో {{unit}}కి {{rate}}",
+      "sentFrom": "ఎప్పటి నుండి",
+      "backToProject": "ప్రాజెక్టుకు తిరిగి",
+      "errors": {
+        "date": "మొదలుపెట్టే రోజు ఎంచుకోండి",
+        "nothingOffered": "మీరు ఇవ్వగల కనీసం ఒకటి జోడించండి",
+        "rate": "మీ రేటు రాయండి"
+      }
+    },
+    "vendor": {
+      "title": "వెండర్‌గా చేరండి",
+      "subtitle": "{{company}} కోసం",
+      "intro": "నమోదైన వెండర్లకు ఈ కంపెనీ పని ముందుగా వస్తుంది. మీ LACM ప్రొఫైల్ వారితో పంచుకోబడుతుంది.",
+      "whatDoYouSupply": "మీరు ఏం సరఫరా చేస్తారు?",
+      "supplies": {
+        "machines": "యంత్రాలు & వాహనాలు",
+        "manpower": "మానవ వనరులు",
+        "material": "సామగ్రి",
+        "subcontract": "సబ్‌కాంట్రాక్ట్ పని"
+      },
+      "yourFleet": "మీ వాహనాలు & యంత్రాలు",
+      "fleetItems": {
+        "dumpers": "డంపర్లు",
+        "hydra": "హైడ్రా క్రేన్లు",
+        "campers": "క్యాంపర్లు",
+        "excavators": "ఎక్స్‌కవేటర్లు & JCB"
+      },
+      "fleetHints": {
+        "dumpers": "పనికి సిద్ధం",
+        "hydra": "ఆపరేటర్‌తో",
+        "campers": "డ్రైవర్‌తో",
+        "excavators": "ఆపరేటర్‌తో"
+      },
+      "fleetCount_one": "{{count}} {{item}}",
+      "fleetCount_other": "{{count}} {{item}}",
+      "businessDetails": "వ్యాపార వివరాలు",
+      "businessName": "వ్యాపారం పేరు",
+      "baseLocation": "ప్రధాన ప్రదేశం",
+      "workAreas": "ఎక్కడ పని చేయగలరు",
+      "workAreasPlaceholder": "ఉదా. రాజస్థాన్, గుజరాత్",
+      "send": "కంపెనీకి పంపండి",
+      "sentTitle": "వెండర్ అభ్యర్థన పంపాం",
+      "sentBody": "{{company}} సాధారణంగా 3 పని దినాల్లో జవాబు ఇస్తుంది.",
+      "sentCompany": "కంపెనీ",
+      "sentSupplies": "మీరు సరఫరా చేసేవి",
+      "sentFleet": "వాహనాలు & యంత్రాలు",
+      "errors": {
+        "supplies": "మీరు సరఫరా చేసే కనీసం ఒకటి ఎంచుకోండి",
+        "fleet": "కనీసం ఒక యంత్రం లేదా వాహనం జోడించండి",
+        "businessName": "మీ వ్యాపారం పేరు రాయండి",
+        "baseLocation": "మీరు ఎక్కడ ఉంటారో రాయండి",
+        "workAreas": "మీరు ఎక్కడ పని చేయగలరో రాయండి"
+      }
+    },
+    "meeting": {
+      "title": "మీటింగ్ అడగండి",
+      "contactNotFound": "ఈ కాంటాక్ట్ కనిపించలేదు.",
+      "whatAbout": "దేని గురించి?",
+      "topics": {
+        "machines": "యంత్రాల సరఫరా",
+        "manpower": "మానవ వనరులు",
+        "material": "సామగ్రి",
+        "subcontract": "సబ్‌కాంట్రాక్ట్",
+        "other": "ఇతర"
+      },
+      "howToMeet": "ఎలా కలవాలి",
+      "modes": {
+        "office": "కార్యాలయంలో కలవడం",
+        "video": "వీడియో కాల్",
+        "phone": "ఫోన్ కాల్"
+      },
+      "when": "ఎప్పుడు",
+      "preferredDate": "ఇష్టమైన తేదీ",
+      "message": "సందేశం (ఐచ్ఛికం)",
+      "messagePlaceholder": "ఉదా. మీ సైట్‌కి 6 డంపర్లు, 2 హైడ్రాలు సిద్ధం",
+      "privacyNote": "మీ వ్యాపార ప్రొఫైల్ ఈ కార్యాలయంతో పంచుకోబడుతుంది. వారి వ్యక్తిగత నంబర్ మీకు ఇవ్వబడదు.",
+      "send": "అభ్యర్థన పంపండి",
+      "sentTitle": "మీటింగ్ అభ్యర్థన పంపాం",
+      "sentBody": "{{name}} సమయం ఖరారు చేస్తారు. ఖరారైనప్పుడు మీకు తెలియజేస్తాం.",
+      "sentWith": "ఎవరితో",
+      "sentAbout": "విషయం",
+      "sentAskedFor": "అడిగిన సమయం",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "తేదీ ఎంచుకోండి"
+      }
+    },
+    "live": {
+      "title": "లైవ్ అవసరాలు",
+      "subtitle": "మీ పనికి సరిపోయే కొత్త అవసరాలు",
+      "matchingWithin": "లైవ్ · {{km}} కి.మీ. లోపల మీ అలర్ట్‌లకు సరిపోయేవి",
+      "matchingAllIndia": "లైవ్ · భారతదేశమంతటా మీ అలర్ట్‌లకు సరిపోయేవి",
+      "needed_one": "{{title}} · {{count}} కావాలి",
+      "needed_other": "{{title}} · {{count}} కావాలి",
+      "view": "చూడండి",
+      "apply": "దరఖాస్తు చేయండి",
+      "emptyTitle": "ఇప్పుడు మీ అలర్ట్‌లకు ఏదీ సరిపోలడం లేదు",
+      "emptyBody": "మరిన్ని రకాల పనులు ఆన్ చేయండి లేదా దూరం పెంచండి, కొత్త అవసరాలు ఇక్కడ కనిపిస్తాయి.",
+      "changeAlerts": "అలర్ట్‌లు మార్చండి"
+    },
+    "alerts": {
+      "title": "అలర్ట్ సెట్టింగ్‌లు",
+      "subtitle": "ఏ అవసరాలు మీకు చేరాలో ఎంచుకోండి",
+      "alertMeFor": "నాకు అలర్ట్ ఇవ్వండి",
+      "kinds": {
+        "vehicle": {
+          "title": "వాహనాలు",
+          "hint": "డంపర్లు, టిప్పర్లు, క్యాంపర్లు, ట్రాన్సిట్ మిక్సర్లు"
+        },
+        "machine": {
+          "title": "యంత్రాలు",
+          "hint": "హైడ్రా, క్రేన్లు, ఎక్స్‌కవేటర్లు, JCB"
+        },
+        "labour": {
+          "title": "కూలీలు & హెల్పర్లు",
+          "hint": "మానవ వనరుల సరఫరా"
+        },
+        "subcontract": {
+          "title": "సబ్‌కాంట్రాక్టులు",
+          "hint": "సివిల్ & మట్టి పని"
+        },
+        "material": {
+          "title": "సామగ్రి",
+          "hint": "సిమెంట్, స్టీల్, ఇసుక, కంకర"
+        }
+      },
+      "howFar": "ఎంత దూరం వరకు",
+      "km": "{{km}} కి.మీ.",
+      "allIndia": "భారతదేశమంతటా",
+      "sendBy": "అలర్ట్‌లు ఎలా పంపాలి",
+      "channels": {
+        "app": {
+          "title": "యాప్ నోటిఫికేషన్",
+          "hint": "వెంటనే"
+        },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "hint": "వెంటనే"
+        },
+        "sms": {
+          "title": "SMS",
+          "hint": "అత్యవసర అవసరాలకు మాత్రమే"
+        }
+      },
+      "save": "సెట్టింగ్‌లు సేవ్ చేయండి",
+      "errors": {
+        "kinds": "కనీసం ఒక రకమైన పనిని ఆన్ చేయండి"
+      }
+    },
+    "tenders": {
+      "title": "టెండర్ & BOQ",
+      "subtitle": "టెండర్లు, వర్క్ ఆర్డర్లు, సబ్‌కాంట్రాక్టులు",
+      "all": "అన్నీ",
+      "typesPlural": {
+        "tender": "తెరిచిన టెండర్లు",
+        "workOrder": "వర్క్ ఆర్డర్లు",
+        "subcontract": "సబ్‌కాంట్రాక్టులు",
+        "boq": "BOQ మాత్రమే"
+      },
+      "types": {
+        "tender": "టెండర్",
+        "workOrder": "వర్క్ ఆర్డర్",
+        "subcontract": "సబ్‌కాంట్రాక్ట్",
+        "boq": "BOQ మాత్రమే"
+      },
+      "value": "విలువ {{value}}",
+      "lastDate": "చివరి తేదీ {{date}}",
+      "apply": "దరఖాస్తు చేయండి",
+      "empty": "ఇప్పుడు ఏదీ తెరిచి లేదు. కొంతసేపటి తర్వాత చూడండి."
+    },
+    "directory": {
+      "title": "కంపెనీ డైరెక్టరీ",
+      "subtitle": "భారతదేశమంతటా · అధికారిక కాంటాక్టులు మాత్రమే",
+      "searchPlaceholder": "పేరు, కంపెనీ, హోదా లేదా రాష్ట్రం",
+      "privacy": "కంపెనీలు ఆమోదించిన కార్యాలయ కాంటాక్టులు, జాబితాలో ఉండాలని ఎంచుకున్న వారిని మాత్రమే చూపిస్తాం. వ్యక్తిగత నంబర్లు ఎప్పుడూ చూపించం.",
+      "browseByRole": "హోదా ప్రకారం చూడండి",
+      "levels": {
+        "md": {
+          "title": "MD / డైరెక్టర్",
+          "hint": "కంపెనీ, ప్రాజెక్ట్ కాంటాక్ట్"
+        },
+        "ceo": {
+          "title": "CEO / COO",
+          "hint": "కంపెనీ కార్యకలాపాలు"
+        },
+        "gm": {
+          "title": "జనరల్ మేనేజర్",
+          "hint": "విభాగ కాంటాక్ట్"
+        },
+        "agm": {
+          "title": "AGM / DGM",
+          "hint": "ప్రాజెక్టులు, విభాగాలు"
+        },
+        "stateHead": {
+          "title": "స్టేట్ హెడ్",
+          "hint": "ఒక రాష్ట్రంలో పని"
+        },
+        "projectHead": {
+          "title": "ప్రాజెక్ట్ హెడ్",
+          "hint": "ప్రాజెక్ట్ అవసరాలు"
+        },
+        "projectManager": {
+          "title": "ప్రాజెక్ట్ మేనేజర్",
+          "hint": "పని, కాంట్రాక్టులు"
+        },
+        "procurementHead": {
+          "title": "ప్రొక్యూర్‌మెంట్ హెడ్",
+          "hint": "కొనుగోలు, సరఫరా"
+        },
+        "hrHead": {
+          "title": "HR హెడ్",
+          "hint": "మానవ వనరులు"
+        },
+        "adminHead": {
+          "title": "అడ్మిన్ / ట్రాన్స్‌పోర్ట్ హెడ్",
+          "hint": "క్యాంపర్లు, వాహనాలు"
+        },
+        "fleetManager": {
+          "title": "ఫ్లీట్ మేనేజర్",
+          "hint": "యంత్రాలు, వాహనాలు"
+        },
+        "siteEngineer": {
+          "title": "సైట్ ఇంజినీర్ / సూపర్‌వైజర్",
+          "hint": "సైట్ అవసరాలు"
+        }
+      },
+      "levelCount_one": "{{level}} · {{count}}",
+      "levelCount_other": "{{level}} · {{count}}",
+      "allCount_one": "జాబితాలో {{count}} అధికారి",
+      "allCount_other": "జాబితాలో {{count}} అధికారులు",
+      "officeContact": "కార్యాలయ కాంటాక్ట్",
+      "empty": "ఎవరూ సరిపోలలేదు. వేరే హోదా లేదా శోధన ప్రయత్నించండి."
+    }
+  },
+  "offline": {
+    "message": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. ముందే లోడ్ అయిన సమాచారం చూపిస్తున్నాం."
+  },
+  "companySignup": {
+    "title": "మీ కంపెనీని నమోదు చేయండి",
+    "officersTitle": "అధికారులను జోడించండి",
+    "stepOne": "దశ 2లో 1 · కంపెనీ వివరాలు",
+    "stepTwo": "దశ 2లో 2 · కంపెనీ తరఫున ఎవరు లాగిన్ అవ్వచ్చు",
+    "companyDetails": "కంపెనీ వివరాలు",
+    "companyName": "కంపెనీ పేరు",
+    "companyType": "కంపెనీ రకం",
+    "types": {
+      "privateLimited": "ప్రైవేట్ లిమిటెడ్",
+      "publicLimited": "పబ్లిక్ లిమిటెడ్",
+      "llp": "LLP",
+      "partnership": "భాగస్వామ్యం",
+      "proprietorship": "ప్రొప్రైటర్‌షిప్",
+      "government": "ప్రభుత్వ సంస్థ"
+    },
+    "gstin": "GSTIN",
+    "gstinPlaceholder": "15 అక్షరాల GSTIN",
+    "headOffice": "ప్రధాన కార్యాలయం",
+    "sectors": "మీ రంగాలు",
+    "states": "మీరు పని చేసే రాష్ట్రాలు",
+    "authorisedPerson": "అధికారిక వ్యక్తి",
+    "officerName": "పేరు",
+    "designation": "హోదా",
+    "workEmail": "ఆఫీస్ ఈమెయిల్",
+    "next": "తర్వాత: అధికారులను జోడించండి",
+    "officersIntro": "ప్రతి అధికారికి వారి ఆఫీస్ ఈమెయిల్‌కు లాగిన్ ఆహ్వానం వస్తుంది. జాబితాలో ఉండటానికి ఒప్పుకున్నవారికి మాత్రమే డైరెక్టరీ ఆన్ చేయండి.",
+    "you": "మీరు",
+    "admin": "అడ్మిన్",
+    "officerNumber": "అధికారి {{number}}",
+    "removeOfficer": "అధికారి {{number}}ని తీసేయండి",
+    "showInDirectory": "కంపెనీ డైరెక్టరీలో చూపించండి",
+    "showInDirectoryFor": "అధికారి {{number}}ని కంపెనీ డైరెక్టరీలో చూపించండి",
+    "addOfficer": "మరో అధికారిని జోడించండి",
+    "submit": "ధృవీకరణకు పంపండి",
+    "reviewHint": "LACM సాధారణంగా 2 పని దినాల్లో మీ పత్రాలను చూస్తుంది.",
+    "saveFailed": "మీ కంపెనీ పంపబడలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "sentTitle": "కంపెనీ ధృవీకరణకు పంపాం",
+    "sentBody": "LACM సాధారణంగా 2 పని దినాల్లో మీ వివరాలను చూస్తుంది. మీ అధికారులకు ఈమెయిల్‌లో లాగిన్ ఆహ్వానం వస్తుంది.",
+    "sentCompany": "కంపెనీ",
+    "sentOfficers": "జోడించిన అధికారులు",
+    "sentStatus": "స్థితి",
+    "waitingForReview": "పరిశీలనకు ఎదురుచూస్తోంది",
+    "goHome": "హోమ్‌కి వెళ్లండి",
+    "errors": {
+      "companyName": "కంపెనీ పేరు రాయండి",
+      "gstin": "15 అక్షరాల సరైన GSTIN రాయండి",
+      "headOffice": "ప్రధాన కార్యాలయ చిరునామా రాయండి",
+      "sectors": "కనీసం ఒక రంగాన్ని ఎంచుకోండి",
+      "states": "కనీసం ఒక రాష్ట్రాన్ని ఎంచుకోండి",
+      "officerName": "పేరు రాయండి",
+      "email": "సరైన ఆఫీస్ ఈమెయిల్ రాయండి",
+      "duplicateEmail": "ప్రతి అధికారికి వేర్వేరు ఈమెయిల్ ఉండాలి"
+    }
+  },
+  "companyDashboard": {
+    "title": "కంపెనీ డ్యాష్‌బోర్డ్",
+    "loggedInAs": "{{name}}గా లాగిన్ · {{level}}",
+    "noAccount": "మీ కంపెనీ ఖాతా దొరకలేదు",
+    "reviewTitle": "మీ కంపెనీని పరిశీలిస్తున్నాం",
+    "reviewBody": "LACM సాధారణంగా 2 పని దినాల్లో కంపెనీని పరిశీలిస్తుంది. ఆమోదం రాగానే మీ డ్యాష్‌బోర్డ్ ఇక్కడ తెరుచుకుంటుంది.",
+    "rejectedTitle": "మీ కంపెనీకి ఆమోదం రాలేదు",
+    "rejectedBody": "మీరు పంపిన వివరాలను LACM ధృవీకరించలేకపోయింది. సరిచేయడానికి ప్రొఫైల్‌లోని సహాయాన్ని సంప్రదించండి.",
+    "activeProjects": "నడుస్తున్న ప్రాజెక్టులు",
+    "openRequirements": "తెరిచిన అవసరాలు",
+    "registeredVendors": "నమోదైన వెండర్లు",
+    "billsToApprove": "ఆమోదించాల్సిన బిల్లులు",
+    "quickActions": "త్వరిత పనులు",
+    "actions": {
+      "postRequirement": "అవసరం పోస్ట్ చేయండి",
+      "contracts": "ఒప్పందాలు",
+      "billing": "బిల్లింగ్",
+      "uploadTender": "టెండర్ అప్‌లోడ్"
+    },
+    "projects": "ప్రాజెక్టులు",
+    "projectDetail_one": "{{capacity}} · {{count}} తెరిచిన అవసరం",
+    "projectDetail_other": "{{capacity}} · {{count}} తెరిచిన అవసరాలు",
+    "noProjects": "ఇంకా ప్రాజెక్టులు లేవు. కంపెనీ సెటప్ అయ్యాక LACM వాటిని జోడిస్తుంది.",
+    "vendorApplications": "వెండర్ దరఖాస్తులు",
+    "newCount_one": "{{count}} కొత్తది",
+    "newCount_other": "{{count}} కొత్తవి",
+    "noApplications": "ఏ వెండర్ దరఖాస్తూ వేచి లేదు.",
+    "vendorOffer": "{{offer}} · {{place}}లో ఉన్నారు",
+    "fleet": {
+      "dumpers_one": "{{count}} డంపర్",
+      "dumpers_other": "{{count}} డంపర్లు",
+      "hydra_one": "{{count}} హైడ్రా క్రేన్",
+      "hydra_other": "{{count}} హైడ్రా క్రేన్లు",
+      "campers_one": "{{count}} క్యాంపర్",
+      "campers_other": "{{count}} క్యాంపర్లు",
+      "excavators_one": "{{count}} ఎక్స్‌కవేటర్",
+      "excavators_other": "{{count}} ఎక్స్‌కవేటర్లు"
+    },
+    "decline": "తిరస్కరించండి",
+    "shortlist": "షార్ట్‌లిస్ట్ చేయండి",
+    "declineVendor": "{{vendor}}ని తిరస్కరించండి",
+    "shortlistVendor": "{{vendor}}ని షార్ట్‌లిస్ట్ చేయండి",
+    "decisionFailed": "ఇది సేవ్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "noAccountHint": "కంపెనీ అధికారులు తమ ఆఫీస్ ఈమెయిల్‌తో లాగిన్ అవుతారు. కొత్త కంపెనీ నమోదుకు కంపెనీ పాత్రను ఎంచుకోండి."
+  },
+  "postRequirement": {
+    "title": "అవసరం పోస్ట్ చేయండి",
+    "subtitle": "మీకు సరిగ్గా ఏమి కావాలో వెండర్లకు చెప్పండి",
+    "noProjects": "మీ కంపెనీకి ఇంకా పోస్ట్ చేయడానికి ప్రాజెక్టులు లేవు",
+    "whereTitle": "ఎక్కడ",
+    "project": "ప్రాజెక్ట్",
+    "siteLocation": "సైట్ ప్రదేశం",
+    "siteLocationPlaceholder": "రోడ్డు, పట్టణం లేదా గ్రామం",
+    "howMany": "మీకు ఎన్ని కావాలి?",
+    "howManyOf": "ఎన్ని {{line}}",
+    "lines": {
+      "labour": {
+        "title": "కూలీలు మరియు సహాయకులు"
+      },
+      "operators": {
+        "title": "మెషిన్ ఆపరేటర్లు"
+      },
+      "dumpers": {
+        "title": "డంపర్లు"
+      },
+      "hydra": {
+        "title": "హైడ్రా క్రేన్లు"
+      },
+      "campers": {
+        "title": "క్యాంపర్లు"
+      },
+      "contractors": {
+        "title": "కాంట్రాక్టర్లు"
+      }
+    },
+    "units": {
+      "workers": "కార్మికులు",
+      "vehicles": "వాహనాలు",
+      "machines": "యంత్రాలు",
+      "subcontract": "సివిల్ సబ్‌కాంట్రాక్ట్"
+    },
+    "durationAndBudget": "వ్యవధి మరియు బడ్జెట్",
+    "startDate": "ప్రారంభ తేదీ",
+    "duration": "వ్యవధి",
+    "months_one": "{{count}} నెల",
+    "months_other": "{{count}} నెలలు",
+    "rateFrom": "రోజు కూలీ, కనీసం",
+    "rateTo": "గరిష్ఠం",
+    "paymentTerms": "చెల్లింపు నిబంధనలు",
+    "days_one": "{{count}} రోజు",
+    "days_other": "{{count}} రోజులు",
+    "alertHint": "సైట్‌కు {{km}} కి.మీ. లోపల సరిపోయే వెండర్లు, కార్మికులకు లైవ్ అలర్ట్ వెళ్తుంది.",
+    "post": "పోస్ట్ చేసి అలర్ట్‌లు పంపండి",
+    "postFailed": "మీ అవసరం పోస్ట్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "postedTitle": "అవసరం పోస్ట్ అయింది",
+    "postedBody": "సైట్‌కు {{km}} కి.మీ. లోపల సరిపోయే వెండర్లు, కార్మికులకు లైవ్ అలర్ట్ వెళ్లింది.",
+    "people": "మనుషులు",
+    "vehicles": "వాహనాలు",
+    "starts": "ప్రారంభం",
+    "goToDashboard": "డ్యాష్‌బోర్డ్‌కి వెళ్లండి",
+    "postAnother": "మరొకటి పోస్ట్ చేయండి",
+    "counts": {
+      "labour_one": "{{count}} కూలీ",
+      "labour_other": "{{count}} కూలీలు",
+      "operators_one": "{{count}} ఆపరేటర్",
+      "operators_other": "{{count}} ఆపరేటర్లు",
+      "contractors_one": "{{count}} కాంట్రాక్టర్",
+      "contractors_other": "{{count}} కాంట్రాక్టర్లు",
+      "dumpers_one": "{{count}} డంపర్",
+      "dumpers_other": "{{count}} డంపర్లు",
+      "hydra_one": "{{count}} హైడ్రా",
+      "hydra_other": "{{count}} హైడ్రా",
+      "campers_one": "{{count}} క్యాంపర్",
+      "campers_other": "{{count}} క్యాంపర్లు"
+    },
+    "detail": {
+      "dayRate": "రోజుకు {{min}} నుండి {{max}}",
+      "period_one": "{{date}} నుండి {{count}} నెల",
+      "period_other": "{{date}} నుండి {{count}} నెలలు",
+      "payment_one": "{{count}} రోజులో బిల్లు చెల్లింపు",
+      "payment_other": "{{count}} రోజుల్లో బిల్లు చెల్లింపు"
+    },
+    "errors": {
+      "project": "ఒక ప్రాజెక్ట్ ఎంచుకోండి",
+      "siteLocation": "సైట్ ఎక్కడ ఉందో రాయండి",
+      "quantities": "కనీసం ఒక కార్మికుడు, వాహనం లేదా కాంట్రాక్టర్‌ను జోడించండి",
+      "startsOn": "ప్రారంభ తేదీ ఎంచుకోండి",
+      "rate": "రోజు కూలీని రూపాయల్లో రాయండి",
+      "rateOrder": "గరిష్ఠ రేటు కనీస రేటు కంటే తక్కువ ఉండకూడదు"
+    }
+  },
+  "contracts": {
+    "title": "ఒప్పందాలు",
+    "subtitle": "వర్క్ ఆర్డర్లు, ఒప్పంద పత్రాలు, బిల్లులు, చెల్లింపులు",
+    "tabs": {
+      "workOrders": "వర్క్ ఆర్డర్లు",
+      "agreements": "ఒప్పంద పత్రాలు",
+      "bills": "బిల్లులు",
+      "payments": "చెల్లింపులు"
+    },
+    "active": "నడుస్తున్నవి",
+    "awaitingSign": "సంతకం బాకీ",
+    "totalValue": "మొత్తం విలువ",
+    "status": {
+      "awaitingSign": "సంతకం బాకీ",
+      "accepted": "అంగీకరించారు",
+      "billed": "బిల్లు అయింది",
+      "paid": "చెల్లించారు"
+    },
+    "billStatus": {
+      "pending": "ఆమోదానికి ఎదురుచూస్తోంది",
+      "approved": "ఆమోదించారు",
+      "paid": "చెల్లించారు"
+    },
+    "empty": {
+      "workOrders": "ఇంకా వర్క్ ఆర్డర్లు లేవు",
+      "agreements": "ఇంకా ఒప్పంద పత్రాలు లేవు",
+      "bills": "ఇంకా బిల్లులు లేవు",
+      "payments": "ఇంకా చెల్లింపులు లేవు"
+    },
+    "dueOn": "{{date}}లోపు చెల్లించాలి",
+    "paidFor": "{{code}} · {{date}}న చెల్లించారు",
+    "advancePaid": "అడ్వాన్స్ · {{date}}న చెల్లించారు",
+    "signedOn": "{{date}}న సంతకం",
+    "waitingForSignature": "సంతకం కోసం ఎదురుచూస్తోంది",
+    "download": "{{name}} డౌన్‌లోడ్ చేయండి",
+    "workOrderNotFound": "ఈ వర్క్ ఆర్డర్ అందుబాటులో లేదు",
+    "workOrderOf": "వర్క్ ఆర్డర్ · {{project}}",
+    "rate": "రేటు",
+    "rateEach": "ఒక్కోటి {{unit}}కు {{rate}}",
+    "value": "విలువ",
+    "period": "వ్యవధి",
+    "periodRange": "{{from}} నుండి {{to}}",
+    "paymentTerms": "చెల్లింపు నిబంధనలు",
+    "paymentDays_one": "బిల్లు నుండి {{count}} రోజు",
+    "paymentDays_other": "బిల్లు నుండి {{count}} రోజులు",
+    "progress": "పురోగతి",
+    "steps": {
+      "issued": "వర్క్ ఆర్డర్ ఇచ్చారు",
+      "signed": "వెండర్ సంతకం చేశారు",
+      "started": "పని మొదలైంది",
+      "billRaised": "బిల్లు పంపారు"
+    },
+    "stepBy": "{{date}} · {{by}}",
+    "billWaiting": "{{number}} · ఆమోదానికి ఎదురుచూస్తోంది",
+    "billDone": "{{number}} · {{date}}",
+    "documents": "పత్రాలు",
+    "reviewBill": "బిల్లు {{number}} చూడండి",
+    "chatWithVendor": "వెండర్‌తో చాట్ చేయండి",
+    "billingTitle": "బిల్లింగ్ మరియు చెల్లింపులు",
+    "gstInvoiceFor": "GST ఇన్‌వాయిస్ · {{code}}",
+    "noBillsWaiting": "ఆమోదానికి ఏ బిల్లూ ఎదురుచూడటం లేదు",
+    "taxInvoice": "ట్యాక్స్ ఇన్‌వాయిస్ · {{number}}",
+    "billedTo": "{{company}}కి",
+    "taxes": {
+      "cgst": "CGST {{percent}}%",
+      "sgst": "SGST {{percent}}%",
+      "igst": "IGST {{percent}}%"
+    },
+    "invoiceTotal": "ఇన్‌వాయిస్ మొత్తం",
+    "howMoneyMoves": "డబ్బు ఎలా వెళ్తుంది",
+    "companyPays": "కంపెనీ వెండర్‌కు చెల్లిస్తుంది",
+    "lacmFee": "LACM సేవా రుసుము, {{percent}}%",
+    "gstOnFee": "రుసుముపై GST, {{percent}}%",
+    "vendorReceives": "వెండర్‌కు అందేది",
+    "wagesNote": "కార్మికుల కూలీని కంపెనీ నేరుగా ప్రతి కార్మికుడికి చెల్లిస్తుంది. కూలీ నుండి LACM ఏమీ తీసుకోదు.",
+    "invoicePdf": "ఇన్‌వాయిస్ PDF",
+    "approveBill": "బిల్లు ఆమోదించండి",
+    "approveFailed": "బిల్లు ఆమోదం కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "recentPayments": "ఇటీవలి చెల్లింపులు",
+    "approvedTitle": "బిల్లు ఆమోదించారు",
+    "approvedBody": "{{vendor}}కి చెల్లింపు {{date}}న ఖరారైంది. వారికి ఇప్పుడే నోటిఫికేషన్ వెళ్తుంది.",
+    "invoice": "ఇన్‌వాయిస్",
+    "amount": "మొత్తం",
+    "payBy": "చెల్లింపు తేదీ",
+    "backToContracts": "ఒప్పందాలకు తిరిగి వెళ్లండి"
+  },
+  "uploadTender": {
+    "title": "టెండర్ అప్‌లోడ్ చేయండి",
+    "subtitle": "టెండర్, BOQ, వర్క్ ఆర్డర్ లేదా సబ్‌కాంట్రాక్ట్",
+    "type": "రకం",
+    "details": "వివరాలు",
+    "tenderTitle": "శీర్షిక",
+    "titlePlaceholder": "ఉదా. సివిల్ పనులు, 80 MW సోలార్ బ్లాక్",
+    "valueInCrore": "విలువ కోట్లలో",
+    "value": "విలువ",
+    "lastDate": "చివరి తేదీ",
+    "whoCanSee": "ఎవరు చూడవచ్చు",
+    "audiences": {
+      "allVerified": "ధృవీకరించిన వెండర్లందరూ",
+      "registered": "నమోదైన వెండర్లు మాత్రమే"
+    },
+    "filesLater": "ఫైల్ అప్‌లోడ్ సిద్ధమయ్యాక BOQ, టెండర్ నోటీస్ ఫైళ్లు జోడించవచ్చు.",
+    "publish": "టెండర్ ప్రచురించండి",
+    "publishFailed": "టెండర్ ప్రచురించబడలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "publishedTitle": "టెండర్ ప్రచురించారు",
+    "publishedBody": "సరిపోయే కాంట్రాక్టర్లు, వెండర్లకు లైవ్ అలర్ట్ వెళ్లింది. బిడ్లు {{date}}న ముగుస్తాయి.",
+    "seeAll": "అన్ని టెండర్లు చూడండి",
+    "errors": {
+      "title": "శీర్షిక రాయండి",
+      "project": "ఒక ప్రాజెక్ట్ ఎంచుకోండి",
+      "value": "విలువను కోట్లలో రాయండి",
+      "lastDate": "చివరి తేదీ ఎంచుకోండి"
+    }
+  },
+  "companyLogin": {
+    "title": "కంపెనీ లాగిన్",
+    "heading": "కంపెనీ మరియు అధికారి లాగిన్",
+    "intro": "కంపెనీ అడ్మిన్లు, అధికారుల కోసం, MD నుండి సైట్ ఇంజినీర్ వరకు.",
+    "workEmail": "ఆఫీస్ ఈమెయిల్",
+    "emailPlaceholder": "name@company.com",
+    "sendCode": "కోడ్ పంపండి",
+    "codeSent": "కోడ్ మీ ఆఫీస్ ఈమెయిల్‌కు పంపాం",
+    "logIn": "లాగిన్ అవ్వండి",
+    "addedOnly": "తమ కంపెనీ జోడించిన అధికారులు మాత్రమే లాగిన్ అవ్వగలరు. మిమ్మల్ని జోడించమని కంపెనీ అడ్మిన్‌ను అడగండి.",
+    "registerCompany": "కొత్త కంపెనీనా? మీ కంపెనీని నమోదు చేయండి",
+    "notAnOfficer": "ఈ ఈమెయిల్‌ను ఏ కంపెనీ జోడించలేదు. మిమ్మల్ని జోడించమని కంపెనీ అడ్మిన్‌ను అడగండి.",
+    "errors": {
+      "email": "సరైన ఆఫీస్ ఈమెయిల్ రాయండి"
+    }
+  },
+  "companyTabs": {
+    "projects": "ప్రాజెక్టులు",
+    "company": "కంపెనీ"
   }
 }

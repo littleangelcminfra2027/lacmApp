@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { AppHeader, AppText, Card, IconTile, Logo } from '@/components';
 import { SUPPORT_PHONE } from '@/config/constants';
 import { LanguagePill } from '@/features/language';
+import { NotificationBell } from '@/features/notifications';
 import { colors, radius, shadows, spacing } from '@/theme';
 import { callPhone } from '@/utils/contact';
 
@@ -23,6 +24,8 @@ export interface SimpleHomeViewProps {
   onSearch: () => void;
   onPostJob: () => void;
   onSwitchToFull: () => void;
+  onOpenMaterials: () => void;
+  onOpenNotifications: () => void;
   /** Shown at the top of the page, e.g. a provider's requests card. */
   banner?: ReactNode;
 }
@@ -61,6 +64,8 @@ export function SimpleHomeView({
   onSearch,
   onPostJob,
   onSwitchToFull,
+  onOpenMaterials,
+  onOpenNotifications,
   banner,
 }: SimpleHomeViewProps) {
   const { t } = useTranslation();
@@ -77,7 +82,12 @@ export function SimpleHomeView({
             </AppText>
           </View>
         }
-        right={<LanguagePill showName />}
+        right={
+          <View style={styles.headerActions}>
+            <NotificationBell onPress={onOpenNotifications} />
+            <LanguagePill showName />
+          </View>
+        }
       >
         <View style={styles.greeting}>
           <AppText variant="title" color="textOnPrimary">
@@ -127,7 +137,7 @@ export function SimpleHomeView({
             icon={Package}
             title={t('simpleHome.materials')}
             hint={t('simpleHome.materialsHint')}
-            onPress={onSearch}
+            onPress={onOpenMaterials}
           />
           <BigTile
             icon={Plus}
@@ -172,6 +182,11 @@ export function SimpleHomeView({
 }
 
 const styles = StyleSheet.create({
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   flex: {
     flex: 1,
     backgroundColor: colors.background,

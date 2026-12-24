@@ -33,7 +33,7 @@ const TAB_LABEL_KEYS = {
 } as const satisfies Record<keyof MainTabParamList, string>;
 
 /** Bottom tabs with the raised gold "Post Job" button in the middle. */
-export function MainTabBar({ state, navigation }: BottomTabBarProps) {
+export function MainTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
@@ -43,7 +43,13 @@ export function MainTabBar({ state, navigation }: BottomTabBarProps) {
         const name = route.name as keyof MainTabParamList;
         const focused = state.index === index;
         const Icon = TAB_ICONS[name];
-        const label = t(TAB_LABEL_KEYS[name]);
+        const options = descriptors[route.key]?.options;
+        // A screen's title and icon, when set, name the tab for this role, e.g. "Dashboard".
+        const label = options?.title ?? t(TAB_LABEL_KEYS[name]);
+        const iconColor = focused ? colors.primary : colors.textMuted;
+        const icon = options?.tabBarIcon?.({ focused, color: iconColor, size: 22 }) ?? (
+          <Icon size={22} color={iconColor} />
+        );
         const isCenter = name === 'PostJob';
 
         const onPress = () => {
@@ -72,13 +78,15 @@ export function MainTabBar({ state, navigation }: BottomTabBarProps) {
               </View>
             ) : (
               <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
-                <Icon size={22} color={focused ? colors.primary : colors.textMuted} />
+                {icon}
               </View>
             )}
             <AppText
               variant="tiny"
               color={focused ? 'primary' : 'textMuted'}
               numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
             >
               {label}
             </AppText>

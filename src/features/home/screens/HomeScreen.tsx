@@ -5,6 +5,7 @@ import { useSessionStore } from '@/store/sessionStore';
 import { isProviderRole } from '@/types/user';
 
 import { FullHomeView } from '../components/FullHomeView';
+import type { HomeCategoryKey } from '../constants/categories';
 import { SimpleHomeView } from '../components/SimpleHomeView';
 
 type Props = MainTabScreenProps<'Home'>;
@@ -17,6 +18,41 @@ export function HomeScreen({ navigation }: Props) {
 
   const openSearch = () => navigation.navigate('Search');
   const openPostJob = () => navigation.navigate('PostJob');
+  const openMaterials = () => navigation.navigate('Materials');
+  const openNotifications = () => navigation.navigate('Notifications');
+  const openCategory = (key: HomeCategoryKey) => {
+    switch (key) {
+      case 'companies':
+      case 'contractors':
+        navigation.navigate('Companies');
+        break;
+      case 'directory':
+        navigation.navigate('Directory');
+        break;
+      case 'solarWind':
+        navigation.navigate('Companies', { sector: 'solar' });
+        break;
+      case 'manpower':
+        navigation.navigate('Search');
+        break;
+      case 'vehicles':
+        navigation.navigate('MachineList');
+        break;
+      case 'rawMaterials':
+        navigation.navigate('Materials');
+        break;
+      case 'tenders':
+        navigation.navigate('Tenders');
+        break;
+      case 'projects':
+        navigation.navigate('Projects');
+        break;
+      case 'industries':
+      case 'billing':
+        navigation.navigate('Departments');
+        break;
+    }
+  };
   const banner = isProviderRole(role) ? (
     <RequestsBanner onPress={() => navigation.navigate('Requests')} />
   ) : null;
@@ -27,6 +63,8 @@ export function HomeScreen({ navigation }: Props) {
         onSearch={openSearch}
         onPostJob={openPostJob}
         onSwitchToFull={() => setHomeMode('full')}
+        onOpenMaterials={openMaterials}
+        onOpenNotifications={openNotifications}
         banner={banner}
       />
     );
@@ -37,6 +75,10 @@ export function HomeScreen({ navigation }: Props) {
       onSearch={openSearch}
       onPostJob={openPostJob}
       onSwitchToSimple={() => setHomeMode('simple')}
+      onSelectCategory={openCategory}
+      onSeeAllCategories={() => navigation.navigate('Departments')}
+      onSeeAllRequirements={() => navigation.navigate('LiveRequirements')}
+      onOpenNotifications={openNotifications}
       banner={banner}
       onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
       onOpenMachine={machineId => navigation.navigate('MachineProfile', { machineId })}

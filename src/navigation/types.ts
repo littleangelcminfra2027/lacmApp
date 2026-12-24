@@ -13,6 +13,29 @@ export type MainTabParamList = {
   Profile: undefined;
 };
 
+/** The person a chat is with, as the screen that opened the chat knows them. */
+export interface ChatPeerRef {
+  /** Their user id. Sample data uses the sample worker or owner id. */
+  id: string;
+  name: string;
+  /** E.164 phone number, for the call button. */
+  phone: string;
+  verified: boolean;
+}
+
+/** The job a chat is about, shown in the bar under the chat header. */
+export interface ChatJobRef {
+  jobId: string;
+  /** Already translated, e.g. "Mason · 3 workers". */
+  title: string;
+  area: string;
+  /** ISO date, e.g. "2026-12-22". */
+  startDate: string;
+}
+
+/** Sectors in the corporate infrastructure network; kept in step with the network feature. */
+export type NetworkSector = 'infra' | 'solar' | 'wind' | 'steel' | 'refinery' | 'roads';
+
 /** A site passed along when booking from it, so the booking knows where to go. */
 export interface SiteRef {
   id: string;
@@ -21,6 +44,8 @@ export interface SiteRef {
 }
 
 export type RootStackParamList = {
+  /** Work-email login for company admins and officers (design 56). */
+  CompanyLogin: undefined;
   Welcome: undefined;
   Language: { mode: 'onboarding' | 'settings' };
   Onboarding: undefined;
@@ -33,9 +58,12 @@ export type RootStackParamList = {
   WorkerSignup: undefined;
   MachineSignup: undefined;
   SupplierSignup: undefined;
+  CompanySignup: undefined;
   Main: NavigatorScreenParams<MainTabParamList>;
   LanguageSheet: undefined;
   WorkerProfile: { workerId: string };
+  /** A worker's past work and all reviews (design 55). */
+  WorkerReviews: { workerId: string };
   /** Jobs the customer posted, with who applied. */
   MyJobs: undefined;
   /** Confirmation after hiring an applicant. */
@@ -56,7 +84,43 @@ export type RootStackParamList = {
   BookingSent: { bookingId: string };
   Requests: undefined;
   SendQuote: { requestId: string };
+  /** Confirmation after accepting a job, hire or booking (design 72). */
+  RequestAccepted: { requestId: string };
   Earnings: undefined;
+  Materials: { site?: SiteRef } | undefined;
+  CompareQuotes: { requestId: string };
+  OrderPlaced: { requestId: string };
+  Notifications: undefined;
+  RateReview: { name: string; work: string; area: string; finishedOn: string };
+  Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;
+  /** All worker search filters; `query` is what is typed on Search, for the match count. */
+  SearchFilters: { query: string };
+  Chat: { peer: ChatPeerRef; job?: ChatJobRef };
+  /** A company's contracts (design 48); `tab` is one of the contracts feature's tabs. */
+  Contracts: {
+    companyId: string;
+    tab?: 'workOrders' | 'agreements' | 'bills' | 'payments';
+  };
+  WorkOrder: { workOrderId: string; companyId: string };
+  /** Publish a tender on one of the company's projects (design 65). */
+  UploadTender: { companyId: string };
+  /** A vendor bill to approve (49); without `billId`, the bill due soonest. */
+  Billing: { companyId: string; billId?: string };
+  /** Corporate infrastructure network. `sector` is one of the network's sector keys. */
+  Departments: undefined;
+  Companies: { sector?: NetworkSector } | undefined;
+  CompanyProfile: { companyId: string };
+  Projects: { sector?: NetworkSector } | undefined;
+  ProjectDetail: { projectId: string };
+  ApplyForWork: { projectId: string };
+  LiveRequirements: undefined;
+  AlertSettings: undefined;
+  Tenders: undefined;
+  Directory: undefined;
+  EditProfile: undefined;
+  VendorRegistration: { companyId: string };
+  /** With a contact from the company, or from the project when `projectId` is given. */
+  RequestMeeting: { companyId: string; contactId: string; projectId?: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

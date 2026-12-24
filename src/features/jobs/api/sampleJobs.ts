@@ -12,6 +12,7 @@ const RAMESH: JobApplicant = {
   rating: 4.8,
   dailyRate: 900,
   phone: '+910000000001',
+  verified: true,
   hired: false,
 };
 
@@ -24,6 +25,7 @@ const BHANWAR: JobApplicant = {
   rating: 4.6,
   dailyRate: 800,
   phone: '+910000000002',
+  verified: true,
   hired: false,
 };
 
@@ -36,6 +38,7 @@ const HEMRAJ: JobApplicant = {
   rating: 4.5,
   dailyRate: 750,
   phone: '+910000000003',
+  verified: true,
   hired: false,
 };
 
@@ -103,6 +106,7 @@ export function createSampleJobs(): Job[] {
           rating: 4.7,
           dailyRate: 800,
           phone: '+910000000005',
+          verified: false,
           hired: true,
         },
       ],

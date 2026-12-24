@@ -8,7 +8,7 @@ import {
   type TextInputProps,
 } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors, MAX_FONT_SCALE, radius, spacing, typography } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -58,6 +58,7 @@ export function TextField({
           ref={ref}
           editable={editable}
           placeholderTextColor={colors.textMuted}
+          maxFontSizeMultiplier={MAX_FONT_SCALE}
           accessibilityLabel={label}
           style={[styles.input, style]}
           {...inputProps}

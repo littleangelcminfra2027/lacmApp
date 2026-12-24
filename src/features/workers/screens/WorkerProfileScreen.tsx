@@ -1,10 +1,4 @@
-import {
-  Image as ImageIcon,
-  MapPin,
-  ShieldCheck,
-  Star,
-  UserX,
-} from 'lucide-react-native';
+import { MapPin, ShieldCheck, Star, UserX } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -16,10 +10,10 @@ import {
   Badge,
   Card,
   EmptyState,
-  IconTile,
   LoadingView,
   SectionHeader,
 } from '@/components';
+import { SaveButton } from '@/features/saved';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 import { formatDistanceKm, formatRupees } from '@/utils/format';
@@ -28,6 +22,7 @@ import type { Worker } from '../api/types';
 import { AvailabilityStrip } from '../components/AvailabilityStrip';
 import { ContactButtons } from '../components/ContactButtons';
 import { ReviewCard } from '../components/ReviewCard';
+import { WorkPhotoGrid } from '../components/WorkPhotoGrid';
 import { useWorker } from '../hooks/useWorkers';
 
 type Props = RootStackScreenProps<'WorkerProfile'>;
@@ -90,8 +85,35 @@ export function WorkerProfileScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { data: worker, isPending, isError, refetch } = useWorker(route.params.workerId);
+  const openReviews = () =>
+    navigation.navigate('WorkerReviews', { workerId: route.params.workerId });
 
-  const header = <AppHeader onBack={navigation.goBack} title={worker?.name} />;
+  const header = (
+    <AppHeader
+      onBack={navigation.goBack}
+      title={worker?.name}
+      right={
+        worker ? (
+          <SaveButton
+            kind="workers"
+            tone="onDark"
+            name={worker.name}
+            item={{
+              id: worker.id,
+              name: worker.name,
+              skills: worker.skills,
+              area: worker.area,
+              distanceKm: worker.distanceKm,
+              rating: worker.rating,
+              dailyRate: worker.dailyRate,
+              verified: worker.verified,
+              availableToday: worker.availableToday,
+            }}
+          />
+        ) : undefined
+      }
+    />
+  );
 
   if (isPending) {
     return (
@@ -132,17 +154,8 @@ export function WorkerProfileScreen({ navigation, route }: Props) {
         </View>
 
         <View>
-          <SectionHeader title={t('workers.pastWork')} />
-          <View style={styles.wrap}>
-            {worker.pastWork.map(item => (
-              <Card key={item} style={styles.workTile}>
-                <IconTile icon={ImageIcon} size={36} />
-                <AppText variant="tiny" align="center">
-                  {item}
-                </AppText>
-              </Card>
-            ))}
-          </View>
+          <SectionHeader title={t('workers.pastWork')} onSeeAll={openReviews} />
+          <WorkPhotoGrid items={worker.pastWork} />
         </View>
 
         <View>
@@ -151,7 +164,11 @@ export function WorkerProfileScreen({ navigation, route }: Props) {
         </View>
 
         <View>
-          <SectionHeader title={t('workers.reviews')} hint={String(worker.reviewCount)} />
+          <SectionHeader
+            title={t('workers.reviews')}
+            hint={String(worker.reviewCount)}
+            onSeeAll={openReviews}
+          />
           {worker.reviews.length > 0 ? (
             <View style={styles.reviews}>
               {worker.reviews.map(review => (
@@ -209,13 +226,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.sm,
-  },
-  workTile: {
-    width: '31%',
-    flexGrow: 1,
-    alignItems: 'center',
-    gap: spacing.xs,
-    padding: spacing.md,
   },
   reviews: {
     gap: spacing.md,

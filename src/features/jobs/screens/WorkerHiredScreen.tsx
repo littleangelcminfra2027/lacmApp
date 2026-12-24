@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import { DoneView, LoadingView } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
-import { callPhone } from '@/utils/contact';
 import { formatShortDate } from '@/utils/date';
 import { formatRupees } from '@/utils/format';
 
@@ -41,8 +40,25 @@ export function WorkerHiredScreen({ navigation, route }: Props) {
         { label: t('jobs.hiredSite'), value: job.siteLocation },
       ]}
       primaryAction={{
-        title: t('jobs.callWorker', { name: firstName }),
-        onPress: () => callPhone(worker.phone),
+        title: t('jobs.chatWithWorker', { name: firstName }),
+        onPress: () =>
+          navigation.navigate('Chat', {
+            peer: {
+              id: worker.workerId,
+              name: worker.name,
+              phone: worker.phone,
+              verified: worker.verified,
+            },
+            job: {
+              jobId: job.id,
+              title: t('jobs.chatTopic', {
+                work: t(`jobs.trades.${job.trade}`),
+                count: job.workersNeeded,
+              }),
+              area: job.siteLocation,
+              startDate: job.startDate,
+            },
+          }),
       }}
       secondaryAction={{
         title: t('jobs.backToJobs'),
