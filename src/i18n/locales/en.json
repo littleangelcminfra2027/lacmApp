@@ -1212,7 +1212,8 @@
       "needsTitle": "What this project needs",
       "applyDirectly": "apply directly",
       "documentsTitle": "Tender and BOQ",
-      "contactsTitle": "Project contacts"
+      "contactsTitle": "Project contacts",
+      "apply": "Apply for this work"
     },
     "stats": {
       "projects": "Active projects",
@@ -1252,6 +1253,130 @@
     "needShort_other": "{{count}} × {{title}}",
     "needsNow": "Needs now:",
     "place": "{{city}}, {{state}}",
-    "stageProgress": "{{stage}} {{percent}}%"
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "day",
+      "month": "month",
+      "job": "job",
+      "bag": "bag"
+    },
+    "sendFailed": "That didn't send. Check your internet and try again.",
+    "backToCompany": "Back to company",
+    "registerAsVendor": "Register as vendor",
+    "requestMeeting": "Request meeting",
+    "meet": "Meet",
+    "meetContact": "Ask {{name}} for a meeting",
+    "apply": {
+      "title": "Apply for work",
+      "direct": "Your application goes straight to {{company}}. No middleman.",
+      "applyingAs": "I am applying as",
+      "roles": {
+        "machineOwner": "Machine owner",
+        "contractor": "Contractor",
+        "manpower": "Manpower supplier",
+        "supplier": "Material supplier"
+      },
+      "whatCanYouSupply": "What can you supply?",
+      "projectNeeds_one": "Project needs {{count}}",
+      "projectNeeds_other": "Project needs {{count}}",
+      "howMany": "How many {{need}} you can supply",
+      "nothingForRole": "This project needs nothing from a {{role}} right now.",
+      "yourRate": "Your rate",
+      "rateLabel": "{{need}}: rate per {{unit}}",
+      "availability": "When you can start",
+      "availableFrom": "Available from",
+      "send": "Send application",
+      "replyHint": "You'll get an alert when the company replies.",
+      "sentTitle": "Application sent",
+      "sentBody": "{{company}} gets it directly. You get an alert when they reply.",
+      "sentProject": "Project",
+      "sentLine_one": "{{count}} · {{rate}} a {{unit}}",
+      "sentLine_other": "{{count}} · {{rate}} a {{unit}}",
+      "sentFrom": "From",
+      "backToProject": "Back to project",
+      "errors": {
+        "date": "Pick the day you can start",
+        "nothingOffered": "Add at least one thing you can supply",
+        "rate": "Enter your rate"
+      }
+    },
+    "vendor": {
+      "title": "Become a vendor",
+      "subtitle": "For {{company}}",
+      "intro": "Registered vendors get work requests from this company first. Your LACM profile is shared with them.",
+      "whatDoYouSupply": "What do you supply?",
+      "supplies": {
+        "machines": "Machines and vehicles",
+        "manpower": "Manpower",
+        "material": "Material",
+        "subcontract": "Subcontract work"
+      },
+      "yourFleet": "Your fleet",
+      "fleetItems": {
+        "dumpers": "Dumpers",
+        "hydra": "Hydra cranes",
+        "campers": "Campers",
+        "excavators": "Excavators and JCB"
+      },
+      "fleetHints": {
+        "dumpers": "Ready to deploy",
+        "hydra": "With operator",
+        "campers": "With driver",
+        "excavators": "With operator"
+      },
+      "fleetCount_one": "{{count}} {{item}}",
+      "fleetCount_other": "{{count}} {{item}}",
+      "businessDetails": "Business details",
+      "businessName": "Business name",
+      "baseLocation": "Base location",
+      "workAreas": "Can work in",
+      "workAreasPlaceholder": "e.g. Rajasthan, Gujarat",
+      "send": "Send to company",
+      "sentTitle": "Vendor request sent",
+      "sentBody": "{{company}} usually replies within 3 working days.",
+      "sentCompany": "Company",
+      "sentSupplies": "You supply",
+      "sentFleet": "Fleet",
+      "errors": {
+        "supplies": "Pick at least one thing you supply",
+        "fleet": "Add at least one machine or vehicle",
+        "businessName": "Enter your business name",
+        "baseLocation": "Enter where you are based",
+        "workAreas": "Enter where you can work"
+      }
+    },
+    "meeting": {
+      "title": "Request meeting",
+      "contactNotFound": "We couldn't find this contact.",
+      "whatAbout": "What is it about?",
+      "topics": {
+        "machines": "Machine supply",
+        "manpower": "Manpower",
+        "material": "Material",
+        "subcontract": "Subcontract",
+        "other": "Other"
+      },
+      "howToMeet": "How to meet",
+      "modes": {
+        "office": "Office visit",
+        "video": "Video call",
+        "phone": "Phone call"
+      },
+      "when": "When",
+      "preferredDate": "Preferred date",
+      "message": "Message (optional)",
+      "messagePlaceholder": "e.g. 6 dumpers and 2 hydra ready for your site",
+      "privacyNote": "Your business profile is shared with this office. Their personal number is not shared with you.",
+      "send": "Send request",
+      "sentTitle": "Meeting request sent",
+      "sentBody": "{{name}} will confirm the time. You get a notification when they do.",
+      "sentWith": "With",
+      "sentAbout": "About",
+      "sentAskedFor": "Asked for",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "Pick a date"
+      }
+    }
   }
 }

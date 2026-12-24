@@ -3,6 +3,7 @@ import type {
   IndianState,
   NeedKind,
   ProjectStage,
+  RateUnit,
 } from '../constants/network';
 
 /** An office contact a company has chosen to share. Never a personal number. */
@@ -43,6 +44,8 @@ export interface ProjectNeed {
   /** e.g. "With driver · 3 months". */
   detail: string;
   quantity: number;
+  /** How an applicant should quote for it. */
+  rateUnit: RateUnit;
 }
 
 export interface ProjectDocument {

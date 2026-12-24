@@ -41,6 +41,7 @@ interface NeedRow {
   title: string;
   detail: string;
   quantity: number;
+  rate_unit: ProjectNeed['rateUnit'];
 }
 
 interface ProjectRow {
@@ -65,7 +66,7 @@ interface ProjectRow {
 const COMPANY_COLUMNS =
   'id, name, sector, head_office, state, states_count, verified, vendor_count, contacts';
 const PROJECT_COLUMNS =
-  'id, company_id, name, sector, capacity, city, state, value_crore, stage, starts_on, ends_on, progress, documents, contacts, companies(name), project_needs(id, kind, title, detail, quantity)';
+  'id, company_id, name, sector, capacity, city, state, value_crore, stage, starts_on, ends_on, progress, documents, contacts, companies(name), project_needs(id, kind, title, detail, quantity, rate_unit)';
 
 function companyFromRow(row: CompanyRow): Company {
   return {
@@ -96,7 +97,14 @@ function projectFromRow(row: ProjectRow): Project {
     startsOn: row.starts_on,
     endsOn: row.ends_on,
     progress: row.progress,
-    needs: row.project_needs,
+    needs: row.project_needs.map(need => ({
+      id: need.id,
+      kind: need.kind,
+      title: need.title,
+      detail: need.detail,
+      quantity: need.quantity,
+      rateUnit: need.rate_unit,
+    })),
     documents: row.documents,
     contacts: row.contacts,
   };
