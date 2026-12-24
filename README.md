@@ -63,6 +63,7 @@ src/
     provider/     Requests inbox, send quote, earnings for providers
     purchases/    Material quote requests, compare quotes, place an order
     chat/         One-to-one chat about a job or machine
+    network/      Companies, projects and departments across India
     notifications/ Bell on Home, notification list, opens the screen each one is about
     reviews/      Rate and review finished work
     saved/        Saved workers, machines and suppliers (kept on the phone)

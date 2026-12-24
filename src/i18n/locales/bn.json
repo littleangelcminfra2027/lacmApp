@@ -1105,5 +1105,153 @@
     "locationLabel": "লোকেশন: {{place}}",
     "photoLabel": "ছবি: {{caption}}",
     "openMap": "{{place}} ম্যাপে খুলুন"
+  },
+  "network": {
+    "sectors": {
+      "infra": "ইনফ্রা ও নির্মাণ",
+      "solar": "সোলার",
+      "wind": "বায়ুশক্তি",
+      "steel": "স্টিল ও সিমেন্ট",
+      "refinery": "রিফাইনারি",
+      "roads": "রাস্তা"
+    },
+    "states": {
+      "RJ": "রাজস্থান",
+      "GJ": "গুজরাট",
+      "MP": "মধ্যপ্রদেশ",
+      "MH": "মহারাষ্ট্র"
+    },
+    "stages": {
+      "tender": "টেন্ডার খোলা",
+      "earthwork": "মাটির কাজ",
+      "foundations": "ভিত",
+      "civil": "সিভিল ও কাঠামো",
+      "maintenance": "রক্ষণাবেক্ষণ"
+    },
+    "departments": {
+      "title": "সব বিভাগ",
+      "subtitle_one": "সারা ভারতে {{count}}টি ক্ষেত্র",
+      "subtitle_other": "সারা ভারতে {{count}}টি ক্ষেত্র",
+      "intro": "বড় কোম্পানি থেকে একা শ্রমিক পর্যন্ত, পরিকাঠামো ও নির্মাণের সব কিছু এক জায়গায়।",
+      "comingSoon": "শীঘ্রই আসছে",
+      "sectors": {
+        "infra": {
+          "title": "ইনফ্রা ও নির্মাণ কোম্পানি",
+          "description": "EPC, টার্নকি ও বিল্ডিং প্রকল্প, ভেন্ডর ও কাজ"
+        },
+        "solar": {
+          "title": "সোলার ও পুনর্নবীকরণযোগ্য শক্তি",
+          "description": "সোলার সিভিল, কাঠামো, মাটির কাজ ও গাড়ি"
+        },
+        "wind": {
+          "title": "বায়ুশক্তি",
+          "description": "টাওয়ারের ভিত, ক্রেন, ক্যাম্পার ও পরিবহন"
+        },
+        "steel": {
+          "title": "স্টিল, লোহা ও সিমেন্ট",
+          "description": "সরবরাহ, মালপত্র, শ্রমিক ও পরিবহন"
+        },
+        "refinery": {
+          "title": "রিফাইনারি ও পেট্রোকেমিক্যাল",
+          "description": "সিভিল, রক্ষণাবেক্ষণ, মেশিন ও লোকবল"
+        },
+        "roads": {
+          "title": "রাস্তা, হাইওয়ে, সেতু ও রেলপথ",
+          "description": "হাইওয়ে, রেল, মেট্রো, সেতু, সেচ, পাইপলাইন"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "মেশিন ও গাড়ি ভাড়া",
+          "description": "এক্সকাভেটর, JCB, ডাম্পার, ক্যাম্পার, ক্রেন, হাইড্রা, ট্যাঙ্কার"
+        },
+        "labour": {
+          "title": "শ্রমিক ও লোকবল সরবরাহ",
+          "description": "শ্রমিক, হেল্পার, ড্রাইভার, অপারেটর, ইঞ্জিনিয়ার, নিরাপত্তা"
+        },
+        "materials": {
+          "title": "কাঁচামাল ও সরবরাহকারী",
+          "description": "সিমেন্ট, স্টিল, পাইপ, পাথরকুচি, বালি, ডিজেল, যন্ত্রাংশ"
+        },
+        "tenders": {
+          "title": "টেন্ডার, BOQ ও সাবকন্ট্র্যাক্ট",
+          "description": "নতুন টেন্ডার, ওয়ার্ক অর্ডার, সাবকন্ট্র্যাক্ট, BOQ ও রেট"
+        },
+        "officers": {
+          "title": "কোম্পানির আধিকারিক ও পেশাদার নেটওয়ার্ক",
+          "description": "MD থেকে সাইট ইনচার্জ, শুধু কোম্পানি-অনুমোদিত যোগাযোগ"
+        },
+        "finance": {
+          "title": "অর্থ, বিলিং ও পেমেন্ট",
+          "description": "বিলিং, মেশিন ভাড়া, GST ইনভয়েস ও কমিশন"
+        }
+      }
+    },
+    "companies": {
+      "title": "কোম্পানি",
+      "subtitle": "সারা ভারতের যাচাই করা কোম্পানি",
+      "searchPlaceholder": "কোম্পানি, শহর বা প্রকল্প",
+      "empty": "কোনো কোম্পানি মেলেনি। অন্য ক্ষেত্র বা খোঁজ চেষ্টা করুন।"
+    },
+    "projects": {
+      "title": "সারা ভারতের প্রকল্প",
+      "subtitle": "সরকারি ও বেসরকারি",
+      "empty": "এখানে এখনও কোনো প্রকল্প নেই। অন্য রাজ্য বা ধরন চেষ্টা করুন।"
+    },
+    "project": {
+      "title": "প্রকল্প",
+      "share": "প্রকল্প শেয়ার করুন",
+      "shareMessage": "{{company}}-এর {{name}}, {{place}}। LACM Infra-তে দেখা।",
+      "site": "{{name}} সাইট",
+      "value": "মূল্য",
+      "capacity": "ক্ষমতা",
+      "stage": "পর্যায়",
+      "timeline": "সময়সীমা",
+      "timelineValue": "{{from}} থেকে {{to}}",
+      "workDone": "কাজ হয়েছে",
+      "needsTitle": "এই প্রকল্পের যা দরকার",
+      "applyDirectly": "সরাসরি আবেদন করুন",
+      "documentsTitle": "টেন্ডার ও BOQ",
+      "contactsTitle": "প্রকল্পের যোগাযোগ"
+    },
+    "stats": {
+      "projects": "চলতি প্রকল্প",
+      "openNeeds": "খোলা চাহিদা",
+      "vendors": "ভেন্ডর"
+    },
+    "allSectors": "সব ক্ষেত্র",
+    "allStates": "সব রাজ্য",
+    "allTypes": "সব ধরন",
+    "loadFailed": "এটি লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+    "companyNotFound": "এই কোম্পানি খুঁজে পাওয়া যায়নি।",
+    "projectNotFound": "এই প্রকল্প খুঁজে পাওয়া যায়নি।",
+    "companyMeta_one": "{{sector}} · {{city}} · {{count}}টি রাজ্যে কাজ",
+    "companyMeta_other": "{{sector}} · {{city}} · {{count}}টি রাজ্যে কাজ",
+    "companyHeadline": "{{sector}} · প্রধান অফিস {{city}}",
+    "worksInStates_one": "{{count}}টি রাজ্যে কাজ",
+    "worksInStates_other": "{{count}}টি রাজ্যে কাজ",
+    "verifiedCompany": "যাচাই করা কোম্পানি",
+    "companyCount_one": "{{count}}টি কোম্পানি",
+    "companyCount_other": "{{count}}টি কোম্পানি",
+    "projectCount_one": "{{count}}টি প্রকল্প",
+    "projectCount_other": "{{count}}টি প্রকল্প",
+    "openNeedCount_one": "{{count}}টি খোলা চাহিদা",
+    "openNeedCount_other": "{{count}}টি খোলা চাহিদা",
+    "activeCount_one": "{{count}}টি চলছে",
+    "activeCount_other": "{{count}}টি চলছে",
+    "openRequirements": "খোলা চাহিদা",
+    "projectsTitle": "প্রকল্প",
+    "authorisedContacts": "অনুমোদিত যোগাযোগ",
+    "sharedByCompany": "কোম্পানির দেওয়া",
+    "companyAuthorised": "কোম্পানি-অনুমোদিত",
+    "contactsNote": "শুধু কোম্পানির অনুমোদিত অফিসের যোগাযোগ। কোনো ব্যক্তিগত নম্বর নয়।",
+    "callContact": "{{name}}-কে কল করুন",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}}টি দরকার",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}}টি দরকার",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "এখন দরকার:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%"
   }
 }
