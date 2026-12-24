@@ -7,9 +7,10 @@ import { normalizeIndianMobile, toE164 } from '@/utils/phone';
 import { AuthError } from './authErrors';
 
 /**
- * Phone OTP sign-in. Uses Supabase Auth when keys are set, otherwise a demo
- * flow that accepts DEMO_OTP so the screens can be tried without a backend.
- * Screens never call Supabase directly; they go through these functions.
+ * Phone OTP sign-in, and work-email OTP sign-in for company officers. Uses
+ * Supabase Auth when keys are set, otherwise a demo flow that accepts
+ * DEMO_OTP so the screens can be tried without a backend. Screens never call
+ * Supabase directly; they go through these functions.
  */
 
 const DEMO_NETWORK_DELAY_MS = 600;
@@ -58,6 +59,47 @@ export async function verifyOtp(phone: string, code: string): Promise<AuthUser> 
   return { id: data.user.id, phone: tenDigitPhone };
 }
 
+/** Sends a sign-in code to a company officer's work email (design 56). */
+export async function sendEmailOtp(email: string): Promise<void> {
+  if (!supabase) {
+    await delay(DEMO_NETWORK_DELAY_MS);
+    return;
+  }
+  // Officers are added by their company, so the code never creates a new user.
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: false },
+  });
+  if (error) {
+    throw new AuthError(
+      isRateLimit(error.status) ? 'rate_limited' : 'send_failed',
+      error.message,
+    );
+  }
+}
+
+export async function verifyEmailOtp(email: string, code: string): Promise<AuthUser> {
+  if (!supabase) {
+    await delay(DEMO_NETWORK_DELAY_MS);
+    if (code !== DEMO_OTP) {
+      throw new AuthError('invalid_otp');
+    }
+    return { id: `demo-officer-${email}`, phone: null, email };
+  }
+  const { data, error } = await supabase.auth.verifyOtp({
+    email,
+    token: code,
+    type: 'email',
+  });
+  if (error || !data.user) {
+    throw new AuthError(
+      isRateLimit(error?.status) ? 'rate_limited' : 'invalid_otp',
+      error?.message,
+    );
+  }
+  return { id: data.user.id, phone: null, email };
+}
+
 /** The role saved on the user's profile, or `null` for a new user. */
 export async function fetchSavedRole(userId: string): Promise<UserRole | null> {
   if (!supabase) {
@@ -77,7 +119,8 @@ export async function fetchSavedRole(userId: string): Promise<UserRole | null> {
 }
 
 export async function saveRole(user: AuthUser, role: UserRole): Promise<void> {
-  if (!supabase) {
+  if (!supabase || !user.phone) {
+    // Officers get their role from their company, not from a saved profile.
     await delay(DEMO_NETWORK_DELAY_MS / 2);
     return;
   }

@@ -12,11 +12,11 @@ const dashboardKey = (userId: string | undefined) =>
   ['companyDashboard', userId] as const;
 
 export function useCompanyDashboard() {
-  const userId = useSessionStore(state => state.user?.id);
+  const user = useSessionStore(state => state.user);
   return useQuery({
-    queryKey: dashboardKey(userId),
-    queryFn: () => (userId ? fetchCompanyDashboard(userId) : null),
-    enabled: userId !== undefined,
+    queryKey: dashboardKey(user?.id),
+    queryFn: () => (user ? fetchCompanyDashboard(user) : null),
+    enabled: user !== null,
   });
 }
 

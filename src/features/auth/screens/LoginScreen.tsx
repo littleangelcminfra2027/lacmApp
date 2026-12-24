@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { ParseKeys } from 'i18next';
-import { CircleCheck, Phone } from 'lucide-react-native';
+import { Building2, CircleCheck, Phone } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -219,6 +219,19 @@ export function LoginScreen({ navigation }: Props) {
           {t('auth.privacyNote')}
         </AppText>
       </View>
+
+      {isOtpStep ? null : (
+        <Pressable
+          onPress={() => navigation.navigate('CompanyLogin')}
+          accessibilityRole="button"
+          style={styles.privacy}
+        >
+          <Building2 size={16} color={colors.primary} />
+          <AppText variant="label" color="primary" style={styles.flex}>
+            {t('auth.companyLogin')}
+          </AppText>
+        </Pressable>
+      )}
 
       <DemoModeNotice />
     </Screen>
