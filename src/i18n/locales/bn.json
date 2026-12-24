@@ -293,7 +293,12 @@
     "free": "ফাঁকা",
     "busy": "ব্যস্ত",
     "off": "ছুটি",
-    "notFound": "এই প্রোফাইল লোড করা গেল না।"
+    "notFound": "এই প্রোফাইল লোড করা গেল না।",
+    "photosAndReviews": "কাজের ছবি ও রিভিউ",
+    "starShare_one": "{{count}} স্টার: {{reviews}}টি রিভিউ",
+    "starShare_other": "{{count}} স্টার: {{reviews}}টি রিভিউ",
+    "latestReviews_one": "সবচেয়ে নতুন রিভিউ দেখানো হচ্ছে।",
+    "latestReviews_other": "সবচেয়ে নতুন {{count}}টি রিভিউ দেখানো হচ্ছে।"
   },
   "workerSignup": {
     "title": "কারিগর প্রোফাইল তৈরি করুন",

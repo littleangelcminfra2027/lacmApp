@@ -277,8 +277,8 @@
   "workers": {
     "topRated": "टॉप रेटेड",
     "away": "{{distance}} दूर",
-    "reviewCount_one": "{{count}} रिव्यू",
-    "reviewCount_other": "{{count}} रिव्यू",
+    "reviewCount_one": "{{count}} समीक्षा",
+    "reviewCount_other": "{{count}} समीक्षाएँ",
     "experience": "अनुभव",
     "years_one": "{{count}} साल",
     "years_other": "{{count}} साल",
@@ -293,7 +293,12 @@
     "free": "खाली",
     "busy": "व्यस्त",
     "off": "छुट्टी",
-    "notFound": "यह प्रोफ़ाइल लोड नहीं हो पाई।"
+    "notFound": "यह प्रोफ़ाइल लोड नहीं हो पाई।",
+    "photosAndReviews": "काम की फ़ोटो और समीक्षाएँ",
+    "starShare_one": "{{count}} स्टार: {{reviews}} समीक्षाएँ",
+    "starShare_other": "{{count}} स्टार: {{reviews}} समीक्षाएँ",
+    "latestReviews_one": "सबसे नई समीक्षा दिख रही है।",
+    "latestReviews_other": "सबसे नई {{count}} समीक्षाएँ दिख रही हैं।"
   },
   "workerSignup": {
     "title": "कारीगर प्रोफ़ाइल बनाएं",

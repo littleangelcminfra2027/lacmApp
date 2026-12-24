@@ -277,8 +277,8 @@
   "workers": {
     "topRated": "ટોપ રેટેડ",
     "away": "{{distance}} દૂર",
-    "reviewCount_one": "{{count}} રિવ્યૂ",
-    "reviewCount_other": "{{count}} રિવ્યૂ",
+    "reviewCount_one": "{{count}} સમીક્ષા",
+    "reviewCount_other": "{{count}} સમીક્ષાઓ",
     "experience": "અનુભવ",
     "years_one": "{{count}} વર્ષ",
     "years_other": "{{count}} વર્ષ",
@@ -293,7 +293,12 @@
     "free": "ખાલી",
     "busy": "વ્યસ્ત",
     "off": "રજા",
-    "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં."
+    "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં.",
+    "photosAndReviews": "કામના ફોટા અને સમીક્ષાઓ",
+    "starShare_one": "{{count}} સ્ટાર: {{reviews}} સમીક્ષાઓ",
+    "starShare_other": "{{count}} સ્ટાર: {{reviews}} સમીક્ષાઓ",
+    "latestReviews_one": "સૌથી નવી સમીક્ષા બતાવી રહ્યા છીએ.",
+    "latestReviews_other": "સૌથી નવી {{count}} સમીક્ષાઓ બતાવી રહ્યા છીએ."
   },
   "workerSignup": {
     "title": "કારીગર પ્રોફાઇલ બનાવો",
