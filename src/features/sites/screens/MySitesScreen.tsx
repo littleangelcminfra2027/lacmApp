@@ -7,8 +7,8 @@ import {
   AppHeader,
   AppText,
   EmptyState,
-  LoadingView,
   Screen,
+  SkeletonList,
   StatTile,
 } from '@/components';
 import type { MainTabScreenProps } from '@/navigation/types';
@@ -68,7 +68,7 @@ export function MySitesScreen({ navigation }: Props) {
       }
     >
       {sites.isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : sites.isError ? (
         <EmptyState
           icon={Building2}

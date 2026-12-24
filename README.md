@@ -14,7 +14,7 @@ npm run android        # in a second terminal
 npm run ios            # iOS uses Swift Package Manager; native libraries are picked up on the next build
 ```
 
-After pulling changes that add a native library (for example Reanimated), run `npm install`, restart Metro with `npm start -- --reset-cache` and build the app again with `npm run android` / `npm run ios`.
+After pulling changes that add a native library (for example Reanimated or NetInfo), run `npm install`, restart Metro with `npm start -- --reset-cache` and build the app again with `npm run android` / `npm run ios`.
 
 ### Demo mode
 

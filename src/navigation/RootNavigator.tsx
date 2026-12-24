@@ -28,6 +28,7 @@ import {
   VendorRegistrationScreen,
 } from '@/features/network';
 import { NotificationsScreen } from '@/features/notifications';
+import { EditProfileScreen } from '@/features/profile';
 import {
   EarningsScreen,
   RequestsInboxScreen,
@@ -158,6 +159,7 @@ export function RootNavigator() {
           <Stack.Screen name="AlertSettings" component={AlertSettingsScreen} />
           <Stack.Screen name="Tenders" component={TendersScreen} />
           <Stack.Screen name="Directory" component={DirectoryScreen} />
+          <Stack.Screen name="EditProfile" component={EditProfileScreen} />
           <Stack.Screen
             name="OrderPlaced"
             component={OrderPlacedScreen}

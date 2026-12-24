@@ -7,8 +7,8 @@ import {
   AnimatedListItem,
   AppHeader,
   EmptyState,
-  LoadingView,
   Screen,
+  SkeletonList,
   TopTabs,
   type TopTab,
 } from '@/components';
@@ -80,7 +80,7 @@ export function MyJobsScreen({ navigation }: Props) {
       }
     >
       {jobs.isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : jobs.isError ? (
         <EmptyState
           icon={ClipboardList}

@@ -9,7 +9,7 @@ import {
   AppText,
   Card,
   EmptyState,
-  LoadingView,
+  SkeletonList,
   TextField,
 } from '@/components';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -105,7 +105,7 @@ export function DirectoryScreen({ navigation }: Props) {
         </View>
       </AppHeader>
       {isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : isError ? (
         <EmptyState
           icon={IdCard}
