@@ -144,7 +144,9 @@
     "search": "शोधा",
     "postJob": "काम टाका",
     "sites": "साइट",
-    "profile": "प्रोफाइल"
+    "profile": "प्रोफाइल",
+    "dashboard": "डॅशबोर्ड",
+    "postNeed": "गरज पोस्ट करा"
   },
   "home": {
     "searchPlaceholder": "गवंडी, JCB, सिमेंट शोधा…",
@@ -1603,6 +1605,136 @@
       "officerName": "नाव टाका",
       "email": "योग्य कामाचा ईमेल टाका",
       "duplicateEmail": "प्रत्येक अधिकाऱ्याचा ईमेल वेगळा हवा"
+    }
+  },
+  "companyDashboard": {
+    "title": "कंपनी डॅशबोर्ड",
+    "loggedInAs": "{{name}} म्हणून लॉग इन · {{level}}",
+    "noAccount": "तुमचे कंपनी खाते सापडले नाही",
+    "reviewTitle": "तुमच्या कंपनीची तपासणी सुरू आहे",
+    "reviewBody": "LACM सहसा 2 कामकाजाच्या दिवसांत कंपनी तपासते. मंजुरी मिळताच तुमचा डॅशबोर्ड इथे उघडेल.",
+    "rejectedTitle": "तुमच्या कंपनीला मंजुरी मिळाली नाही",
+    "rejectedBody": "LACM तुम्ही पाठवलेली माहिती पडताळू शकले नाही. दुरुस्तीसाठी प्रोफाइलमधील मदत वापरा.",
+    "activeProjects": "चालू प्रकल्प",
+    "openRequirements": "खुल्या गरजा",
+    "registeredVendors": "नोंदणीकृत व्हेंडर",
+    "billsToApprove": "मंजुरीसाठी बिले",
+    "quickActions": "झटपट कामे",
+    "actions": {
+      "postRequirement": "गरज पोस्ट करा",
+      "tenders": "टेंडर",
+      "directory": "डिरेक्टरी",
+      "companyPage": "कंपनी पान"
+    },
+    "projects": "प्रकल्प",
+    "projectDetail_one": "{{capacity}} · {{count}} खुली गरज",
+    "projectDetail_other": "{{capacity}} · {{count}} खुल्या गरजा",
+    "noProjects": "अजून प्रकल्प नाहीत. कंपनी सेट झाल्यावर LACM ते जोडते.",
+    "vendorApplications": "व्हेंडर अर्ज",
+    "newCount_one": "{{count}} नवा",
+    "newCount_other": "{{count}} नवे",
+    "noApplications": "कोणताही व्हेंडर अर्ज बाकी नाही.",
+    "vendorOffer": "{{offer}} · {{place}} येथील",
+    "fleet": {
+      "dumpers_one": "{{count}} डंपर",
+      "dumpers_other": "{{count}} डंपर",
+      "hydra_one": "{{count}} हायड्रा क्रेन",
+      "hydra_other": "{{count}} हायड्रा क्रेन",
+      "campers_one": "{{count}} कॅम्पर",
+      "campers_other": "{{count}} कॅम्पर",
+      "excavators_one": "{{count}} एक्स्कॅव्हेटर",
+      "excavators_other": "{{count}} एक्स्कॅव्हेटर"
+    },
+    "decline": "नाकारा",
+    "shortlist": "शॉर्टलिस्ट करा",
+    "declineVendor": "{{vendor}} ला नाकारा",
+    "shortlistVendor": "{{vendor}} ला शॉर्टलिस्ट करा",
+    "decisionFailed": "हे सेव्ह झाले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा."
+  },
+  "postRequirement": {
+    "title": "गरज पोस्ट करा",
+    "subtitle": "व्हेंडरना नेमके काय हवे ते सांगा",
+    "noProjects": "तुमच्या कंपनीकडे अजून पोस्ट करण्यासाठी प्रकल्प नाही",
+    "whereTitle": "कुठे",
+    "project": "प्रकल्प",
+    "siteLocation": "साइटचे ठिकाण",
+    "siteLocationPlaceholder": "रस्ता, शहर किंवा गाव",
+    "howMany": "तुम्हाला किती हवे?",
+    "howManyOf": "किती {{line}}",
+    "lines": {
+      "labour": {
+        "title": "मजूर आणि मदतनीस"
+      },
+      "operators": {
+        "title": "मशीन ऑपरेटर"
+      },
+      "dumpers": {
+        "title": "डंपर"
+      },
+      "hydra": {
+        "title": "हायड्रा क्रेन"
+      },
+      "campers": {
+        "title": "कॅम्पर"
+      },
+      "contractors": {
+        "title": "ठेकेदार"
+      }
+    },
+    "units": {
+      "workers": "कामगार",
+      "vehicles": "वाहने",
+      "machines": "मशीन",
+      "subcontract": "सिव्हिल सबकॉन्ट्रॅक्ट"
+    },
+    "durationAndBudget": "कालावधी आणि बजेट",
+    "startDate": "सुरुवातीची तारीख",
+    "duration": "कालावधी",
+    "months_one": "{{count}} महिना",
+    "months_other": "{{count}} महिने",
+    "rateFrom": "दिवसाची मजुरी, किमान",
+    "rateTo": "कमाल",
+    "paymentTerms": "पेमेंटच्या अटी",
+    "days_one": "{{count}} दिवस",
+    "days_other": "{{count}} दिवस",
+    "alertHint": "साइटपासून {{km}} किमीच्या आत जुळणाऱ्या व्हेंडर आणि कामगारांना लाइव्ह अलर्ट जातो.",
+    "post": "पोस्ट करा आणि अलर्ट पाठवा",
+    "postFailed": "तुमची गरज पोस्ट झाली नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+    "postedTitle": "गरज पोस्ट झाली",
+    "postedBody": "साइटपासून {{km}} किमीच्या आत जुळणाऱ्या व्हेंडर आणि कामगारांना लाइव्ह अलर्ट गेला.",
+    "people": "लोक",
+    "vehicles": "वाहने",
+    "starts": "सुरुवात",
+    "goToDashboard": "डॅशबोर्डवर जा",
+    "postAnother": "आणखी एक पोस्ट करा",
+    "counts": {
+      "labour_one": "{{count}} मजूर",
+      "labour_other": "{{count}} मजूर",
+      "operators_one": "{{count}} ऑपरेटर",
+      "operators_other": "{{count}} ऑपरेटर",
+      "contractors_one": "{{count}} ठेकेदार",
+      "contractors_other": "{{count}} ठेकेदार",
+      "dumpers_one": "{{count}} डंपर",
+      "dumpers_other": "{{count}} डंपर",
+      "hydra_one": "{{count}} हायड्रा",
+      "hydra_other": "{{count}} हायड्रा",
+      "campers_one": "{{count}} कॅम्पर",
+      "campers_other": "{{count}} कॅम्पर"
+    },
+    "detail": {
+      "dayRate": "दिवसाला {{min}} ते {{max}}",
+      "period_one": "{{date}} पासून {{count}} महिन्यासाठी",
+      "period_other": "{{date}} पासून {{count}} महिन्यांसाठी",
+      "payment_one": "बिलाचे पेमेंट {{count}} दिवसात",
+      "payment_other": "बिलाचे पेमेंट {{count}} दिवसांत"
+    },
+    "errors": {
+      "project": "एक प्रकल्प निवडा",
+      "siteLocation": "साइट कुठे आहे ते लिहा",
+      "quantities": "किमान एक कामगार, वाहन किंवा ठेकेदार जोडा",
+      "startsOn": "सुरुवातीची तारीख निवडा",
+      "rate": "दिवसाची मजुरी रुपयांत लिहा",
+      "rateOrder": "कमाल दर किमान दरापेक्षा कमी असू शकत नाही"
     }
   }
 }

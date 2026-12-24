@@ -1,8 +1,11 @@
 import {
   fetchCompanies,
   fetchCompany,
+  fetchLiveRequirements,
   fetchProject,
   fetchProjects,
+  postProjectNeeds,
+  resetDemoPostedNeeds,
 } from '../api/networkApi';
 
 describe('networkApi (demo)', () => {
@@ -25,5 +28,30 @@ describe('networkApi (demo)', () => {
   it('returns null for an unknown company or project', async () => {
     expect(await fetchCompany('nope')).toBeNull();
     expect(await fetchProject('nope')).toBeNull();
+  });
+});
+
+describe('postProjectNeeds (demo)', () => {
+  afterEach(() => resetDemoPostedNeeds());
+
+  it('lists posted needs first on the project and in live requirements', async () => {
+    await postProjectNeeds('pr-2', [
+      {
+        kind: 'vehicle',
+        title: 'Dumpers',
+        detail: 'From 5 Jan 2027 for 3 months',
+        quantity: 10,
+        rateUnit: 'month',
+      },
+    ]);
+
+    const project = await fetchProject('pr-2');
+    expect(project?.needs[0]).toMatchObject({ title: 'Dumpers', quantity: 10 });
+
+    const live = await fetchLiveRequirements({ kinds: ['vehicle'], distanceKm: null });
+    expect(live[0]?.need.title).toBe('Dumpers');
+
+    resetDemoPostedNeeds();
+    expect((await fetchProject('pr-2'))?.needs[0]?.title).not.toBe('Dumpers');
   });
 });

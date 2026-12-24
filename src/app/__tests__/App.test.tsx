@@ -11,6 +11,7 @@ import { onlineManager } from '@tanstack/react-query';
 import { Dimensions, type ScaledSize } from 'react-native';
 
 import { resetDemoChats } from '@/features/chat/api/chatApi';
+import { resetDemoCompanyDashboard } from '@/features/companyAccount/api/companyDashboardApi';
 import {
   demoCompanyRegistration,
   resetDemoCompanyRegistrations,
@@ -23,6 +24,7 @@ import {
   demoCompanyRequests,
   resetDemoCompanyRequests,
 } from '@/features/network/api/requestsApi';
+import { fetchProject, resetDemoPostedNeeds } from '@/features/network/api/networkApi';
 import { useAlertSettingsStore } from '@/features/network/store/alertSettingsStore';
 import { resetDemoNotifications } from '@/features/notifications/api/notificationsApi';
 import { resetDemoProfiles } from '@/features/profile/api/profileApi';
@@ -112,6 +114,8 @@ describe('App sign-up flow (demo mode)', () => {
     useAlertSettingsStore.setState({ byUser: {} });
     resetDemoProfiles();
     resetDemoCompanyRegistrations();
+    resetDemoCompanyDashboard();
+    resetDemoPostedNeeds();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -705,7 +709,7 @@ describe('App sign-up flow (demo mode)', () => {
     );
   }, 20000);
 
-  it('registers a company with an extra officer, then reaches Home', async () => {
+  it('registers a company, then shortlists a vendor and posts a requirement', async () => {
     await signInAs('98290 41256', 'Company');
 
     await fireEvent.changeText(
@@ -760,8 +764,81 @@ describe('App sign-up flow (demo mode)', () => {
     });
 
     await fireEvent.press(screen.getByText('Go to home'));
-    await expectHome();
-  }, 30000);
+    expect(
+      await screen.findByText(
+        'Logged in as Rohit Agarwal · Procurement Head',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('Suryaveer Renewables Pvt Ltd')).toBeTruthy();
+
+    // Shortlisting a vendor takes them off the waiting list.
+    await fireEvent.press(
+      await screen.findByLabelText('Shortlist Gurjar Earthmovers', {}, SCREEN_TIMEOUT),
+    );
+    await waitFor(
+      () => expect(screen.queryByText('Gurjar Earthmovers')).toBeNull(),
+      SCREEN_TIMEOUT,
+    );
+
+    // The middle tab posts a requirement on one of the company's projects.
+    await fireEvent.press(screen.getByLabelText('Post need'));
+    await fireEvent.press(screen.getByText('Post and send alerts'));
+    expect(await screen.findByText('Pick a project')).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Bikaner Solar Block C'));
+    expect(screen.getByLabelText('Site location').props.value).toBe('Bikaner');
+    await fireEvent(
+      screen.getByLabelText('How many Labour and helpers'),
+      'accessibilityAction',
+      {
+        nativeEvent: { actionName: 'increment' },
+      },
+    );
+    await fireEvent(screen.getByLabelText('How many Dumpers'), 'accessibilityAction', {
+      nativeEvent: { actionName: 'increment' },
+    });
+    await fireEvent.press(screen.getByLabelText('Start date'));
+    const now = new Date();
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    if (tomorrow.getMonth() !== now.getMonth()) {
+      await fireEvent.press(screen.getByLabelText('Next'));
+    }
+    await fireEvent.press(
+      screen.getByLabelText(
+        tomorrow.toLocaleDateString('en', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      ),
+    );
+    await fireEvent.changeText(screen.getByLabelText('Labour rate a day, from'), '650');
+    await fireEvent.changeText(screen.getByLabelText('Up to'), '750');
+    await fireEvent.press(screen.getByText('Post and send alerts'));
+
+    expect(
+      await screen.findByText('Requirement posted', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getByText('1 labour')).toBeTruthy();
+    expect(screen.getByText('1 dumper')).toBeTruthy();
+    const posted = await fetchProject('pr-2');
+    expect(posted?.needs.slice(0, 2)).toEqual([
+      expect.objectContaining({
+        kind: 'labour',
+        title: 'Labour and helpers',
+        quantity: 1,
+        detail: expect.stringMatching(
+          /^₹650 to ₹750 a day · From .* for 3 months · Bikaner · Bills paid in 30 days$/,
+        ),
+      }),
+      expect.objectContaining({ kind: 'vehicle', title: 'Dumpers', rateUnit: 'month' }),
+    ]);
+
+    await fireEvent.press(screen.getByText('Go to dashboard'));
+    expect(await screen.findByText('Quick actions', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 40000);
 
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');

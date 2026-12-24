@@ -2,12 +2,15 @@ import {
   createBottomTabNavigator,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
+import { useTranslation } from 'react-i18next';
 
+import { CompanyDashboardScreen, PostRequirementScreen } from '@/features/companyAccount';
 import { HomeScreen } from '@/features/home';
 import { PostJobScreen } from '@/features/jobs';
 import { ProfileScreen } from '@/features/profile';
 import { SearchScreen } from '@/features/search';
 import { MySitesScreen } from '@/features/sites';
+import { useSessionStore } from '@/store/sessionStore';
 
 import { MainTabBar } from './components/MainTabBar';
 import type { MainTabParamList } from './types';
@@ -16,12 +19,35 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const renderTabBar = (props: BottomTabBarProps) => <MainTabBar {...props} />;
 
+/**
+ * The same five tabs for everyone. A company gets its dashboard (design 46)
+ * on the first tab and posts requirements (47) from the middle button.
+ */
 export function MainTabNavigator() {
+  const { t } = useTranslation();
+  const isCompany = useSessionStore(state => state.role === 'company');
+
   return (
     <Tab.Navigator screenOptions={{ headerShown: false }} tabBar={renderTabBar}>
-      <Tab.Screen name="Home" component={HomeScreen} />
+      {isCompany ? (
+        <Tab.Screen
+          name="Home"
+          component={CompanyDashboardScreen}
+          options={{ title: t('tabs.dashboard') }}
+        />
+      ) : (
+        <Tab.Screen name="Home" component={HomeScreen} />
+      )}
       <Tab.Screen name="Search" component={SearchScreen} />
-      <Tab.Screen name="PostJob" component={PostJobScreen} />
+      {isCompany ? (
+        <Tab.Screen
+          name="PostJob"
+          component={PostRequirementScreen}
+          options={{ title: t('tabs.postNeed') }}
+        />
+      ) : (
+        <Tab.Screen name="PostJob" component={PostJobScreen} />
+      )}
       <Tab.Screen name="Sites" component={MySitesScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>

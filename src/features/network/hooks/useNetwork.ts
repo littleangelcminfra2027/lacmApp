@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   fetchCompanies,
@@ -8,6 +8,8 @@ import {
   fetchProject,
   fetchProjects,
   fetchTenders,
+  postProjectNeeds,
+  type NewProjectNeed,
 } from '../api/networkApi';
 import type { AlertSettings, CompanyFilters, ProjectFilters } from '../api/types';
 import type { TenderType } from '../constants/network';
@@ -86,5 +88,20 @@ export function useDirectory() {
     queryKey: networkQueryKeys.directory(),
     queryFn: fetchDirectory,
     staleTime: STALE_MS,
+  });
+}
+
+/** Posts needs on a project, then reloads everything that lists them. */
+export function usePostProjectNeeds() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      projectId,
+      needs,
+    }: {
+      projectId: string;
+      needs: readonly NewProjectNeed[];
+    }) => postProjectNeeds(projectId, needs),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['network'] }),
   });
 }
