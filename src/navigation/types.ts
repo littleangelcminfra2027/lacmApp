@@ -33,6 +33,9 @@ export interface ChatJobRef {
   startDate: string;
 }
 
+/** Sectors in the corporate infrastructure network; kept in step with the network feature. */
+export type NetworkSector = 'infra' | 'solar' | 'wind' | 'steel' | 'refinery' | 'roads';
+
 /** A site passed along when booking from it, so the booking knows where to go. */
 export interface SiteRef {
   id: string;
@@ -84,6 +87,12 @@ export type RootStackParamList = {
   RateReview: { name: string; work: string; area: string; finishedOn: string };
   Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;
   Chat: { peer: ChatPeerRef; job?: ChatJobRef };
+  /** Corporate infrastructure network. `sector` is one of the network's sector keys. */
+  Departments: undefined;
+  Companies: { sector?: NetworkSector } | undefined;
+  CompanyProfile: { companyId: string };
+  Projects: { sector?: NetworkSector } | undefined;
+  ProjectDetail: { projectId: string };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

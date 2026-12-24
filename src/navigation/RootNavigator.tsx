@@ -13,6 +13,13 @@ import { LanguageScreen, LanguageSheetScreen } from '@/features/language';
 import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
+import {
+  CompaniesScreen,
+  CompanyProfileScreen,
+  DepartmentsScreen,
+  ProjectDetailScreen,
+  ProjectsScreen,
+} from '@/features/network';
 import { NotificationsScreen } from '@/features/notifications';
 import {
   EarningsScreen,
@@ -132,6 +139,11 @@ export function RootNavigator() {
           <Stack.Screen name="RateReview" component={RateReviewScreen} />
           <Stack.Screen name="Saved" component={SavedScreen} />
           <Stack.Screen name="Chat" component={ChatScreen} />
+          <Stack.Screen name="Departments" component={DepartmentsScreen} />
+          <Stack.Screen name="Companies" component={CompaniesScreen} />
+          <Stack.Screen name="CompanyProfile" component={CompanyProfileScreen} />
+          <Stack.Screen name="Projects" component={ProjectsScreen} />
+          <Stack.Screen name="ProjectDetail" component={ProjectDetailScreen} />
           <Stack.Screen
             name="OrderPlaced"
             component={OrderPlacedScreen}
