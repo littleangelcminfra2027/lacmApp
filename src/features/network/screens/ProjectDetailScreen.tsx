@@ -1,4 +1,10 @@
-import { ChevronRight, FileText, Map as MapIcon, Share2 } from 'lucide-react-native';
+import {
+  ChevronRight,
+  FileText,
+  Map as MapIcon,
+  Send,
+  Share2,
+} from 'lucide-react-native';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -6,6 +12,7 @@ import {
   AppHeader,
   AppText,
   Avatar,
+  Button,
   Card,
   EmptyState,
   IconTile,
@@ -78,6 +85,14 @@ export function ProjectDetailScreen({ navigation, route }: Props) {
           onOpenCompany={() =>
             navigation.navigate('CompanyProfile', { companyId: project.companyId })
           }
+          onApply={() => navigation.navigate('ApplyForWork', { projectId: project.id })}
+          onMeet={contactId =>
+            navigation.navigate('RequestMeeting', {
+              companyId: project.companyId,
+              contactId,
+              projectId: project.id,
+            })
+          }
         />
       )}
     </Screen>
@@ -87,9 +102,11 @@ export function ProjectDetailScreen({ navigation, route }: Props) {
 interface ProjectBodyProps {
   project: Project;
   onOpenCompany: () => void;
+  onApply: () => void;
+  onMeet: (contactId: string) => void;
 }
 
-function ProjectBody({ project, onOpenCompany }: ProjectBodyProps) {
+function ProjectBody({ project, onOpenCompany, onApply, onMeet }: ProjectBodyProps) {
   const { t, i18n } = useTranslation();
   const SectorIcon = SECTOR_ICONS[project.sector];
   const timeline = t('network.project.timelineValue', {
@@ -151,6 +168,7 @@ function ProjectBody({ project, onOpenCompany }: ProjectBodyProps) {
               <NeedRow key={need.id} need={need} />
             ))}
           </Card>
+          <Button title={t('network.project.apply')} icon={Send} onPress={onApply} />
         </View>
       ) : null}
 
@@ -183,7 +201,11 @@ function ProjectBody({ project, onOpenCompany }: ProjectBodyProps) {
           />
           <Card>
             {project.contacts.map(contact => (
-              <ContactRow key={contact.id} contact={contact} />
+              <ContactRow
+                key={contact.id}
+                contact={contact}
+                onMeet={() => onMeet(contact.id)}
+              />
             ))}
           </Card>
         </View>

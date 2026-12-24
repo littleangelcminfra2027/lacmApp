@@ -14,11 +14,14 @@ import { OnboardingScreen, WelcomeScreen } from '@/features/onboarding';
 import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
 import {
+  ApplyForWorkScreen,
   CompaniesScreen,
   CompanyProfileScreen,
   DepartmentsScreen,
   ProjectDetailScreen,
   ProjectsScreen,
+  RequestMeetingScreen,
+  VendorRegistrationScreen,
 } from '@/features/network';
 import { NotificationsScreen } from '@/features/notifications';
 import {
@@ -144,6 +147,9 @@ export function RootNavigator() {
           <Stack.Screen name="CompanyProfile" component={CompanyProfileScreen} />
           <Stack.Screen name="Projects" component={ProjectsScreen} />
           <Stack.Screen name="ProjectDetail" component={ProjectDetailScreen} />
+          <Stack.Screen name="ApplyForWork" component={ApplyForWorkScreen} />
+          <Stack.Screen name="VendorRegistration" component={VendorRegistrationScreen} />
+          <Stack.Screen name="RequestMeeting" component={RequestMeetingScreen} />
           <Stack.Screen
             name="OrderPlaced"
             component={OrderPlacedScreen}

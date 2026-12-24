@@ -87,3 +87,54 @@ export const DEPARTMENT_ICONS: Record<OtherDepartment, LucideIcon> = {
   officers: IdCard,
   finance: IndianRupee,
 };
+
+/** How a need is priced, for the rate field when applying. Names are under `network.rateUnits.*`. */
+export const RATE_UNITS = ['day', 'month', 'job', 'bag'] as const;
+export type RateUnit = (typeof RATE_UNITS)[number];
+
+/** Who is applying for work on a project (design 40). */
+export const APPLICANT_ROLES = [
+  'machineOwner',
+  'contractor',
+  'manpower',
+  'supplier',
+] as const;
+export type ApplicantRole = (typeof APPLICANT_ROLES)[number];
+
+/** Which needs each kind of applicant can supply. */
+export const ROLE_NEED_KINDS: Record<ApplicantRole, readonly NeedKind[]> = {
+  machineOwner: ['vehicle', 'machine'],
+  contractor: ['subcontract'],
+  manpower: ['labour'],
+  supplier: ['material'],
+};
+
+/** What a vendor can supply to a company (design 45). */
+export const VENDOR_SUPPLIES = [
+  'machines',
+  'manpower',
+  'material',
+  'subcontract',
+] as const;
+export type VendorSupply = (typeof VENDOR_SUPPLIES)[number];
+
+/** The fleet a machine vendor lists. Names are under `network.vendor.fleetItems.*`. */
+export const FLEET_ITEMS = ['dumpers', 'hydra', 'campers', 'excavators'] as const;
+export type FleetItem = (typeof FLEET_ITEMS)[number];
+
+/** Meeting requests (design 64). */
+export const MEETING_TOPICS = [
+  'machines',
+  'manpower',
+  'material',
+  'subcontract',
+  'other',
+] as const;
+export type MeetingTopic = (typeof MEETING_TOPICS)[number];
+
+export const MEETING_MODES = ['office', 'video', 'phone'] as const;
+export type MeetingMode = (typeof MEETING_MODES)[number];
+
+/** Hours offered for a meeting, 24-hour. */
+export const MEETING_HOURS = [10, 12, 15, 17] as const;
+export type MeetingHour = (typeof MEETING_HOURS)[number];

@@ -9,10 +9,12 @@ import type { OfficeContact } from '../api/types';
 
 export interface ContactRowProps {
   contact: OfficeContact;
+  /** Shows "Meet" (ask for a meeting) instead of "Call". */
+  onMeet?: () => void;
 }
 
-/** An office contact the company shared, with a button that calls it. */
-export function ContactRow({ contact }: ContactRowProps) {
+/** An office contact the company shared, with a button to call or ask for a meeting. */
+export function ContactRow({ contact, onMeet }: ContactRowProps) {
   const { t } = useTranslation();
   return (
     <View style={styles.row}>
@@ -24,13 +26,15 @@ export function ContactRow({ contact }: ContactRowProps) {
         </AppText>
       </View>
       <Pressable
-        onPress={() => callPhone(contact.phone)}
+        onPress={onMeet ?? (() => callPhone(contact.phone))}
         hitSlop={8}
         accessibilityRole="button"
-        accessibilityLabel={t('network.callContact', { name: contact.title })}
+        accessibilityLabel={t(onMeet ? 'network.meetContact' : 'network.callContact', {
+          name: contact.title,
+        })}
       >
         <AppText variant="label" color="primary">
-          {t('common.call')}
+          {onMeet ? t('network.meet') : t('common.call')}
         </AppText>
       </Pressable>
     </View>

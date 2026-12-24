@@ -13,6 +13,10 @@ import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
 import { resetDemoMaterials } from '@/features/materials/api/materialsApi';
+import {
+  demoCompanyRequests,
+  resetDemoCompanyRequests,
+} from '@/features/network/api/requestsApi';
 import { resetDemoNotifications } from '@/features/notifications/api/notificationsApi';
 import { resetDemoProvider } from '@/features/provider/api/providerApi';
 import { useAvailabilityStore } from '@/features/provider/store/availabilityStore';
@@ -24,6 +28,7 @@ import { useSavedStore } from '@/features/saved/store/savedStore';
 import { resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
+import { toIsoDate } from '@/utils/date';
 
 import App from '../App';
 
@@ -95,6 +100,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoNotifications();
     resetDemoReviews();
     resetDemoChats();
+    resetDemoCompanyRequests();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -469,6 +475,128 @@ describe('App sign-up flow (demo mode)', () => {
     expect(screen.getByText('Civil subcontract')).toBeTruthy();
     expect(screen.getByText('₹1,450 Cr')).toBeTruthy();
   }, 25000);
+
+  it('applies for work on a project with a fleet and a rate', async () => {
+    await signInAs('98290 41250', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(
+      await screen.findByText('All India Projects', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(
+      await screen.findByText('Jaisalmer Solar Park, Phase 2', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(
+      await screen.findByText('Apply for this work', {}, SCREEN_TIMEOUT),
+    );
+
+    // Nothing offered yet.
+    await fireEvent.press(
+      await screen.findByText('Send application', {}, SCREEN_TIMEOUT),
+    );
+    expect(await screen.findByText('Add at least one thing you can supply')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Machine owner'));
+    const dumpers = await screen.findByLabelText(
+      'How many Dumpers, 10 wheel you can supply',
+    );
+    const increment = { nativeEvent: { actionName: 'increment' } };
+    await fireEvent(dumpers, 'accessibilityAction', increment);
+    await fireEvent(dumpers, 'accessibilityAction', increment);
+    await fireEvent.changeText(
+      await screen.findByLabelText('Dumpers, 10 wheel: rate per month'),
+      '1,45,000',
+    );
+
+    await fireEvent.press(screen.getByLabelText('Available from'));
+    await fireEvent.press(screen.getByLabelText('Next'));
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth() + 1, 15);
+    await fireEvent.press(
+      screen.getByLabelText(
+        start.toLocaleDateString('en', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      ),
+    );
+    await fireEvent.press(screen.getByText('Send application'));
+
+    expect(await screen.findByText('Application sent', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(demoCompanyRequests().applications).toEqual([
+      {
+        projectId: 'pr-1',
+        role: 'machineOwner',
+        lines: [{ needId: 'pr-1-n2', quantity: 2, rate: 145000 }],
+        availableFrom: toIsoDate(start),
+      },
+    ]);
+  }, 30000);
+
+  it('registers as a vendor and asks a company for a meeting', async () => {
+    await signInAs('98290 41251', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('Companies', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(
+      await screen.findByText('Suryaveer Renewables Pvt Ltd', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(
+      await screen.findByText('Register as vendor', {}, SCREEN_TIMEOUT),
+    );
+
+    await fireEvent.press(await screen.findByLabelText('Manpower', {}, SCREEN_TIMEOUT));
+    await fireEvent.changeText(
+      screen.getByLabelText('Business name'),
+      'Gurjar Labour Supply',
+    );
+    await fireEvent.changeText(
+      screen.getByLabelText('Base location'),
+      'Vaishali Nagar, Jaipur',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Can work in'), 'Rajasthan');
+    await fireEvent.press(screen.getByText('Send to company'));
+    expect(
+      await screen.findByText('Vendor request sent', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Back to company'));
+    await fireEvent.press(await screen.findByText('Request meeting', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Video call', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(screen.getByLabelText('Preferred date'));
+    const now = new Date();
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    if (tomorrow.getMonth() !== now.getMonth()) {
+      await fireEvent.press(screen.getByLabelText('Next'));
+    }
+    await fireEvent.press(
+      screen.getByLabelText(
+        tomorrow.toLocaleDateString('en', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      ),
+    );
+    await fireEvent.press(screen.getByText('Send request'));
+
+    expect(
+      await screen.findByText('Meeting request sent', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    const { vendorRequests, meetingRequests } = demoCompanyRequests();
+    expect(vendorRequests).toEqual([
+      expect.objectContaining({ companyId: 'co-1', supplies: ['manpower'] }),
+    ]);
+    expect(meetingRequests).toEqual([
+      expect.objectContaining({
+        companyId: 'co-1',
+        contactId: 'co-1-c1',
+        mode: 'video',
+        date: toIsoDate(tomorrow),
+      }),
+    ]);
+  }, 30000);
 
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');

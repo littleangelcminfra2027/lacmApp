@@ -1,4 +1,10 @@
-import { Building2, Lock, ShieldCheck } from 'lucide-react-native';
+import {
+  Briefcase,
+  Building2,
+  CalendarDays,
+  Lock,
+  ShieldCheck,
+} from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -6,6 +12,7 @@ import {
   AppHeader,
   AppText,
   Badge,
+  Button,
   Card,
   EmptyState,
   LoadingView,
@@ -47,6 +54,7 @@ export function CompanyProfileScreen({ navigation, route }: Props) {
     project.needs.map(need => ({ need, project })),
   );
   const openProjects = () => navigation.navigate('Projects', { sector: company.sector });
+  const [firstContact] = company.contacts;
 
   return (
     <Screen
@@ -95,6 +103,31 @@ export function CompanyProfileScreen({ navigation, route }: Props) {
           label={t('network.stats.vendors')}
           value={String(company.vendorCount)}
         />
+      </View>
+
+      <View style={styles.actions}>
+        <Button
+          title={t('network.registerAsVendor')}
+          icon={Briefcase}
+          onPress={() =>
+            navigation.navigate('VendorRegistration', { companyId: company.id })
+          }
+          style={styles.flex}
+        />
+        {firstContact ? (
+          <Button
+            title={t('network.requestMeeting')}
+            icon={CalendarDays}
+            variant="secondary"
+            onPress={() =>
+              navigation.navigate('RequestMeeting', {
+                companyId: company.id,
+                contactId: firstContact.id,
+              })
+            }
+            style={styles.flex}
+          />
+        ) : null}
       </View>
 
       {openNeeds.length > 0 ? (
@@ -173,6 +206,13 @@ const styles = StyleSheet.create({
   stats: {
     flexDirection: 'row',
     gap: spacing.sm,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  flex: {
+    flex: 1,
   },
   section: {
     gap: spacing.sm,

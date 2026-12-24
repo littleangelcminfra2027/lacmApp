@@ -1212,7 +1212,8 @@
       "needsTitle": "এই প্রকল্পের যা দরকার",
       "applyDirectly": "সরাসরি আবেদন করুন",
       "documentsTitle": "টেন্ডার ও BOQ",
-      "contactsTitle": "প্রকল্পের যোগাযোগ"
+      "contactsTitle": "প্রকল্পের যোগাযোগ",
+      "apply": "এই কাজের জন্য আবেদন করুন"
     },
     "stats": {
       "projects": "চলতি প্রকল্প",
@@ -1252,6 +1253,130 @@
     "needShort_other": "{{count}} × {{title}}",
     "needsNow": "এখন দরকার:",
     "place": "{{city}}, {{state}}",
-    "stageProgress": "{{stage}} {{percent}}%"
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "দিন",
+      "month": "মাস",
+      "job": "কাজ",
+      "bag": "বস্তা"
+    },
+    "sendFailed": "এটি পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+    "backToCompany": "কোম্পানিতে ফিরুন",
+    "registerAsVendor": "ভেন্ডর হন",
+    "requestMeeting": "মিটিং চান",
+    "meet": "দেখা করুন",
+    "meetContact": "{{name}}-এর কাছে মিটিং চান",
+    "apply": {
+      "title": "কাজের জন্য আবেদন",
+      "direct": "আপনার আবেদন সরাসরি {{company}}-এর কাছে যায়। কোনো দালাল নেই।",
+      "applyingAs": "আমি আবেদন করছি",
+      "roles": {
+        "machineOwner": "মেশিন মালিক",
+        "contractor": "ঠিকাদার",
+        "manpower": "লোকবল সরবরাহকারী",
+        "supplier": "মালপত্র সরবরাহকারী"
+      },
+      "whatCanYouSupply": "আপনি কী দিতে পারেন?",
+      "projectNeeds_one": "প্রকল্পের দরকার {{count}}টি",
+      "projectNeeds_other": "প্রকল্পের দরকার {{count}}টি",
+      "howMany": "আপনি কতগুলি {{need}} দিতে পারেন",
+      "nothingForRole": "এই প্রকল্পের এখন {{role}}-এর কাছ থেকে কিছু দরকার নেই।",
+      "yourRate": "আপনার রেট",
+      "rateLabel": "{{need}}: প্রতি {{unit}} রেট",
+      "availability": "কবে শুরু করতে পারবেন",
+      "availableFrom": "কবে থেকে পাওয়া যাবে",
+      "send": "আবেদন পাঠান",
+      "replyHint": "কোম্পানি উত্তর দিলে আপনি জানতে পারবেন।",
+      "sentTitle": "আবেদন পাঠানো হয়েছে",
+      "sentBody": "{{company}} এটি সরাসরি পাবে। উত্তর দিলে আপনি জানতে পারবেন।",
+      "sentProject": "প্রকল্প",
+      "sentLine_one": "{{count}}টি · প্রতি {{unit}} {{rate}}",
+      "sentLine_other": "{{count}}টি · প্রতি {{unit}} {{rate}}",
+      "sentFrom": "শুরু",
+      "backToProject": "প্রকল্পে ফিরুন",
+      "errors": {
+        "date": "শুরুর দিন বেছে নিন",
+        "nothingOffered": "অন্তত একটি জিনিস যোগ করুন যা আপনি দিতে পারেন",
+        "rate": "আপনার রেট লিখুন"
+      }
+    },
+    "vendor": {
+      "title": "ভেন্ডর হন",
+      "subtitle": "{{company}}-এর জন্য",
+      "intro": "নথিভুক্ত ভেন্ডররা এই কোম্পানির কাজ আগে পান। আপনার LACM প্রোফাইল তাদের সঙ্গে শেয়ার হয়।",
+      "whatDoYouSupply": "আপনি কী সরবরাহ করেন?",
+      "supplies": {
+        "machines": "মেশিন ও গাড়ি",
+        "manpower": "লোকবল",
+        "material": "মালপত্র",
+        "subcontract": "সাবকন্ট্র্যাক্ট কাজ"
+      },
+      "yourFleet": "আপনার গাড়ি ও মেশিন",
+      "fleetItems": {
+        "dumpers": "ডাম্পার",
+        "hydra": "হাইড্রা ক্রেন",
+        "campers": "ক্যাম্পার",
+        "excavators": "এক্সকাভেটর ও JCB"
+      },
+      "fleetHints": {
+        "dumpers": "কাজের জন্য তৈরি",
+        "hydra": "অপারেটরসহ",
+        "campers": "ড্রাইভারসহ",
+        "excavators": "অপারেটরসহ"
+      },
+      "fleetCount_one": "{{count}}টি {{item}}",
+      "fleetCount_other": "{{count}}টি {{item}}",
+      "businessDetails": "ব্যবসার বিবরণ",
+      "businessName": "ব্যবসার নাম",
+      "baseLocation": "মূল জায়গা",
+      "workAreas": "কোথায় কাজ করতে পারেন",
+      "workAreasPlaceholder": "যেমন রাজস্থান, গুজরাট",
+      "send": "কোম্পানিকে পাঠান",
+      "sentTitle": "ভেন্ডর অনুরোধ পাঠানো হয়েছে",
+      "sentBody": "{{company}} সাধারণত 3 কাজের দিনের মধ্যে উত্তর দেয়।",
+      "sentCompany": "কোম্পানি",
+      "sentSupplies": "আপনি সরবরাহ করেন",
+      "sentFleet": "গাড়ি ও মেশিন",
+      "errors": {
+        "supplies": "অন্তত একটি জিনিস বেছে নিন যা আপনি সরবরাহ করেন",
+        "fleet": "অন্তত একটি মেশিন বা গাড়ি যোগ করুন",
+        "businessName": "আপনার ব্যবসার নাম লিখুন",
+        "baseLocation": "আপনি কোথা থেকে কাজ করেন লিখুন",
+        "workAreas": "কোথায় কাজ করতে পারেন লিখুন"
+      }
+    },
+    "meeting": {
+      "title": "মিটিং চান",
+      "contactNotFound": "এই যোগাযোগ খুঁজে পাওয়া যায়নি।",
+      "whatAbout": "কী বিষয়ে?",
+      "topics": {
+        "machines": "মেশিন সরবরাহ",
+        "manpower": "লোকবল",
+        "material": "মালপত্র",
+        "subcontract": "সাবকন্ট্র্যাক্ট",
+        "other": "অন্যান্য"
+      },
+      "howToMeet": "কীভাবে দেখা হবে",
+      "modes": {
+        "office": "অফিসে দেখা",
+        "video": "ভিডিও কল",
+        "phone": "ফোন কল"
+      },
+      "when": "কবে",
+      "preferredDate": "পছন্দের তারিখ",
+      "message": "বার্তা (ঐচ্ছিক)",
+      "messagePlaceholder": "যেমন আপনার সাইটের জন্য 6টি ডাম্পার ও 2টি হাইড্রা তৈরি",
+      "privacyNote": "আপনার ব্যবসার প্রোফাইল এই অফিসের সঙ্গে শেয়ার হয়। তাদের ব্যক্তিগত নম্বর আপনাকে দেওয়া হয় না।",
+      "send": "অনুরোধ পাঠান",
+      "sentTitle": "মিটিং অনুরোধ পাঠানো হয়েছে",
+      "sentBody": "{{name}} সময় নিশ্চিত করবেন। নিশ্চিত হলে আপনি জানতে পারবেন।",
+      "sentWith": "কার সঙ্গে",
+      "sentAbout": "বিষয়",
+      "sentAskedFor": "চাওয়া সময়",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "তারিখ বেছে নিন"
+      }
+    }
   }
 }
