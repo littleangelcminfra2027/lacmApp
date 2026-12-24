@@ -6,8 +6,8 @@ import {
   AnimatedListItem,
   AppHeader,
   EmptyState,
-  LoadingView,
   Screen,
+  SkeletonList,
 } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { spacing } from '@/theme';
@@ -35,7 +35,7 @@ export function MachineListScreen({ navigation, route }: Props) {
       }
     >
       {machines.isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : (
         <FlatList
           data={machines.data ?? []}

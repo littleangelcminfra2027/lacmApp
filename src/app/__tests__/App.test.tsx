@@ -1,10 +1,12 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
   waitFor,
   within,
 } from '@testing-library/react-native';
+import { onlineManager } from '@tanstack/react-query';
 
 import { Dimensions, type ScaledSize } from 'react-native';
 
@@ -19,6 +21,7 @@ import {
 } from '@/features/network/api/requestsApi';
 import { useAlertSettingsStore } from '@/features/network/store/alertSettingsStore';
 import { resetDemoNotifications } from '@/features/notifications/api/notificationsApi';
+import { resetDemoProfiles } from '@/features/profile/api/profileApi';
 import { resetDemoProvider } from '@/features/provider/api/providerApi';
 import { useAvailabilityStore } from '@/features/provider/store/availabilityStore';
 import { resetDemoPurchases } from '@/features/purchases/api/purchasesApi';
@@ -103,6 +106,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoChats();
     resetDemoCompanyRequests();
     useAlertSettingsStore.setState({ byUser: {} });
+    resetDemoProfiles();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -656,6 +660,45 @@ describe('App sign-up flow (demo mode)', () => {
     expect(await screen.findByText('How to meet', {}, SCREEN_TIMEOUT)).toBeTruthy();
     expect(screen.getByText('Vikram Singh Shekhawat')).toBeTruthy();
   }, 25000);
+
+  it('edits the profile and shows the new name', async () => {
+    await signInAs('98290 41254', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(await screen.findByText('Profile', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(
+      await screen.findByLabelText('Edit profile', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.changeText(
+      await screen.findByLabelText('Name', {}, SCREEN_TIMEOUT),
+      'A',
+    );
+    await fireEvent.press(screen.getByText('Save changes'));
+    expect(await screen.findByText('Enter your name')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Name'), 'Anil Sharma');
+    await fireEvent.changeText(screen.getByLabelText('Area'), 'Mansarovar, Jaipur');
+    await fireEvent.press(screen.getByText('Save changes'));
+
+    expect(await screen.findByText('Anil Sharma', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText(/Mansarovar, Jaipur/)).toBeTruthy();
+  }, 25000);
+
+  it('shows the offline strip under the header while offline', async () => {
+    await signInAs('98290 41255', 'Customer');
+    await expectHome();
+
+    await act(() => onlineManager.setOnline(false));
+    expect(
+      await screen.findByText("You're offline. Showing what was already loaded."),
+    ).toBeTruthy();
+    await act(() => onlineManager.setOnline(true));
+    await waitFor(() =>
+      expect(
+        screen.queryByText("You're offline. Showing what was already loaded."),
+      ).toBeNull(),
+    );
+  }, 20000);
 
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');

@@ -38,3 +38,7 @@ jest.mock('react-native-svg', () => {
     ...Object.fromEntries(elements.map(name => [name, SvgMock])),
   };
 });
+
+jest.mock('@react-native-community/netinfo', () =>
+  require('@react-native-community/netinfo/jest/netinfo-mock'),
+);

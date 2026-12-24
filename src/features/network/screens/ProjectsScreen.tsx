@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AnimatedListItem, AppHeader, EmptyState, LoadingView } from '@/components';
+import { AnimatedListItem, AppHeader, EmptyState, SkeletonList } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
 import { colors, spacing } from '@/theme';
 
@@ -50,7 +50,7 @@ export function ProjectsScreen({ navigation, route }: Props) {
       </View>
 
       {isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : isError ? (
         <EmptyState
           icon={MapIcon}

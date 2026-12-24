@@ -8,6 +8,7 @@ import { colors, gradients, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 import { GradientView } from './GradientView';
+import { OfflineBanner } from './OfflineBanner';
 
 export interface AppHeaderProps {
   title?: string;
@@ -23,7 +24,7 @@ export interface AppHeaderProps {
   rounded?: boolean;
 }
 
-/** Green gradient app bar used at the top of most screens. */
+/** Green gradient app bar used at the top of most screens, with the offline strip under it. */
 export function AppHeader({
   title,
   subtitle,
@@ -37,48 +38,51 @@ export function AppHeader({
   const insets = useSafeAreaInsets();
 
   return (
-    <GradientView
-      colors={gradients.primary}
-      style={[
-        styles.container,
-        { paddingTop: insets.top + spacing.sm },
-        rounded && styles.rounded,
-      ]}
-    >
-      <View style={styles.row}>
-        {onBack ? (
-          <Pressable
-            onPress={onBack}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.back')}
-            style={styles.back}
-          >
-            <ChevronLeft size={24} color={colors.textOnPrimary} />
-          </Pressable>
-        ) : null}
-        <View style={styles.titles}>
-          {leading}
-          {title ? (
-            <AppText variant="subheading" color="textOnPrimary" numberOfLines={1}>
-              {title}
-            </AppText>
-          ) : null}
-          {subtitle ? (
-            <AppText
-              variant="caption"
-              color="textOnPrimary"
-              style={styles.subtitle}
-              numberOfLines={1}
+    <>
+      <GradientView
+        colors={gradients.primary}
+        style={[
+          styles.container,
+          { paddingTop: insets.top + spacing.sm },
+          rounded && styles.rounded,
+        ]}
+      >
+        <View style={styles.row}>
+          {onBack ? (
+            <Pressable
+              onPress={onBack}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.back')}
+              style={styles.back}
             >
-              {subtitle}
-            </AppText>
+              <ChevronLeft size={24} color={colors.textOnPrimary} />
+            </Pressable>
           ) : null}
+          <View style={styles.titles}>
+            {leading}
+            {title ? (
+              <AppText variant="subheading" color="textOnPrimary" numberOfLines={1}>
+                {title}
+              </AppText>
+            ) : null}
+            {subtitle ? (
+              <AppText
+                variant="caption"
+                color="textOnPrimary"
+                style={styles.subtitle}
+                numberOfLines={1}
+              >
+                {subtitle}
+              </AppText>
+            ) : null}
+          </View>
+          {right}
         </View>
-        {right}
-      </View>
-      {children}
-    </GradientView>
+        {children}
+      </GradientView>
+      <OfflineBanner />
+    </>
   );
 }
 
