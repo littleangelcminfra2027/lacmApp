@@ -865,7 +865,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "Site",
     "sentEstimate": "Estimate",
-    "callOwner": "Call {{owner}}",
     "backHome": "Back to home",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -881,7 +880,8 @@
     "noUpcoming": "No machines booked for this site yet.",
     "usedThisMonth": "Used this month",
     "noneUsed": "No machine costs this month yet.",
-    "bookMachine": "Book a machine"
+    "bookMachine": "Book a machine",
+    "chatWithOwner": "Chat with {{owner}}"
   },
   "provider": {
     "inboxTitle": "Requests",
@@ -984,7 +984,27 @@
     "nothingPaid": "No payments yet.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "We couldn't load your earnings."
+    "earningsFailed": "We couldn't load your earnings.",
+    "jobAcceptedTitle": "Job accepted",
+    "bookingAcceptedTitle": "Booking accepted",
+    "acceptedBody": "{{name}} can see your number now and will call to confirm.",
+    "sentWork": "Work",
+    "sentMachine": "Machine",
+    "sentSite": "Site",
+    "sentStarts": "Starts",
+    "sentRate": "Rate",
+    "sentFor": "For",
+    "sentEstimate": "Estimate",
+    "ratePerDay": "{{rate}} a day",
+    "chatWith": "Chat with {{name}}",
+    "backToRequests": "Back to requests",
+    "quoteSentTitle": "Quote sent to {{name}}",
+    "quoteSentBody": "They can accept it or chat with you.",
+    "quoteSentBodyValid_one": "They can accept it or chat with you. The quote stays open for {{count}} day.",
+    "quoteSentBodyValid_other": "They can accept it or chat with you. The quote stays open for {{count}} days.",
+    "sentQuote": "Quote",
+    "sentValidTill": "Valid till",
+    "openChat": "Open chat"
   },
   "purchases": {
     "title": "Materials",

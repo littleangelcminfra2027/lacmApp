@@ -864,7 +864,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "సైట్",
     "sentEstimate": "అంచనా",
-    "callOwner": "{{owner}}కి కాల్ చేయండి",
     "backHome": "హోమ్‌కు వెళ్లండి",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -881,7 +880,8 @@
     "usedThisMonth": "ఈ నెల వాడినవి",
     "noneUsed": "ఈ నెల ఇంకా మెషీన్ ఖర్చులు లేవు.",
     "bookMachine": "మెషీన్ బుక్ చేయండి",
-    "chat": "చాట్"
+    "chat": "చాట్",
+    "chatWithOwner": "{{owner}}తో చాట్ చేయండి"
   },
   "provider": {
     "inboxTitle": "అభ్యర్థనలు",
@@ -984,7 +984,27 @@
     "nothingPaid": "ఇంకా చెల్లింపులు లేవు.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "మీ సంపాదనను లోడ్ చేయలేకపోయాం."
+    "earningsFailed": "మీ సంపాదనను లోడ్ చేయలేకపోయాం.",
+    "jobAcceptedTitle": "పని అంగీకరించారు",
+    "bookingAcceptedTitle": "బుకింగ్ అంగీకరించారు",
+    "acceptedBody": "{{name}} ఇప్పుడు మీ నంబర్ చూడగలరు, ఖరారు చేయడానికి కాల్ చేస్తారు.",
+    "sentWork": "పని",
+    "sentMachine": "యంత్రం",
+    "sentSite": "సైట్",
+    "sentStarts": "ప్రారంభం",
+    "sentRate": "రేటు",
+    "sentFor": "వ్యవధి",
+    "sentEstimate": "అంచనా",
+    "ratePerDay": "రోజుకు {{rate}}",
+    "chatWith": "{{name}}తో చాట్ చేయండి",
+    "backToRequests": "అభ్యర్థనలకు తిరిగి",
+    "quoteSentTitle": "{{name}}కి కోట్ పంపాం",
+    "quoteSentBody": "వారు దీన్ని అంగీకరించవచ్చు లేదా మీతో చాట్ చేయవచ్చు.",
+    "quoteSentBodyValid_one": "వారు దీన్ని అంగీకరించవచ్చు లేదా మీతో చాట్ చేయవచ్చు. కోట్ {{count}} రోజు తెరిచి ఉంటుంది.",
+    "quoteSentBodyValid_other": "వారు దీన్ని అంగీకరించవచ్చు లేదా మీతో చాట్ చేయవచ్చు. కోట్ {{count}} రోజులు తెరిచి ఉంటుంది.",
+    "sentQuote": "కోట్",
+    "sentValidTill": "చెల్లుబాటు వరకు",
+    "openChat": "చాట్ తెరవండి"
   },
   "purchases": {
     "title": "సామగ్రి",
