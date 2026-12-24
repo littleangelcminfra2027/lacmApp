@@ -466,8 +466,10 @@
     "hiredRate": "દર",
     "hiredStarts": "શરૂઆત",
     "hiredSite": "સાઇટ",
-    "callWorker": "{{name}}ને કૉલ કરો",
-    "backToJobs": "મારાં કામ પર પાછા"
+    "backToJobs": "મારાં કામ પર પાછા",
+    "chatWithWorker": "{{name}} સાથે ચેટ કરો",
+    "chatTopic_one": "{{work}} · {{count}} કારીગર",
+    "chatTopic_other": "{{work}} · {{count}} કારીગરો"
   },
   "sites": {
     "title": "મારી સાઇટ",
@@ -830,7 +832,8 @@
     "noUpcoming": "આ સાઇટ માટે હજી કોઈ મશીન બુક નથી.",
     "usedThisMonth": "આ મહિને વપરાયેલા",
     "noneUsed": "આ મહિને હજી મશીનનો કોઈ ખર્ચ નથી.",
-    "bookMachine": "મશીન બુક કરો"
+    "bookMachine": "મશીન બુક કરો",
+    "chat": "ચેટ"
   },
   "provider": {
     "inboxTitle": "વિનંતીઓ",
@@ -1085,5 +1088,22 @@
     "save": "{{name}} ને પસંદીદામાં રાખો",
     "unsave": "{{name}} ને પસંદીદામાંથી કાઢો",
     "requestQuote": "ક્વોટ મંગાવો"
+  },
+  "chat": {
+    "today": "આજે",
+    "placeholder": "સંદેશ લખો...",
+    "send": "સંદેશ મોકલો",
+    "sendFailed": "તમારો સંદેશ ગયો નહીં. ફરી મોકલવા મોકલો દબાવો.",
+    "loadFailed": "આ ચેટ લોડ થઈ શકી નહીં.",
+    "emptyTitle": "{{name}} ને નમસ્તે કહો",
+    "emptyBody": "તમે મોકલેલા સંદેશ અહીં દેખાશે.",
+    "jobMeta": "{{area}} · {{date}} થી શરૂ",
+    "viewJob": "કામ જુઓ",
+    "callPeer": "{{name}} ને કૉલ કરો",
+    "sentLabel": "તમે, {{time}}: {{message}}",
+    "receivedLabel": "{{time}}: {{message}}",
+    "locationLabel": "સ્થળ: {{place}}",
+    "photoLabel": "ફોટો: {{caption}}",
+    "openMap": "{{place}} નકશામાં ખોલો"
   }
 }

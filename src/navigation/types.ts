@@ -13,6 +13,26 @@ export type MainTabParamList = {
   Profile: undefined;
 };
 
+/** The person a chat is with, as the screen that opened the chat knows them. */
+export interface ChatPeerRef {
+  /** Their user id. Sample data uses the sample worker or owner id. */
+  id: string;
+  name: string;
+  /** E.164 phone number, for the call button. */
+  phone: string;
+  verified: boolean;
+}
+
+/** The job a chat is about, shown in the bar under the chat header. */
+export interface ChatJobRef {
+  jobId: string;
+  /** Already translated, e.g. "Mason · 3 workers". */
+  title: string;
+  area: string;
+  /** ISO date, e.g. "2026-12-22". */
+  startDate: string;
+}
+
 /** A site passed along when booking from it, so the booking knows where to go. */
 export interface SiteRef {
   id: string;
@@ -63,6 +83,7 @@ export type RootStackParamList = {
   Notifications: undefined;
   RateReview: { name: string; work: string; area: string; finishedOn: string };
   Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;
+  Chat: { peer: ChatPeerRef; job?: ChatJobRef };
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =
