@@ -23,7 +23,18 @@
     "increase": "વધારો",
     "yes": "હા",
     "no": "ના",
-    "previous": "પાછલું"
+    "previous": "પાછલું",
+    "ago": {
+      "justNow": "હમણાં જ",
+      "minutes_one": "{{count}} મિનિટ પહેલાં",
+      "minutes_other": "{{count}} મિનિટ પહેલાં",
+      "hours_one": "{{count}} કલાક પહેલાં",
+      "hours_other": "{{count}} કલાક પહેલાં",
+      "yesterday": "ગઈકાલે",
+      "days_one": "{{count}} દિવસ પહેલાં",
+      "days_other": "{{count}} દિવસ પહેલાં"
+    },
+    "loading": "લોડ થઈ રહ્યું છે"
   },
   "splash": {
     "tagline": "એક એપ – બાંધકામના બધા ઉકેલ",
@@ -94,7 +105,8 @@
       "invalidOtp": "આ કોડ સાચો નથી. SMS જુઓ અને ફરી પ્રયાસ કરો.",
       "sendFailed": "OTP મોકલી શક્યા નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
       "tooManyAttempts": "ઘણા પ્રયાસ થયા. એક મિનિટ રાહ જોઈ ફરી પ્રયાસ કરો."
-    }
+    },
+    "companyLogin": "કંપની કે અધિકારી? ઓફિસ ઇમેઇલથી લૉગ ઇન કરો"
   },
   "role": {
     "title": "તમે LACM નો ઉપયોગ કેવી રીતે કરશો?",
@@ -133,7 +145,9 @@
     "search": "શોધો",
     "postJob": "કામ મૂકો",
     "sites": "સાઇટ",
-    "profile": "પ્રોફાઇલ"
+    "profile": "પ્રોફાઇલ",
+    "dashboard": "ડેશબોર્ડ",
+    "postNeed": "જરૂરિયાત પોસ્ટ"
   },
   "home": {
     "searchPlaceholder": "કડિયા, JCB, સિમેન્ટ શોધો…",
@@ -195,7 +209,30 @@
     "logoutConfirmTitle": "લૉગ આઉટ કરવું છે?",
     "logoutConfirmBody": "ફરી લૉગ ઇન કરવા OTP જોઈશે.",
     "myJobs": "મારાં કામ",
-    "myJobsHint": "તમે પોસ્ટ કરેલાં કામ અને કોણે અરજી કરી"
+    "myJobsHint": "તમે પોસ્ટ કરેલાં કામ અને કોણે અરજી કરી",
+    "notificationsHint": "વિનંતીઓ, ક્વોટેશન અને ચુકવણીની યાદ",
+    "invite": "મિત્રને બોલાવો",
+    "inviteHint": "WhatsApp પર કારીગરો અને દુકાનોને બોલાવો",
+    "inviteMessage": "હું બાંધકામ માટે કારીગર, મશીન અને સામગ્રી શોધવા LACM Infra વાપરું છું. મને કહો, હું તમને એપ મોકલી દઈશ.",
+    "edit": {
+      "title": "પ્રોફાઇલ બદલો",
+      "details": "તમારી વિગતો",
+      "name": "નામ",
+      "mobile": "મોબાઇલ નંબર",
+      "otpVerified": "OTP થી ચકાસાયેલ",
+      "area": "વિસ્તાર",
+      "areaPlaceholder": "દા.ત. માનસરોવર, જયપુર",
+      "email": "ઇમેઇલ (વૈકલ્પિક)",
+      "emailPlaceholder": "ઇમેઇલ ઉમેરો",
+      "mobileHint": "મોબાઇલ નંબર બદલવા માટે નવા નંબરથી ફરી સાઇન ઇન કરો.",
+      "save": "ફેરફાર સેવ કરો",
+      "saveFailed": "તમારા ફેરફાર સેવ થયા નહીં. ફરી પ્રયાસ કરો.",
+      "errors": {
+        "name": "તમારું નામ લખો",
+        "area": "તમારો વિસ્તાર લખો",
+        "email": "સાચો ઇમેઇલ લખો અથવા ખાલી રાખો"
+      }
+    }
   },
   "comingSoon": {
     "title": "જલ્દી આવી રહ્યું છે",
@@ -214,13 +251,34 @@
     "sortedByDistance": "અંતર પ્રમાણે",
     "noResults": "કોઈ કારીગર મળ્યો નહીં",
     "noResultsHint": "ઓછા ફિલ્ટર રાખો કે બીજો શબ્દ શોધો.",
-    "clearFilters": "ફિલ્ટર દૂર કરો"
+    "clearFilters": "ફિલ્ટર દૂર કરો",
+    "filters": "ફિલ્ટર",
+    "filtersCount_one": "ફિલ્ટર · {{count}}",
+    "filtersCount_other": "ફિલ્ટર · {{count}}",
+    "clear": "સાફ કરો",
+    "distance": "સાઇટથી અંતર",
+    "any": "કોઈ પણ",
+    "skill": "કૌશલ્ય",
+    "rating": "રેટિંગ",
+    "ratingAndUp": "{{rating}}★ અને ઉપર",
+    "dailyRate": "રોજની મજૂરી",
+    "lowestRate": "સૌથી ઓછી રોજની મજૂરી",
+    "highestRate": "સૌથી વધુ રોજની મજૂરી",
+    "more": "વધુ",
+    "verifiedOnly": "ફક્ત ચકાસાયેલા",
+    "verifiedHint": "LACM એ ID તપાસી",
+    "availableHint": "આજથી કામ શરૂ કરી શકે",
+    "speaksHindi": "હિન્દી બોલે છે",
+    "languageHint": "કામદાર બોલે તે ભાષા",
+    "showResults_one": "{{count}} કામદાર બતાવો",
+    "showResults_other": "{{count}} કામદાર બતાવો",
+    "showWorkers": "કામદાર બતાવો"
   },
   "workers": {
     "topRated": "ટોપ રેટેડ",
     "away": "{{distance}} દૂર",
-    "reviewCount_one": "{{count}} રિવ્યૂ",
-    "reviewCount_other": "{{count}} રિવ્યૂ",
+    "reviewCount_one": "{{count}} સમીક્ષા",
+    "reviewCount_other": "{{count}} સમીક્ષાઓ",
     "experience": "અનુભવ",
     "years_one": "{{count}} વર્ષ",
     "years_other": "{{count}} વર્ષ",
@@ -235,7 +293,12 @@
     "free": "ખાલી",
     "busy": "વ્યસ્ત",
     "off": "રજા",
-    "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં."
+    "notFound": "આ પ્રોફાઇલ લોડ થઈ નહીં.",
+    "photosAndReviews": "કામના ફોટા અને સમીક્ષાઓ",
+    "starShare_one": "{{count}} સ્ટાર: {{reviews}} સમીક્ષાઓ",
+    "starShare_other": "{{count}} સ્ટાર: {{reviews}} સમીક્ષાઓ",
+    "latestReviews_one": "સૌથી નવી સમીક્ષા બતાવી રહ્યા છીએ.",
+    "latestReviews_other": "સૌથી નવી {{count}} સમીક્ષાઓ બતાવી રહ્યા છીએ."
   },
   "workerSignup": {
     "title": "કારીગર પ્રોફાઇલ બનાવો",
@@ -456,8 +519,10 @@
     "hiredRate": "દર",
     "hiredStarts": "શરૂઆત",
     "hiredSite": "સાઇટ",
-    "callWorker": "{{name}}ને કૉલ કરો",
-    "backToJobs": "મારાં કામ પર પાછા"
+    "backToJobs": "મારાં કામ પર પાછા",
+    "chatWithWorker": "{{name}} સાથે ચેટ કરો",
+    "chatTopic_one": "{{work}} · {{count}} કારીગર",
+    "chatTopic_other": "{{work}} · {{count}} કારીગરો"
   },
   "sites": {
     "title": "મારી સાઇટ",
@@ -660,7 +725,8 @@
       "supplier": "સપ્લાયરનું નામ લખો",
       "rate": "દર પૂરા રૂપિયામાં લખો",
       "date": "આજ સુધીની કોઈ તારીખ પસંદ કરો"
-    }
+    },
+    "getQuotes": "ક્વોટ મંગાવો"
   },
   "expenses": {
     "title": "સાઇટનો ખર્ચ",
@@ -803,7 +869,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "સાઇટ",
     "sentEstimate": "અંદાજ",
-    "callOwner": "{{owner}} ને કૉલ કરો",
     "backHome": "હોમ પર પાછા",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -819,7 +884,9 @@
     "noUpcoming": "આ સાઇટ માટે હજી કોઈ મશીન બુક નથી.",
     "usedThisMonth": "આ મહિને વપરાયેલા",
     "noneUsed": "આ મહિને હજી મશીનનો કોઈ ખર્ચ નથી.",
-    "bookMachine": "મશીન બુક કરો"
+    "bookMachine": "મશીન બુક કરો",
+    "chat": "ચેટ",
+    "chatWithOwner": "{{owner}} સાથે ચેટ કરો"
   },
   "provider": {
     "inboxTitle": "વિનંતીઓ",
@@ -843,16 +910,6 @@
       "hire": "કામ માટે બોલાવ્યા",
       "booking": "બુકિંગ વિનંતી",
       "quote": "ક્વોટ વિનંતી"
-    },
-    "received": {
-      "justNow": "હમણાં જ",
-      "minutes_one": "{{count}} મિનિટ પહેલાં",
-      "minutes_other": "{{count}} મિનિટ પહેલાં",
-      "hours_one": "{{count}} કલાક પહેલાં",
-      "hours_other": "{{count}} કલાક પહેલાં",
-      "yesterday": "ગઈકાલે",
-      "days_one": "{{count}} દિવસ પહેલાં",
-      "days_other": "{{count}} દિવસ પહેલાં"
     },
     "duration": {
       "hour_one": "{{count}} કલાક",
@@ -932,6 +989,936 @@
     "nothingPaid": "હજી કોઈ ચૂકવણી નથી.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "તમારી કમાણી લોડ થઈ શકી નહીં."
+    "earningsFailed": "તમારી કમાણી લોડ થઈ શકી નહીં.",
+    "jobAcceptedTitle": "કામ સ્વીકાર્યું",
+    "bookingAcceptedTitle": "બુકિંગ સ્વીકાર્યું",
+    "acceptedBody": "{{name}} હવે તમારો નંબર જોઈ શકે છે અને પાકું કરવા કૉલ કરશે.",
+    "sentWork": "કામ",
+    "sentMachine": "મશીન",
+    "sentSite": "સાઇટ",
+    "sentStarts": "શરૂઆત",
+    "sentRate": "દર",
+    "sentFor": "સમયગાળો",
+    "sentEstimate": "અંદાજ",
+    "ratePerDay": "રોજના {{rate}}",
+    "chatWith": "{{name}} સાથે ચેટ કરો",
+    "backToRequests": "વિનંતીઓ પર પાછા",
+    "quoteSentTitle": "{{name}} ને ક્વોટ મોકલ્યો",
+    "quoteSentBody": "તેઓ તે સ્વીકારી શકે અથવા તમારી સાથે ચેટ કરી શકે.",
+    "quoteSentBodyValid_one": "તેઓ તે સ્વીકારી શકે અથવા તમારી સાથે ચેટ કરી શકે. ક્વોટ {{count}} દિવસ ખુલ્લો રહેશે.",
+    "quoteSentBodyValid_other": "તેઓ તે સ્વીકારી શકે અથવા તમારી સાથે ચેટ કરી શકે. ક્વોટ {{count}} દિવસ ખુલ્લો રહેશે.",
+    "sentQuote": "ક્વોટ",
+    "sentValidTill": "સુધી માન્ય",
+    "openChat": "ચેટ ખોલો"
+  },
+  "purchases": {
+    "title": "સામગ્રી",
+    "browse": "શ્રેણી મુજબ જુઓ",
+    "requestTitle": "ક્વોટ મંગાવો",
+    "item": "વસ્તુ",
+    "itemPlaceholders": {
+      "cement": "દા.ત., OPC 53 ગ્રેડ સિમેન્ટ",
+      "steel": "દા.ત., 12 mm TMT સળિયા",
+      "sand": "દા.ત., નદીની રેતી",
+      "aggregate": "દા.ત., 20 mm કપચી",
+      "bricks": "દા.ત., લાલ ઈંટ",
+      "tiles": "દા.ત., 2×2 ફૂટ વિટ્રિફાઇડ ટાઇલ્સ",
+      "paint": "દા.ત., બહારનો ઇમલ્શન, 20 લિટર",
+      "plumbing": "દા.ત., 1 ઇંચ CPVC પાઇપ",
+      "electrical": "દા.ત., 2.5 sq mm વાયર, 90 મીટર"
+    },
+    "quantity": "જથ્થો",
+    "deliverBy": "ક્યાં સુધીમાં ડિલિવરી",
+    "unit": "એકમ",
+    "deliverTo": "ક્યાં ડિલિવરી",
+    "deliverToPlaceholder": "સાઇટનું સરનામું",
+    "shopsNearby_one": "{{km}} કિમીમાં {{count}} દુકાન {{category}} વેચે છે",
+    "shopsNearby_other": "{{km}} કિમીમાં {{count}} દુકાનો {{category}} વેચે છે",
+    "noShopsNearby": "{{km}} કિમીમાં હજી કોઈ દુકાન {{category}} વેચતી નથી",
+    "askShops_one": "{{count}} દુકાન પાસેથી ક્વોટ મંગાવો",
+    "askShops_other": "{{count}} દુકાનો પાસેથી ક્વોટ મંગાવો",
+    "requestFailed": "તમારી વિનંતી મોકલી શકાઈ નહીં. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "item": "શું જોઈએ તે લખો",
+      "quantity": "કેટલું જોઈએ તે લખો",
+      "unit": "એકમ પસંદ કરો",
+      "deliverBy": "આવતા 30 દિવસમાંથી એક દિવસ પસંદ કરો",
+      "deliverTo": "ડિલિવરીનું સ્થળ લખો"
+    },
+    "compareTitle": "ક્વોટની સરખામણી",
+    "loadFailed": "ક્વોટ લોડ થઈ શક્યા નહીં.",
+    "requestMeta": "{{quantity}} {{unit}} · {{date}} સુધીમાં ડિલિવરી",
+    "received_one": "{{count}} ક્વોટ મળ્યો",
+    "received_other": "{{count}} ક્વોટ મળ્યા",
+    "receivedAndWaiting_one": "{{count}} ક્વોટ મળ્યો · બીજા {{waiting}} ને પૂછ્યું",
+    "receivedAndWaiting_other": "{{count}} ક્વોટ મળ્યા · બીજા {{waiting}} ને પૂછ્યું",
+    "noQuotesYet": "હજી કોઈ ક્વોટ નથી",
+    "noQuotesHint": "દુકાનો સામાન્ય રીતે થોડા કલાકમાં જવાબ આપે છે.",
+    "supplier": "સપ્લાયર",
+    "perUnit": "પ્રતિ {{unit}}",
+    "total": "કુલ",
+    "delivery": "ડિલિવરી",
+    "bestPrice": "સૌથી સસ્તું",
+    "fastest": "સૌથી ઝડપી",
+    "quoteDetails": "વિગતો",
+    "freeUnloading": "ઉતરાઈ મફત",
+    "unloadingExtra": "ઉતરાઈ {{amount}} અલગ",
+    "acceptQuote": "ક્વોટ સ્વીકારો",
+    "acceptFailed": "ઓર્ડર થઈ શક્યો નહીં. ફરી પ્રયાસ કરો.",
+    "ordered": "ઓર્ડર થયો",
+    "orderTitle": "{{shop}} સાથે ઓર્ડર થયો",
+    "orderBody": "તેઓ તમારી સાઇટ પર ડિલિવરી કરશે. સામાન તપાસીને ડિલિવરી વખતે ચૂકવણી કરો.",
+    "orderItem": "વસ્તુ",
+    "orderItemValue": "{{item}} · {{quantity}} {{unit}}",
+    "orderSite": "સાઇટ",
+    "addToLog": "સામગ્રી લૉગમાં ઉમેરો",
+    "callShop": "{{shop}} ને કૉલ કરો",
+    "backHome": "હોમ પર પાછા"
+  },
+  "notifications": {
+    "title": "સૂચનાઓ",
+    "markAllRead": "બધું વાંચ્યું તરીકે ચિહ્નિત કરો",
+    "today": "આજે",
+    "earlier": "પહેલાંની",
+    "emptyTitle": "હજી કોઈ સૂચના નથી",
+    "emptyBody": "ક્વોટ, બુકિંગ, અરજીઓ અને મજૂરીની યાદ અહીં દેખાશે.",
+    "loadFailed": "તમારી સૂચનાઓ લોડ થઈ શકી નહીં.",
+    "unreadLabel": "નવી: {{title}}",
+    "bellUnread_one": "સૂચનાઓ, {{count}} નવી",
+    "bellUnread_other": "સૂચનાઓ, {{count}} નવી",
+    "quotesReceived": {
+      "title_one": "{{material}} માટે {{count}} ક્વોટ મળ્યો",
+      "title_other": "{{material}} માટે {{count}} ક્વોટ મળ્યા",
+      "body": "સૌથી ઓછો {{amount}}, {{shop}} તરફથી."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} બુકિંગ પાકું",
+      "body": "{{owner}} {{date}} એ {{time}} વાગ્યે {{place}} પહોંચશે."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} નવી અરજી",
+      "title_other": "{{count}} નવી અરજીઓ",
+      "body": "{{names}} એ {{job}} માટે અરજી કરી."
+    },
+    "wagesDue": {
+      "title": "શનિવારે મજૂરી ચૂકવવાની છે",
+      "body_one": "{{site}} પર {{count}} કારીગરને {{amount}}.",
+      "body_other": "{{site}} પર {{count}} કારીગરોને {{amount}}."
+    },
+    "verified": {
+      "title": "તમે વેરિફાઇડ છો",
+      "body": "હવે તમારી પ્રોફાઇલ પર લીલો બેજ દેખાય છે."
+    },
+    "rateWorker": {
+      "title": "{{name}} ને રેટિંગ આપો",
+      "body": "{{area}} માં {{work}} કેવું રહ્યું?"
+    }
+  },
+  "reviews": {
+    "title": "તમારો અનુભવ જણાવો",
+    "subjectMeta": "{{work}} · {{area}} · {{date}} એ પૂરું",
+    "starLabel_one": "{{count}} સ્ટાર",
+    "starLabel_other": "{{count}} સ્ટાર",
+    "tapToRate": "રેટિંગ માટે સ્ટાર દબાવો",
+    "ratingWords": {
+      "1": "ખરાબ",
+      "2": "ઠીક",
+      "3": "સારું",
+      "4": "ખૂબ સારું",
+      "5": "ઉત્તમ"
+    },
+    "wentWell": "શું સારું લાગ્યું?",
+    "tags": {
+      "onTime": "સમયસર",
+      "neatWork": "સાફ કામ",
+      "fairPrice": "વાજબી ભાવ",
+      "polite": "નમ્ર",
+      "cleanedUp": "પછી સફાઈ કરી"
+    },
+    "writeReview": "રિવ્યૂ લખો (વૈકલ્પિક)",
+    "reviewPlaceholder": "આ કામ વિશે તમે પાડોશીને શું કહેશો?",
+    "submit": "રિવ્યૂ મોકલો",
+    "submitFailed": "તમારો રિવ્યૂ મોકલી શકાયો નહીં. ફરી પ્રયાસ કરો.",
+    "errors": {
+      "rating": "1 થી 5 સ્ટાર પસંદ કરો"
+    }
+  },
+  "saved": {
+    "title": "પસંદીદા",
+    "profileHint": "તમે રાખેલા કારીગરો, મશીનો અને દુકાનો",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "કારીગરો",
+      "machines": "મશીનો",
+      "suppliers": "સપ્લાયર"
+    },
+    "empty": {
+      "workers": "હજી કોઈ પસંદીદા કારીગર નથી",
+      "machines": "હજી કોઈ પસંદીદા મશીન નથી",
+      "suppliers": "હજી કોઈ પસંદીદા દુકાન નથી"
+    },
+    "emptyHint": "પ્રોફાઇલ કે દુકાન પરનું દિલ દબાવો, તે અહીં આવી જશે.",
+    "save": "{{name}} ને પસંદીદામાં રાખો",
+    "unsave": "{{name}} ને પસંદીદામાંથી કાઢો",
+    "requestQuote": "ક્વોટ મંગાવો"
+  },
+  "chat": {
+    "today": "આજે",
+    "placeholder": "સંદેશ લખો...",
+    "send": "સંદેશ મોકલો",
+    "sendFailed": "તમારો સંદેશ ગયો નહીં. ફરી મોકલવા મોકલો દબાવો.",
+    "loadFailed": "આ ચેટ લોડ થઈ શકી નહીં.",
+    "emptyTitle": "{{name}} ને નમસ્તે કહો",
+    "emptyBody": "તમે મોકલેલા સંદેશ અહીં દેખાશે.",
+    "jobMeta": "{{area}} · {{date}} થી શરૂ",
+    "viewJob": "કામ જુઓ",
+    "callPeer": "{{name}} ને કૉલ કરો",
+    "sentLabel": "તમે, {{time}}: {{message}}",
+    "receivedLabel": "{{time}}: {{message}}",
+    "locationLabel": "સ્થળ: {{place}}",
+    "photoLabel": "ફોટો: {{caption}}",
+    "openMap": "{{place}} નકશામાં ખોલો"
+  },
+  "network": {
+    "sectors": {
+      "infra": "ઇન્ફ્રા અને બાંધકામ",
+      "solar": "સોલર",
+      "wind": "પવન ઊર્જા",
+      "steel": "સ્ટીલ અને સિમેન્ટ",
+      "refinery": "રિફાઇનરી",
+      "roads": "રસ્તા"
+    },
+    "states": {
+      "RJ": "રાજસ્થાન",
+      "GJ": "ગુજરાત",
+      "MP": "મધ્ય પ્રદેશ",
+      "MH": "મહારાષ્ટ્ર"
+    },
+    "stages": {
+      "tender": "ટેન્ડર ખુલ્લું",
+      "earthwork": "માટીકામ",
+      "foundations": "પાયો",
+      "civil": "સિવિલ અને માળખું",
+      "maintenance": "જાળવણી"
+    },
+    "departments": {
+      "title": "બધા વિભાગ",
+      "subtitle_one": "આખા ભારતમાં {{count}} ક્ષેત્ર",
+      "subtitle_other": "આખા ભારતમાં {{count}} ક્ષેત્રો",
+      "intro": "મોટી કંપનીઓથી લઈને એકલા કારીગર સુધી, ઇન્ફ્રા અને બાંધકામનો દરેક ભાગ એક જગ્યાએ.",
+      "comingSoon": "જલ્દી આવી રહ્યું છે",
+      "sectors": {
+        "infra": {
+          "title": "ઇન્ફ્રા અને બાંધકામ કંપનીઓ",
+          "description": "EPC, ટર્નકી અને બિલ્ડિંગ પ્રોજેક્ટ, વેન્ડર અને કામ"
+        },
+        "solar": {
+          "title": "સોલર અને રિન્યુએબલ ઊર્જા",
+          "description": "સોલર સિવિલ, માળખાં, માટીકામ અને વાહનો"
+        },
+        "wind": {
+          "title": "પવન ઊર્જા",
+          "description": "ટાવરનો પાયો, ક્રેન, કેમ્પર અને પરિવહન"
+        },
+        "steel": {
+          "title": "સ્ટીલ, લોખંડ અને સિમેન્ટ",
+          "description": "સપ્લાય, સામગ્રી, મજૂરો અને પરિવહન"
+        },
+        "refinery": {
+          "title": "રિફાઇનરી અને પેટ્રોકેમિકલ",
+          "description": "સિવિલ, જાળવણી, મશીનરી અને માનવબળ"
+        },
+        "roads": {
+          "title": "રસ્તા, હાઇવે, પુલ અને રેલવે",
+          "description": "હાઇવે, રેલ, મેટ્રો, પુલ, સિંચાઈ, પાઇપલાઇન"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "મશીન અને વાહન ભાડે",
+          "description": "એક્સકેવેટર, JCB, ડમ્પર, કેમ્પર, ક્રેન, હાઇડ્રા, ટેન્કર"
+        },
+        "labour": {
+          "title": "મજૂર અને માનવબળ સપ્લાય",
+          "description": "મજૂરો, હેલ્પર, ડ્રાઇવર, ઓપરેટર, એન્જિનિયર, સુરક્ષા"
+        },
+        "materials": {
+          "title": "કાચો માલ અને સપ્લાયર",
+          "description": "સિમેન્ટ, સ્ટીલ, પાઇપ, કપચી, રેતી, ડીઝલ, સ્પેરપાર્ટ"
+        },
+        "tenders": {
+          "title": "ટેન્ડર, BOQ અને સબકોન્ટ્રાક્ટ",
+          "description": "નવા ટેન્ડર, વર્ક ઓર્ડર, સબકોન્ટ્રાક્ટ, BOQ અને ભાવ"
+        },
+        "officers": {
+          "title": "કંપની અધિકારીઓ અને પ્રોફેશનલ નેટવર્ક",
+          "description": "MD થી સાઇટ ઇન-ચાર્જ સુધી, ફક્ત કંપનીએ મંજૂર કરેલા સંપર્કો"
+        },
+        "finance": {
+          "title": "નાણાં, બિલિંગ અને ચુકવણી",
+          "description": "બિલિંગ, મશીન ભાડું, GST બિલ અને કમિશન"
+        }
+      }
+    },
+    "companies": {
+      "title": "કંપનીઓ",
+      "subtitle": "આખા ભારતની ચકાસાયેલ કંપનીઓ",
+      "searchPlaceholder": "કંપની, શહેર અથવા પ્રોજેક્ટ",
+      "empty": "કોઈ કંપની મળી નહીં. બીજું ક્ષેત્ર અથવા શોધ અજમાવો."
+    },
+    "projects": {
+      "title": "આખા ભારતના પ્રોજેક્ટ",
+      "subtitle": "સરકારી અને ખાનગી",
+      "empty": "અહીં હજુ કોઈ પ્રોજેક્ટ નથી. બીજું રાજ્ય અથવા પ્રકાર અજમાવો."
+    },
+    "project": {
+      "title": "પ્રોજેક્ટ",
+      "share": "પ્રોજેક્ટ શેર કરો",
+      "shareMessage": "{{company}} નો {{name}}, {{place}}. LACM Infra પર જોયું.",
+      "site": "{{name}} સાઇટ",
+      "value": "કિંમત",
+      "capacity": "ક્ષમતા",
+      "stage": "તબક્કો",
+      "timeline": "સમયગાળો",
+      "timelineValue": "{{from}} થી {{to}}",
+      "workDone": "થયેલું કામ",
+      "needsTitle": "આ પ્રોજેક્ટને શું જોઈએ છે",
+      "applyDirectly": "સીધી અરજી કરો",
+      "documentsTitle": "ટેન્ડર અને BOQ",
+      "contactsTitle": "પ્રોજેક્ટ સંપર્કો",
+      "apply": "આ કામ માટે અરજી કરો"
+    },
+    "stats": {
+      "projects": "ચાલુ પ્રોજેક્ટ",
+      "openNeeds": "ખુલ્લી જરૂરિયાતો",
+      "vendors": "વેન્ડર"
+    },
+    "allSectors": "બધાં ક્ષેત્રો",
+    "allStates": "બધાં રાજ્યો",
+    "allTypes": "બધા પ્રકાર",
+    "loadFailed": "આ લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "companyNotFound": "આ કંપની મળી નહીં.",
+    "projectNotFound": "આ પ્રોજેક્ટ મળ્યો નહીં.",
+    "companyMeta_one": "{{sector}} · {{city}} · {{count}} રાજ્યમાં કામ",
+    "companyMeta_other": "{{sector}} · {{city}} · {{count}} રાજ્યોમાં કામ",
+    "companyHeadline": "{{sector}} · મુખ્ય ઓફિસ {{city}}",
+    "worksInStates_one": "{{count}} રાજ્યમાં કામ",
+    "worksInStates_other": "{{count}} રાજ્યોમાં કામ",
+    "verifiedCompany": "ચકાસાયેલ કંપની",
+    "companyCount_one": "{{count}} કંપની",
+    "companyCount_other": "{{count}} કંપનીઓ",
+    "projectCount_one": "{{count}} પ્રોજેક્ટ",
+    "projectCount_other": "{{count}} પ્રોજેક્ટ",
+    "openNeedCount_one": "{{count}} ખુલ્લી જરૂરિયાત",
+    "openNeedCount_other": "{{count}} ખુલ્લી જરૂરિયાતો",
+    "activeCount_one": "{{count}} ચાલુ",
+    "activeCount_other": "{{count}} ચાલુ",
+    "openRequirements": "ખુલ્લી જરૂરિયાતો",
+    "projectsTitle": "પ્રોજેક્ટ",
+    "authorisedContacts": "અધિકૃત સંપર્કો",
+    "sharedByCompany": "કંપનીએ શેર કરેલા",
+    "companyAuthorised": "કંપનીએ અધિકૃત કરેલા",
+    "contactsNote": "ફક્ત કંપનીએ મંજૂર કરેલા ઓફિસ સંપર્કો. કોઈ અંગત નંબર નહીં.",
+    "callContact": "{{name}} ને કૉલ કરો",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} જોઈએ",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} જોઈએ",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "હમણાં જોઈએ:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "દિવસ",
+      "month": "મહિનો",
+      "job": "કામ",
+      "bag": "થેલી"
+    },
+    "sendFailed": "આ મોકલાયું નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "backToCompany": "કંપની પર પાછા",
+    "registerAsVendor": "વેન્ડર બનો",
+    "requestMeeting": "મીટિંગ માંગો",
+    "meet": "મળો",
+    "meetContact": "{{name}} પાસે મીટિંગ માંગો",
+    "apply": {
+      "title": "કામ માટે અરજી",
+      "direct": "તમારી અરજી સીધી {{company}} ને જાય છે. કોઈ વચેટિયા નહીં.",
+      "applyingAs": "હું અરજી કરું છું",
+      "roles": {
+        "machineOwner": "મશીન માલિક",
+        "contractor": "કોન્ટ્રાક્ટર",
+        "manpower": "માનવબળ સપ્લાયર",
+        "supplier": "સામગ્રી સપ્લાયર"
+      },
+      "whatCanYouSupply": "તમે શું આપી શકો છો?",
+      "projectNeeds_one": "પ્રોજેક્ટને {{count}} જોઈએ",
+      "projectNeeds_other": "પ્રોજેક્ટને {{count}} જોઈએ",
+      "howMany": "તમે કેટલા {{need}} આપી શકો છો",
+      "nothingForRole": "આ પ્રોજેક્ટને હમણાં {{role}} પાસેથી કંઈ જોઈતું નથી.",
+      "yourRate": "તમારો ભાવ",
+      "rateLabel": "{{need}}: દર {{unit}} ભાવ",
+      "availability": "તમે ક્યારે શરૂ કરી શકો",
+      "availableFrom": "ક્યારથી ઉપલબ્ધ",
+      "send": "અરજી મોકલો",
+      "replyHint": "કંપની જવાબ આપશે ત્યારે તમને જાણ થશે.",
+      "sentTitle": "અરજી મોકલી",
+      "sentBody": "{{company}} ને આ સીધી મળશે. જવાબ આવશે ત્યારે તમને જાણ થશે.",
+      "sentProject": "પ્રોજેક્ટ",
+      "sentLine_one": "{{count}} · દર {{unit}} {{rate}}",
+      "sentLine_other": "{{count}} · દર {{unit}} {{rate}}",
+      "sentFrom": "ક્યારથી",
+      "backToProject": "પ્રોજેક્ટ પર પાછા",
+      "errors": {
+        "date": "શરૂ કરવાનો દિવસ પસંદ કરો",
+        "nothingOffered": "તમે આપી શકો એવી ઓછામાં ઓછી એક વસ્તુ ઉમેરો",
+        "rate": "તમારો ભાવ લખો"
+      }
+    },
+    "vendor": {
+      "title": "વેન્ડર બનો",
+      "subtitle": "{{company}} માટે",
+      "intro": "નોંધાયેલા વેન્ડરને આ કંપનીનું કામ પહેલાં મળે છે. તમારી LACM પ્રોફાઇલ તેમની સાથે શેર થાય છે.",
+      "whatDoYouSupply": "તમે શું સપ્લાય કરો છો?",
+      "supplies": {
+        "machines": "મશીનો અને વાહનો",
+        "manpower": "માનવબળ",
+        "material": "સામગ્રી",
+        "subcontract": "સબકોન્ટ્રાક્ટ કામ"
+      },
+      "yourFleet": "તમારાં વાહનો અને મશીનો",
+      "fleetItems": {
+        "dumpers": "ડમ્પર",
+        "hydra": "હાઇડ્રા ક્રેન",
+        "campers": "કેમ્પર",
+        "excavators": "એક્સકેવેટર અને JCB"
+      },
+      "fleetHints": {
+        "dumpers": "કામ માટે તૈયાર",
+        "hydra": "ઓપરેટર સાથે",
+        "campers": "ડ્રાઇવર સાથે",
+        "excavators": "ઓપરેટર સાથે"
+      },
+      "fleetCount_one": "{{count}} {{item}}",
+      "fleetCount_other": "{{count}} {{item}}",
+      "businessDetails": "વ્યવસાયની વિગતો",
+      "businessName": "વ્યવસાયનું નામ",
+      "baseLocation": "મુખ્ય સ્થળ",
+      "workAreas": "ક્યાં કામ કરી શકો",
+      "workAreasPlaceholder": "દા.ત. રાજસ્થાન, ગુજરાત",
+      "send": "કંપનીને મોકલો",
+      "sentTitle": "વેન્ડર વિનંતી મોકલી",
+      "sentBody": "{{company}} સામાન્ય રીતે 3 કામકાજના દિવસમાં જવાબ આપે છે.",
+      "sentCompany": "કંપની",
+      "sentSupplies": "તમે સપ્લાય કરો છો",
+      "sentFleet": "વાહનો અને મશીનો",
+      "errors": {
+        "supplies": "તમે સપ્લાય કરો એવી ઓછામાં ઓછી એક વસ્તુ પસંદ કરો",
+        "fleet": "ઓછામાં ઓછું એક મશીન અથવા વાહન ઉમેરો",
+        "businessName": "તમારા વ્યવસાયનું નામ લખો",
+        "baseLocation": "તમે ક્યાંથી કામ કરો છો તે લખો",
+        "workAreas": "તમે ક્યાં કામ કરી શકો તે લખો"
+      }
+    },
+    "meeting": {
+      "title": "મીટિંગ માંગો",
+      "contactNotFound": "આ સંપર્ક મળ્યો નહીં.",
+      "whatAbout": "શેના વિશે છે?",
+      "topics": {
+        "machines": "મશીન સપ્લાય",
+        "manpower": "માનવબળ",
+        "material": "સામગ્રી",
+        "subcontract": "સબકોન્ટ્રાક્ટ",
+        "other": "અન્ય"
+      },
+      "howToMeet": "કેવી રીતે મળવું",
+      "modes": {
+        "office": "ઓફિસમાં મુલાકાત",
+        "video": "વિડિયો કૉલ",
+        "phone": "ફોન કૉલ"
+      },
+      "when": "ક્યારે",
+      "preferredDate": "પસંદગીની તારીખ",
+      "message": "સંદેશ (વૈકલ્પિક)",
+      "messagePlaceholder": "દા.ત. તમારી સાઇટ માટે 6 ડમ્પર અને 2 હાઇડ્રા તૈયાર",
+      "privacyNote": "તમારી વ્યવસાય પ્રોફાઇલ આ ઓફિસ સાથે શેર થાય છે. તેમનો અંગત નંબર તમને આપવામાં આવતો નથી.",
+      "send": "વિનંતી મોકલો",
+      "sentTitle": "મીટિંગ વિનંતી મોકલી",
+      "sentBody": "{{name}} સમય નક્કી કરશે. નક્કી થાય ત્યારે તમને જાણ થશે.",
+      "sentWith": "કોની સાથે",
+      "sentAbout": "વિષય",
+      "sentAskedFor": "માંગેલો સમય",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "તારીખ પસંદ કરો"
+      }
+    },
+    "live": {
+      "title": "લાઇવ જરૂરિયાતો",
+      "subtitle": "તમારા કામ સાથે મેળ ખાતી નવી જરૂરિયાતો",
+      "matchingWithin": "લાઇવ · {{km}} કિમીની અંદર તમારા એલર્ટ સાથે મેળ ખાતી",
+      "matchingAllIndia": "લાઇવ · આખા ભારતમાં તમારા એલર્ટ સાથે મેળ ખાતી",
+      "needed_one": "{{title}} · {{count}} જોઈએ",
+      "needed_other": "{{title}} · {{count}} જોઈએ",
+      "view": "જુઓ",
+      "apply": "અરજી કરો",
+      "emptyTitle": "હમણાં તમારા એલર્ટ સાથે કંઈ મેળ ખાતું નથી",
+      "emptyBody": "વધુ પ્રકારનાં કામ ચાલુ કરો અથવા અંતર વધારો, નવી જરૂરિયાતો અહીં દેખાશે.",
+      "changeAlerts": "એલર્ટ બદલો"
+    },
+    "alerts": {
+      "title": "એલર્ટ સેટિંગ્સ",
+      "subtitle": "કઈ જરૂરિયાતો તમારા સુધી પહોંચે તે પસંદ કરો",
+      "alertMeFor": "મને એલર્ટ આપો",
+      "kinds": {
+        "vehicle": {
+          "title": "વાહનો",
+          "hint": "ડમ્પર, ટિપર, કેમ્પર, ટ્રાન્ઝિટ મિક્સર"
+        },
+        "machine": {
+          "title": "મશીનો",
+          "hint": "હાઇડ્રા, ક્રેન, એક્સકેવેટર, JCB"
+        },
+        "labour": {
+          "title": "મજૂરો અને હેલ્પર",
+          "hint": "માનવબળ સપ્લાય"
+        },
+        "subcontract": {
+          "title": "સબકોન્ટ્રાક્ટ",
+          "hint": "સિવિલ અને માટીકામ"
+        },
+        "material": {
+          "title": "સામગ્રી",
+          "hint": "સિમેન્ટ, સ્ટીલ, રેતી, કપચી"
+        }
+      },
+      "howFar": "કેટલે દૂર સુધી",
+      "km": "{{km}} કિમી",
+      "allIndia": "આખું ભારત",
+      "sendBy": "એલર્ટ કેવી રીતે મોકલવા",
+      "channels": {
+        "app": {
+          "title": "એપ નોટિફિકેશન",
+          "hint": "તરત"
+        },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "hint": "તરત"
+        },
+        "sms": {
+          "title": "SMS",
+          "hint": "ફક્ત તાત્કાલિક જરૂરિયાતો માટે"
+        }
+      },
+      "save": "સેટિંગ્સ સેવ કરો",
+      "errors": {
+        "kinds": "ઓછામાં ઓછો એક પ્રકારનું કામ ચાલુ કરો"
+      }
+    },
+    "tenders": {
+      "title": "ટેન્ડર અને BOQ",
+      "subtitle": "ટેન્ડર, વર્ક ઓર્ડર અને સબકોન્ટ્રાક્ટ",
+      "all": "બધા",
+      "typesPlural": {
+        "tender": "ખુલ્લા ટેન્ડર",
+        "workOrder": "વર્ક ઓર્ડર",
+        "subcontract": "સબકોન્ટ્રાક્ટ",
+        "boq": "ફક્ત BOQ"
+      },
+      "types": {
+        "tender": "ટેન્ડર",
+        "workOrder": "વર્ક ઓર્ડર",
+        "subcontract": "સબકોન્ટ્રાક્ટ",
+        "boq": "ફક્ત BOQ"
+      },
+      "value": "કિંમત {{value}}",
+      "lastDate": "છેલ્લી તારીખ {{date}}",
+      "apply": "અરજી કરો",
+      "empty": "હમણાં કોઈ ખુલ્લું નથી. થોડી વાર પછી જુઓ."
+    },
+    "directory": {
+      "title": "કંપની ડિરેક્ટરી",
+      "subtitle": "આખું ભારત · ફક્ત અધિકૃત સંપર્કો",
+      "searchPlaceholder": "નામ, કંપની, હોદ્દો અથવા રાજ્ય",
+      "privacy": "અમે ફક્ત કંપનીએ મંજૂર કરેલા ઓફિસ સંપર્કો અને યાદીમાં આવવાનું પસંદ કરનારા લોકો જ બતાવીએ છીએ. અંગત નંબર ક્યારેય બતાવાતા નથી.",
+      "browseByRole": "હોદ્દા પ્રમાણે જુઓ",
+      "levels": {
+        "md": {
+          "title": "MD / ડિરેક્ટર",
+          "hint": "કંપની અને પ્રોજેક્ટ સંપર્ક"
+        },
+        "ceo": {
+          "title": "CEO / COO",
+          "hint": "કંપનીનું સંચાલન"
+        },
+        "gm": {
+          "title": "જનરલ મેનેજર",
+          "hint": "વિભાગ સંપર્ક"
+        },
+        "agm": {
+          "title": "AGM / DGM",
+          "hint": "પ્રોજેક્ટ અને વિભાગ"
+        },
+        "stateHead": {
+          "title": "સ્ટેટ હેડ",
+          "hint": "એક રાજ્યનું કામ"
+        },
+        "projectHead": {
+          "title": "પ્રોજેક્ટ હેડ",
+          "hint": "પ્રોજેક્ટની જરૂરિયાતો"
+        },
+        "projectManager": {
+          "title": "પ્રોજેક્ટ મેનેજર",
+          "hint": "કામ અને કોન્ટ્રાક્ટ"
+        },
+        "procurementHead": {
+          "title": "પ્રોક્યોરમેન્ટ હેડ",
+          "hint": "ખરીદી અને સપ્લાય"
+        },
+        "hrHead": {
+          "title": "HR હેડ",
+          "hint": "માનવબળ"
+        },
+        "adminHead": {
+          "title": "એડમિન / ટ્રાન્સપોર્ટ હેડ",
+          "hint": "કેમ્પર અને વાહનો"
+        },
+        "fleetManager": {
+          "title": "ફ્લીટ મેનેજર",
+          "hint": "મશીનો અને વાહનો"
+        },
+        "siteEngineer": {
+          "title": "સાઇટ એન્જિનિયર / સુપરવાઇઝર",
+          "hint": "સાઇટની જરૂરિયાતો"
+        }
+      },
+      "levelCount_one": "{{level}} · {{count}}",
+      "levelCount_other": "{{level}} · {{count}}",
+      "allCount_one": "યાદીમાં {{count}} અધિકારી",
+      "allCount_other": "યાદીમાં {{count}} અધિકારીઓ",
+      "officeContact": "ઓફિસ સંપર્ક",
+      "empty": "કોઈ મેળ ખાતું નથી. બીજો હોદ્દો અથવા શોધ અજમાવો."
+    }
+  },
+  "offline": {
+    "message": "તમે ઓફલાઇન છો. પહેલાં લોડ થયેલી માહિતી દેખાય છે."
+  },
+  "companySignup": {
+    "title": "તમારી કંપની નોંધાવો",
+    "officersTitle": "અધિકારીઓ ઉમેરો",
+    "stepOne": "પગલું 2 માંથી 1 · કંપનીની વિગતો",
+    "stepTwo": "પગલું 2 માંથી 2 · કંપની માટે કોણ લૉગ ઇન કરી શકે",
+    "companyDetails": "કંપનીની વિગતો",
+    "companyName": "કંપનીનું નામ",
+    "companyType": "કંપનીનો પ્રકાર",
+    "types": {
+      "privateLimited": "પ્રાઇવેટ લિમિટેડ",
+      "publicLimited": "પબ્લિક લિમિટેડ",
+      "llp": "LLP",
+      "partnership": "ભાગીદારી",
+      "proprietorship": "પ્રોપરાઇટરશિપ",
+      "government": "સરકારી સંસ્થા"
+    },
+    "gstin": "GSTIN",
+    "gstinPlaceholder": "15 અક્ષરનો GSTIN",
+    "headOffice": "મુખ્ય ઓફિસ",
+    "sectors": "તમારાં ક્ષેત્રો",
+    "states": "તમે જે રાજ્યોમાં કામ કરો છો",
+    "authorisedPerson": "અધિકૃત વ્યક્તિ",
+    "officerName": "નામ",
+    "designation": "હોદ્દો",
+    "workEmail": "ઓફિસ ઇમેઇલ",
+    "next": "આગળ: અધિકારીઓ ઉમેરો",
+    "officersIntro": "દરેક અધિકારીને તેમના ઓફિસ ઇમેઇલ પર લૉગ ઇનનું આમંત્રણ મળે છે. ડિરેક્ટરી ફક્ત યાદીમાં આવવા રાજી હોય તેમના માટે જ ચાલુ કરો.",
+    "you": "તમે",
+    "admin": "એડમિન",
+    "officerNumber": "અધિકારી {{number}}",
+    "removeOfficer": "અધિકારી {{number}} ને દૂર કરો",
+    "showInDirectory": "કંપની ડિરેક્ટરીમાં બતાવો",
+    "showInDirectoryFor": "અધિકારી {{number}} ને કંપની ડિરેક્ટરીમાં બતાવો",
+    "addOfficer": "બીજા અધિકારી ઉમેરો",
+    "submit": "ચકાસણી માટે મોકલો",
+    "reviewHint": "LACM સામાન્ય રીતે 2 કામકાજના દિવસમાં તમારા દસ્તાવેજો તપાસે છે.",
+    "saveFailed": "તમારી કંપની મોકલાઈ નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "sentTitle": "કંપની ચકાસણી માટે મોકલી",
+    "sentBody": "LACM સામાન્ય રીતે 2 કામકાજના દિવસમાં તમારી વિગતો તપાસે છે. તમારા અધિકારીઓને ઇમેઇલ પર લૉગ ઇનનું આમંત્રણ મળશે.",
+    "sentCompany": "કંપની",
+    "sentOfficers": "ઉમેરેલા અધિકારીઓ",
+    "sentStatus": "સ્થિતિ",
+    "waitingForReview": "ચકાસણી બાકી",
+    "goHome": "હોમ પર જાઓ",
+    "errors": {
+      "companyName": "કંપનીનું નામ લખો",
+      "gstin": "15 અક્ષરનો સાચો GSTIN લખો",
+      "headOffice": "મુખ્ય ઓફિસનું સરનામું લખો",
+      "sectors": "ઓછામાં ઓછું એક ક્ષેત્ર પસંદ કરો",
+      "states": "ઓછામાં ઓછું એક રાજ્ય પસંદ કરો",
+      "officerName": "નામ લખો",
+      "email": "સાચો ઓફિસ ઇમેઇલ લખો",
+      "duplicateEmail": "દરેક અધિકારીનો ઇમેઇલ અલગ હોવો જોઈએ"
+    }
+  },
+  "companyDashboard": {
+    "title": "કંપની ડેશબોર્ડ",
+    "loggedInAs": "{{name}} તરીકે લૉગ ઇન · {{level}}",
+    "noAccount": "તમારું કંપની એકાઉન્ટ મળ્યું નહીં",
+    "reviewTitle": "તમારી કંપનીની ચકાસણી ચાલુ છે",
+    "reviewBody": "LACM સામાન્ય રીતે 2 કામકાજના દિવસમાં કંપની તપાસે છે. મંજૂરી મળતાં જ તમારું ડેશબોર્ડ અહીં ખૂલશે.",
+    "rejectedTitle": "તમારી કંપનીને મંજૂરી મળી નહીં",
+    "rejectedBody": "LACM તમે મોકલેલી વિગતો ચકાસી શક્યું નહીં. સુધારવા માટે પ્રોફાઇલમાંથી મદદનો સંપર્ક કરો.",
+    "activeProjects": "ચાલુ પ્રોજેક્ટ",
+    "openRequirements": "ખુલ્લી જરૂરિયાતો",
+    "registeredVendors": "નોંધાયેલા વેન્ડર",
+    "billsToApprove": "મંજૂરી બાકી બિલ",
+    "quickActions": "ઝડપી કામ",
+    "actions": {
+      "postRequirement": "જરૂરિયાત પોસ્ટ કરો",
+      "contracts": "કરાર",
+      "billing": "બિલિંગ",
+      "uploadTender": "ટેન્ડર અપલોડ"
+    },
+    "projects": "પ્રોજેક્ટ",
+    "projectDetail_one": "{{capacity}} · {{count}} ખુલ્લી જરૂરિયાત",
+    "projectDetail_other": "{{capacity}} · {{count}} ખુલ્લી જરૂરિયાતો",
+    "noProjects": "હજી કોઈ પ્રોજેક્ટ નથી. કંપની સેટ થાય ત્યારે LACM તે ઉમેરે છે.",
+    "vendorApplications": "વેન્ડરની અરજીઓ",
+    "newCount_one": "{{count}} નવી",
+    "newCount_other": "{{count}} નવી",
+    "noApplications": "કોઈ વેન્ડરની અરજી બાકી નથી.",
+    "vendorOffer": "{{offer}} · {{place}} સ્થિત",
+    "fleet": {
+      "dumpers_one": "{{count}} ડમ્પર",
+      "dumpers_other": "{{count}} ડમ્પર",
+      "hydra_one": "{{count}} હાઇડ્રા ક્રેન",
+      "hydra_other": "{{count}} હાઇડ્રા ક્રેન",
+      "campers_one": "{{count}} કેમ્પર",
+      "campers_other": "{{count}} કેમ્પર",
+      "excavators_one": "{{count}} એક્સકેવેટર",
+      "excavators_other": "{{count}} એક્સકેવેટર"
+    },
+    "decline": "નકારો",
+    "shortlist": "શોર્ટલિસ્ટ કરો",
+    "declineVendor": "{{vendor}} ને નકારો",
+    "shortlistVendor": "{{vendor}} ને શોર્ટલિસ્ટ કરો",
+    "decisionFailed": "આ સેવ ન થયું. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "noAccountHint": "કંપનીના અધિકારીઓ ઓફિસ ઇમેઇલથી લૉગ ઇન કરે છે. નવી કંપની નોંધાવવા કંપની ભૂમિકા પસંદ કરો."
+  },
+  "postRequirement": {
+    "title": "જરૂરિયાત પોસ્ટ કરો",
+    "subtitle": "વેન્ડરોને બરાબર શું જોઈએ તે કહો",
+    "noProjects": "તમારી કંપની પાસે હજી પોસ્ટ કરવા માટે કોઈ પ્રોજેક્ટ નથી",
+    "whereTitle": "ક્યાં",
+    "project": "પ્રોજેક્ટ",
+    "siteLocation": "સાઇટનું સ્થળ",
+    "siteLocationPlaceholder": "રસ્તો, શહેર કે ગામ",
+    "howMany": "તમને કેટલા જોઈએ?",
+    "howManyOf": "કેટલા {{line}}",
+    "lines": {
+      "labour": {
+        "title": "મજૂરો અને હેલ્પર"
+      },
+      "operators": {
+        "title": "મશીન ઓપરેટર"
+      },
+      "dumpers": {
+        "title": "ડમ્પર"
+      },
+      "hydra": {
+        "title": "હાઇડ્રા ક્રેન"
+      },
+      "campers": {
+        "title": "કેમ્પર"
+      },
+      "contractors": {
+        "title": "કોન્ટ્રાક્ટર"
+      }
+    },
+    "units": {
+      "workers": "કામદારો",
+      "vehicles": "વાહનો",
+      "machines": "મશીનો",
+      "subcontract": "સિવિલ સબકોન્ટ્રાક્ટ"
+    },
+    "durationAndBudget": "સમયગાળો અને બજેટ",
+    "startDate": "શરૂઆતની તારીખ",
+    "duration": "સમયગાળો",
+    "months_one": "{{count}} મહિનો",
+    "months_other": "{{count}} મહિના",
+    "rateFrom": "રોજની મજૂરી, ઓછામાં ઓછી",
+    "rateTo": "વધુમાં વધુ",
+    "paymentTerms": "ચુકવણીની શરતો",
+    "days_one": "{{count}} દિવસ",
+    "days_other": "{{count}} દિવસ",
+    "alertHint": "સાઇટથી {{km}} કિમીની અંદર મેળ ખાતા વેન્ડર અને કામદારોને લાઇવ એલર્ટ જાય છે.",
+    "post": "પોસ્ટ કરો અને એલર્ટ મોકલો",
+    "postFailed": "તમારી જરૂરિયાત પોસ્ટ ન થઈ. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "postedTitle": "જરૂરિયાત પોસ્ટ થઈ",
+    "postedBody": "સાઇટથી {{km}} કિમીની અંદર મેળ ખાતા વેન્ડર અને કામદારોને લાઇવ એલર્ટ ગયો.",
+    "people": "લોકો",
+    "vehicles": "વાહનો",
+    "starts": "શરૂઆત",
+    "goToDashboard": "ડેશબોર્ડ પર જાઓ",
+    "postAnother": "બીજી પોસ્ટ કરો",
+    "counts": {
+      "labour_one": "{{count}} મજૂર",
+      "labour_other": "{{count}} મજૂર",
+      "operators_one": "{{count}} ઓપરેટર",
+      "operators_other": "{{count}} ઓપરેટર",
+      "contractors_one": "{{count}} કોન્ટ્રાક્ટર",
+      "contractors_other": "{{count}} કોન્ટ્રાક્ટર",
+      "dumpers_one": "{{count}} ડમ્પર",
+      "dumpers_other": "{{count}} ડમ્પર",
+      "hydra_one": "{{count}} હાઇડ્રા",
+      "hydra_other": "{{count}} હાઇડ્રા",
+      "campers_one": "{{count}} કેમ્પર",
+      "campers_other": "{{count}} કેમ્પર"
+    },
+    "detail": {
+      "dayRate": "રોજના {{min}} થી {{max}}",
+      "period_one": "{{date}} થી {{count}} મહિના માટે",
+      "period_other": "{{date}} થી {{count}} મહિના માટે",
+      "payment_one": "બિલની ચુકવણી {{count}} દિવસમાં",
+      "payment_other": "બિલની ચુકવણી {{count}} દિવસમાં"
+    },
+    "errors": {
+      "project": "એક પ્રોજેક્ટ પસંદ કરો",
+      "siteLocation": "સાઇટ ક્યાં છે તે લખો",
+      "quantities": "ઓછામાં ઓછો એક કામદાર, વાહન કે કોન્ટ્રાક્ટર ઉમેરો",
+      "startsOn": "શરૂઆતની તારીખ પસંદ કરો",
+      "rate": "રોજની મજૂરી રૂપિયામાં લખો",
+      "rateOrder": "વધુમાં વધુ દર ઓછામાં ઓછા દરથી ઓછો ન હોઈ શકે"
+    }
+  },
+  "contracts": {
+    "title": "કરાર",
+    "subtitle": "વર્ક ઓર્ડર, કરારપત્રો, બિલ અને ચુકવણી",
+    "tabs": {
+      "workOrders": "વર્ક ઓર્ડર",
+      "agreements": "કરારપત્રો",
+      "bills": "બિલ",
+      "payments": "ચુકવણી"
+    },
+    "active": "ચાલુ",
+    "awaitingSign": "સહી બાકી",
+    "totalValue": "કુલ મૂલ્ય",
+    "status": {
+      "awaitingSign": "સહી બાકી",
+      "accepted": "સ્વીકાર્યો",
+      "billed": "બિલ થયું",
+      "paid": "ચૂકવાયું"
+    },
+    "billStatus": {
+      "pending": "મંજૂરી બાકી",
+      "approved": "મંજૂર",
+      "paid": "ચૂકવાયું"
+    },
+    "empty": {
+      "workOrders": "હજી કોઈ વર્ક ઓર્ડર નથી",
+      "agreements": "હજી કોઈ કરારપત્ર નથી",
+      "bills": "હજી કોઈ બિલ નથી",
+      "payments": "હજી કોઈ ચુકવણી નથી"
+    },
+    "dueOn": "{{date}} સુધીમાં ચૂકવવાનું",
+    "paidFor": "{{code}} · {{date}} ના રોજ ચૂકવ્યું",
+    "advancePaid": "એડવાન્સ · {{date}} ના રોજ ચૂકવ્યું",
+    "signedOn": "{{date}} ના રોજ સહી",
+    "waitingForSignature": "સહીની રાહ",
+    "download": "{{name}} ડાઉનલોડ કરો",
+    "workOrderNotFound": "આ વર્ક ઓર્ડર ઉપલબ્ધ નથી",
+    "workOrderOf": "વર્ક ઓર્ડર · {{project}}",
+    "rate": "દર",
+    "rateEach": "દરેક {{unit}} દીઠ {{rate}}",
+    "value": "મૂલ્ય",
+    "period": "સમયગાળો",
+    "periodRange": "{{from}} થી {{to}}",
+    "paymentTerms": "ચુકવણીની શરતો",
+    "paymentDays_one": "બિલથી {{count}} દિવસ",
+    "paymentDays_other": "બિલથી {{count}} દિવસ",
+    "progress": "પ્રગતિ",
+    "steps": {
+      "issued": "વર્ક ઓર્ડર આપ્યો",
+      "signed": "વેન્ડરે સહી કરી",
+      "started": "કામ શરૂ થયું",
+      "billRaised": "બિલ મોકલ્યું"
+    },
+    "stepBy": "{{date}} · {{by}}",
+    "billWaiting": "{{number}} · મંજૂરી બાકી",
+    "billDone": "{{number}} · {{date}}",
+    "documents": "દસ્તાવેજો",
+    "reviewBill": "બિલ {{number}} જુઓ",
+    "chatWithVendor": "વેન્ડર સાથે ચેટ કરો",
+    "billingTitle": "બિલિંગ અને ચુકવણી",
+    "gstInvoiceFor": "GST ઇન્વોઇસ · {{code}}",
+    "noBillsWaiting": "મંજૂરી માટે કોઈ બિલ બાકી નથી",
+    "taxInvoice": "ટેક્સ ઇન્વોઇસ · {{number}}",
+    "billedTo": "{{company}} ના નામે",
+    "taxes": {
+      "cgst": "CGST {{percent}}%",
+      "sgst": "SGST {{percent}}%",
+      "igst": "IGST {{percent}}%"
+    },
+    "invoiceTotal": "ઇન્વોઇસ કુલ",
+    "howMoneyMoves": "પૈસા કેવી રીતે જાય છે",
+    "companyPays": "કંપની વેન્ડરને ચૂકવે છે",
+    "lacmFee": "LACM સેવા ફી, {{percent}}%",
+    "gstOnFee": "ફી પર GST, {{percent}}%",
+    "vendorReceives": "વેન્ડરને મળે છે",
+    "wagesNote": "કામદારોની મજૂરી કંપની સીધી દરેક કામદારને ચૂકવે છે. LACM મજૂરીમાંથી કંઈ લેતું નથી.",
+    "invoicePdf": "ઇન્વોઇસ PDF",
+    "approveBill": "બિલ મંજૂર કરો",
+    "approveFailed": "બિલ મંજૂર ન થયું. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "recentPayments": "તાજેતરની ચુકવણી",
+    "approvedTitle": "બિલ મંજૂર થયું",
+    "approvedBody": "{{vendor}} ને ચુકવણી {{date}} માટે નક્કી છે. તેમને હમણાં જ સૂચના મળે છે.",
+    "invoice": "ઇન્વોઇસ",
+    "amount": "રકમ",
+    "payBy": "ચુકવણીની તારીખ",
+    "backToContracts": "કરાર પર પાછા જાઓ"
+  },
+  "uploadTender": {
+    "title": "ટેન્ડર અપલોડ કરો",
+    "subtitle": "ટેન્ડર, BOQ, વર્ક ઓર્ડર કે સબકોન્ટ્રાક્ટ",
+    "type": "પ્રકાર",
+    "details": "વિગતો",
+    "tenderTitle": "શીર્ષક",
+    "titlePlaceholder": "દા.ત. સિવિલ કામ, 80 MW સોલાર બ્લોક",
+    "valueInCrore": "મૂલ્ય કરોડમાં",
+    "value": "મૂલ્ય",
+    "lastDate": "છેલ્લી તારીખ",
+    "whoCanSee": "કોણ જોઈ શકે",
+    "audiences": {
+      "allVerified": "બધા ચકાસાયેલા વેન્ડર",
+      "registered": "ફક્ત નોંધાયેલા વેન્ડર"
+    },
+    "filesLater": "ફાઇલ અપલોડ તૈયાર થાય ત્યારે તમે BOQ અને ટેન્ડર નોટિસની ફાઇલો ઉમેરી શકશો.",
+    "publish": "ટેન્ડર પ્રકાશિત કરો",
+    "publishFailed": "ટેન્ડર પ્રકાશિત ન થયું. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "publishedTitle": "ટેન્ડર પ્રકાશિત થયું",
+    "publishedBody": "મેળ ખાતા કોન્ટ્રાક્ટરો અને વેન્ડરોને લાઇવ એલર્ટ મળ્યો. બિડ {{date}} ના રોજ બંધ થશે.",
+    "seeAll": "બધા ટેન્ડર જુઓ",
+    "errors": {
+      "title": "શીર્ષક લખો",
+      "project": "એક પ્રોજેક્ટ પસંદ કરો",
+      "value": "મૂલ્ય કરોડમાં લખો",
+      "lastDate": "છેલ્લી તારીખ પસંદ કરો"
+    }
+  },
+  "companyLogin": {
+    "title": "કંપની લૉગ ઇન",
+    "heading": "કંપની અને અધિકારી લૉગ ઇન",
+    "intro": "કંપની એડમિન અને અધિકારીઓ માટે, MD થી સાઇટ એન્જિનિયર સુધી.",
+    "workEmail": "ઓફિસ ઇમેઇલ",
+    "emailPlaceholder": "name@company.com",
+    "sendCode": "કોડ મોકલો",
+    "codeSent": "કોડ તમારા ઓફિસ ઇમેઇલ પર મોકલ્યો",
+    "logIn": "લૉગ ઇન કરો",
+    "addedOnly": "જે અધિકારીઓને તેમની કંપનીએ ઉમેર્યા છે તેઓ જ લૉગ ઇન કરી શકે. તમને ઉમેરવા કંપની એડમિનને કહો.",
+    "registerCompany": "નવી કંપની? તમારી કંપની નોંધાવો",
+    "notAnOfficer": "કોઈ કંપનીએ આ ઇમેઇલ ઉમેર્યો નથી. તમને ઉમેરવા કંપની એડમિનને કહો.",
+    "errors": {
+      "email": "સાચો ઓફિસ ઇમેઇલ લખો"
+    }
+  },
+  "companyTabs": {
+    "projects": "પ્રોજેક્ટ",
+    "company": "કંપની"
   }
 }

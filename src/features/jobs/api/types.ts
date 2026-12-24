@@ -14,6 +14,8 @@ export interface JobApplicant {
   dailyRate: number;
   /** E.164 phone number. Sample data uses dummies that reach nobody. */
   phone: string;
+  /** ID checked, as on their worker profile. */
+  verified: boolean;
   hired: boolean;
 }
 

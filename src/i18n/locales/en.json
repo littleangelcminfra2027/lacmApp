@@ -23,7 +23,18 @@
     "increase": "More",
     "yes": "Yes",
     "no": "No",
-    "previous": "Previous"
+    "previous": "Previous",
+    "ago": {
+      "justNow": "Just now",
+      "minutes_one": "{{count}} min ago",
+      "minutes_other": "{{count}} min ago",
+      "hours_one": "{{count}} hr ago",
+      "hours_other": "{{count}} hrs ago",
+      "yesterday": "Yesterday",
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago"
+    },
+    "loading": "Loading"
   },
   "splash": {
     "tagline": "One App – All Construction Solutions",
@@ -94,7 +105,8 @@
       "invalidOtp": "That code is not right. Check the SMS and try again.",
       "sendFailed": "We couldn't send the OTP. Check your internet and try again.",
       "tooManyAttempts": "Too many tries. Wait a minute and try again."
-    }
+    },
+    "companyLogin": "Company or officer? Log in with work email"
   },
   "role": {
     "title": "How will you use LACM?",
@@ -133,7 +145,9 @@
     "search": "Search",
     "postJob": "Post Job",
     "sites": "Sites",
-    "profile": "Profile"
+    "profile": "Profile",
+    "dashboard": "Dashboard",
+    "postNeed": "Post need"
   },
   "home": {
     "searchPlaceholder": "Search mason, JCB, cement…",
@@ -195,7 +209,30 @@
     "logoutConfirmTitle": "Log out?",
     "logoutConfirmBody": "You will need an OTP to log in again.",
     "myJobs": "My jobs",
-    "myJobsHint": "Jobs you posted and who applied"
+    "myJobsHint": "Jobs you posted and who applied",
+    "notificationsHint": "Requests, quotes and payment reminders",
+    "invite": "Refer a friend",
+    "inviteHint": "Invite workers and shops on WhatsApp",
+    "inviteMessage": "I use LACM Infra to find workers, machines and material for construction work. Ask me and I'll send you the app.",
+    "edit": {
+      "title": "Edit profile",
+      "details": "Your details",
+      "name": "Name",
+      "mobile": "Mobile number",
+      "otpVerified": "OTP verified",
+      "area": "Area",
+      "areaPlaceholder": "e.g. Mansarovar, Jaipur",
+      "email": "Email (optional)",
+      "emailPlaceholder": "Add email",
+      "mobileHint": "To change your mobile number, sign in again with the new number.",
+      "save": "Save changes",
+      "saveFailed": "Your changes didn't save. Try again.",
+      "errors": {
+        "name": "Enter your name",
+        "area": "Enter your area",
+        "email": "Enter a valid email or leave it empty"
+      }
+    }
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -214,7 +251,28 @@
     "sortedByDistance": "Sorted by distance",
     "noResults": "No workers match",
     "noResultsHint": "Try fewer filters or another word.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "filters": "Filters",
+    "filtersCount_one": "Filters · {{count}}",
+    "filtersCount_other": "Filters · {{count}}",
+    "clear": "Clear",
+    "distance": "Distance from site",
+    "any": "Any",
+    "skill": "Skill",
+    "rating": "Rating",
+    "ratingAndUp": "{{rating}}★ & up",
+    "dailyRate": "Daily rate",
+    "lowestRate": "Lowest daily rate",
+    "highestRate": "Highest daily rate",
+    "more": "More",
+    "verifiedOnly": "Verified only",
+    "verifiedHint": "ID checked by LACM",
+    "availableHint": "Can start today",
+    "speaksHindi": "Speaks Hindi",
+    "languageHint": "Language the worker speaks",
+    "showResults_one": "Show {{count}} worker",
+    "showResults_other": "Show {{count}} workers",
+    "showWorkers": "Show workers"
   },
   "workers": {
     "topRated": "Top rated",
@@ -235,7 +293,12 @@
     "free": "Free",
     "busy": "Busy",
     "off": "Off",
-    "notFound": "We couldn't load this profile."
+    "notFound": "We couldn't load this profile.",
+    "photosAndReviews": "Work photos and reviews",
+    "starShare_one": "{{count}} star: {{reviews}} reviews",
+    "starShare_other": "{{count}} stars: {{reviews}} reviews",
+    "latestReviews_one": "Showing the latest review.",
+    "latestReviews_other": "Showing the latest {{count}} reviews."
   },
   "workerSignup": {
     "title": "Create worker profile",
@@ -456,7 +519,9 @@
     "hiredRate": "Rate",
     "hiredStarts": "Starts",
     "hiredSite": "Site",
-    "callWorker": "Call {{name}}",
+    "chatWithWorker": "Chat with {{name}}",
+    "chatTopic_one": "{{work}} · {{count}} worker",
+    "chatTopic_other": "{{work}} · {{count}} workers",
     "backToJobs": "Back to my jobs"
   },
   "sites": {
@@ -660,7 +725,8 @@
       "pieces": "piece",
       "boxes": "box",
       "kg": "kg"
-    }
+    },
+    "getQuotes": "Get quotes"
   },
   "expenses": {
     "title": "Site expenses",
@@ -771,6 +837,7 @@
     "ownerAndOperator": "Owner and operator",
     "ownerMeta": "Owner · on LACM since {{year}} · {{count}} bookings",
     "operatorMeta": "Operator · {{years}} years on this machine · included in rate",
+    "chat": "Chat",
     "bookNow": "Book now",
     "bookTitle": "Book machine",
     "fromYourSite": "{{area}} · {{distance}} away",
@@ -803,7 +870,6 @@
     "sentWhenValue": "{{date}}, {{time}} · {{quantity}} {{unit}}",
     "sentSite": "Site",
     "sentEstimate": "Estimate",
-    "callOwner": "Call {{owner}}",
     "backHome": "Back to home",
     "bookingTitle": "{{machine}} · {{owner}}",
     "bookingMeta": "{{date}}, {{time}} · {{amount}}",
@@ -819,7 +885,8 @@
     "noUpcoming": "No machines booked for this site yet.",
     "usedThisMonth": "Used this month",
     "noneUsed": "No machine costs this month yet.",
-    "bookMachine": "Book a machine"
+    "bookMachine": "Book a machine",
+    "chatWithOwner": "Chat with {{owner}}"
   },
   "provider": {
     "inboxTitle": "Requests",
@@ -843,16 +910,6 @@
       "hire": "Hire request",
       "booking": "Booking request",
       "quote": "Quote request"
-    },
-    "received": {
-      "justNow": "Just now",
-      "minutes_one": "{{count}} min ago",
-      "minutes_other": "{{count}} min ago",
-      "hours_one": "{{count}} hr ago",
-      "hours_other": "{{count}} hrs ago",
-      "yesterday": "Yesterday",
-      "days_one": "{{count}} day ago",
-      "days_other": "{{count}} days ago"
     },
     "duration": {
       "hour_one": "{{count}} hour",
@@ -932,6 +989,936 @@
     "nothingPaid": "No payments yet.",
     "paidTitle": "{{work}}, {{area}}",
     "paidMeta": "{{name}} · {{date}}",
-    "earningsFailed": "We couldn't load your earnings."
+    "earningsFailed": "We couldn't load your earnings.",
+    "jobAcceptedTitle": "Job accepted",
+    "bookingAcceptedTitle": "Booking accepted",
+    "acceptedBody": "{{name}} can see your number now and will call to confirm.",
+    "sentWork": "Work",
+    "sentMachine": "Machine",
+    "sentSite": "Site",
+    "sentStarts": "Starts",
+    "sentRate": "Rate",
+    "sentFor": "For",
+    "sentEstimate": "Estimate",
+    "ratePerDay": "{{rate}} a day",
+    "chatWith": "Chat with {{name}}",
+    "backToRequests": "Back to requests",
+    "quoteSentTitle": "Quote sent to {{name}}",
+    "quoteSentBody": "They can accept it or chat with you.",
+    "quoteSentBodyValid_one": "They can accept it or chat with you. The quote stays open for {{count}} day.",
+    "quoteSentBodyValid_other": "They can accept it or chat with you. The quote stays open for {{count}} days.",
+    "sentQuote": "Quote",
+    "sentValidTill": "Valid till",
+    "openChat": "Open chat"
+  },
+  "purchases": {
+    "title": "Materials",
+    "browse": "Browse by category",
+    "requestTitle": "Request a quote",
+    "item": "Item",
+    "itemPlaceholders": {
+      "cement": "For example, OPC 53 grade cement",
+      "steel": "For example, 12 mm TMT bars",
+      "sand": "For example, river sand",
+      "aggregate": "For example, 20 mm gitti",
+      "bricks": "For example, red clay bricks",
+      "tiles": "For example, 2×2 ft vitrified tiles",
+      "paint": "For example, exterior emulsion, 20 L",
+      "plumbing": "For example, 1 inch CPVC pipe",
+      "electrical": "For example, 2.5 sq mm wire, 90 m"
+    },
+    "quantity": "Quantity",
+    "deliverBy": "Deliver by",
+    "unit": "Unit",
+    "deliverTo": "Deliver to",
+    "deliverToPlaceholder": "Site address",
+    "shopsNearby_one": "{{count}} shop within {{km}} km sells {{category}}",
+    "shopsNearby_other": "{{count}} shops within {{km}} km sell {{category}}",
+    "noShopsNearby": "No shop within {{km}} km sells {{category}} yet",
+    "askShops_one": "Ask {{count}} shop for a quote",
+    "askShops_other": "Ask {{count}} shops for quotes",
+    "requestFailed": "We couldn't send your request. Try again.",
+    "errors": {
+      "item": "Write what you need",
+      "quantity": "Enter how much you need",
+      "unit": "Pick a unit",
+      "deliverBy": "Pick a day in the next 30 days",
+      "deliverTo": "Enter where to deliver"
+    },
+    "compareTitle": "Compare quotes",
+    "loadFailed": "We couldn't load the quotes.",
+    "requestMeta": "{{quantity}} {{unit}} · deliver by {{date}}",
+    "received_one": "{{count}} quote received",
+    "received_other": "{{count}} quotes received",
+    "receivedAndWaiting_one": "{{count}} quote received · {{waiting}} more asked",
+    "receivedAndWaiting_other": "{{count}} quotes received · {{waiting}} more asked",
+    "noQuotesYet": "No quotes yet",
+    "noQuotesHint": "Shops usually answer within a few hours.",
+    "supplier": "Supplier",
+    "perUnit": "Per {{unit}}",
+    "total": "Total",
+    "delivery": "Delivery",
+    "bestPrice": "Best price",
+    "fastest": "Fastest",
+    "quoteDetails": "Quote details",
+    "freeUnloading": "free unloading",
+    "unloadingExtra": "{{amount}} unloading extra",
+    "acceptQuote": "Accept quote",
+    "acceptFailed": "We couldn't place the order. Try again.",
+    "ordered": "Ordered",
+    "orderTitle": "Order placed with {{shop}}",
+    "orderBody": "They will deliver to your site. Pay on delivery after you check the material.",
+    "orderItem": "Item",
+    "orderItemValue": "{{item}} · {{quantity}} {{unit}}",
+    "orderSite": "Site",
+    "addToLog": "Add to material log",
+    "callShop": "Call {{shop}}",
+    "backHome": "Back to home"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "today": "Today",
+    "earlier": "Earlier",
+    "emptyTitle": "No notifications yet",
+    "emptyBody": "Quotes, bookings, applicants and wage reminders show up here.",
+    "loadFailed": "We couldn't load your notifications.",
+    "unreadLabel": "New: {{title}}",
+    "bellUnread_one": "Notifications, {{count}} new",
+    "bellUnread_other": "Notifications, {{count}} new",
+    "quotesReceived": {
+      "title_one": "{{count}} quote received for {{material}}",
+      "title_other": "{{count}} quotes received for {{material}}",
+      "body": "Lowest is {{amount}} from {{shop}}."
+    },
+    "bookingConfirmed": {
+      "title": "{{machine}} booking confirmed",
+      "body": "{{owner}} will reach {{place}} on {{date}} at {{time}}."
+    },
+    "newApplicants": {
+      "title_one": "{{count}} new applicant",
+      "title_other": "{{count}} new applicants",
+      "body": "{{names}} applied for {{job}}."
+    },
+    "wagesDue": {
+      "title": "Wages due on Saturday",
+      "body_one": "{{amount}} to {{count}} worker at {{site}}.",
+      "body_other": "{{amount}} to {{count}} workers at {{site}}."
+    },
+    "verified": {
+      "title": "You are verified",
+      "body": "The green badge now shows on your profile."
+    },
+    "rateWorker": {
+      "title": "Rate {{name}}",
+      "body": "How was the {{work}} at {{area}}?"
+    }
+  },
+  "reviews": {
+    "title": "Rate your experience",
+    "subjectMeta": "{{work}} · {{area}} · finished {{date}}",
+    "starLabel_one": "{{count}} star",
+    "starLabel_other": "{{count}} stars",
+    "tapToRate": "Tap a star to rate",
+    "ratingWords": {
+      "1": "Poor",
+      "2": "Okay",
+      "3": "Good",
+      "4": "Very good",
+      "5": "Excellent"
+    },
+    "wentWell": "What went well?",
+    "tags": {
+      "onTime": "On time",
+      "neatWork": "Neat work",
+      "fairPrice": "Fair price",
+      "polite": "Polite",
+      "cleanedUp": "Cleaned up after"
+    },
+    "writeReview": "Write a review (optional)",
+    "reviewPlaceholder": "What would you tell a neighbour about this work?",
+    "submit": "Submit review",
+    "submitFailed": "We couldn't send your review. Try again.",
+    "errors": {
+      "rating": "Pick from 1 to 5 stars"
+    }
+  },
+  "saved": {
+    "title": "Saved",
+    "profileHint": "Workers, machines and shops you kept",
+    "tabCount": "{{tab}} · {{count}}",
+    "tabs": {
+      "workers": "Workers",
+      "machines": "Machines",
+      "suppliers": "Suppliers"
+    },
+    "empty": {
+      "workers": "No saved workers yet",
+      "machines": "No saved machines yet",
+      "suppliers": "No saved shops yet"
+    },
+    "emptyHint": "Tap the heart on a profile or shop to keep it here.",
+    "save": "Save {{name}}",
+    "unsave": "Remove {{name}} from saved",
+    "requestQuote": "Request quote"
+  },
+  "chat": {
+    "today": "Today",
+    "placeholder": "Type a message...",
+    "send": "Send message",
+    "sendFailed": "Your message didn't send. Tap send to try again.",
+    "loadFailed": "We couldn't load this chat.",
+    "emptyTitle": "Say hello to {{name}}",
+    "emptyBody": "Messages you send show up here.",
+    "jobMeta": "{{area}} · starts {{date}}",
+    "viewJob": "View job",
+    "callPeer": "Call {{name}}",
+    "sentLabel": "You, {{time}}: {{message}}",
+    "receivedLabel": "{{time}}: {{message}}",
+    "locationLabel": "Location: {{place}}",
+    "photoLabel": "Photo: {{caption}}",
+    "openMap": "Open {{place}} in maps"
+  },
+  "network": {
+    "sectors": {
+      "infra": "Infra & construction",
+      "solar": "Solar",
+      "wind": "Wind",
+      "steel": "Steel & cement",
+      "refinery": "Refinery",
+      "roads": "Roads"
+    },
+    "states": {
+      "RJ": "Rajasthan",
+      "GJ": "Gujarat",
+      "MP": "Madhya Pradesh",
+      "MH": "Maharashtra"
+    },
+    "stages": {
+      "tender": "Tender open",
+      "earthwork": "Earthwork",
+      "foundations": "Foundations",
+      "civil": "Civil and structures",
+      "maintenance": "Maintenance"
+    },
+    "departments": {
+      "title": "All departments",
+      "subtitle_one": "{{count}} sector across India",
+      "subtitle_other": "{{count}} sectors across India",
+      "intro": "From big companies to single workers, every part of infrastructure and construction in one place.",
+      "comingSoon": "Coming soon",
+      "sectors": {
+        "infra": {
+          "title": "Infra & Construction Companies",
+          "description": "EPC, turnkey and building projects, vendors and work"
+        },
+        "solar": {
+          "title": "Solar & Renewable Energy",
+          "description": "Solar civil, structures, earthwork and vehicles"
+        },
+        "wind": {
+          "title": "Wind Energy",
+          "description": "Tower foundations, cranes, campers and transport"
+        },
+        "steel": {
+          "title": "Steel, Iron & Cement",
+          "description": "Supply, material, labour and transport"
+        },
+        "refinery": {
+          "title": "Refinery & Petrochemical",
+          "description": "Civil, maintenance, machinery and manpower"
+        },
+        "roads": {
+          "title": "Roads, Highways, Bridges & Railways",
+          "description": "Highways, rail, metro, bridges, irrigation, pipelines"
+        }
+      },
+      "other": {
+        "machinery": {
+          "title": "Machinery & Vehicle Rental",
+          "description": "Excavator, JCB, dumper, camper, crane, hydra, tanker"
+        },
+        "labour": {
+          "title": "Labour & Manpower Supply",
+          "description": "Labour, helpers, drivers, operators, engineers, security"
+        },
+        "materials": {
+          "title": "Raw Material & Suppliers",
+          "description": "Cement, steel, pipes, aggregate, sand, diesel, spares"
+        },
+        "tenders": {
+          "title": "Tender, BOQ & Subcontract",
+          "description": "New tenders, work orders, subcontracts, BOQ and rates"
+        },
+        "officers": {
+          "title": "Company Officers & Professional Network",
+          "description": "MD to site in-charge, company-authorised contacts only"
+        },
+        "finance": {
+          "title": "Finance, Billing & Payments",
+          "description": "Billing, machine rent, GST invoices and commission"
+        }
+      }
+    },
+    "companies": {
+      "title": "Companies",
+      "subtitle": "Verified companies across India",
+      "searchPlaceholder": "Company, city or project",
+      "empty": "No companies match. Try another sector or search."
+    },
+    "projects": {
+      "title": "All India projects",
+      "subtitle": "Government and private",
+      "empty": "No projects here yet. Try another state or type."
+    },
+    "project": {
+      "title": "Project",
+      "share": "Share project",
+      "shareMessage": "{{name}} by {{company}}, {{place}}. Seen on LACM Infra.",
+      "site": "{{name}} site",
+      "value": "Value",
+      "capacity": "Capacity",
+      "stage": "Stage",
+      "timeline": "Timeline",
+      "timelineValue": "{{from}} to {{to}}",
+      "workDone": "Work done",
+      "needsTitle": "What this project needs",
+      "applyDirectly": "apply directly",
+      "documentsTitle": "Tender and BOQ",
+      "contactsTitle": "Project contacts",
+      "apply": "Apply for this work"
+    },
+    "stats": {
+      "projects": "Active projects",
+      "openNeeds": "Open needs",
+      "vendors": "Vendors"
+    },
+    "allSectors": "All sectors",
+    "allStates": "All states",
+    "allTypes": "All types",
+    "loadFailed": "We couldn't load this. Check your internet and try again.",
+    "companyNotFound": "We couldn't find this company.",
+    "projectNotFound": "We couldn't find this project.",
+    "companyMeta_one": "{{sector}} · {{city}} · works in {{count}} state",
+    "companyMeta_other": "{{sector}} · {{city}} · works in {{count}} states",
+    "companyHeadline": "{{sector}} · Head office {{city}}",
+    "worksInStates_one": "Works in {{count}} state",
+    "worksInStates_other": "Works in {{count}} states",
+    "verifiedCompany": "Verified company",
+    "companyCount_one": "{{count}} company",
+    "companyCount_other": "{{count}} companies",
+    "projectCount_one": "{{count}} project",
+    "projectCount_other": "{{count}} projects",
+    "openNeedCount_one": "{{count}} open need",
+    "openNeedCount_other": "{{count}} open needs",
+    "activeCount_one": "{{count}} active",
+    "activeCount_other": "{{count}} active",
+    "openRequirements": "Open requirements",
+    "projectsTitle": "Projects",
+    "authorisedContacts": "Authorised contacts",
+    "sharedByCompany": "shared by the company",
+    "companyAuthorised": "company authorised",
+    "contactsNote": "Only office contacts the company has approved. No personal numbers.",
+    "callContact": "Call {{name}}",
+    "needLabel_one": "{{title}}, {{detail}}, {{count}} needed",
+    "needLabel_other": "{{title}}, {{detail}}, {{count}} needed",
+    "needShort_one": "{{count}} × {{title}}",
+    "needShort_other": "{{count}} × {{title}}",
+    "needsNow": "Needs now:",
+    "place": "{{city}}, {{state}}",
+    "stageProgress": "{{stage}} {{percent}}%",
+    "rateUnits": {
+      "day": "day",
+      "month": "month",
+      "job": "job",
+      "bag": "bag"
+    },
+    "sendFailed": "That didn't send. Check your internet and try again.",
+    "backToCompany": "Back to company",
+    "registerAsVendor": "Register as vendor",
+    "requestMeeting": "Request meeting",
+    "meet": "Meet",
+    "meetContact": "Ask {{name}} for a meeting",
+    "apply": {
+      "title": "Apply for work",
+      "direct": "Your application goes straight to {{company}}. No middleman.",
+      "applyingAs": "I am applying as",
+      "roles": {
+        "machineOwner": "Machine owner",
+        "contractor": "Contractor",
+        "manpower": "Manpower supplier",
+        "supplier": "Material supplier"
+      },
+      "whatCanYouSupply": "What can you supply?",
+      "projectNeeds_one": "Project needs {{count}}",
+      "projectNeeds_other": "Project needs {{count}}",
+      "howMany": "How many {{need}} you can supply",
+      "nothingForRole": "This project needs nothing from a {{role}} right now.",
+      "yourRate": "Your rate",
+      "rateLabel": "{{need}}: rate per {{unit}}",
+      "availability": "When you can start",
+      "availableFrom": "Available from",
+      "send": "Send application",
+      "replyHint": "You'll get an alert when the company replies.",
+      "sentTitle": "Application sent",
+      "sentBody": "{{company}} gets it directly. You get an alert when they reply.",
+      "sentProject": "Project",
+      "sentLine_one": "{{count}} · {{rate}} a {{unit}}",
+      "sentLine_other": "{{count}} · {{rate}} a {{unit}}",
+      "sentFrom": "From",
+      "backToProject": "Back to project",
+      "errors": {
+        "date": "Pick the day you can start",
+        "nothingOffered": "Add at least one thing you can supply",
+        "rate": "Enter your rate"
+      }
+    },
+    "vendor": {
+      "title": "Become a vendor",
+      "subtitle": "For {{company}}",
+      "intro": "Registered vendors get work requests from this company first. Your LACM profile is shared with them.",
+      "whatDoYouSupply": "What do you supply?",
+      "supplies": {
+        "machines": "Machines and vehicles",
+        "manpower": "Manpower",
+        "material": "Material",
+        "subcontract": "Subcontract work"
+      },
+      "yourFleet": "Your fleet",
+      "fleetItems": {
+        "dumpers": "Dumpers",
+        "hydra": "Hydra cranes",
+        "campers": "Campers",
+        "excavators": "Excavators and JCB"
+      },
+      "fleetHints": {
+        "dumpers": "Ready to deploy",
+        "hydra": "With operator",
+        "campers": "With driver",
+        "excavators": "With operator"
+      },
+      "fleetCount_one": "{{count}} {{item}}",
+      "fleetCount_other": "{{count}} {{item}}",
+      "businessDetails": "Business details",
+      "businessName": "Business name",
+      "baseLocation": "Base location",
+      "workAreas": "Can work in",
+      "workAreasPlaceholder": "e.g. Rajasthan, Gujarat",
+      "send": "Send to company",
+      "sentTitle": "Vendor request sent",
+      "sentBody": "{{company}} usually replies within 3 working days.",
+      "sentCompany": "Company",
+      "sentSupplies": "You supply",
+      "sentFleet": "Fleet",
+      "errors": {
+        "supplies": "Pick at least one thing you supply",
+        "fleet": "Add at least one machine or vehicle",
+        "businessName": "Enter your business name",
+        "baseLocation": "Enter where you are based",
+        "workAreas": "Enter where you can work"
+      }
+    },
+    "meeting": {
+      "title": "Request meeting",
+      "contactNotFound": "We couldn't find this contact.",
+      "whatAbout": "What is it about?",
+      "topics": {
+        "machines": "Machine supply",
+        "manpower": "Manpower",
+        "material": "Material",
+        "subcontract": "Subcontract",
+        "other": "Other"
+      },
+      "howToMeet": "How to meet",
+      "modes": {
+        "office": "Office visit",
+        "video": "Video call",
+        "phone": "Phone call"
+      },
+      "when": "When",
+      "preferredDate": "Preferred date",
+      "message": "Message (optional)",
+      "messagePlaceholder": "e.g. 6 dumpers and 2 hydra ready for your site",
+      "privacyNote": "Your business profile is shared with this office. Their personal number is not shared with you.",
+      "send": "Send request",
+      "sentTitle": "Meeting request sent",
+      "sentBody": "{{name}} will confirm the time. You get a notification when they do.",
+      "sentWith": "With",
+      "sentAbout": "About",
+      "sentAskedFor": "Asked for",
+      "sentWhen": "{{mode}} · {{date}}, {{time}}",
+      "errors": {
+        "date": "Pick a date"
+      }
+    },
+    "live": {
+      "title": "Live requirements",
+      "subtitle": "New needs that match your work",
+      "matchingWithin": "Live · matching your alerts within {{km}} km",
+      "matchingAllIndia": "Live · matching your alerts across India",
+      "needed_one": "{{title}} · {{count}} needed",
+      "needed_other": "{{title}} · {{count}} needed",
+      "view": "View",
+      "apply": "Apply",
+      "emptyTitle": "Nothing matches your alerts right now",
+      "emptyBody": "Turn on more kinds of work or widen how far, and new needs show up here.",
+      "changeAlerts": "Change alerts"
+    },
+    "alerts": {
+      "title": "Alert settings",
+      "subtitle": "Choose which requirements reach you",
+      "alertMeFor": "Alert me for",
+      "kinds": {
+        "vehicle": {
+          "title": "Vehicles",
+          "hint": "Dumpers, tippers, campers, transit mixers"
+        },
+        "machine": {
+          "title": "Machines",
+          "hint": "Hydra, cranes, excavators, JCB"
+        },
+        "labour": {
+          "title": "Labour and helpers",
+          "hint": "Manpower supply"
+        },
+        "subcontract": {
+          "title": "Subcontracts",
+          "hint": "Civil and earthwork"
+        },
+        "material": {
+          "title": "Material",
+          "hint": "Cement, steel, sand, aggregate"
+        }
+      },
+      "howFar": "How far",
+      "km": "{{km}} km",
+      "allIndia": "All India",
+      "sendBy": "Send alerts by",
+      "channels": {
+        "app": {
+          "title": "App notification",
+          "hint": "Instant"
+        },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "hint": "Instant"
+        },
+        "sms": {
+          "title": "SMS",
+          "hint": "For urgent needs only"
+        }
+      },
+      "save": "Save settings",
+      "errors": {
+        "kinds": "Turn on at least one kind of work"
+      }
+    },
+    "tenders": {
+      "title": "Tender & BOQ",
+      "subtitle": "Tenders, work orders and subcontracts",
+      "all": "All",
+      "typesPlural": {
+        "tender": "Open tenders",
+        "workOrder": "Work orders",
+        "subcontract": "Subcontracts",
+        "boq": "BOQ only"
+      },
+      "types": {
+        "tender": "Tender",
+        "workOrder": "Work order",
+        "subcontract": "Subcontract",
+        "boq": "BOQ only"
+      },
+      "value": "Value {{value}}",
+      "lastDate": "Last date {{date}}",
+      "apply": "Apply",
+      "empty": "No open ones right now. Check back soon."
+    },
+    "directory": {
+      "title": "Company Directory",
+      "subtitle": "All India · authorised contacts only",
+      "searchPlaceholder": "Name, company, role or state",
+      "privacy": "We only show office contacts that companies have authorised, and people who chose to be listed. Personal numbers are never shown.",
+      "browseByRole": "Browse by role",
+      "levels": {
+        "md": {
+          "title": "MD / Director",
+          "hint": "Company and project contact"
+        },
+        "ceo": {
+          "title": "CEO / COO",
+          "hint": "Company operations"
+        },
+        "gm": {
+          "title": "General Manager",
+          "hint": "Department contact"
+        },
+        "agm": {
+          "title": "AGM / DGM",
+          "hint": "Projects and departments"
+        },
+        "stateHead": {
+          "title": "State Head",
+          "hint": "Work in a state"
+        },
+        "projectHead": {
+          "title": "Project Head",
+          "hint": "Project needs"
+        },
+        "projectManager": {
+          "title": "Project Manager",
+          "hint": "Work and contracts"
+        },
+        "procurementHead": {
+          "title": "Procurement Head",
+          "hint": "Purchase and supply"
+        },
+        "hrHead": {
+          "title": "HR Head",
+          "hint": "Manpower"
+        },
+        "adminHead": {
+          "title": "Admin / Transport Head",
+          "hint": "Campers and vehicles"
+        },
+        "fleetManager": {
+          "title": "Fleet Manager",
+          "hint": "Machines and vehicles"
+        },
+        "siteEngineer": {
+          "title": "Site Engineer / Supervisor",
+          "hint": "Site needs"
+        }
+      },
+      "levelCount_one": "{{level}} · {{count}}",
+      "levelCount_other": "{{level}} · {{count}}",
+      "allCount_one": "{{count}} officer listed",
+      "allCount_other": "{{count}} officers listed",
+      "officeContact": "Office contact",
+      "empty": "No one listed matches. Try another role or search."
+    }
+  },
+  "offline": {
+    "message": "You're offline. Showing what was already loaded."
+  },
+  "companySignup": {
+    "title": "Register your company",
+    "officersTitle": "Add officers",
+    "stepOne": "Step 1 of 2 · Company details",
+    "stepTwo": "Step 2 of 2 · Who can log in for the company",
+    "companyDetails": "Company details",
+    "companyName": "Company name",
+    "companyType": "Company type",
+    "types": {
+      "privateLimited": "Private limited",
+      "publicLimited": "Public limited",
+      "llp": "LLP",
+      "partnership": "Partnership",
+      "proprietorship": "Proprietorship",
+      "government": "Government body"
+    },
+    "gstin": "GSTIN",
+    "gstinPlaceholder": "15-character GSTIN",
+    "headOffice": "Head office",
+    "sectors": "Your sectors",
+    "states": "States you work in",
+    "authorisedPerson": "Authorised person",
+    "officerName": "Name",
+    "designation": "Designation",
+    "workEmail": "Work email",
+    "next": "Next: Add officers",
+    "officersIntro": "Each officer gets a login invite at their work email. Turn on Directory only for those who agree to be listed.",
+    "you": "You",
+    "admin": "Admin",
+    "officerNumber": "Officer {{number}}",
+    "removeOfficer": "Remove officer {{number}}",
+    "showInDirectory": "Show in Company Directory",
+    "showInDirectoryFor": "Show officer {{number}} in Company Directory",
+    "addOfficer": "Add another officer",
+    "submit": "Submit for verification",
+    "reviewHint": "LACM checks your documents, usually within 2 working days.",
+    "saveFailed": "Your company wasn't sent. Check your internet and try again.",
+    "sentTitle": "Company sent for verification",
+    "sentBody": "LACM checks your details, usually within 2 working days. Your officers get a login invite by email.",
+    "sentCompany": "Company",
+    "sentOfficers": "Officers added",
+    "sentStatus": "Status",
+    "waitingForReview": "Waiting for review",
+    "goHome": "Go to home",
+    "errors": {
+      "companyName": "Enter the company name",
+      "gstin": "Enter a valid 15-character GSTIN",
+      "headOffice": "Enter the head office address",
+      "sectors": "Pick at least one sector",
+      "states": "Pick at least one state",
+      "officerName": "Enter the name",
+      "email": "Enter a valid work email",
+      "duplicateEmail": "Each officer needs their own email"
+    }
+  },
+  "companyDashboard": {
+    "title": "Company dashboard",
+    "loggedInAs": "Logged in as {{name}} · {{level}}",
+    "noAccount": "We couldn't find your company account",
+    "reviewTitle": "Your company is being checked",
+    "reviewBody": "LACM usually checks a company within 2 working days. Your dashboard opens here once it's approved.",
+    "rejectedTitle": "Your company wasn't approved",
+    "rejectedBody": "LACM couldn't verify the details you sent. Contact Help from your profile to fix them.",
+    "activeProjects": "Active projects",
+    "openRequirements": "Open requirements",
+    "registeredVendors": "Registered vendors",
+    "billsToApprove": "Bills to approve",
+    "quickActions": "Quick actions",
+    "actions": {
+      "postRequirement": "Post requirement",
+      "contracts": "Contracts",
+      "billing": "Billing",
+      "uploadTender": "Upload tender"
+    },
+    "projects": "Projects",
+    "projectDetail_one": "{{capacity}} · {{count}} open need",
+    "projectDetail_other": "{{capacity}} · {{count}} open needs",
+    "noProjects": "No projects yet. LACM adds them when your company is set up.",
+    "vendorApplications": "Vendor applications",
+    "newCount_one": "{{count}} new",
+    "newCount_other": "{{count}} new",
+    "noApplications": "No vendor applications waiting.",
+    "vendorOffer": "{{offer}} · based in {{place}}",
+    "fleet": {
+      "dumpers_one": "{{count}} dumper",
+      "dumpers_other": "{{count}} dumpers",
+      "hydra_one": "{{count}} hydra crane",
+      "hydra_other": "{{count}} hydra cranes",
+      "campers_one": "{{count}} camper",
+      "campers_other": "{{count}} campers",
+      "excavators_one": "{{count}} excavator",
+      "excavators_other": "{{count}} excavators"
+    },
+    "decline": "Decline",
+    "shortlist": "Shortlist",
+    "declineVendor": "Decline {{vendor}}",
+    "shortlistVendor": "Shortlist {{vendor}}",
+    "decisionFailed": "That didn't save. Check your internet and try again.",
+    "noAccountHint": "Company officers log in with their work email. To register a new company, pick the Company role."
+  },
+  "postRequirement": {
+    "title": "Post a requirement",
+    "subtitle": "Tell vendors exactly what you need",
+    "noProjects": "Your company has no projects to post for yet",
+    "whereTitle": "Where",
+    "project": "Project",
+    "siteLocation": "Site location",
+    "siteLocationPlaceholder": "Road, town or village",
+    "howMany": "How many do you need?",
+    "howManyOf": "How many {{line}}",
+    "lines": {
+      "labour": {
+        "title": "Labour and helpers"
+      },
+      "operators": {
+        "title": "Machine operators"
+      },
+      "dumpers": {
+        "title": "Dumpers"
+      },
+      "hydra": {
+        "title": "Hydra cranes"
+      },
+      "campers": {
+        "title": "Campers"
+      },
+      "contractors": {
+        "title": "Contractors"
+      }
+    },
+    "units": {
+      "workers": "Workers",
+      "vehicles": "Vehicles",
+      "machines": "Machines",
+      "subcontract": "Civil subcontract"
+    },
+    "durationAndBudget": "Duration and budget",
+    "startDate": "Start date",
+    "duration": "Duration",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "rateFrom": "Labour rate a day, from",
+    "rateTo": "Up to",
+    "paymentTerms": "Payment terms",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "alertHint": "A live alert goes to matching vendors and workers within {{km}} km of the site.",
+    "post": "Post and send alerts",
+    "postFailed": "Your requirement wasn't posted. Check your internet and try again.",
+    "postedTitle": "Requirement posted",
+    "postedBody": "A live alert went to matching vendors and workers within {{km}} km of the site.",
+    "people": "People",
+    "vehicles": "Vehicles",
+    "starts": "Starts",
+    "goToDashboard": "Go to dashboard",
+    "postAnother": "Post another",
+    "counts": {
+      "labour_one": "{{count}} labour",
+      "labour_other": "{{count}} labour",
+      "operators_one": "{{count}} operator",
+      "operators_other": "{{count}} operators",
+      "contractors_one": "{{count}} contractor",
+      "contractors_other": "{{count}} contractors",
+      "dumpers_one": "{{count}} dumper",
+      "dumpers_other": "{{count}} dumpers",
+      "hydra_one": "{{count}} hydra",
+      "hydra_other": "{{count}} hydra",
+      "campers_one": "{{count}} camper",
+      "campers_other": "{{count}} campers"
+    },
+    "detail": {
+      "dayRate": "{{min}} to {{max}} a day",
+      "period_one": "From {{date}} for {{count}} month",
+      "period_other": "From {{date}} for {{count}} months",
+      "payment_one": "Bills paid in {{count}} day",
+      "payment_other": "Bills paid in {{count}} days"
+    },
+    "errors": {
+      "project": "Pick a project",
+      "siteLocation": "Enter where the site is",
+      "quantities": "Add at least one worker, vehicle or contractor",
+      "startsOn": "Pick a start date",
+      "rate": "Enter the day rate in rupees",
+      "rateOrder": "The top rate must be at least the lowest"
+    }
+  },
+  "contracts": {
+    "title": "Contracts",
+    "subtitle": "Work orders, agreements, bills and payments",
+    "tabs": {
+      "workOrders": "Work orders",
+      "agreements": "Agreements",
+      "bills": "Bills",
+      "payments": "Payments"
+    },
+    "active": "Active",
+    "awaitingSign": "Awaiting sign",
+    "totalValue": "Total value",
+    "status": {
+      "awaitingSign": "Awaiting sign",
+      "accepted": "Accepted",
+      "billed": "Billed",
+      "paid": "Paid"
+    },
+    "billStatus": {
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "paid": "Paid"
+    },
+    "empty": {
+      "workOrders": "No work orders yet",
+      "agreements": "No agreements yet",
+      "bills": "No bills yet",
+      "payments": "No payments yet"
+    },
+    "dueOn": "Due {{date}}",
+    "paidFor": "{{code}} · paid {{date}}",
+    "advancePaid": "Advance · paid {{date}}",
+    "signedOn": "Signed {{date}}",
+    "waitingForSignature": "Waiting for signature",
+    "download": "Download {{name}}",
+    "workOrderNotFound": "This work order isn't available",
+    "workOrderOf": "Work order · {{project}}",
+    "rate": "Rate",
+    "rateEach": "{{rate}} a {{unit}} each",
+    "value": "Value",
+    "period": "Period",
+    "periodRange": "{{from}} to {{to}}",
+    "paymentTerms": "Payment terms",
+    "paymentDays_one": "{{count}} day from bill",
+    "paymentDays_other": "{{count}} days from bill",
+    "progress": "Progress",
+    "steps": {
+      "issued": "Work order issued",
+      "signed": "Signed by vendor",
+      "started": "Work started",
+      "billRaised": "Bill raised"
+    },
+    "stepBy": "{{date}} · {{by}}",
+    "billWaiting": "{{number}} · waiting for approval",
+    "billDone": "{{number}} · {{date}}",
+    "documents": "Documents",
+    "reviewBill": "Review bill {{number}}",
+    "chatWithVendor": "Chat with vendor",
+    "billingTitle": "Billing & payments",
+    "gstInvoiceFor": "GST invoice · {{code}}",
+    "noBillsWaiting": "No bills waiting for approval",
+    "taxInvoice": "Tax invoice · {{number}}",
+    "billedTo": "to {{company}}",
+    "taxes": {
+      "cgst": "CGST {{percent}}%",
+      "sgst": "SGST {{percent}}%",
+      "igst": "IGST {{percent}}%"
+    },
+    "invoiceTotal": "Invoice total",
+    "howMoneyMoves": "How the money moves",
+    "companyPays": "Company pays vendor",
+    "lacmFee": "LACM service fee, {{percent}}%",
+    "gstOnFee": "GST on fee, {{percent}}%",
+    "vendorReceives": "Vendor receives",
+    "wagesNote": "Worker wages are paid by the company straight to each worker. LACM takes no cut from wages.",
+    "invoicePdf": "Invoice PDF",
+    "approveBill": "Approve bill",
+    "approveFailed": "The bill wasn't approved. Check your internet and try again.",
+    "recentPayments": "Recent payments",
+    "approvedTitle": "Bill approved",
+    "approvedBody": "Payment to {{vendor}} is set for {{date}}. They get a notification now.",
+    "invoice": "Invoice",
+    "amount": "Amount",
+    "payBy": "Pay by",
+    "backToContracts": "Back to contracts"
+  },
+  "uploadTender": {
+    "title": "Upload tender",
+    "subtitle": "Tender, BOQ, work order or subcontract",
+    "type": "Type",
+    "details": "Details",
+    "tenderTitle": "Title",
+    "titlePlaceholder": "e.g. Civil works, 80 MW solar block",
+    "valueInCrore": "Value in crore",
+    "value": "Value",
+    "lastDate": "Last date",
+    "whoCanSee": "Who can see it",
+    "audiences": {
+      "allVerified": "All verified vendors",
+      "registered": "Registered vendors only"
+    },
+    "filesLater": "You can add the BOQ and tender notice files once file upload is ready.",
+    "publish": "Publish tender",
+    "publishFailed": "The tender wasn't published. Check your internet and try again.",
+    "publishedTitle": "Tender published",
+    "publishedBody": "Matching contractors and vendors got a live alert. Bids close on {{date}}.",
+    "seeAll": "See all tenders",
+    "errors": {
+      "title": "Enter a title",
+      "project": "Pick a project",
+      "value": "Enter the value in crore",
+      "lastDate": "Pick the last date"
+    }
+  },
+  "companyLogin": {
+    "title": "Company login",
+    "heading": "Company and officer login",
+    "intro": "For company admins and officers, from MD to site engineer.",
+    "workEmail": "Work email",
+    "emailPlaceholder": "name@company.com",
+    "sendCode": "Send code",
+    "codeSent": "Code sent to your work email",
+    "logIn": "Log in",
+    "addedOnly": "Only officers that their company has added can log in. Ask your company admin to add you.",
+    "registerCompany": "New company? Register your company",
+    "notAnOfficer": "No company has added this email. Ask your company admin to add you.",
+    "errors": {
+      "email": "Enter a valid work email"
+    }
+  },
+  "companyTabs": {
+    "projects": "Projects",
+    "company": "Company"
   }
 }

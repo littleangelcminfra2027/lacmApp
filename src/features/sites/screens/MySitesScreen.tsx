@@ -3,11 +3,12 @@ import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-nat
 import { useTranslation } from 'react-i18next';
 
 import {
+  AnimatedListItem,
   AppHeader,
   AppText,
   EmptyState,
-  LoadingView,
   Screen,
+  SkeletonList,
   StatTile,
 } from '@/components';
 import type { MainTabScreenProps } from '@/navigation/types';
@@ -67,7 +68,7 @@ export function MySitesScreen({ navigation }: Props) {
       }
     >
       {sites.isPending ? (
-        <LoadingView />
+        <SkeletonList />
       ) : sites.isError ? (
         <EmptyState
           icon={Building2}
@@ -97,11 +98,13 @@ export function MySitesScreen({ navigation }: Props) {
               </View>
             ) : undefined
           }
-          renderItem={({ item }) => (
-            <SiteCard
-              site={item}
-              onPress={() => navigation.navigate('SiteOverview', { siteId: item.id })}
-            />
+          renderItem={({ item, index }) => (
+            <AnimatedListItem index={index}>
+              <SiteCard
+                site={item}
+                onPress={() => navigation.navigate('SiteOverview', { siteId: item.id })}
+              />
+            </AnimatedListItem>
           )}
           ListEmptyComponent={
             <EmptyState

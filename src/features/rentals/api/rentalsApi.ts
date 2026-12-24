@@ -44,6 +44,7 @@ interface BookingRow {
   machine_id: string;
   machine_title: string;
   machine_type: string;
+  owner_id: string;
   owner_name: string;
   owner_phone: string;
   site_id: string | null;
@@ -58,7 +59,7 @@ interface BookingRow {
 }
 
 const BOOKING_COLUMNS =
-  'id, machine_id, machine_title, machine_type, owner_name, owner_phone, site_id, site_label, date, start_hour, rate_unit, quantity, operator_included, estimate, status';
+  'id, machine_id, machine_title, machine_type, owner_id, owner_name, owner_phone, site_id, site_label, date, start_hour, rate_unit, quantity, operator_included, estimate, status';
 
 function fromRow(row: BookingRow): MachineBooking {
   return {
@@ -66,6 +67,7 @@ function fromRow(row: BookingRow): MachineBooking {
     machineId: row.machine_id,
     machineTitle: row.machine_title,
     machineType: row.machine_type,
+    ownerId: row.owner_id,
     ownerName: row.owner_name,
     ownerPhone: row.owner_phone,
     site: { id: row.site_id, label: row.site_label },
@@ -113,6 +115,7 @@ export async function requestBooking(
     machineId: machine.id,
     machineTitle: machine.model,
     machineType: machine.machineType,
+    ownerId: machine.ownerId,
     ownerName: machine.ownerName,
     ownerPhone: machine.ownerPhone,
     site,
@@ -138,6 +141,7 @@ export async function requestBooking(
       machine_id: booking.machineId,
       machine_title: booking.machineTitle,
       machine_type: booking.machineType,
+      owner_id: booking.ownerId,
       owner_name: booking.ownerName,
       owner_phone: booking.ownerPhone,
       site_id: site.id,

@@ -24,6 +24,8 @@ export interface MachineSummary {
 export interface SupplierSummary {
   id: string;
   name: string;
+  /** E.164 phone number; sample data uses dummies that reach nobody. */
+  phone: string;
   products: string[];
   rating: number;
   distanceKm: number;

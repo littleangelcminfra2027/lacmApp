@@ -16,13 +16,13 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Badge, Button, Card } from '@/components';
+import { useTimeAgo } from '@/hooks/useTimeAgo';
 import { colors, spacing } from '@/theme';
 import { daysFromToday, formatShortDate } from '@/utils/date';
 import { formatDistanceKm, formatHour, formatRupees } from '@/utils/format';
 
 import type { ProviderRequest } from '../api/types';
 import type { RequestKind } from '../constants/provider';
-import { receivedAgo } from '../utils/receivedAgo';
 
 const KIND_STYLE: Record<RequestKind, { icon: LucideIcon; tone: 'accent' | 'success' }> =
   {
@@ -76,11 +76,8 @@ export function RequestCard({
     return formatShortDate(isoDate, i18n.language);
   };
 
-  const ago = receivedAgo(request.receivedAt);
-  const agoText =
-    ago.unit === 'justNow' || ago.unit === 'yesterday'
-      ? t(`provider.received.${ago.unit}`)
-      : t(`provider.received.${ago.unit}`, { count: ago.count });
+  const formatAgo = useTimeAgo();
+  const agoText = formatAgo(request.receivedAt);
 
   const customer =
     request.customerRating === null

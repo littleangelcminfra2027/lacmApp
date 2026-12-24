@@ -32,8 +32,23 @@ export async function searchWorkers(filters: WorkerSearchFilters): Promise<Worke
       matchesQuery(worker, filters.query) &&
       (filters.maxDistanceKm === null || worker.distanceKm <= filters.maxDistanceKm) &&
       (!filters.verifiedOnly || worker.verified) &&
-      (!filters.availableTodayOnly || worker.availableToday),
+      (!filters.availableTodayOnly || worker.availableToday) &&
+      (filters.skills.length === 0 ||
+        worker.skills.some(skill => filters.skills.includes(skill))) &&
+      (filters.minRating === null || worker.rating >= filters.minRating) &&
+      (filters.dailyRate === null ||
+        (worker.dailyRate >= filters.dailyRate.min &&
+          worker.dailyRate <= filters.dailyRate.max)) &&
+      (filters.language === null || worker.languages.includes(filters.language)),
   ).sort((a, b) => a.distanceKm - b.distanceKm);
+}
+
+/** Every skill workers list, for the search filters, in alphabetical order. */
+export async function fetchWorkerSkills(): Promise<string[]> {
+  await delay(SAMPLE_DELAY_MS);
+  return [...new Set(SAMPLE_WORKERS.flatMap(worker => worker.skills))].sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 export async function fetchWorker(workerId: string): Promise<Worker> {

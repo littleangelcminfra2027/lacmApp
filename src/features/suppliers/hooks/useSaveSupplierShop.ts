@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { useSessionStore } from '@/store/sessionStore';
-import type { AuthUser } from '@/types/user';
+import { requirePhone, type AuthUser } from '@/types/user';
 
 import { saveSupplierShop } from '../api/suppliersApi';
 import type { SupplierShopValues } from '../schemas/supplierShopSchema';
@@ -12,7 +12,7 @@ export function useSaveSupplierShop() {
 
   return useMutation({
     mutationFn: ({ user, shop }: { user: AuthUser; shop: SupplierShopValues }) =>
-      saveSupplierShop(user.id, user.phone, shop),
+      saveSupplierShop(user.id, requirePhone(user), shop),
     onSuccess: () => markSignupComplete('supplier'),
   });
 }

@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
-import { colors, radius, spacing } from '@/theme';
+import { colors, motion, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -40,35 +41,43 @@ export function DoneView({
 }: DoneViewProps) {
   return (
     <Screen scroll backgroundColor={colors.surface} contentStyle={styles.content}>
-      <View style={styles.halo} importantForAccessibility="no-hide-descendants">
+      <Animated.View
+        entering={motion.pop}
+        style={styles.halo}
+        importantForAccessibility="no-hide-descendants"
+      >
         <View style={styles.tick}>
           <Check size={34} color={colors.textOnPrimary} strokeWidth={3} />
         </View>
-      </View>
-      <AppText variant="title" align="center" accessibilityRole="header">
-        {title}
-      </AppText>
-      <AppText color="textSecondary" align="center">
-        {body}
-      </AppText>
+      </Animated.View>
+      <Animated.View entering={motion.enterUp.delay(120)} style={styles.texts}>
+        <AppText variant="title" align="center" accessibilityRole="header">
+          {title}
+        </AppText>
+        <AppText color="textSecondary" align="center">
+          {body}
+        </AppText>
+      </Animated.View>
 
       {details.length > 0 ? (
-        <Card style={styles.details}>
-          {details.map((detail, index) => (
-            <View
-              key={detail.label}
-              style={[styles.detailRow, index > 0 && styles.divider]}
-              accessible
-            >
-              <AppText variant="caption" color="textSecondary">
-                {detail.label}
-              </AppText>
-              <AppText variant="label" style={styles.detailValue}>
-                {detail.value}
-              </AppText>
-            </View>
-          ))}
-        </Card>
+        <Animated.View entering={motion.enterUp.delay(200)}>
+          <Card style={styles.details}>
+            {details.map((detail, index) => (
+              <View
+                key={detail.label}
+                style={[styles.detailRow, index > 0 && styles.divider]}
+                accessible
+              >
+                <AppText variant="caption" color="textSecondary">
+                  {detail.label}
+                </AppText>
+                <AppText variant="label" style={styles.detailValue}>
+                  {detail.value}
+                </AppText>
+              </View>
+            ))}
+          </Card>
+        </Animated.View>
       ) : null}
 
       <View style={styles.actions}>
@@ -108,6 +117,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.primaryLight,
+  },
+  texts: {
+    gap: spacing.md,
   },
   details: {
     marginTop: spacing.sm,
