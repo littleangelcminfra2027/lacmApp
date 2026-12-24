@@ -156,9 +156,13 @@ export const OFFICER_LEVELS = [
 ] as const;
 export type OfficerLevel = (typeof OFFICER_LEVELS)[number];
 
-/** Kinds of tender on "Tender & BOQ" (design 41). */
-export const TENDER_TYPES = ['tender', 'workOrder', 'subcontract'] as const;
+/** Kinds of tender on "Tender & BOQ" (design 41); `boq` is a bill of quantities alone. */
+export const TENDER_TYPES = ['tender', 'workOrder', 'subcontract', 'boq'] as const;
 export type TenderType = (typeof TENDER_TYPES)[number];
+
+/** Who can see a tender a company publishes (design 65). */
+export const TENDER_AUDIENCES = ['allVerified', 'registered'] as const;
+export type TenderAudience = (typeof TENDER_AUDIENCES)[number];
 
 /** How far away a requirement can be and still raise an alert; null means all India. */
 export const ALERT_DISTANCES_KM = [50, 150, 300, null] as const;

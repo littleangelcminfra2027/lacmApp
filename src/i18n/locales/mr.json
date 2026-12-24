@@ -1473,12 +1473,14 @@
       "typesPlural": {
         "tender": "खुले टेंडर",
         "workOrder": "वर्क ऑर्डर",
-        "subcontract": "सबकॉन्ट्रॅक्ट"
+        "subcontract": "सबकॉन्ट्रॅक्ट",
+        "boq": "फक्त BOQ"
       },
       "types": {
         "tender": "टेंडर",
         "workOrder": "वर्क ऑर्डर",
-        "subcontract": "सबकॉन्ट्रॅक्ट"
+        "subcontract": "सबकॉन्ट्रॅक्ट",
+        "boq": "फक्त BOQ"
       },
       "value": "किंमत {{value}}",
       "lastDate": "शेवटची तारीख {{date}}",
@@ -1622,9 +1624,9 @@
     "quickActions": "झटपट कामे",
     "actions": {
       "postRequirement": "गरज पोस्ट करा",
-      "tenders": "टेंडर",
       "contracts": "करार",
-      "billing": "बिलिंग"
+      "billing": "बिलिंग",
+      "uploadTender": "टेंडर अपलोड करा"
     },
     "projects": "प्रकल्प",
     "projectDetail_one": "{{capacity}} · {{count}} खुली गरज",
@@ -1822,5 +1824,33 @@
     "amount": "रक्कम",
     "payBy": "पेमेंटची तारीख",
     "backToContracts": "करारांकडे परत"
+  },
+  "uploadTender": {
+    "title": "टेंडर अपलोड करा",
+    "subtitle": "टेंडर, BOQ, वर्क ऑर्डर किंवा सबकॉन्ट्रॅक्ट",
+    "type": "प्रकार",
+    "details": "माहिती",
+    "tenderTitle": "शीर्षक",
+    "titlePlaceholder": "उदा. सिव्हिल काम, 80 MW सोलर ब्लॉक",
+    "valueInCrore": "मूल्य कोटीत",
+    "value": "मूल्य",
+    "lastDate": "शेवटची तारीख",
+    "whoCanSee": "कोण पाहू शकते",
+    "audiences": {
+      "allVerified": "सर्व पडताळलेले व्हेंडर",
+      "registered": "फक्त नोंदणीकृत व्हेंडर"
+    },
+    "filesLater": "फाइल अपलोड तयार झाल्यावर तुम्ही BOQ आणि टेंडर नोटिसच्या फाइल जोडू शकाल.",
+    "publish": "टेंडर प्रसिद्ध करा",
+    "publishFailed": "टेंडर प्रसिद्ध झाले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+    "publishedTitle": "टेंडर प्रसिद्ध झाले",
+    "publishedBody": "जुळणाऱ्या ठेकेदार आणि व्हेंडरना लाइव्ह अलर्ट मिळाला. बोली {{date}} ला बंद होईल.",
+    "seeAll": "सर्व टेंडर पाहा",
+    "errors": {
+      "title": "शीर्षक लिहा",
+      "project": "एक प्रकल्प निवडा",
+      "value": "मूल्य कोटीत लिहा",
+      "lastDate": "शेवटची तारीख निवडा"
+    }
   }
 }

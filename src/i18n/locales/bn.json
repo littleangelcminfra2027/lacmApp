@@ -1473,12 +1473,14 @@
       "typesPlural": {
         "tender": "খোলা টেন্ডার",
         "workOrder": "ওয়ার্ক অর্ডার",
-        "subcontract": "সাবকন্ট্র্যাক্ট"
+        "subcontract": "সাবকন্ট্র্যাক্ট",
+        "boq": "শুধু BOQ"
       },
       "types": {
         "tender": "টেন্ডার",
         "workOrder": "ওয়ার্ক অর্ডার",
-        "subcontract": "সাবকন্ট্র্যাক্ট"
+        "subcontract": "সাবকন্ট্র্যাক্ট",
+        "boq": "শুধু BOQ"
       },
       "value": "মূল্য {{value}}",
       "lastDate": "শেষ তারিখ {{date}}",
@@ -1622,9 +1624,9 @@
     "quickActions": "দ্রুত কাজ",
     "actions": {
       "postRequirement": "প্রয়োজন পোস্ট করুন",
-      "tenders": "টেন্ডার",
       "contracts": "চুক্তি",
-      "billing": "বিলিং"
+      "billing": "বিলিং",
+      "uploadTender": "টেন্ডার আপলোড"
     },
     "projects": "প্রকল্প",
     "projectDetail_one": "{{capacity}} · {{count}}টি খোলা প্রয়োজন",
@@ -1822,5 +1824,33 @@
     "amount": "পরিমাণ",
     "payBy": "পেমেন্টের তারিখ",
     "backToContracts": "চুক্তিতে ফিরুন"
+  },
+  "uploadTender": {
+    "title": "টেন্ডার আপলোড করুন",
+    "subtitle": "টেন্ডার, BOQ, ওয়ার্ক অর্ডার বা সাবকন্ট্র্যাক্ট",
+    "type": "ধরন",
+    "details": "বিবরণ",
+    "tenderTitle": "শিরোনাম",
+    "titlePlaceholder": "যেমন সিভিল কাজ, 80 MW সোলার ব্লক",
+    "valueInCrore": "মূল্য কোটিতে",
+    "value": "মূল্য",
+    "lastDate": "শেষ তারিখ",
+    "whoCanSee": "কারা দেখতে পাবেন",
+    "audiences": {
+      "allVerified": "সব যাচাই করা ভেন্ডর",
+      "registered": "শুধু নথিভুক্ত ভেন্ডর"
+    },
+    "filesLater": "ফাইল আপলোড চালু হলে BOQ ও টেন্ডার নোটিসের ফাইল যোগ করতে পারবেন।",
+    "publish": "টেন্ডার প্রকাশ করুন",
+    "publishFailed": "টেন্ডার প্রকাশ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+    "publishedTitle": "টেন্ডার প্রকাশিত হয়েছে",
+    "publishedBody": "মিলে যাওয়া ঠিকাদার ও ভেন্ডররা লাইভ অ্যালার্ট পেয়েছেন। বিড {{date}}-এ বন্ধ হবে।",
+    "seeAll": "সব টেন্ডার দেখুন",
+    "errors": {
+      "title": "শিরোনাম লিখুন",
+      "project": "একটি প্রকল্প বেছে নিন",
+      "value": "মূল্য কোটিতে লিখুন",
+      "lastDate": "শেষ তারিখ বেছে নিন"
+    }
   }
 }
