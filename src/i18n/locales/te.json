@@ -1623,8 +1623,8 @@
     "actions": {
       "postRequirement": "అవసరం పోస్ట్ చేయండి",
       "tenders": "టెండర్లు",
-      "directory": "డైరెక్టరీ",
-      "companyPage": "కంపెనీ పేజీ"
+      "contracts": "ఒప్పందాలు",
+      "billing": "బిల్లింగ్"
     },
     "projects": "ప్రాజెక్టులు",
     "projectDetail_one": "{{capacity}} · {{count}} తెరిచిన అవసరం",
@@ -1736,5 +1736,91 @@
       "rate": "రోజు కూలీని రూపాయల్లో రాయండి",
       "rateOrder": "గరిష్ఠ రేటు కనీస రేటు కంటే తక్కువ ఉండకూడదు"
     }
+  },
+  "contracts": {
+    "title": "ఒప్పందాలు",
+    "subtitle": "వర్క్ ఆర్డర్లు, ఒప్పంద పత్రాలు, బిల్లులు, చెల్లింపులు",
+    "tabs": {
+      "workOrders": "వర్క్ ఆర్డర్లు",
+      "agreements": "ఒప్పంద పత్రాలు",
+      "bills": "బిల్లులు",
+      "payments": "చెల్లింపులు"
+    },
+    "active": "నడుస్తున్నవి",
+    "awaitingSign": "సంతకం బాకీ",
+    "totalValue": "మొత్తం విలువ",
+    "status": {
+      "awaitingSign": "సంతకం బాకీ",
+      "accepted": "అంగీకరించారు",
+      "billed": "బిల్లు అయింది",
+      "paid": "చెల్లించారు"
+    },
+    "billStatus": {
+      "pending": "ఆమోదానికి ఎదురుచూస్తోంది",
+      "approved": "ఆమోదించారు",
+      "paid": "చెల్లించారు"
+    },
+    "empty": {
+      "workOrders": "ఇంకా వర్క్ ఆర్డర్లు లేవు",
+      "agreements": "ఇంకా ఒప్పంద పత్రాలు లేవు",
+      "bills": "ఇంకా బిల్లులు లేవు",
+      "payments": "ఇంకా చెల్లింపులు లేవు"
+    },
+    "dueOn": "{{date}}లోపు చెల్లించాలి",
+    "paidFor": "{{code}} · {{date}}న చెల్లించారు",
+    "advancePaid": "అడ్వాన్స్ · {{date}}న చెల్లించారు",
+    "signedOn": "{{date}}న సంతకం",
+    "waitingForSignature": "సంతకం కోసం ఎదురుచూస్తోంది",
+    "download": "{{name}} డౌన్‌లోడ్ చేయండి",
+    "workOrderNotFound": "ఈ వర్క్ ఆర్డర్ అందుబాటులో లేదు",
+    "workOrderOf": "వర్క్ ఆర్డర్ · {{project}}",
+    "rate": "రేటు",
+    "rateEach": "ఒక్కోటి {{unit}}కు {{rate}}",
+    "value": "విలువ",
+    "period": "వ్యవధి",
+    "periodRange": "{{from}} నుండి {{to}}",
+    "paymentTerms": "చెల్లింపు నిబంధనలు",
+    "paymentDays_one": "బిల్లు నుండి {{count}} రోజు",
+    "paymentDays_other": "బిల్లు నుండి {{count}} రోజులు",
+    "progress": "పురోగతి",
+    "steps": {
+      "issued": "వర్క్ ఆర్డర్ ఇచ్చారు",
+      "signed": "వెండర్ సంతకం చేశారు",
+      "started": "పని మొదలైంది",
+      "billRaised": "బిల్లు పంపారు"
+    },
+    "stepBy": "{{date}} · {{by}}",
+    "billWaiting": "{{number}} · ఆమోదానికి ఎదురుచూస్తోంది",
+    "billDone": "{{number}} · {{date}}",
+    "documents": "పత్రాలు",
+    "reviewBill": "బిల్లు {{number}} చూడండి",
+    "chatWithVendor": "వెండర్‌తో చాట్ చేయండి",
+    "billingTitle": "బిల్లింగ్ మరియు చెల్లింపులు",
+    "gstInvoiceFor": "GST ఇన్‌వాయిస్ · {{code}}",
+    "noBillsWaiting": "ఆమోదానికి ఏ బిల్లూ ఎదురుచూడటం లేదు",
+    "taxInvoice": "ట్యాక్స్ ఇన్‌వాయిస్ · {{number}}",
+    "billedTo": "{{company}}కి",
+    "taxes": {
+      "cgst": "CGST {{percent}}%",
+      "sgst": "SGST {{percent}}%",
+      "igst": "IGST {{percent}}%"
+    },
+    "invoiceTotal": "ఇన్‌వాయిస్ మొత్తం",
+    "howMoneyMoves": "డబ్బు ఎలా వెళ్తుంది",
+    "companyPays": "కంపెనీ వెండర్‌కు చెల్లిస్తుంది",
+    "lacmFee": "LACM సేవా రుసుము, {{percent}}%",
+    "gstOnFee": "రుసుముపై GST, {{percent}}%",
+    "vendorReceives": "వెండర్‌కు అందేది",
+    "wagesNote": "కార్మికుల కూలీని కంపెనీ నేరుగా ప్రతి కార్మికుడికి చెల్లిస్తుంది. కూలీ నుండి LACM ఏమీ తీసుకోదు.",
+    "invoicePdf": "ఇన్‌వాయిస్ PDF",
+    "approveBill": "బిల్లు ఆమోదించండి",
+    "approveFailed": "బిల్లు ఆమోదం కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
+    "recentPayments": "ఇటీవలి చెల్లింపులు",
+    "approvedTitle": "బిల్లు ఆమోదించారు",
+    "approvedBody": "{{vendor}}కి చెల్లింపు {{date}}న ఖరారైంది. వారికి ఇప్పుడే నోటిఫికేషన్ వెళ్తుంది.",
+    "invoice": "ఇన్‌వాయిస్",
+    "amount": "మొత్తం",
+    "payBy": "చెల్లింపు తేదీ",
+    "backToContracts": "ఒప్పందాలకు తిరిగి వెళ్లండి"
   }
 }

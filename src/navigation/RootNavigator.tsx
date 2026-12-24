@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { LoginScreen, RoleSelectScreen } from '@/features/auth';
 import { ChatScreen } from '@/features/chat';
 import { CompanySignupScreen } from '@/features/companyAccount';
+import { BillingScreen, ContractsScreen, WorkOrderScreen } from '@/features/contracts';
 import { AddExpenseScreen, SiteExpensesScreen } from '@/features/expenses';
 import { MyJobsScreen, WorkerHiredScreen } from '@/features/jobs';
 import {
@@ -147,6 +148,9 @@ export function RootNavigator() {
           <Stack.Screen name="Materials" component={MaterialsScreen} />
           <Stack.Screen name="CompareQuotes" component={CompareQuotesScreen} />
           <Stack.Screen name="Notifications" component={NotificationsScreen} />
+          <Stack.Screen name="Contracts" component={ContractsScreen} />
+          <Stack.Screen name="WorkOrder" component={WorkOrderScreen} />
+          <Stack.Screen name="Billing" component={BillingScreen} />
           <Stack.Screen name="RateReview" component={RateReviewScreen} />
           <Stack.Screen name="Saved" component={SavedScreen} />
           <Stack.Screen name="Chat" component={ChatScreen} />
