@@ -1,3 +1,5 @@
+import type { LanguageCode } from '@/i18n/languages';
+
 export interface WorkerReview {
   id: string;
   authorName: string;
@@ -31,6 +33,8 @@ export interface Worker {
   verified: boolean;
   topRated: boolean;
   availableToday: boolean;
+  /** Languages the worker speaks. */
+  languages: LanguageCode[];
   pastWork: string[];
   availability: WorkerAvailabilityDay[];
   reviews: WorkerReview[];
@@ -41,4 +45,11 @@ export interface WorkerSearchFilters {
   maxDistanceKm: number | null;
   verifiedOnly: boolean;
   availableTodayOnly: boolean;
+  /** Any of these skills; empty means any skill. */
+  skills: string[];
+  minRating: number | null;
+  /** Daily rate range in rupees; null means any rate. */
+  dailyRate: { min: number; max: number } | null;
+  /** Only workers who speak this language. */
+  language: LanguageCode | null;
 }

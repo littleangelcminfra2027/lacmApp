@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
-import { StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppHeader, AppText, Button, Chip, Screen } from '@/components';
+import { AppHeader, AppText, Button, Chip, Screen, SwitchRow } from '@/components';
 import { FormSection, useFieldErrorText } from '@/forms';
 import type { RootStackScreenProps } from '@/navigation/types';
-import { colors, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 import { ALERT_CHANNELS, ALERT_DISTANCES_KM, NEED_KINDS } from '../constants/network';
 import { useAlertSettings, useSaveAlertSettings } from '../hooks/useAlertSettings';
@@ -16,33 +16,6 @@ import {
 } from '../schemas/alertSettingsSchema';
 
 type Props = RootStackScreenProps<'AlertSettings'>;
-
-interface ToggleRowProps {
-  title: string;
-  hint: string;
-  value: boolean;
-  onChange: (value: boolean) => void;
-}
-
-function ToggleRow({ title, hint, value, onChange }: ToggleRowProps) {
-  return (
-    <View style={styles.row}>
-      <View style={styles.flex}>
-        <AppText variant="bodyStrong">{title}</AppText>
-        <AppText variant="caption" color="textSecondary">
-          {hint}
-        </AppText>
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        trackColor={{ true: colors.primaryLight, false: colors.borderStrong }}
-        thumbColor={colors.surface}
-        accessibilityLabel={title}
-      />
-    </View>
-  );
-}
 
 /** Which live requirements reach the user, how far away and how (design 66). */
 export function AlertSettingsScreen({ navigation }: Props) {
@@ -81,7 +54,7 @@ export function AlertSettingsScreen({ navigation }: Props) {
         render={({ field: { value, onChange }, fieldState }) => (
           <FormSection title={t('network.alerts.alertMeFor')}>
             {NEED_KINDS.map(kind => (
-              <ToggleRow
+              <SwitchRow
                 key={kind}
                 title={t(`network.alerts.kinds.${kind}.title`)}
                 hint={t(`network.alerts.kinds.${kind}.hint`)}
@@ -132,7 +105,7 @@ export function AlertSettingsScreen({ navigation }: Props) {
         render={({ field: { value, onChange } }) => (
           <FormSection title={t('network.alerts.sendBy')}>
             {ALERT_CHANNELS.map(channel => (
-              <ToggleRow
+              <SwitchRow
                 key={channel}
                 title={t(`network.alerts.channels.${channel}.title`)}
                 hint={t(`network.alerts.channels.${channel}.hint`)}
@@ -151,9 +124,6 @@ const styles = StyleSheet.create({
   content: {
     gap: spacing.xl,
   },
-  flex: {
-    flex: 1,
-  },
   section: {
     gap: spacing.sm,
   },
@@ -161,10 +131,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.sm,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
   },
 });

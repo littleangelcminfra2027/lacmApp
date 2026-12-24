@@ -1,10 +1,15 @@
-import { searchWorkers } from '../api/workersApi';
+import { fetchWorkerSkills, searchWorkers } from '../api/workersApi';
+import type { WorkerSearchFilters } from '../api/types';
 
-const noFilters = {
+const noFilters: WorkerSearchFilters = {
   query: '',
   maxDistanceKm: null,
   verifiedOnly: false,
   availableTodayOnly: false,
+  skills: [],
+  minRating: null,
+  dailyRate: null,
+  language: null,
 };
 
 describe('searchWorkers', () => {
@@ -20,7 +25,7 @@ describe('searchWorkers', () => {
 
   it('applies the distance, verified and available filters', async () => {
     const results = await searchWorkers({
-      query: '',
+      ...noFilters,
       maxDistanceKm: 10,
       verifiedOnly: true,
       availableTodayOnly: true,
@@ -30,5 +35,32 @@ describe('searchWorkers', () => {
         worker => worker.distanceKm <= 10 && worker.verified && worker.availableToday,
       ),
     ).toBe(true);
+  });
+});
+
+describe('searchWorkers with the full filters', () => {
+  it('keeps workers with any picked skill, enough rating and a rate in range', async () => {
+    const results = await searchWorkers({
+      ...noFilters,
+      skills: ['Plaster', 'POP'],
+      minRating: 4.5,
+      dailyRate: { min: 700, max: 850 },
+    });
+    expect(results.map(worker => worker.name)).toEqual([
+      'Bhanwar Lal Jat',
+      'Hemraj Prajapat',
+    ]);
+  });
+
+  it('filters by a language the worker speaks', async () => {
+    const results = await searchWorkers({ ...noFilters, language: 'gu' });
+    expect(results.every(worker => worker.languages.includes('gu'))).toBe(true);
+    expect(results.length).toBeGreaterThan(0);
+  });
+
+  it('lists every skill once, in order', async () => {
+    const skills = await fetchWorkerSkills();
+    expect(skills).toEqual([...new Set(skills)].sort((a, b) => a.localeCompare(b)));
+    expect(skills).toContain('Tile Mason');
   });
 });
