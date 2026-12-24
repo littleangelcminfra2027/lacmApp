@@ -1377,6 +1377,150 @@
       "errors": {
         "date": "Pick a date"
       }
+    },
+    "live": {
+      "title": "Live requirements",
+      "subtitle": "New needs that match your work",
+      "matchingWithin": "Live · matching your alerts within {{km}} km",
+      "matchingAllIndia": "Live · matching your alerts across India",
+      "needed_one": "{{title}} · {{count}} needed",
+      "needed_other": "{{title}} · {{count}} needed",
+      "view": "View",
+      "apply": "Apply",
+      "emptyTitle": "Nothing matches your alerts right now",
+      "emptyBody": "Turn on more kinds of work or widen how far, and new needs show up here.",
+      "changeAlerts": "Change alerts"
+    },
+    "alerts": {
+      "title": "Alert settings",
+      "subtitle": "Choose which requirements reach you",
+      "alertMeFor": "Alert me for",
+      "kinds": {
+        "vehicle": {
+          "title": "Vehicles",
+          "hint": "Dumpers, tippers, campers, transit mixers"
+        },
+        "machine": {
+          "title": "Machines",
+          "hint": "Hydra, cranes, excavators, JCB"
+        },
+        "labour": {
+          "title": "Labour and helpers",
+          "hint": "Manpower supply"
+        },
+        "subcontract": {
+          "title": "Subcontracts",
+          "hint": "Civil and earthwork"
+        },
+        "material": {
+          "title": "Material",
+          "hint": "Cement, steel, sand, aggregate"
+        }
+      },
+      "howFar": "How far",
+      "km": "{{km}} km",
+      "allIndia": "All India",
+      "sendBy": "Send alerts by",
+      "channels": {
+        "app": {
+          "title": "App notification",
+          "hint": "Instant"
+        },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "hint": "Instant"
+        },
+        "sms": {
+          "title": "SMS",
+          "hint": "For urgent needs only"
+        }
+      },
+      "save": "Save settings",
+      "errors": {
+        "kinds": "Turn on at least one kind of work"
+      }
+    },
+    "tenders": {
+      "title": "Tender & BOQ",
+      "subtitle": "Tenders, work orders and subcontracts",
+      "all": "All",
+      "typesPlural": {
+        "tender": "Open tenders",
+        "workOrder": "Work orders",
+        "subcontract": "Subcontracts"
+      },
+      "types": {
+        "tender": "Tender",
+        "workOrder": "Work order",
+        "subcontract": "Subcontract"
+      },
+      "value": "Value {{value}}",
+      "lastDate": "Last date {{date}}",
+      "apply": "Apply",
+      "empty": "No open ones right now. Check back soon."
+    },
+    "directory": {
+      "title": "Company Directory",
+      "subtitle": "All India · authorised contacts only",
+      "searchPlaceholder": "Name, company, role or state",
+      "privacy": "We only show office contacts that companies have authorised, and people who chose to be listed. Personal numbers are never shown.",
+      "browseByRole": "Browse by role",
+      "levels": {
+        "md": {
+          "title": "MD / Director",
+          "hint": "Company and project contact"
+        },
+        "ceo": {
+          "title": "CEO / COO",
+          "hint": "Company operations"
+        },
+        "gm": {
+          "title": "General Manager",
+          "hint": "Department contact"
+        },
+        "agm": {
+          "title": "AGM / DGM",
+          "hint": "Projects and departments"
+        },
+        "stateHead": {
+          "title": "State Head",
+          "hint": "Work in a state"
+        },
+        "projectHead": {
+          "title": "Project Head",
+          "hint": "Project needs"
+        },
+        "projectManager": {
+          "title": "Project Manager",
+          "hint": "Work and contracts"
+        },
+        "procurementHead": {
+          "title": "Procurement Head",
+          "hint": "Purchase and supply"
+        },
+        "hrHead": {
+          "title": "HR Head",
+          "hint": "Manpower"
+        },
+        "adminHead": {
+          "title": "Admin / Transport Head",
+          "hint": "Campers and vehicles"
+        },
+        "fleetManager": {
+          "title": "Fleet Manager",
+          "hint": "Machines and vehicles"
+        },
+        "siteEngineer": {
+          "title": "Site Engineer / Supervisor",
+          "hint": "Site needs"
+        }
+      },
+      "levelCount_one": "{{level}} · {{count}}",
+      "levelCount_other": "{{level}} · {{count}}",
+      "allCount_one": "{{count}} officer listed",
+      "allCount_other": "{{count}} officers listed",
+      "officeContact": "Office contact",
+      "empty": "No one listed matches. Try another role or search."
     }
   }
 }

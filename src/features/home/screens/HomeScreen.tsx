@@ -24,8 +24,10 @@ export function HomeScreen({ navigation }: Props) {
     switch (key) {
       case 'companies':
       case 'contractors':
-      case 'directory':
         navigation.navigate('Companies');
+        break;
+      case 'directory':
+        navigation.navigate('Directory');
         break;
       case 'solarWind':
         navigation.navigate('Companies', { sector: 'solar' });
@@ -40,6 +42,8 @@ export function HomeScreen({ navigation }: Props) {
         navigation.navigate('Materials');
         break;
       case 'tenders':
+        navigation.navigate('Tenders');
+        break;
       case 'projects':
         navigation.navigate('Projects');
         break;
@@ -73,7 +77,7 @@ export function HomeScreen({ navigation }: Props) {
       onSwitchToSimple={() => setHomeMode('simple')}
       onSelectCategory={openCategory}
       onSeeAllCategories={() => navigation.navigate('Departments')}
-      onSeeAllRequirements={() => navigation.navigate('Projects')}
+      onSeeAllRequirements={() => navigation.navigate('LiveRequirements')}
       onOpenNotifications={openNotifications}
       banner={banner}
       onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
