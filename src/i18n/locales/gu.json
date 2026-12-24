@@ -1473,12 +1473,14 @@
       "typesPlural": {
         "tender": "ખુલ્લા ટેન્ડર",
         "workOrder": "વર્ક ઓર્ડર",
-        "subcontract": "સબકોન્ટ્રાક્ટ"
+        "subcontract": "સબકોન્ટ્રાક્ટ",
+        "boq": "ફક્ત BOQ"
       },
       "types": {
         "tender": "ટેન્ડર",
         "workOrder": "વર્ક ઓર્ડર",
-        "subcontract": "સબકોન્ટ્રાક્ટ"
+        "subcontract": "સબકોન્ટ્રાક્ટ",
+        "boq": "ફક્ત BOQ"
       },
       "value": "કિંમત {{value}}",
       "lastDate": "છેલ્લી તારીખ {{date}}",
@@ -1622,9 +1624,9 @@
     "quickActions": "ઝડપી કામ",
     "actions": {
       "postRequirement": "જરૂરિયાત પોસ્ટ કરો",
-      "tenders": "ટેન્ડર",
       "contracts": "કરાર",
-      "billing": "બિલિંગ"
+      "billing": "બિલિંગ",
+      "uploadTender": "ટેન્ડર અપલોડ"
     },
     "projects": "પ્રોજેક્ટ",
     "projectDetail_one": "{{capacity}} · {{count}} ખુલ્લી જરૂરિયાત",
@@ -1822,5 +1824,33 @@
     "amount": "રકમ",
     "payBy": "ચુકવણીની તારીખ",
     "backToContracts": "કરાર પર પાછા જાઓ"
+  },
+  "uploadTender": {
+    "title": "ટેન્ડર અપલોડ કરો",
+    "subtitle": "ટેન્ડર, BOQ, વર્ક ઓર્ડર કે સબકોન્ટ્રાક્ટ",
+    "type": "પ્રકાર",
+    "details": "વિગતો",
+    "tenderTitle": "શીર્ષક",
+    "titlePlaceholder": "દા.ત. સિવિલ કામ, 80 MW સોલાર બ્લોક",
+    "valueInCrore": "મૂલ્ય કરોડમાં",
+    "value": "મૂલ્ય",
+    "lastDate": "છેલ્લી તારીખ",
+    "whoCanSee": "કોણ જોઈ શકે",
+    "audiences": {
+      "allVerified": "બધા ચકાસાયેલા વેન્ડર",
+      "registered": "ફક્ત નોંધાયેલા વેન્ડર"
+    },
+    "filesLater": "ફાઇલ અપલોડ તૈયાર થાય ત્યારે તમે BOQ અને ટેન્ડર નોટિસની ફાઇલો ઉમેરી શકશો.",
+    "publish": "ટેન્ડર પ્રકાશિત કરો",
+    "publishFailed": "ટેન્ડર પ્રકાશિત ન થયું. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.",
+    "publishedTitle": "ટેન્ડર પ્રકાશિત થયું",
+    "publishedBody": "મેળ ખાતા કોન્ટ્રાક્ટરો અને વેન્ડરોને લાઇવ એલર્ટ મળ્યો. બિડ {{date}} ના રોજ બંધ થશે.",
+    "seeAll": "બધા ટેન્ડર જુઓ",
+    "errors": {
+      "title": "શીર્ષક લખો",
+      "project": "એક પ્રોજેક્ટ પસંદ કરો",
+      "value": "મૂલ્ય કરોડમાં લખો",
+      "lastDate": "છેલ્લી તારીખ પસંદ કરો"
+    }
   }
 }

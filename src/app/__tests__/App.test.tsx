@@ -25,7 +25,7 @@ import {
   demoCompanyRequests,
   resetDemoCompanyRequests,
 } from '@/features/network/api/requestsApi';
-import { fetchProject, resetDemoPostedNeeds } from '@/features/network/api/networkApi';
+import { fetchProject, resetDemoCompanyPosts } from '@/features/network/api/networkApi';
 import { useAlertSettingsStore } from '@/features/network/store/alertSettingsStore';
 import { resetDemoNotifications } from '@/features/notifications/api/notificationsApi';
 import { resetDemoProfiles } from '@/features/profile/api/profileApi';
@@ -141,7 +141,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoCompanyRegistrations();
     resetDemoCompanyDashboard();
     resetDemoContracts();
-    resetDemoPostedNeeds();
+    resetDemoCompanyPosts();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -888,6 +888,42 @@ describe('App sign-up flow (demo mode)', () => {
 
     await fireEvent.press(screen.getByText('Back to contracts'));
     expect(await screen.findByText('Approved', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 40000);
+
+  it('lets a company publish a tender and find it on Tender & BOQ', async () => {
+    await registerCompany('98290 41258');
+
+    await fireEvent.press(screen.getByLabelText('Upload tender'));
+    await fireEvent.press(await screen.findByText('Publish tender', {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Enter a title')).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('BOQ only'));
+    await fireEvent.changeText(screen.getByLabelText('Title'), 'BOQ, cable trenching');
+    await fireEvent.press(screen.getByText('Bikaner Solar Block C'));
+    await fireEvent.changeText(screen.getByLabelText('Value in crore'), '6.5');
+    await fireEvent.press(screen.getByLabelText('Last date'));
+    const now = new Date();
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    if (tomorrow.getMonth() !== now.getMonth()) {
+      await fireEvent.press(screen.getByLabelText('Next'));
+    }
+    await fireEvent.press(
+      screen.getByLabelText(
+        tomorrow.toLocaleDateString('en', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      ),
+    );
+    await fireEvent.press(screen.getByText('Publish tender'));
+
+    expect(await screen.findByText('Tender published', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('₹6.5 Cr')).toBeTruthy();
+    await fireEvent.press(screen.getByText('See all tenders'));
+    expect(
+      await screen.findByText('BOQ, cable trenching', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
   }, 40000);
 
   it('saves a worker and finds them in Saved', async () => {
