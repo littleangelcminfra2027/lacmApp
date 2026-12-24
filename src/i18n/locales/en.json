@@ -293,7 +293,12 @@
     "free": "Free",
     "busy": "Busy",
     "off": "Off",
-    "notFound": "We couldn't load this profile."
+    "notFound": "We couldn't load this profile.",
+    "photosAndReviews": "Work photos and reviews",
+    "starShare_one": "{{count}} star: {{reviews}} reviews",
+    "starShare_other": "{{count}} stars: {{reviews}} reviews",
+    "latestReviews_one": "Showing the latest review.",
+    "latestReviews_other": "Showing the latest {{count}} reviews."
   },
   "workerSignup": {
     "title": "Create worker profile",

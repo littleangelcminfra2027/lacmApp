@@ -160,6 +160,15 @@ describe('App sign-up flow (demo mode)', () => {
 
     await fireEvent.press(await screen.findByText('Ramesh Kumawat', {}, SCREEN_TIMEOUT));
     expect(await screen.findByText('Top rated')).toBeTruthy();
+
+    // "See all" on reviews opens work photos and the rating breakdown.
+    const seeAll = screen.getAllByText('See all');
+    await fireEvent.press(seeAll[seeAll.length - 1]!);
+    expect(
+      await screen.findByText('Work photos and reviews', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('5 stars: 104 reviews')).toBeTruthy();
+    expect(screen.getByText('Showing the latest 2 reviews.')).toBeTruthy();
   }, 20000);
 
   it('narrows worker search with all filters', async () => {

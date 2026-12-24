@@ -17,6 +17,9 @@ export interface WorkerAvailabilityDay {
   status: DayStatus;
 }
 
+/** Star ratings a review can give. */
+export type ReviewStars = 1 | 2 | 3 | 4 | 5;
+
 export interface Worker {
   id: string;
   name: string;
@@ -25,6 +28,8 @@ export interface Worker {
   distanceKm: number;
   rating: number;
   reviewCount: number;
+  /** How many reviews gave each number of stars; adds up to `reviewCount`. */
+  ratingCounts: Record<ReviewStars, number>;
   experienceYears: number;
   dailyRate: number;
   workRadiusKm: number;
