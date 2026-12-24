@@ -11,6 +11,10 @@ import { onlineManager } from '@tanstack/react-query';
 import { Dimensions, type ScaledSize } from 'react-native';
 
 import { resetDemoChats } from '@/features/chat/api/chatApi';
+import {
+  demoCompanyRegistration,
+  resetDemoCompanyRegistrations,
+} from '@/features/companyAccount/api/companyAccountApi';
 import { resetDemoExpenses } from '@/features/expenses/api/expensesApi';
 import { resetDemoJobs } from '@/features/jobs/api/jobsApi';
 import { resetDemoLabour } from '@/features/labour/api/labourApi';
@@ -107,6 +111,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoCompanyRequests();
     useAlertSettingsStore.setState({ byUser: {} });
     resetDemoProfiles();
+    resetDemoCompanyRegistrations();
     useSavedStore.setState({ byUser: {} });
     useAvailabilityStore.setState({ isAvailable: true });
     useSessionStore.getState().clearSession();
@@ -699,6 +704,64 @@ describe('App sign-up flow (demo mode)', () => {
       ).toBeNull(),
     );
   }, 20000);
+
+  it('registers a company with an extra officer, then reaches Home', async () => {
+    await signInAs('98290 41256', 'Company');
+
+    await fireEvent.changeText(
+      await screen.findByLabelText('Company name', {}, SCREEN_TIMEOUT),
+      'Suryaveer Renewables Pvt Ltd',
+    );
+    await fireEvent.changeText(screen.getByLabelText('GSTIN'), '08abcde1234f1z5');
+    await fireEvent.changeText(
+      screen.getByLabelText('Head office'),
+      'Malviya Nagar, Jaipur',
+    );
+    await fireEvent.press(screen.getByText('Solar'));
+    await fireEvent.press(screen.getByText('Rajasthan'));
+    await fireEvent.changeText(screen.getByLabelText('Name'), 'Rohit Agarwal');
+    await fireEvent.changeText(
+      screen.getByLabelText('Work email'),
+      'procurement@suryaveer.example',
+    );
+    await fireEvent.press(screen.getByText('Next: Add officers'));
+
+    await fireEvent.press(
+      await screen.findByText('Add another officer', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.changeText(
+      await screen.findByLabelText('Name'),
+      'Vikram Singh Shekhawat',
+    );
+    await fireEvent.changeText(
+      screen.getByLabelText('Work email'),
+      'procurement@suryaveer.example',
+    );
+    await fireEvent.press(screen.getByText('Submit for verification'));
+    expect(await screen.findByText('Each officer needs their own email')).toBeTruthy();
+
+    await fireEvent.changeText(
+      screen.getByLabelText('Work email'),
+      'pm@suryaveer.example',
+    );
+    await fireEvent.press(screen.getByText('Submit for verification'));
+    expect(
+      await screen.findByText('Company sent for verification', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+
+    const userId = useSessionStore.getState().user?.id ?? '';
+    expect(demoCompanyRegistration(userId)).toMatchObject({
+      gstin: '08ABCDE1234F1Z5',
+      sectors: ['solar'],
+      officers: [
+        { name: 'Rohit Agarwal', level: 'procurementHead', listed: true },
+        { name: 'Vikram Singh Shekhawat', email: 'pm@suryaveer.example', listed: false },
+      ],
+    });
+
+    await fireEvent.press(screen.getByText('Go to home'));
+    await expectHome();
+  }, 30000);
 
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');
