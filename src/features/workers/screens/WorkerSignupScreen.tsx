@@ -108,7 +108,7 @@ export function WorkerSignupScreen() {
           <TextField
             label={t('workerSignup.mobileLabel')}
             icon={Phone}
-            value={toDisplayPhone(user.phone)}
+            value={user.phone ? toDisplayPhone(user.phone) : ''}
             editable={false}
             right={
               <View style={styles.verified}>

@@ -74,7 +74,7 @@ export function RoleSelectScreen({ navigation, route }: Props) {
       }
       contentStyle={styles.content}
     >
-      {user ? (
+      {user?.phone ? (
         <View style={styles.verified}>
           <CircleCheck size={14} color={colors.success} />
           <AppText variant="tiny" color="success">

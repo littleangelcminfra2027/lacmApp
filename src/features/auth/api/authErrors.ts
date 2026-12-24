@@ -3,6 +3,7 @@ export type AuthErrorCode =
   | 'send_failed'
   | 'rate_limited'
   | 'save_failed'
+  | 'not_an_officer'
   | 'unknown';
 
 export class AuthError extends Error {
