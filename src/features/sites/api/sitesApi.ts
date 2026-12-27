@@ -19,7 +19,7 @@ const DEMO_DELAY_MS = 300;
 
 let demoSites: Site[] = createSampleSites();
 
-/** Puts the demo sites back to the samples. Used by tests. */
+/** Puts the demo sites back to the samples. Used by tests and between users. */
 export function resetDemoSites(): void {
   demoSites = createSampleSites();
 }

@@ -37,7 +37,7 @@ import { resetDemoReports } from '@/features/reports/api/reportsApi';
 import { demoReviewsWritten, resetDemoReviews } from '@/features/reviews/api/reviewsApi';
 import { useSearchFiltersStore } from '@/features/search/store/searchFiltersStore';
 import { useSavedStore } from '@/features/saved/store/savedStore';
-import { resetDemoSites } from '@/features/sites/api/sitesApi';
+import { addSite, resetDemoSites } from '@/features/sites/api/sitesApi';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useSessionStore } from '@/store/sessionStore';
 import { toIsoDate } from '@/utils/date';
@@ -53,7 +53,11 @@ async function signInAs(phone: string, roleName: string) {
 
   await fireEvent.press(await screen.findByText('Get started'));
   await fireEvent.press(await screen.findByText('Skip'));
+  await logInAs(phone, roleName);
+}
 
+/** From the login screen: phone, demo OTP, then a role. */
+async function logInAs(phone: string, roleName: string) {
   await fireEvent.changeText(await screen.findByLabelText('Mobile number'), phone);
   await fireEvent.press(screen.getByText('Send OTP'));
   await fireEvent.changeText(
@@ -131,9 +135,9 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoMaterials();
     resetDemoExpenses();
     resetDemoReports();
-    resetDemoBookings();
+    await resetDemoBookings();
     resetDemoProvider();
-    resetDemoPurchases();
+    await resetDemoPurchases();
     resetDemoNotifications();
     resetDemoReviews();
     resetDemoChats();
@@ -146,7 +150,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoCompanyPosts();
     useSavedStore.setState({ byUser: {} });
     useSearchFiltersStore.getState().clearFilters();
-    useAvailabilityStore.setState({ isAvailable: true });
+    useAvailabilityStore.setState({ byUser: {} });
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,
@@ -749,7 +753,8 @@ describe('App sign-up flow (demo mode)', () => {
     await expectHome();
 
     // The second "See all" on Home is the one next to Live requirements.
-    const seeAll = await screen.findAllByText('See all', {}, SCREEN_TIMEOUT);
+    await screen.findByText('Live requirements', {}, SCREEN_TIMEOUT);
+    const seeAll = screen.getAllByText('See all');
     const liveSeeAll = seeAll[1];
     if (!liveSeeAll) {
       throw new Error('Expected See all next to Live requirements');
@@ -1182,6 +1187,88 @@ describe('App sign-up flow (demo mode)', () => {
     expect(demoCompanyRequests().applications).toEqual([]);
   }, 30000);
 
+  it('lists a machine booked from Home and a material order in Profile', async () => {
+    await signInAs('98290 41265', 'Customer');
+    await expectHome();
+
+    await fireEvent.press(screen.getByText('Vehicles & Machines'));
+    await fireEvent.press(
+      await screen.findByText('Water tanker 6,000 litres', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(await screen.findByText('Book now', {}, SCREEN_TIMEOUT));
+    await fireEvent.changeText(
+      await screen.findByLabelText('Where to bring it', {}, SCREEN_TIMEOUT),
+      'Plot 9, Tonk Road',
+    );
+    await fireEvent.press(screen.getByText('Request booking'));
+    await fireEvent.press(await screen.findByText('Back to home', {}, SCREEN_TIMEOUT));
+
+    await fireEvent.press(await screen.findByText('Raw Materials', {}, SCREEN_TIMEOUT));
+    await fireEvent.changeText(
+      await screen.findByLabelText('Item', {}, SCREEN_TIMEOUT),
+      'OPC 53 grade cement',
+    );
+    await fireEvent.changeText(screen.getByLabelText('Quantity'), '50');
+    await fireEvent.changeText(screen.getByLabelText('Deliver to'), 'Plot 9, Tonk Road');
+    await fireEvent.press(
+      await screen.findByText('Ask 5 shops for quotes', {}, SCREEN_TIMEOUT),
+    );
+    await screen.findByText('3 quotes received · 2 more asked', {}, SCREEN_TIMEOUT);
+    await fireEvent.press(screen.getAllByText('Accept quote')[0]!);
+    await fireEvent.press(await screen.findByText('Back to home', {}, SCREEN_TIMEOUT));
+
+    await fireEvent.press(await screen.findByRole('tab', { name: 'Profile' }));
+    await fireEvent.press(
+      await screen.findByText('My machine bookings', {}, SCREEN_TIMEOUT),
+    );
+    expect(
+      await screen.findByText('Tata 1109 · Ganesh Water Supply', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.getByText('Plot 9, Tonk Road')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Back'));
+
+    await fireEvent.press(
+      await screen.findByText('My material orders', {}, SCREEN_TIMEOUT),
+    );
+    expect(await screen.findByText('Ordered', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    await fireEvent.press(screen.getByText('OPC 53 grade cement'));
+    expect(await screen.findByText('Compare quotes', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 40000);
+
+  it('shows the next user nothing of the one who logged out', async () => {
+    await signInAs('98290 41266', 'Customer');
+    await expectHome();
+    const firstUser = useSessionStore.getState().user!.id;
+    await addSite(firstUser, {
+      name: 'Private Villa',
+      address: 'Plot 14, Pratap Nagar',
+      workType: 'house',
+      floorsAboveGround: 1,
+      startDate: toIsoDate(new Date()),
+      budget: 1800000,
+    });
+    await fireEvent.press(screen.getByRole('tab', { name: 'Sites' }));
+    expect(await screen.findByText('Private Villa', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    useAvailabilityStore.getState().setAvailable(firstUser, false);
+    useSearchFiltersStore.setState(state => ({
+      filters: { ...state.filters, verifiedOnly: true },
+    }));
+
+    await act(() => useSessionStore.getState().clearSession());
+    expect(queryClient.getQueryCache().getAll()).toEqual([]);
+
+    await logInAs('98290 41267', 'Machine owner');
+    await act(() => useSessionStore.getState().markSignupComplete('machine_owner'));
+    await fireEvent.press(await screen.findByRole('tab', { name: 'Sites' }));
+    expect(await screen.findByText('Kumawat Villa', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.queryByText('Private Villa')).toBeNull();
+    expect(useSearchFiltersStore.getState().filters.verifiedOnly).toBe(false);
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Home' }));
+    await fireEvent.press(await screen.findByLabelText(/^Requests/, {}, SCREEN_TIMEOUT));
+    expect(await screen.findByText('Available', {}, SCREEN_TIMEOUT)).toBeTruthy();
+  }, 30000);
+
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');
     await expectHome();
@@ -1210,10 +1297,10 @@ describe('App on small and large screens', () => {
 
   const useWindow = (window: ScaledSize) => Dimensions.set({ window, screen: window });
 
-  beforeEach(() => {
+  beforeEach(async () => {
     resetDemoSites();
     resetDemoMaterials();
-    resetDemoPurchases();
+    await resetDemoPurchases();
     useSessionStore.getState().clearSession();
     usePreferencesStore.setState({
       languageCode: null,

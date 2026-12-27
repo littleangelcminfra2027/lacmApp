@@ -14,7 +14,7 @@ const DEMO_DELAY_MS = 250;
 
 let demoReports: DailyReport[] = [];
 
-/** Clears the demo reports. Used by tests. */
+/** Clears the demo reports. Used by tests and between users. */
 export function resetDemoReports(): void {
   demoReports = [];
 }

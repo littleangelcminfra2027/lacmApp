@@ -1,3 +1,4 @@
+export { resetDemoProvider } from './api/providerApi';
 export { RequestsBanner } from './components/RequestsBanner';
 export { EarningsScreen } from './screens/EarningsScreen';
 export { RequestAcceptedScreen } from './screens/RequestAcceptedScreen';

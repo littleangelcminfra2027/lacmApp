@@ -19,7 +19,7 @@ const DEMO_DELAY_MS = 250;
 let demoReceipts: MaterialReceipt[] = [];
 let demoUsage: MaterialUsage[] = [];
 
-/** Puts the demo materials back to the samples. Used by tests. */
+/** Puts the demo materials back to the samples. Used by tests and between users. */
 export function resetDemoMaterials(): void {
   demoReceipts = createSampleReceipts();
   demoUsage = createSampleUsage();

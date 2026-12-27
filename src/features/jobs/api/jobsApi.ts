@@ -18,7 +18,7 @@ const DEMO_DELAY_MS = 300;
 
 let demoJobs: Job[] = createSampleJobs();
 
-/** Puts the demo jobs back to the samples. Used by tests. */
+/** Puts the demo jobs back to the samples. Used by tests and between users. */
 export function resetDemoJobs(): void {
   demoJobs = createSampleJobs();
 }

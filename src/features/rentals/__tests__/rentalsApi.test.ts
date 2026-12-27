@@ -28,6 +28,10 @@ describe('rentalsApi (demo mode)', () => {
     expect(
       (await fetchMyBookings('demo-user')).some(item => item.id === booking.id),
     ).toBe(true);
+    // Phones are shared: the next user must not see it.
+    expect(
+      (await fetchMyBookings('someone-else')).some(item => item.id === booking.id),
+    ).toBe(false);
   });
 
   it('never books an operator for a machine that has none', async () => {

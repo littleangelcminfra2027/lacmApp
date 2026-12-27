@@ -1,4 +1,5 @@
 export type { MaterialReceipt, MaterialUsage } from './api/types';
+export { resetDemoMaterials } from './api/materialsApi';
 export { SiteMaterialsTab } from './components/SiteMaterialsTab';
 export {
   DEFAULT_UNITS,

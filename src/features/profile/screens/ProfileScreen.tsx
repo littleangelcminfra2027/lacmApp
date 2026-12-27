@@ -1,5 +1,6 @@
 import {
   Bell,
+  Box,
   CircleHelp,
   ClipboardList,
   Gift,
@@ -9,6 +10,7 @@ import {
   LayoutGrid,
   LogOut,
   Pencil,
+  Truck,
   Wallet,
 } from 'lucide-react-native';
 import {
@@ -122,6 +124,20 @@ export function ProfileScreen({ navigation }: Props) {
             title={t('profile.myJobs')}
             subtitle={t('profile.myJobsHint')}
             onPress={() => navigation.navigate('MyJobs')}
+          />
+          <View style={styles.divider} />
+          <SettingsRow
+            icon={Truck}
+            title={t('rentals.myTitle')}
+            subtitle={t('rentals.myHint')}
+            onPress={() => navigation.navigate('MyBookings')}
+          />
+          <View style={styles.divider} />
+          <SettingsRow
+            icon={Box}
+            title={t('purchases.myTitle')}
+            subtitle={t('purchases.myHint')}
+            onPress={() => navigation.navigate('MyMaterialOrders')}
           />
           <View style={styles.divider} />
           <SettingsRow

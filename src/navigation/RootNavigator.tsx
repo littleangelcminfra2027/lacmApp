@@ -43,10 +43,12 @@ import {
   MachineBookingScreen,
   MachineListScreen,
   MachineProfileScreen,
+  MyBookingsScreen,
 } from '@/features/rentals';
 import {
   CompareQuotesScreen,
   MaterialsScreen,
+  MyMaterialOrdersScreen,
   OrderPlacedScreen,
 } from '@/features/purchases';
 import { DailyReportScreen } from '@/features/reports';
@@ -153,12 +155,14 @@ export function RootNavigator() {
           <Stack.Screen name="MachineList" component={MachineListScreen} />
           <Stack.Screen name="MachineProfile" component={MachineProfileScreen} />
           <Stack.Screen name="MachineBooking" component={MachineBookingScreen} />
+          <Stack.Screen name="MyBookings" component={MyBookingsScreen} />
           <Stack.Screen name="Requests" component={RequestsInboxScreen} />
           <Stack.Screen name="SendQuote" component={SendQuoteScreen} />
           <Stack.Screen name="RequestAccepted" component={RequestAcceptedScreen} />
           <Stack.Screen name="Earnings" component={EarningsScreen} />
           <Stack.Screen name="Materials" component={MaterialsScreen} />
           <Stack.Screen name="CompareQuotes" component={CompareQuotesScreen} />
+          <Stack.Screen name="MyMaterialOrders" component={MyMaterialOrdersScreen} />
           <Stack.Screen name="Notifications" component={NotificationsScreen} />
           <Stack.Screen
             name="SearchFilters"

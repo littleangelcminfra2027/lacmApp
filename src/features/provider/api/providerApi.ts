@@ -18,7 +18,7 @@ let demoRequests: ProviderRequest[] = [];
 let demoEarnings: Earning[] = [];
 let demoQuotes: SentQuote[] = [];
 
-/** Puts the demo requests, quotes and earnings back to the samples. Used by tests. */
+/** Puts the demo requests, quotes and earnings back to the samples. Used by tests and between users. */
 export function resetDemoProvider(): void {
   demoRequests = createSampleRequests();
   demoEarnings = createSampleEarnings();

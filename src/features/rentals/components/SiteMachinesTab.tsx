@@ -10,6 +10,7 @@ import { formatShortDate, monthRange, toIsoDate } from '@/utils/date';
 import { formatRupees } from '@/utils/format';
 
 import { useMyBookings } from '../hooks/useRentals';
+import { isUpcoming } from '../utils/upcoming';
 import { BookingRow } from './BookingRow';
 
 export interface SiteMachinesTabProps {
@@ -27,10 +28,7 @@ export function SiteMachinesTab({ siteId, onBookMachine }: SiteMachinesTabProps)
   const upcoming = useMemo(
     () =>
       (bookings.data ?? []).filter(
-        booking =>
-          booking.site.id === siteId &&
-          booking.date >= today &&
-          (booking.status === 'requested' || booking.status === 'confirmed'),
+        booking => booking.site.id === siteId && isUpcoming(booking, today),
       ),
     [bookings.data, siteId, today],
   );

@@ -5,3 +5,4 @@ export { BookingSentScreen } from './screens/BookingSentScreen';
 export { MachineBookingScreen } from './screens/MachineBookingScreen';
 export { MachineListScreen } from './screens/MachineListScreen';
 export { MachineProfileScreen } from './screens/MachineProfileScreen';
+export { MyBookingsScreen } from './screens/MyBookingsScreen';

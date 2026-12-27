@@ -1,3 +1,4 @@
+import { createUserStorage } from '@/services/userStorage';
 import { addDays, toIsoDate } from '@/utils/date';
 import { delay } from '@/utils/delay';
 
@@ -19,18 +20,18 @@ import type {
 /**
  * Material quote requests and the quotes shops send back. Runs on sample shops
  * in both modes for now: suppliers answer from their requests inbox, which is
- * also sample data until its live rules are settled (QUESTIONS.md).
+ * also sample data until its live rules are settled (QUESTIONS.md). Until then
+ * each customer's requests and orders are kept on the phone.
  */
 
 const DEMO_DELAY_MS = 250;
 
-let demoRequests: MaterialRequest[] = [];
-let demoQuotes: SupplierQuote[] = [];
+/** Each customer's requests with the quotes that came back, oldest first. */
+const savedRequests = createUserStorage<RequestWithQuotes[]>('lacm.materialRequests');
 
-/** Clears the demo requests and quotes. Used by tests. */
-export function resetDemoPurchases(): void {
-  demoRequests = [];
-  demoQuotes = [];
+/** Clears every saved request and quote. Used by tests. */
+export async function resetDemoPurchases(): Promise<void> {
+  await savedRequests.clear();
 }
 
 /** Shops within reach that sell this category, nearest first. */
@@ -83,6 +84,7 @@ function sampleQuotes(
 
 /** Asks every nearby shop that sells the material for a price. */
 export async function requestQuotes(
+  customerId: string,
   values: QuoteRequestValues,
   site: { id: string; name: string } | null,
 ): Promise<MaterialRequest> {
@@ -104,45 +106,52 @@ export async function requestQuotes(
     createdAt: now.toISOString(),
     orderedQuoteId: null,
   };
-  demoRequests = [...demoRequests, request];
-  demoQuotes = [...demoQuotes, ...sampleQuotes(request, suppliers, toIsoDate(now))];
+  const quotes = sampleQuotes(request, suppliers, toIsoDate(now)).sort(
+    (a, b) => a.total - b.total,
+  );
+  const earlier = (await savedRequests.load(customerId)) ?? [];
+  await savedRequests.save(customerId, [...earlier, { request, quotes }]);
   return request;
 }
 
-function findRequest(requestId: string): MaterialRequest {
-  const request = demoRequests.find(item => item.id === requestId);
-  if (!request) {
-    throw new Error(`Material request ${requestId} not found`);
-  }
-  return request;
+/** Everything the customer asked shops to quote for, newest first. */
+export async function fetchMyRequests(customerId: string): Promise<RequestWithQuotes[]> {
+  await delay(DEMO_DELAY_MS);
+  return [...((await savedRequests.load(customerId)) ?? [])].reverse();
 }
 
 export async function fetchRequestWithQuotes(
+  customerId: string,
   requestId: string,
 ): Promise<RequestWithQuotes> {
-  await delay(DEMO_DELAY_MS);
-  return {
-    request: findRequest(requestId),
-    quotes: demoQuotes
-      .filter(quote => quote.requestId === requestId)
-      .sort((a, b) => a.total - b.total),
-  };
+  const requests = await fetchMyRequests(customerId);
+  const found = requests.find(item => item.request.id === requestId);
+  if (!found) {
+    throw new Error(`Material request ${requestId} not found`);
+  }
+  return found;
 }
 
 /** Accepting a quote places the order with that shop. */
 export async function acceptQuote(
+  customerId: string,
   requestId: string,
   quoteId: string,
 ): Promise<MaterialRequest> {
-  await delay(DEMO_DELAY_MS);
-  const request = findRequest(requestId);
-  if (!demoQuotes.some(quote => quote.id === quoteId && quote.requestId === requestId)) {
+  const { request, quotes } = await fetchRequestWithQuotes(customerId, requestId);
+  if (!quotes.some(quote => quote.id === quoteId)) {
     throw new Error(`Quote ${quoteId} is not for request ${requestId}`);
   }
   if (request.orderedQuoteId !== null) {
     throw new Error(`Request ${requestId} already has an order`);
   }
   const ordered = { ...request, orderedQuoteId: quoteId };
-  demoRequests = demoRequests.map(item => (item.id === requestId ? ordered : item));
+  const requests = (await savedRequests.load(customerId)) ?? [];
+  await savedRequests.save(
+    customerId,
+    requests.map(item =>
+      item.request.id === requestId ? { ...item, request: ordered } : item,
+    ),
+  );
   return ordered;
 }

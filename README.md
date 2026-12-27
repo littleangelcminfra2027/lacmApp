@@ -59,9 +59,9 @@ src/
     materials/    Material log, stock left, material received
     expenses/     Site expenses by month, add expense
     reports/      Daily site report with material use
-    rentals/      Machines for hire, booking, site machines tab
+    rentals/      Machines for hire, booking, My bookings, site machines tab
     provider/     Requests inbox, send quote, earnings for providers
-    purchases/    Material quote requests, compare quotes, place an order
+    purchases/    Material quote requests, compare quotes, place an order, My material orders
     chat/         One-to-one chat about a job or machine
     network/      Companies, projects and departments across India
     companyAccount/ Company signup, dashboard and posting requirements

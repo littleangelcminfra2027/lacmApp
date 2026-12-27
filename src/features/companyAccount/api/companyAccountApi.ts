@@ -1,5 +1,5 @@
-import { AsyncStorage } from '@/services/storage';
 import { supabase } from '@/services/supabase/client';
+import { createUserStorage } from '@/services/userStorage';
 import { delay } from '@/utils/delay';
 
 import type { CompanySignupValues } from '../schemas/companySignupSchema';
@@ -16,24 +16,19 @@ const REGISTRATIONS_TABLE = 'company_registrations';
 const OFFICERS_TABLE = 'company_officers';
 const DEMO_DELAY_MS = 300;
 
-/** Demo registrations by the id of the user who sent them. */
-type DemoRegistrations = Record<string, CompanySignupValues>;
-
-const DEMO_STORAGE_KEY = 'lacm.demoCompanyRegistrations';
-
-async function loadDemoRegistrations(): Promise<DemoRegistrations> {
-  const saved = await AsyncStorage.getItem(DEMO_STORAGE_KEY);
-  return saved ? (JSON.parse(saved) as DemoRegistrations) : {};
-}
+/** Demo registrations by the user who sent them. */
+const demoRegistrations = createUserStorage<CompanySignupValues>(
+  'lacm.demoCompanyRegistrations',
+);
 
 /** Forgets demo registrations. Used by tests. */
 export async function resetDemoCompanyRegistrations(): Promise<void> {
-  await AsyncStorage.removeItem(DEMO_STORAGE_KEY);
+  await demoRegistrations.clear();
 }
 
 /** The demo registration that lists this officer email, with the officer. */
 export async function demoOfficerRegistration(email: string) {
-  for (const registration of Object.values(await loadDemoRegistrations())) {
+  for (const registration of Object.values(await demoRegistrations.loadAll())) {
     const officer = registration.officers.find(item => item.email === email);
     if (officer) {
       return { registration, officer };
@@ -46,7 +41,7 @@ export async function demoOfficerRegistration(email: string) {
 export async function demoCompanyRegistration(
   userId: string,
 ): Promise<CompanySignupValues | undefined> {
-  return (await loadDemoRegistrations())[userId];
+  return demoRegistrations.load(userId);
 }
 
 export async function saveCompanyRegistration(
@@ -56,8 +51,7 @@ export async function saveCompanyRegistration(
 ): Promise<void> {
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
-    const registrations = { ...(await loadDemoRegistrations()), [userId]: values };
-    await AsyncStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(registrations));
+    await demoRegistrations.save(userId, values);
     return;
   }
   const { data, error } = await supabase

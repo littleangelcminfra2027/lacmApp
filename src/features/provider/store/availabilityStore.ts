@@ -4,9 +4,12 @@ import { persist } from 'zustand/middleware';
 import { persistStorage } from '@/services/storage';
 
 interface AvailabilityState {
-  /** Whether the provider takes new work; the inbox header toggles it. */
-  isAvailable: boolean;
-  setAvailable: (isAvailable: boolean) => void;
+  /**
+   * Whether each provider takes new work; the inbox header toggles it. Kept per
+   * account, so a shared phone doesn't mark the next person as busy.
+   */
+  byUser: Record<string, boolean>;
+  setAvailable: (userId: string, isAvailable: boolean) => void;
 }
 
 /**
@@ -16,9 +19,11 @@ interface AvailabilityState {
 export const useAvailabilityStore = create<AvailabilityState>()(
   persist(
     set => ({
-      isAvailable: true,
-      setAvailable: isAvailable => set({ isAvailable }),
+      byUser: {},
+      setAvailable: (userId, isAvailable) =>
+        set(state => ({ byUser: { ...state.byUser, [userId]: isAvailable } })),
     }),
+    // An older version saved one answer for the whole phone; it is ignored.
     { name: 'lacm.availability', version: 1, storage: persistStorage },
   ),
 );

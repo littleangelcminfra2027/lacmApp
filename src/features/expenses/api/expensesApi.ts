@@ -16,7 +16,7 @@ const DEMO_DELAY_MS = 250;
 
 let demoExpenses: Expense[] = [];
 
-/** Puts the demo expenses back to the samples. Used by tests. */
+/** Puts the demo expenses back to the samples. Used by tests and between users. */
 export function resetDemoExpenses(): void {
   demoExpenses = createSampleExpenses();
 }

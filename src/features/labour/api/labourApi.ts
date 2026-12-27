@@ -26,7 +26,7 @@ let demoWorkers: SiteWorker[] = [];
 let demoAttendance: (AttendanceEntry & { siteId: string })[] = [];
 let demoAdvances: Advance[] = [];
 
-/** Puts the demo labour back to the samples. Used by tests. */
+/** Puts the demo labour back to the samples. Used by tests and between users. */
 export function resetDemoLabour(): void {
   demoWorkers = createSampleWorkers();
   demoAttendance = createSampleAttendance().map(entry => ({

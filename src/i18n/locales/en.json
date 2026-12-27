@@ -863,7 +863,7 @@
       "site": "Enter where the machine should come"
     },
     "sentTitle": "Booking request sent",
-    "sentBody": "{{owner}} usually confirms within a few hours. The booking shows on your site once it's confirmed.",
+    "sentBody": "{{owner}} usually confirms within a few hours. Find this booking any time in Profile, under My machine bookings.",
     "sentMachine": "Machine",
     "withOperator": "{{machine}} with operator",
     "sentWhen": "When",
@@ -886,7 +886,12 @@
     "usedThisMonth": "Used this month",
     "noneUsed": "No machine costs this month yet.",
     "bookMachine": "Book a machine",
-    "chatWithOwner": "Chat with {{owner}}"
+    "chatWithOwner": "Chat with {{owner}}",
+    "myTitle": "My machine bookings",
+    "myHint": "Machines you booked and their status",
+    "myEmpty": "No machines booked yet",
+    "myEmptyBody": "Every machine you book shows up here.",
+    "earlier": "Earlier"
   },
   "provider": {
     "inboxTitle": "Requests",
@@ -1067,13 +1072,18 @@
     "acceptFailed": "We couldn't place the order. Try again.",
     "ordered": "Ordered",
     "orderTitle": "Order placed with {{shop}}",
-    "orderBody": "They will deliver to your site. Pay on delivery after you check the material.",
+    "orderBody": "They will deliver to your site. Pay on delivery after you check the material. Find this order any time in Profile, under My material orders.",
     "orderItem": "Item",
     "orderItemValue": "{{item}} · {{quantity}} {{unit}}",
     "orderSite": "Site",
     "addToLog": "Add to material log",
     "callShop": "Call {{shop}}",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "myTitle": "My material orders",
+    "myHint": "Quotes you asked for and orders you placed",
+    "myEmpty": "No material orders yet",
+    "myEmptyBody": "Ask nearby shops for a price. Your quotes and orders show up here.",
+    "orderedFrom": "{{shop}} · {{amount}}"
   },
   "notifications": {
     "title": "Notifications",

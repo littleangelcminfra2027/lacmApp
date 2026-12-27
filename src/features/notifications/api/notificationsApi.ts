@@ -15,7 +15,7 @@ const PAGE_SIZE = 50;
 
 let demoNotifications: AppNotification[] = createSampleNotifications();
 
-/** Puts the demo notifications back to the samples. Used by tests. */
+/** Puts the demo notifications back to the samples. Used by tests and between users. */
 export function resetDemoNotifications(): void {
   demoNotifications = createSampleNotifications();
 }

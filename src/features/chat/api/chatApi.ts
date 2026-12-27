@@ -25,7 +25,7 @@ function assertUserId(id: string): void {
 
 let demoChats: Record<string, ChatMessage[]> = createSampleChats();
 
-/** Puts the demo chats back to the sample. Used by tests. */
+/** Puts the demo chats back to the sample. Used by tests and between users. */
 export function resetDemoChats(): void {
   demoChats = createSampleChats();
 }

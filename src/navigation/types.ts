@@ -84,6 +84,8 @@ export type RootStackParamList = {
   MachineProfile: { machineId: string; site?: SiteRef };
   MachineBooking: { machineId: string; site?: SiteRef };
   BookingSent: { bookingId: string };
+  /** Every machine the customer booked. */
+  MyBookings: undefined;
   Requests: undefined;
   SendQuote: { requestId: string };
   /** Confirmation after accepting a job, hire or booking (design 72). */
@@ -93,6 +95,8 @@ export type RootStackParamList = {
   Materials: { site?: SiteRef; category?: PurchaseCategory } | undefined;
   CompareQuotes: { requestId: string };
   OrderPlaced: { requestId: string };
+  /** Every quote request and material order the customer made. */
+  MyMaterialOrders: undefined;
   Notifications: undefined;
   RateReview: { name: string; work: string; area: string; finishedOn: string };
   Saved: { tab?: 'workers' | 'machines' | 'suppliers' } | undefined;

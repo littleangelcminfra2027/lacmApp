@@ -5,6 +5,8 @@ import { useStoresHydrated } from '@/hooks/useStoresHydrated';
 import { changeAppLanguage } from '@/i18n';
 import { usePreferencesStore } from '@/store/preferencesStore';
 
+import { useUserDataCleanup } from './useUserDataCleanup';
+
 /**
  * Everything the app needs before showing the first screen: saved settings
  * loaded from disk and the saved language applied. Returns true when ready.
@@ -14,6 +16,7 @@ export function useAppBootstrap(): boolean {
   const [languageReady, setLanguageReady] = useState(false);
 
   useAuthSessionSync();
+  useUserDataCleanup();
 
   useEffect(() => {
     if (!storesHydrated) {

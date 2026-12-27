@@ -1,4 +1,5 @@
 import { supabase } from '@/services/supabase/client';
+import { createUserStorage } from '@/services/userStorage';
 import { delay } from '@/utils/delay';
 
 import type { BookingValues } from '../schemas/bookingSchema';
@@ -10,20 +11,20 @@ import type { BookingSite, MachineBooking, RentalMachine } from './types';
 /**
  * Machines for hire and the bookings a customer makes. Machine listings come
  * from sample data in both modes until the public listings query is built,
- * like worker search. Bookings are saved to Supabase in live mode and kept in
- * memory in demo mode.
+ * like worker search. Bookings are saved to Supabase in live mode and on the
+ * phone in demo mode.
  */
 
 const BOOKINGS_TABLE = 'machine_bookings';
 const DEMO_DELAY_MS = 250;
 
-let demoBookings: MachineBooking[] = [];
+/** Demo bookings each user made, shown next to the samples. */
+const demoBookings = createUserStorage<MachineBooking[]>('lacm.demoBookings');
 
 /** Puts the demo bookings back to the samples. Used by tests. */
-export function resetDemoBookings(): void {
-  demoBookings = createSampleBookings();
+export async function resetDemoBookings(): Promise<void> {
+  await demoBookings.clear();
 }
-resetDemoBookings();
 
 export async function fetchMachines(): Promise<RentalMachine[]> {
   await delay(DEMO_DELAY_MS);
@@ -85,7 +86,10 @@ function fromRow(row: BookingRow): MachineBooking {
 export async function fetchMyBookings(customerId: string): Promise<MachineBooking[]> {
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
-    return [...demoBookings].sort((a, b) => a.date.localeCompare(b.date));
+    const booked = (await demoBookings.load(customerId)) ?? [];
+    return [...createSampleBookings(), ...booked].sort((a, b) =>
+      a.date.localeCompare(b.date),
+    );
   }
   const { data, error } = await supabase
     .from(BOOKINGS_TABLE)
@@ -131,7 +135,8 @@ export async function requestBooking(
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
     const saved = { ...booking, id: `bk-${Date.now()}` };
-    demoBookings = [...demoBookings, saved];
+    const booked = (await demoBookings.load(customerId)) ?? [];
+    await demoBookings.save(customerId, [...booked, saved]);
     return saved;
   }
   const { data, error } = await supabase

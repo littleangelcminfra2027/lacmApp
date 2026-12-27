@@ -12,6 +12,7 @@ import {
   Screen,
 } from '@/components';
 import type { RootStackScreenProps } from '@/navigation/types';
+import { useSessionStore } from '@/store/sessionStore';
 import { colors, radius, spacing } from '@/theme';
 import { callPhone } from '@/utils/contact';
 import { toIsoDate } from '@/utils/date';
@@ -33,7 +34,8 @@ type Props = RootStackScreenProps<'Requests'>;
 
 function AvailabilitySwitch() {
   const { t } = useTranslation();
-  const isAvailable = useAvailabilityStore(state => state.isAvailable);
+  const userId = useSessionStore(state => state.user?.id ?? '');
+  const isAvailable = useAvailabilityStore(state => state.byUser[userId] ?? true);
   const setAvailable = useAvailabilityStore(state => state.setAvailable);
   return (
     <View style={styles.availability}>
@@ -42,7 +44,7 @@ function AvailabilitySwitch() {
       </AppText>
       <Switch
         value={isAvailable}
-        onValueChange={setAvailable}
+        onValueChange={value => setAvailable(userId, value)}
         trackColor={{ true: colors.primaryLight, false: colors.borderStrong }}
         thumbColor={colors.surface}
         accessibilityLabel={t('provider.availableHint')}
