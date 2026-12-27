@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StyleSheet,
   View,
@@ -50,10 +49,9 @@ export function Screen({
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor }]} edges={edges}>
       {header}
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Needed on Android too: the app draws edge to edge, so Android no longer
+          shrinks the window (adjustResize) when the keyboard opens. */}
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         {body}
         {footer ? <View style={styles.footer}>{footer}</View> : null}
       </KeyboardAvoidingView>
