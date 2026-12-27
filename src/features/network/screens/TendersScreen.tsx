@@ -71,9 +71,7 @@ export function TendersScreen({ navigation }: Props) {
           <Button
             title={t('network.tenders.apply')}
             size="md"
-            onPress={() =>
-              navigation.navigate('ApplyForWork', { projectId: item.projectId })
-            }
+            onPress={() => navigation.navigate('ApplyForTender', { tenderId: item.id })}
           />
         </Card>
       </AnimatedListItem>

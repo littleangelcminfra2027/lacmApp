@@ -18,6 +18,7 @@ export function HomeScreen({ navigation }: Props) {
 
   const openSearch = () => navigation.navigate('Search');
   const openPostJob = () => navigation.navigate('PostJob');
+  const openMachines = () => navigation.navigate('MachineList');
   const openMaterials = () => navigation.navigate('Materials');
   const openNotifications = () => navigation.navigate('Notifications');
   const openCategory = (key: HomeCategoryKey) => {
@@ -63,6 +64,7 @@ export function HomeScreen({ navigation }: Props) {
         onSearch={openSearch}
         onPostJob={openPostJob}
         onSwitchToFull={() => setHomeMode('full')}
+        onOpenMachines={openMachines}
         onOpenMaterials={openMaterials}
         onOpenNotifications={openNotifications}
         banner={banner}
@@ -82,6 +84,8 @@ export function HomeScreen({ navigation }: Props) {
       banner={banner}
       onOpenWorker={workerId => navigation.navigate('WorkerProfile', { workerId })}
       onOpenMachine={machineId => navigation.navigate('MachineProfile', { machineId })}
+      onSeeAllMachines={openMachines}
+      onOpenMaterials={openMaterials}
     />
   );
 }

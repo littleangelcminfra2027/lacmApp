@@ -4,10 +4,16 @@ import { useSessionStore } from '@/store/sessionStore';
 
 import {
   submitMeetingRequest,
+  submitTenderApplication,
   submitVendorRequest,
   submitWorkApplication,
 } from '../api/requestsApi';
-import type { MeetingRequest, VendorRequest, WorkApplication } from '../api/requestTypes';
+import type {
+  MeetingRequest,
+  TenderApplication,
+  VendorRequest,
+  WorkApplication,
+} from '../api/requestTypes';
 
 function useSignedInUserId(): () => string {
   const userId = useSessionStore(state => state.user?.id);
@@ -24,6 +30,14 @@ export function useSubmitWorkApplication() {
   return useMutation({
     mutationFn: (application: WorkApplication) =>
       submitWorkApplication(requireUser(), application),
+  });
+}
+
+export function useSubmitTenderApplication() {
+  const requireUser = useSignedInUserId();
+  return useMutation({
+    mutationFn: (application: TenderApplication) =>
+      submitTenderApplication(requireUser(), application),
   });
 }
 

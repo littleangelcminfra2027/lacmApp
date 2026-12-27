@@ -19,6 +19,7 @@ export function RequestFilterChips({ value, counts, onChange }: RequestFilterChi
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
+      style={styles.scroll}
       contentContainerStyle={styles.row}
     >
       {REQUEST_FILTERS.map(filter => (
@@ -37,6 +38,10 @@ export function RequestFilterChips({ value, counts, onChange }: RequestFilterChi
 }
 
 const styles = StyleSheet.create({
+  // A sideways ScrollView takes any spare height, which stretches the chips on a short list.
+  scroll: {
+    flexGrow: 0,
+  },
   row: {
     gap: spacing.sm,
   },

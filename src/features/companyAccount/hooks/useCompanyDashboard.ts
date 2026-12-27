@@ -8,13 +8,15 @@ import {
 } from '../api/companyDashboardApi';
 import type { VendorDecision } from '../api/types';
 
-const dashboardKey = (userId: string | undefined) =>
-  ['companyDashboard', userId] as const;
+export const companyDashboardKeys = {
+  all: ['companyDashboard'] as const,
+  mine: (userId: string | undefined) => ['companyDashboard', userId] as const,
+};
 
 export function useCompanyDashboard() {
   const user = useSessionStore(state => state.user);
   return useQuery({
-    queryKey: dashboardKey(user?.id),
+    queryKey: companyDashboardKeys.mine(user?.id),
     queryFn: () => (user ? fetchCompanyDashboard(user) : null),
     enabled: user !== null,
   });
@@ -26,7 +28,8 @@ export function useDecideVendorApplication() {
   return useMutation({
     mutationFn: ({ id, decision }: { id: string; decision: VendorDecision }) =>
       decideVendorApplication(id, decision),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: dashboardKey(userId) }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: companyDashboardKeys.mine(userId) }),
   });
 }
 

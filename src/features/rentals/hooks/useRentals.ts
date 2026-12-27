@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 
 import { useSessionStore } from '@/store/sessionStore';
+import { matchesWords } from '@/utils/matchesWords';
 
 import {
   fetchMachine,
@@ -19,6 +21,25 @@ export const rentalQueryKeys = {
 
 export function useMachines() {
   return useQuery({ queryKey: rentalQueryKeys.machines, queryFn: fetchMachines });
+}
+
+/** Machines for hire that match the words typed on Search; none until something is typed. */
+export function useMachineSearch(query: string) {
+  const { t } = useTranslation();
+  return useQuery({
+    queryKey: rentalQueryKeys.machines,
+    queryFn: fetchMachines,
+    select: machines =>
+      machines.filter(machine =>
+        matchesWords(query, [
+          machine.title,
+          machine.model,
+          t(`machineTypes.${machine.machineType}`),
+          machine.ownerName,
+          machine.area,
+        ]),
+      ),
+  });
 }
 
 export function useMachine(machineId: string) {

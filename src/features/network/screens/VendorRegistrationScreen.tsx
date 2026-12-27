@@ -199,19 +199,21 @@ function VendorForm({ company, onClose }: VendorFormProps) {
                   {t(`network.vendor.fleetHints.${item}`)}
                 </AppText>
               </View>
-              <Controller
-                control={control}
-                name={`fleet.${item}`}
-                render={({ field: { value, onChange } }) => (
-                  <NumberStepper
-                    value={value}
-                    onChange={onChange}
-                    min={0}
-                    max={999}
-                    accessibilityLabel={t(`network.vendor.fleetItems.${item}`)}
-                  />
-                )}
-              />
+              <View style={styles.stepper}>
+                <Controller
+                  control={control}
+                  name={`fleet.${item}`}
+                  render={({ field: { value, onChange } }) => (
+                    <NumberStepper
+                      value={value}
+                      onChange={onChange}
+                      min={0}
+                      max={999}
+                      accessibilityLabel={t(`network.vendor.fleetItems.${item}`)}
+                    />
+                  )}
+                />
+              </View>
             </View>
           ))}
           {formState.errors.fleet?.message ? (
@@ -290,5 +292,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
+  },
+  stepper: {
+    width: 150,
   },
 });

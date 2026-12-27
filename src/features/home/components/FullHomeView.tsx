@@ -28,6 +28,10 @@ export interface FullHomeViewProps {
   onSwitchToSimple: () => void;
   onOpenWorker: (workerId: string) => void;
   onOpenMachine: (machineId: string) => void;
+  /** "See all" next to machines. */
+  onSeeAllMachines: () => void;
+  /** "See all" next to suppliers: ask them for quotes. */
+  onOpenMaterials: () => void;
   /** A department tile was tapped. */
   onSelectCategory: (key: HomeCategoryKey) => void;
   /** "See all" next to the departments. */
@@ -46,6 +50,8 @@ export function FullHomeView({
   onSwitchToSimple,
   onOpenWorker,
   onOpenMachine,
+  onSeeAllMachines,
+  onOpenMaterials,
   onSelectCategory,
   onSeeAllCategories,
   onSeeAllRequirements,
@@ -112,7 +118,7 @@ export function FullHomeView({
         </View>
 
         <View style={styles.section}>
-          <SectionHeader title={t('home.machinesNearYou')} onSeeAll={onSearch} />
+          <SectionHeader title={t('home.machinesNearYou')} onSeeAll={onSeeAllMachines} />
           <View style={styles.stack}>
             {data.machines.map(machine => (
               <MachineCard
@@ -125,7 +131,7 @@ export function FullHomeView({
         </View>
 
         <View style={styles.section}>
-          <SectionHeader title={t('home.suppliersNearYou')} onSeeAll={onSearch} />
+          <SectionHeader title={t('home.suppliersNearYou')} onSeeAll={onOpenMaterials} />
           <View style={styles.suppliers}>
             {data.suppliers.map((supplier, index) => (
               <View key={supplier.id} style={index > 0 ? styles.divider : null}>

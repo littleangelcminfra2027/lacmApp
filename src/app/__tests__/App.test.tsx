@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react-native';
 import { onlineManager } from '@tanstack/react-query';
 
-import { Dimensions, type ScaledSize } from 'react-native';
+import { Alert, Dimensions, type ScaledSize } from 'react-native';
 
 import { resetDemoChats } from '@/features/chat/api/chatApi';
 import { resetDemoCompanyDashboard } from '@/features/companyAccount/api/companyDashboardApi';
@@ -43,6 +43,7 @@ import { useSessionStore } from '@/store/sessionStore';
 import { toIsoDate } from '@/utils/date';
 
 import App from '../App';
+import { queryClient } from '../queryClient';
 
 const SCREEN_TIMEOUT = { timeout: 3000 };
 
@@ -123,7 +124,7 @@ async function expectHome() {
  */
 describe('App sign-up flow (demo mode)', () => {
   // Stores live for the whole file, so start every test signed out.
-  beforeEach(() => {
+  beforeEach(async () => {
     resetDemoJobs();
     resetDemoSites();
     resetDemoLabour();
@@ -139,7 +140,7 @@ describe('App sign-up flow (demo mode)', () => {
     resetDemoCompanyRequests();
     useAlertSettingsStore.setState({ byUser: {} });
     resetDemoProfiles();
-    resetDemoCompanyRegistrations();
+    await resetDemoCompanyRegistrations();
     resetDemoCompanyDashboard();
     resetDemoContracts();
     resetDemoCompanyPosts();
@@ -884,7 +885,7 @@ describe('App sign-up flow (demo mode)', () => {
     ).toBeTruthy();
 
     const userId = useSessionStore.getState().user?.id ?? '';
-    expect(demoCompanyRegistration(userId)).toMatchObject({
+    expect(await demoCompanyRegistration(userId)).toMatchObject({
       gstin: '08ABCDE1234F1Z5',
       sectors: ['solar'],
       officers: [
@@ -1031,6 +1032,155 @@ describe('App sign-up flow (demo mode)', () => {
       await screen.findByText('BOQ, cable trenching', {}, SCREEN_TIMEOUT),
     ).toBeTruthy();
   }, 40000);
+
+  it('goes back from every signup form to the role screen', async () => {
+    await signInAs('98290 41260', 'Worker / Contractor');
+    const forms = [
+      { save: 'Save profile', next: 'Machine owner' },
+      { save: 'Save machine', next: 'Supplier' },
+      { save: 'Save shop', next: 'Company' },
+      { save: 'Next: Add officers', next: 'Customer' },
+    ];
+    for (const { save, next } of forms) {
+      await screen.findByText(save, {}, SCREEN_TIMEOUT);
+      await fireEvent.press(screen.getByLabelText('Back'));
+      await fireEvent.press(await screen.findByText(next, {}, SCREEN_TIMEOUT));
+      await fireEvent.press(screen.getByText(`Continue as ${next}`));
+    }
+    await expectHome();
+  }, 30000);
+
+  it('sends a phone user who picks officer to the work email login', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await signInAs('98290 41261', 'Customer');
+    await expectHome();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Profile' }));
+    await fireEvent.press(
+      await screen.findByLabelText('Switch role', {}, SCREEN_TIMEOUT),
+    );
+    await fireEvent.press(await screen.findByText('Company officer', {}, SCREEN_TIMEOUT));
+    expect(screen.queryByText('Continue as Company officer')).toBeNull();
+    await fireEvent.press(screen.getByText('Company login'));
+
+    const buttons = alert.mock.calls[0]?.[2];
+    alert.mockRestore();
+    await act(async () =>
+      buttons?.find(button => button.text === 'Log out')?.onPress?.(),
+    );
+    expect(
+      await screen.findByText(
+        'Company or officer? Log in with work email',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+    expect(useSessionStore.getState().role).toBeNull();
+  }, 20000);
+
+  it('lets a company whose registration is gone sign up again', async () => {
+    await registerCompany('98290 41262');
+    await resetDemoCompanyRegistrations();
+    await act(() => queryClient.resetQueries());
+
+    expect(
+      await screen.findByText(
+        "We couldn't find your company account",
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Projects' }));
+    const [signUpAgain] = await screen.findAllByRole(
+      'button',
+      { name: 'Register your company' },
+      SCREEN_TIMEOUT,
+    );
+    await fireEvent.press(signUpAgain!);
+    expect(
+      await screen.findByText('Next: Add officers', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+  }, 30000);
+
+  it('finds machines and materials from Home and Search', async () => {
+    await signInAs('98290 41263', 'Customer');
+    await expectHome();
+    await screen.findByText('Suppliers near you', {}, SCREEN_TIMEOUT);
+
+    // Live requirements, workers, machines and suppliers each have a "See all".
+    const seeAll = screen.getAllByText('See all');
+    await fireEvent.press(seeAll[seeAll.length - 2]!);
+    expect(
+      await screen.findByText('Water tanker 6,000 litres', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Back'));
+    await fireEvent.press(seeAll[seeAll.length - 1]!);
+    expect(
+      await screen.findByText('Browse by category', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Back'));
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Search' }));
+    const searchBox = await screen.findByPlaceholderText(
+      'Search mason, plumber, electrician…',
+      {},
+      SCREEN_TIMEOUT,
+    );
+    await fireEvent.changeText(searchBox, 'JCB');
+    expect(
+      await screen.findByLabelText('JCB 3DX Super backhoe loader', {}, SCREEN_TIMEOUT),
+    ).toBeTruthy();
+    expect(screen.queryByText('No workers match')).toBeNull();
+
+    await fireEvent.changeText(searchBox, 'steel');
+    await fireEvent.press(
+      await screen.findByLabelText('Steel / TMT', {}, SCREEN_TIMEOUT),
+    );
+    expect(
+      await screen.findByPlaceholderText(
+        'For example, 12 mm TMT bars',
+        {},
+        SCREEN_TIMEOUT,
+      ),
+    ).toBeTruthy();
+  }, 30000);
+
+  it('applies for a tender with a price', async () => {
+    await signInAs('98290 41264', 'Customer');
+    await expectHome();
+    await fireEvent.press(await screen.findByText('Tender & BOQ', {}, SCREEN_TIMEOUT));
+    await fireEvent.press(await screen.findByText('Subcontracts', {}, SCREEN_TIMEOUT));
+    await waitFor(
+      () => expect(screen.getAllByText('Apply')).toHaveLength(1),
+      SCREEN_TIMEOUT,
+    );
+    await fireEvent.press(screen.getByText('Apply'));
+
+    await fireEvent.press(
+      await screen.findByText('Send application', {}, SCREEN_TIMEOUT),
+    );
+    expect(await screen.findByText('Enter your price in crore')).toBeTruthy();
+    expect(screen.getByText('Pick the day you can start')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Your price in crore'), '8.2');
+    const today = new Date();
+    await fireEvent.press(screen.getByLabelText('Available from'));
+    await fireEvent.press(
+      screen.getByLabelText(
+        today.toLocaleDateString('en', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }),
+      ),
+    );
+    await fireEvent.press(screen.getByText('Send application'));
+    expect(await screen.findByText('Application sent', {}, SCREEN_TIMEOUT)).toBeTruthy();
+    expect(screen.getByText('Pipe rack fabrication')).toBeTruthy();
+    expect(demoCompanyRequests().tenderApplications).toEqual([
+      { tenderId: 'td-3', priceCrore: 8.2, availableFrom: toIsoDate(today) },
+    ]);
+    expect(demoCompanyRequests().applications).toEqual([]);
+  }, 30000);
 
   it('saves a worker and finds them in Saved', async () => {
     await signInAs('98290 41248', 'Customer');

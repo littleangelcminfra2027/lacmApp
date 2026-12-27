@@ -21,6 +21,7 @@ export {
 export { useCompany, usePostProjectNeeds, usePublishTender } from './hooks/useNetwork';
 export { formatCrore } from './utils/format';
 export { AlertSettingsScreen } from './screens/AlertSettingsScreen';
+export { ApplyForTenderScreen } from './screens/ApplyForTenderScreen';
 export { ApplyForWorkScreen } from './screens/ApplyForWorkScreen';
 export { CompaniesScreen } from './screens/CompaniesScreen';
 export { CompanyProfileScreen } from './screens/CompanyProfileScreen';

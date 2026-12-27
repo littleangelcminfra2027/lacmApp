@@ -11,7 +11,11 @@ interface SessionState {
   completedSignups: UserRole[];
   setUser: (user: AuthUser) => void;
   setRole: (role: UserRole) => void;
+  /** Goes back to the role screen, e.g. after picking the wrong role. */
+  clearRole: () => void;
   markSignupComplete: (role: UserRole) => void;
+  /** Opens a role's signup form again, when what it saved can't be found. */
+  reopenSignup: (role: UserRole) => void;
   clearSession: () => void;
 }
 
@@ -27,12 +31,17 @@ export const useSessionStore = create<SessionState>()(
       completedSignups: [],
       setUser: user => set({ user }),
       setRole: role => set({ role }),
+      clearRole: () => set({ role: null }),
       markSignupComplete: role =>
         set(state =>
           state.completedSignups.includes(role)
             ? state
             : { completedSignups: [...state.completedSignups, role] },
         ),
+      reopenSignup: role =>
+        set(state => ({
+          completedSignups: state.completedSignups.filter(item => item !== role),
+        })),
       clearSession: () => set({ user: null, role: null, completedSignups: [] }),
     }),
     {

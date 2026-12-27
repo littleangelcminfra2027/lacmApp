@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Button, Chip, Screen, TextField } from '@/components';
 import { AddressFields, FormSection, useFieldErrorText } from '@/forms';
+import { useBackHandler } from '@/hooks/useBackHandler';
 import { useSessionStore } from '@/store/sessionStore';
 import { spacing } from '@/theme';
 
@@ -70,6 +71,8 @@ function RateInputs({
 export function MachineSignupScreen() {
   const { t } = useTranslation();
   const user = useSessionStore(state => state.user);
+  const clearRole = useSessionStore(state => state.clearRole);
+  useBackHandler(clearRole);
   const saveListing = useSaveMachineListing();
   const errorText = useFieldErrorText();
 
@@ -99,6 +102,7 @@ export function MachineSignupScreen() {
         <AppHeader
           title={t('machineSignup.title')}
           subtitle={t('role.machine_owner.name')}
+          onBack={clearRole}
         />
       }
       footer={

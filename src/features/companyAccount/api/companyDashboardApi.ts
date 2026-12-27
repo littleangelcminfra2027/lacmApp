@@ -84,7 +84,7 @@ interface VendorRequestRow {
 
 async function loadAccount(userId: string): Promise<CompanyAccount | null> {
   if (!supabase) {
-    const registration = demoCompanyRegistration(userId);
+    const registration = await demoCompanyRegistration(userId);
     const admin = registration?.officers[0];
     if (!registration || !admin) {
       return null;
@@ -127,7 +127,7 @@ export async function findOfficerAccount(email: string): Promise<CompanyAccount 
     if (email === SAMPLE_OFFICER_EMAIL) {
       return SAMPLE_OFFICER_ACCOUNT;
     }
-    const found = demoOfficerRegistration(email);
+    const found = await demoOfficerRegistration(email);
     return found
       ? {
           name: found.registration.companyName,

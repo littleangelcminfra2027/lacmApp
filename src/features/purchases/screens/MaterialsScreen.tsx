@@ -51,7 +51,7 @@ export function MaterialsScreen({ navigation, route }: Props) {
   >({
     resolver: zodResolver(quoteRequestSchema),
     defaultValues: emptyQuoteRequest(
-      'cement',
+      route.params?.category ?? 'cement',
       site ? `${site.name}, ${site.address}` : '',
     ),
   });

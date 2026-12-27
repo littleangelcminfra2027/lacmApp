@@ -1,10 +1,10 @@
-import { ClipboardCheck } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
-import { AppHeader, EmptyState, LoadingView, Screen } from '@/components';
+import { AppHeader, LoadingView, Screen } from '@/components';
 import { ContractsView } from '@/features/contracts';
 import type { MainTabScreenProps } from '@/navigation/types';
 
+import { CompanyAccountNotice } from '../components/CompanyAccountNotice';
 import { useCompanyId } from '../hooks/useCompanyDashboard';
 
 type Props = MainTabScreenProps<'Sites'>;
@@ -20,11 +20,7 @@ export function CompanyContractsScreen({ navigation }: Props) {
   if (!companyId) {
     return (
       <Screen edges={[]} header={<AppHeader title={t('contracts.title')} />}>
-        <EmptyState
-          icon={ClipboardCheck}
-          title={t('companyDashboard.reviewTitle')}
-          body={t('companyDashboard.reviewBody')}
-        />
+        <CompanyAccountNotice />
       </Screen>
     );
   }

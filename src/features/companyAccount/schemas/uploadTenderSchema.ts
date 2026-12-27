@@ -1,12 +1,7 @@
 import { z } from 'zod';
 
 import { TENDER_AUDIENCES, TENDER_TYPES } from '@/features/network';
-
-/** "42" or "1,450.5" crore -> a number; anything else -> NaN. */
-function parseCrore(text: string): number {
-  const value = Number(text.replace(/,/g, ''));
-  return Number.isFinite(value) && value > 0 ? value : Number.NaN;
-}
+import { parseCrore } from '@/utils/money';
 
 /** Error messages are i18n keys so the screen can show them in any language. */
 export const uploadTenderSchema = z.object({

@@ -1,11 +1,4 @@
-import {
-  Building2,
-  ClipboardCheck,
-  FileSignature,
-  IndianRupee,
-  Plus,
-  Upload,
-} from 'lucide-react-native';
+import { FileSignature, IndianRupee, Plus, Upload } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +6,6 @@ import {
   AnimatedListItem,
   AppText,
   Card,
-  EmptyState,
   LoadingView,
   Screen,
   SectionHeader,
@@ -26,12 +18,14 @@ import { spacing } from '@/theme';
 import { formatRupeesCompact } from '@/utils/format';
 
 import type { CompanyDashboard } from '../api/types';
+import { CompanyAccountNotice } from '../components/CompanyAccountNotice';
 import { DashboardHeader } from '../components/DashboardHeader';
 import { DashboardProjectRow } from '../components/DashboardProjectRow';
 import { QuickAction } from '../components/QuickAction';
 import { VendorApplicationCard } from '../components/VendorApplicationCard';
 import {
   useCompanyDashboard,
+  useCompanyId,
   useDecideVendorApplication,
 } from '../hooks/useCompanyDashboard';
 
@@ -42,8 +36,8 @@ const DASHBOARD_PROJECTS = 3;
 
 /** The company's home tab (design 46). */
 export function CompanyDashboardScreen({ navigation }: Props) {
-  const { t } = useTranslation();
   const { data: dashboard, isPending } = useCompanyDashboard();
+  const { companyId } = useCompanyId();
 
   const header = (
     <DashboardHeader
@@ -55,34 +49,10 @@ export function CompanyDashboardScreen({ navigation }: Props) {
   if (isPending) {
     return <LoadingView />;
   }
-  if (!dashboard) {
+  if (!dashboard || !companyId) {
     return (
       <Screen edges={[]} header={header}>
-        <EmptyState
-          icon={Building2}
-          title={t('companyDashboard.noAccount')}
-          body={t('companyDashboard.noAccountHint')}
-        />
-      </Screen>
-    );
-  }
-  const { companyId, status } = dashboard.account;
-  if (status !== 'approved' || !companyId) {
-    return (
-      <Screen edges={[]} header={header}>
-        <EmptyState
-          icon={ClipboardCheck}
-          title={t(
-            status === 'rejected'
-              ? 'companyDashboard.rejectedTitle'
-              : 'companyDashboard.reviewTitle',
-          )}
-          body={t(
-            status === 'rejected'
-              ? 'companyDashboard.rejectedBody'
-              : 'companyDashboard.reviewBody',
-          )}
-        />
+        <CompanyAccountNotice />
       </Screen>
     );
   }

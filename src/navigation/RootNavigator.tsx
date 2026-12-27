@@ -17,6 +17,7 @@ import { MachineSignupScreen } from '@/features/machines';
 import { MaterialReceivedScreen } from '@/features/materials';
 import {
   AlertSettingsScreen,
+  ApplyForTenderScreen,
   ApplyForWorkScreen,
   CompaniesScreen,
   CompanyProfileScreen,
@@ -177,6 +178,7 @@ export function RootNavigator() {
           <Stack.Screen name="Projects" component={ProjectsScreen} />
           <Stack.Screen name="ProjectDetail" component={ProjectDetailScreen} />
           <Stack.Screen name="ApplyForWork" component={ApplyForWorkScreen} />
+          <Stack.Screen name="ApplyForTender" component={ApplyForTenderScreen} />
           <Stack.Screen name="VendorRegistration" component={VendorRegistrationScreen} />
           <Stack.Screen name="RequestMeeting" component={RequestMeetingScreen} />
           <Stack.Screen name="LiveRequirements" component={LiveRequirementsScreen} />

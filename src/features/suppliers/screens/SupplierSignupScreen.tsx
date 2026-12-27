@@ -15,6 +15,7 @@ import {
   TextField,
 } from '@/components';
 import { AddressFields, FormSection, useFieldErrorText } from '@/forms';
+import { useBackHandler } from '@/hooks/useBackHandler';
 import { useSessionStore } from '@/store/sessionStore';
 import { spacing } from '@/theme';
 import { formatHour, formatWeekday } from '@/utils/format';
@@ -43,6 +44,8 @@ function toggle<T>(list: readonly T[], item: T): T[] {
 export function SupplierSignupScreen() {
   const { t, i18n } = useTranslation();
   const user = useSessionStore(state => state.user);
+  const clearRole = useSessionStore(state => state.clearRole);
+  useBackHandler(clearRole);
   const saveShop = useSaveSupplierShop();
   const errorText = useFieldErrorText();
 
@@ -70,7 +73,11 @@ export function SupplierSignupScreen() {
       scroll
       edges={['bottom']}
       header={
-        <AppHeader title={t('supplierSignup.title')} subtitle={t('role.supplier.name')} />
+        <AppHeader
+          title={t('supplierSignup.title')}
+          subtitle={t('role.supplier.name')}
+          onBack={clearRole}
+        />
       }
       footer={
         <>

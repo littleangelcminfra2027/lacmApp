@@ -1,3 +1,4 @@
+import { AsyncStorage } from '@/services/storage';
 import { supabase } from '@/services/supabase/client';
 import { delay } from '@/utils/delay';
 
@@ -6,22 +7,33 @@ import type { CompanySignupValues } from '../schemas/companySignupSchema';
 /**
  * Company registration (designs 44, 58 and 77). LACM checks the documents
  * before the company goes live, so a new registration waits for review.
+ *
+ * Demo mode keeps registrations on the phone. The session remembers that the
+ * company signed up, so the registration has to survive a restart as well.
  */
 
 const REGISTRATIONS_TABLE = 'company_registrations';
 const OFFICERS_TABLE = 'company_officers';
 const DEMO_DELAY_MS = 300;
 
-let demoRegistrations: Record<string, CompanySignupValues> = {};
+/** Demo registrations by the id of the user who sent them. */
+type DemoRegistrations = Record<string, CompanySignupValues>;
+
+const DEMO_STORAGE_KEY = 'lacm.demoCompanyRegistrations';
+
+async function loadDemoRegistrations(): Promise<DemoRegistrations> {
+  const saved = await AsyncStorage.getItem(DEMO_STORAGE_KEY);
+  return saved ? (JSON.parse(saved) as DemoRegistrations) : {};
+}
 
 /** Forgets demo registrations. Used by tests. */
-export function resetDemoCompanyRegistrations(): void {
-  demoRegistrations = {};
+export async function resetDemoCompanyRegistrations(): Promise<void> {
+  await AsyncStorage.removeItem(DEMO_STORAGE_KEY);
 }
 
 /** The demo registration that lists this officer email, with the officer. */
-export function demoOfficerRegistration(email: string) {
-  for (const registration of Object.values(demoRegistrations)) {
+export async function demoOfficerRegistration(email: string) {
+  for (const registration of Object.values(await loadDemoRegistrations())) {
     const officer = registration.officers.find(item => item.email === email);
     if (officer) {
       return { registration, officer };
@@ -30,9 +42,11 @@ export function demoOfficerRegistration(email: string) {
   return undefined;
 }
 
-/** The registration sent in demo mode, if any. Used by tests. */
-export function demoCompanyRegistration(userId: string): CompanySignupValues | undefined {
-  return demoRegistrations[userId];
+/** The registration this user sent in demo mode, if any. */
+export async function demoCompanyRegistration(
+  userId: string,
+): Promise<CompanySignupValues | undefined> {
+  return (await loadDemoRegistrations())[userId];
 }
 
 export async function saveCompanyRegistration(
@@ -42,7 +56,8 @@ export async function saveCompanyRegistration(
 ): Promise<void> {
   if (!supabase) {
     await delay(DEMO_DELAY_MS);
-    demoRegistrations = { ...demoRegistrations, [userId]: values };
+    const registrations = { ...(await loadDemoRegistrations()), [userId]: values };
+    await AsyncStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(registrations));
     return;
   }
   const { data, error } = await supabase
@@ -80,7 +95,7 @@ export async function saveCompanyRegistration(
 /** True when this user has already registered a company. */
 export async function hasCompanyRegistration(userId: string): Promise<boolean> {
   if (!supabase) {
-    return demoRegistrations[userId] !== undefined;
+    return (await demoCompanyRegistration(userId)) !== undefined;
   }
   const { count, error } = await supabase
     .from(REGISTRATIONS_TABLE)

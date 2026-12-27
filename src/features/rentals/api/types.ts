@@ -1,3 +1,5 @@
+import type { MachineType } from '@/features/machines';
+
 import type { BookingStatus, RateUnit, SpecKey } from '../constants/rentals';
 
 export interface MachineReview {
@@ -12,8 +14,7 @@ export interface MachineReview {
 export interface RentalMachine {
   id: string;
   title: string;
-  /** Key under `machineTypes.*` in the translations. */
-  machineType: string;
+  machineType: MachineType;
   model: string;
   year: number;
   numberPlate: string;

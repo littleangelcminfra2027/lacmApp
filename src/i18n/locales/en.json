@@ -1534,6 +1534,17 @@
       "apply": "Apply",
       "empty": "No open ones right now. Check back soon."
     },
+    "tenderApply": {
+      "title": "Apply for tender",
+      "offer": "Your offer",
+      "price": "Your price",
+      "priceInCrore": "Your price in crore",
+      "notFound": "This tender is no longer open.",
+      "backToTenders": "Back to tenders",
+      "errors": {
+        "price": "Enter your price in crore"
+      }
+    },
     "directory": {
       "title": "Company Directory",
       "subtitle": "All India · authorised contacts only",

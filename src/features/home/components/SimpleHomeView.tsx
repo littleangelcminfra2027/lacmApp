@@ -24,6 +24,7 @@ export interface SimpleHomeViewProps {
   onSearch: () => void;
   onPostJob: () => void;
   onSwitchToFull: () => void;
+  onOpenMachines: () => void;
   onOpenMaterials: () => void;
   onOpenNotifications: () => void;
   /** Shown at the top of the page, e.g. a provider's requests card. */
@@ -64,6 +65,7 @@ export function SimpleHomeView({
   onSearch,
   onPostJob,
   onSwitchToFull,
+  onOpenMachines,
   onOpenMaterials,
   onOpenNotifications,
   banner,
@@ -131,7 +133,7 @@ export function SimpleHomeView({
             icon={Truck}
             title={t('simpleHome.machines')}
             hint={t('simpleHome.machinesHint')}
-            onPress={onSearch}
+            onPress={onOpenMachines}
           />
           <BigTile
             icon={Package}

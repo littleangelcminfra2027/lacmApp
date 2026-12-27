@@ -5,6 +5,8 @@ import type {
 } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import type { PurchaseCategory } from '@/features/purchases';
+
 export type MainTabParamList = {
   Home: undefined;
   Search: undefined;
@@ -87,7 +89,8 @@ export type RootStackParamList = {
   /** Confirmation after accepting a job, hire or booking (design 72). */
   RequestAccepted: { requestId: string };
   Earnings: undefined;
-  Materials: { site?: SiteRef } | undefined;
+  /** `category` is picked to start with, e.g. from a search for "cement". */
+  Materials: { site?: SiteRef; category?: PurchaseCategory } | undefined;
   CompareQuotes: { requestId: string };
   OrderPlaced: { requestId: string };
   Notifications: undefined;
@@ -113,6 +116,7 @@ export type RootStackParamList = {
   Projects: { sector?: NetworkSector } | undefined;
   ProjectDetail: { projectId: string };
   ApplyForWork: { projectId: string };
+  ApplyForTender: { tenderId: string };
   LiveRequirements: undefined;
   AlertSettings: undefined;
   Tenders: undefined;

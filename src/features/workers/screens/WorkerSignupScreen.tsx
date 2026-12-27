@@ -15,6 +15,7 @@ import {
   TextField,
 } from '@/components';
 import { AddressFields, FormSection, useFieldErrorText } from '@/forms';
+import { useBackHandler } from '@/hooks/useBackHandler';
 import { useSessionStore } from '@/store/sessionStore';
 import { colors, spacing } from '@/theme';
 import { toDisplayPhone } from '@/utils/phone';
@@ -35,6 +36,8 @@ const MAX_EXPERIENCE_YEARS = 60;
 export function WorkerSignupScreen() {
   const { t } = useTranslation();
   const user = useSessionStore(state => state.user);
+  const clearRole = useSessionStore(state => state.clearRole);
+  useBackHandler(clearRole);
   const saveProfile = useSaveWorkerProfile();
 
   const { control, handleSubmit, watch } = useForm<
@@ -65,6 +68,7 @@ export function WorkerSignupScreen() {
         <AppHeader
           title={t('workerSignup.title')}
           subtitle={t('workerSignup.subtitle')}
+          onBack={clearRole}
         />
       }
       footer={

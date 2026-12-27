@@ -22,6 +22,15 @@ export interface WorkApplication {
   availableFrom: string;
 }
 
+/** A contractor's offer for one tender, work order or subcontract. */
+export interface TenderApplication {
+  tenderId: string;
+  /** What they would do the work for, in crore rupees. */
+  priceCrore: number;
+  /** ISO date. */
+  availableFrom: string;
+}
+
 export interface VendorRequest {
   companyId: string;
   supplies: VendorSupply[];

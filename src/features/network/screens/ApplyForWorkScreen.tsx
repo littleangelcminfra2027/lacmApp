@@ -225,21 +225,23 @@ function ApplicationForm({ project, onClose }: ApplicationFormProps) {
                     {t('network.apply.projectNeeds', { count: need.quantity })}
                   </AppText>
                 </View>
-                <Controller
-                  control={control}
-                  name={`lines.${index}.quantity`}
-                  render={({ field: { value, onChange } }) => (
-                    <NumberStepper
-                      value={value}
-                      onChange={onChange}
-                      min={0}
-                      max={need.quantity}
-                      accessibilityLabel={t('network.apply.howMany', {
-                        need: need.title,
-                      })}
-                    />
-                  )}
-                />
+                <View style={styles.stepper}>
+                  <Controller
+                    control={control}
+                    name={`lines.${index}.quantity`}
+                    render={({ field: { value, onChange } }) => (
+                      <NumberStepper
+                        value={value}
+                        onChange={onChange}
+                        min={0}
+                        max={need.quantity}
+                        accessibilityLabel={t('network.apply.howMany', {
+                          need: need.title,
+                        })}
+                      />
+                    )}
+                  />
+                </View>
               </View>
             ) : null,
           )
@@ -325,5 +327,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
+  },
+  stepper: {
+    width: 150,
   },
 });

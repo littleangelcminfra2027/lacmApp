@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus } from 'lucide-react-native';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Button, DoneView, Screen } from '@/components';
+import { useBackHandler } from '@/hooks/useBackHandler';
 import { useSessionStore } from '@/store/sessionStore';
 import { spacing } from '@/theme';
 
@@ -33,6 +34,7 @@ export function CompanySignupScreen() {
   const { t } = useTranslation();
   const user = useSessionStore(state => state.user);
   const markSignupComplete = useSessionStore(state => state.markSignupComplete);
+  const clearRole = useSessionStore(state => state.clearRole);
   const save = useSaveCompanyRegistration();
   const [step, setStep] = useState<Step>('company');
 
@@ -45,6 +47,19 @@ export function CompanySignupScreen() {
     defaultValues: EMPTY_COMPANY_SIGNUP,
   });
   const officers = useFieldArray({ control, name: 'officers' });
+
+  const { isSuccess: isSent } = save;
+  const goBack = useCallback(() => {
+    if (isSent) {
+      // The registration is in, so there is no form to go back to.
+      markSignupComplete('company');
+    } else if (step === 'officers') {
+      setStep('company');
+    } else {
+      clearRole();
+    }
+  }, [clearRole, isSent, markSignupComplete, step]);
+  useBackHandler(goBack);
 
   const goToOfficers = async () => {
     if (await trigger([...STEP_ONE_FIELDS])) {
@@ -93,7 +108,7 @@ export function CompanySignupScreen() {
         <AppHeader
           title={onOfficers ? t('companySignup.officersTitle') : t('companySignup.title')}
           subtitle={onOfficers ? t('companySignup.stepTwo') : t('companySignup.stepOne')}
-          onBack={onOfficers ? () => setStep('company') : undefined}
+          onBack={goBack}
         />
       }
       footer={

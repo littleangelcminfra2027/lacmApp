@@ -35,6 +35,7 @@ import {
   REQUIREMENT_LINES,
 } from '../constants/companyAccount';
 import { useCompanyDashboard } from '../hooks/useCompanyDashboard';
+import { CompanyAccountNotice } from '../components/CompanyAccountNotice';
 import { useRequirementText } from '../hooks/useRequirementText';
 import {
   EMPTY_REQUIREMENT,
@@ -66,13 +67,11 @@ export function PostRequirementScreen({ navigation }: Props) {
   if (!companyId || !detail || detail.projects.length === 0) {
     return (
       <Screen edges={[]} header={header}>
-        <EmptyState
-          icon={ClipboardCheck}
-          title={t(
-            companyId ? 'postRequirement.noProjects' : 'companyDashboard.reviewTitle',
-          )}
-          body={companyId ? undefined : t('companyDashboard.reviewBody')}
-        />
+        {companyId ? (
+          <EmptyState icon={ClipboardCheck} title={t('postRequirement.noProjects')} />
+        ) : (
+          <CompanyAccountNotice />
+        )}
       </Screen>
     );
   }
@@ -238,21 +237,23 @@ function RequirementForm({ header, projects, onGoToDashboard }: RequirementFormP
                 {t(`postRequirement.units.${REQUIREMENT_LINE_NEEDS[line].unit}`)}
               </AppText>
             </View>
-            <Controller
-              control={control}
-              name={`quantities.${line}`}
-              render={({ field: { value, onChange } }) => (
-                <NumberStepper
-                  value={value}
-                  onChange={onChange}
-                  min={0}
-                  max={MAX_LINE_QUANTITY}
-                  accessibilityLabel={t('postRequirement.howManyOf', {
-                    line: t(`postRequirement.lines.${line}.title`),
-                  })}
-                />
-              )}
-            />
+            <View style={styles.stepper}>
+              <Controller
+                control={control}
+                name={`quantities.${line}`}
+                render={({ field: { value, onChange } }) => (
+                  <NumberStepper
+                    value={value}
+                    onChange={onChange}
+                    min={0}
+                    max={MAX_LINE_QUANTITY}
+                    accessibilityLabel={t('postRequirement.howManyOf', {
+                      line: t(`postRequirement.lines.${line}.title`),
+                    })}
+                  />
+                )}
+              />
+            </View>
           </View>
         ))}
         {quantitiesError?.message ? (
@@ -280,20 +281,22 @@ function RequirementForm({ header, projects, onGoToDashboard }: RequirementFormP
           <AppText variant="label" style={styles.flex}>
             {t('postRequirement.duration')}
           </AppText>
-          <Controller
-            control={control}
-            name="durationMonths"
-            render={({ field: { value, onChange } }) => (
-              <NumberStepper
-                value={value}
-                onChange={onChange}
-                min={1}
-                max={MAX_DURATION_MONTHS}
-                formatValue={months => t('postRequirement.months', { count: months })}
-                accessibilityLabel={t('postRequirement.duration')}
-              />
-            )}
-          />
+          <View style={styles.wideStepper}>
+            <Controller
+              control={control}
+              name="durationMonths"
+              render={({ field: { value, onChange } }) => (
+                <NumberStepper
+                  value={value}
+                  onChange={onChange}
+                  min={1}
+                  max={MAX_DURATION_MONTHS}
+                  formatValue={months => t('postRequirement.months', { count: months })}
+                  accessibilityLabel={t('postRequirement.duration')}
+                />
+              )}
+            />
+          </View>
         </View>
         {paysByDay ? (
           <View style={styles.rateRow}>
@@ -383,6 +386,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
+  },
+  stepper: {
+    width: 150,
+  },
+  /** Fits a value with a word, e.g. "3 months". */
+  wideStepper: {
+    width: 190,
   },
   rateRow: {
     flexDirection: 'row',

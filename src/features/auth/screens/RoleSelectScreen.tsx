@@ -1,6 +1,6 @@
 import { ArrowLeftRight, CircleCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader, AppText, Button, Screen } from '@/components';
@@ -11,7 +11,7 @@ import { USER_ROLES, type UserRole } from '@/types/user';
 import { toDisplayPhone } from '@/utils/phone';
 
 import { RoleOption } from '../components/RoleOption';
-import { useSaveRole } from '../hooks/useAuthMutations';
+import { useSaveRole, useSignOut } from '../hooks/useAuthMutations';
 import { authErrorMessageKey } from '../utils/authErrorMessage';
 
 type Props = RootStackScreenProps<'RoleSelect' | 'SwitchRole'>;
@@ -22,9 +22,23 @@ export function RoleSelectScreen({ navigation, route }: Props) {
   const user = useSessionStore(state => state.user);
   const currentRole = useSessionStore(state => state.role);
   const saveRole = useSaveRole();
+  const signOut = useSignOut();
   const [selectedRole, setSelectedRole] = useState<UserRole | null>(currentRole);
 
   const isSwitching = route.name === 'SwitchRole';
+  // Officers are known by the work email their company added, so someone who
+  // signed in by phone has to log in again to be one.
+  const needsWorkEmail = selectedRole === 'company_officer' && !user?.email;
+
+  const confirmEmailLogin = () =>
+    Alert.alert(t('profile.logoutConfirmTitle'), t('profile.logoutConfirmBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('profile.logout'),
+        style: 'destructive',
+        onPress: () => signOut.mutate(),
+      },
+    ]);
 
   const handleContinue = () => {
     if (!user || !selectedRole) {
@@ -60,16 +74,29 @@ export function RoleSelectScreen({ navigation, route }: Props) {
               {t(authErrorMessageKey(saveRole.error))}
             </AppText>
           ) : null}
-          <Button
-            title={
-              selectedRole
-                ? t('role.continueAs', { role: t(`role.${selectedRole}.name`) })
-                : t('role.chooseOne')
-            }
-            onPress={handleContinue}
-            disabled={!selectedRole}
-            loading={saveRole.isPending}
-          />
+          {needsWorkEmail ? (
+            <>
+              <AppText variant="caption" color="textSecondary" align="center">
+                {t('companyDashboard.noAccountHint')}
+              </AppText>
+              <Button
+                title={t('companyLogin.title')}
+                onPress={confirmEmailLogin}
+                loading={signOut.isPending}
+              />
+            </>
+          ) : (
+            <Button
+              title={
+                selectedRole
+                  ? t('role.continueAs', { role: t(`role.${selectedRole}.name`) })
+                  : t('role.chooseOne')
+              }
+              onPress={handleContinue}
+              disabled={!selectedRole}
+              loading={saveRole.isPending}
+            />
+          )}
         </>
       }
       contentStyle={styles.content}

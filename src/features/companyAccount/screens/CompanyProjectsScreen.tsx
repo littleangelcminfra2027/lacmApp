@@ -1,4 +1,4 @@
-import { ClipboardCheck, Map as MapIcon } from 'lucide-react-native';
+import { Map as MapIcon } from 'lucide-react-native';
 import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +14,7 @@ import { useCompany } from '@/features/network';
 import type { MainTabScreenProps } from '@/navigation/types';
 import { spacing } from '@/theme';
 
+import { CompanyAccountNotice } from '../components/CompanyAccountNotice';
 import { DashboardProjectRow } from '../components/DashboardProjectRow';
 import { useCompanyId } from '../hooks/useCompanyDashboard';
 
@@ -36,11 +37,7 @@ export function CompanyProjectsScreen({ navigation }: Props) {
   if (!companyId) {
     return (
       <Screen edges={[]} header={header}>
-        <EmptyState
-          icon={ClipboardCheck}
-          title={t('companyDashboard.reviewTitle')}
-          body={t('companyDashboard.reviewBody')}
-        />
+        <CompanyAccountNotice />
       </Screen>
     );
   }
